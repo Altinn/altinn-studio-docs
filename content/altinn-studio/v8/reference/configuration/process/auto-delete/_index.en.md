@@ -26,7 +26,7 @@ You configure automatic deletion in `applicationmetadata.json` with the flag `"a
 If the end user should lose access to the data, set the flag on every data type that should be hidden. Also set it on the instance if the instance should disappear from the message box.
 
 {{% notice info %}}
-If you delete all data types, including `ref-data-as-pdf` and attachments, the receipt page has no attachments to show. In app-frontend versions older than [[FIX BEFORE MERGE: first app-frontend version with Altinn/app-frontend-react#4414]] the receipt page never finishes loading in this case.
+If you delete all data types, including `ref-data-as-pdf` and attachments, the receipt page has no attachments to show. In app-frontend versions older than v4.37.2 the receipt page never finishes loading in this case.
 {{% /notice %}}
 
 ## When Altinn removes the data
