@@ -6,7 +6,7 @@ toc: true
 tags: [Reviewed, translate]
 ---
 
-Du kan formatere alle tekster med markdown. Under ser du de vanligste formateringene.
+Du kan formatere de fleste tekstene i appen med markdown. Noen tekster kan du ikke formatere, for eksempel titlene på e-post, telefon og lenker i [bunnteksten]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/footer" >}}). Under ser du de vanligste formateringene.
 
 Se [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) for flere formateringer og tips.
 
