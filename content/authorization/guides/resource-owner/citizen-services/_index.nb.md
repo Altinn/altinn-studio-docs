@@ -1,68 +1,53 @@
 ---
-title: Fullmakter og vergemål i innbyggerrettede tjenester
-linktitle: Innbyggertjenester
-description: Slik lager du en innbyggerrettet tjeneste der brukeren kan handle på vegne av andre, og slik bruker du tjenesteeier-API-ene til å gi, be om og sjekke fullmakter
+title: Fullmakter og vergemål i tjenester for privatpersoner
+linktitle: Tjenester for privatpersoner
+description: Slik lager du en tjeneste for privatpersoner der brukeren kan handle på vegne av andre, og slik bruker du tjenesteeier-API-ene til å gi, be om og sjekke fullmakter
 toc: true
 hidden: true
 ---
 
-Denne veiledningen er for deg som er tjenesteeier og lager en tjeneste for privatpersoner. Den forklarer hvordan en innlogget innbygger kan bruke tjenesten din på vegne av en annen person, enten som verge eller med en fullmakt. Veiledningen viser hvordan du
+Denne veiledningen er for deg som er tjenesteeier og lager en tjeneste for privatpersoner. Den forklarer hvordan en innlogget privatperson kan bruke tjenesten din på vegne av en annen person, enten som verge eller med en fullmakt. Veiledningen viser hvordan du
 
 - setter opp tjenesten i ressursregisteret
 - kobler deg til Altinn med Maskinporten
-- gir og ber om fullmakt på vegne av innbyggeren med tjenesteeier-API-et
-- lar brukeren velge hvem innbyggeren skal representere, og sjekker at brukeren har tilgang
+- gir og ber om fullmakt på vegne av brukeren med tjenesteeier-API-et
+- lar brukeren velge hvem de skal representere, og sjekker at brukeren har tilgang
 
 Vi forutsetter at du allerede har innlogging med ID-porten i tjenesten din. Alle eksemplene bruker testmiljøet TT02 (`platform.tt02.altinn.no`). I produksjon bruker du `platform.altinn.no`.
 
 ## Generell informasjon
 
-En innbygger kan få rett til å handle på vegne av en annen person på tre måter. Tjenesten din bestemmer i tilgangsreglene (policyen) hvilke av disse som gir tilgang.
+En privatperson kan få rett til å handle på vegne av en annen person på tre måter. Tjenesten din bestemmer i tilgangsreglene (policyen) hvilke av disse som gir tilgang.
 
 ### Privatperson (egen tilgang)
 
-Alle personer i Folkeregisteret har rollen **privatperson**, med rollekoden `priv`. Rollen gir innbyggeren tilgang til sine egne tjenester. Du kan ikke delegere rollen, og Altinn henter den automatisk fra Folkeregisteret. Hvis tjenesten din skal være tilgjengelig for innbyggeren selv, må tilgangsreglene gi tilgang til rollen `priv`.
+Alle personer i Folkeregisteret har rollen **privatperson**, med rollekoden `priv`. Rollen gir personen tilgang til sine egne tjenester. Du kan ikke delegere rollen, og Altinn henter den automatisk fra Folkeregisteret. Hvis tjenesten din skal være tilgjengelig for privatpersonen selv, må tilgangsreglene gi tilgang til rollen `priv`.
 
 Les mer om [privatpersonrollen og tilgangspakkene som følger med]({{< relref "/authorization/what-do-you-get/accesspackages/citizens/privatperson" >}}).
 
-### Tilgangspakker for innbyggere (fullmakt)
+### Tilgangspakker for privatpersoner (fullmakt)
 
-En tilgangspakke er en samling tjenester innen et område, for eksempel «Skatt, avgift, bank og forsikring». Innbyggeren kan gi en annen person fullmakt ved å delegere en tilgangspakke i Altinn. Den som får pakken, får tilgang til alle tjenestene som er knyttet til pakken.
+En tilgangspakke er en samling tjenester innen et område, for eksempel «Skatt, avgift, bank og forsikring». En privatperson kan gi en annen person fullmakt ved å delegere en tilgangspakke i Altinn. Den som får pakken, får tilgang til alle tjenestene som er knyttet til pakken.
 
-Tilgangspakkene for innbyggere har URN-er som begynner med `urn:altinn:accesspackage:innbygger-`. Se [oversikten over tilgangspakker for innbyggere]({{< relref "/authorization/what-do-you-get/accesspackages/citizens" >}}).
+Tilgangspakkene for privatpersoner har URN-er som begynner med `urn:altinn:accesspackage:innbygger-`. Se [oversikten over tilgangspakker for privatpersoner]({{< relref "/authorization/what-do-you-get/accesspackages/citizens" >}}).
 
-Du kan også la innbyggeren gi fullmakt til én enkelt tjeneste (enkelttjeneste) i stedet for en hel pakke.
+Du kan også la privatpersonen gi fullmakt til én enkelt tjeneste (enkelttjeneste) i stedet for en hel pakke.
 
 ### Vergemål
 
 Statsforvalteren oppretter vergemål og bestemmer hva vergen kan gjøre for personen som har verge (vergehaveren). Altinn henter vergemålene fra Vergemålsregisteret og gjør dem om til tilgangspakker med URN-er som begynner med `urn:altinn:accesspackage:vergemal-`, for eksempel `urn:altinn:accesspackage:vergemal-husbanken-bostotte`.
 
-Verken innbyggeren, vergen eller tjenesteeieren kan gi eller trekke tilbake vergemålsfullmakter i Altinn. Det gjør bare Statsforvalteren. Tjenesten din må derfor bare knytte seg til de riktige vergemålspakkene, og så får vergene tilgang automatisk.
+Verken vergehaveren, vergen eller tjenesteeieren kan gi eller trekke tilbake vergemålsfullmakter i Altinn. Det gjør bare Statsforvalteren. Tjenesten din må derfor bare knytte seg til de riktige vergemålspakkene, og så får vergene tilgang automatisk.
 
 Les mer om [hvordan vergemål fungerer i Altinn]({{< relref "/authorization/what-do-you-get/guardianship" >}}), og se [listen over alle vergemålspakker]({{< relref "/authorization/what-do-you-get/accesspackages/citizens/verger" >}}).
 
 ## Opprette tjenesten i ressursregisteret
 
-Før Altinn kan gi tilgang til tjenesten din, må du registrere den som en ressurs i ressursregisteret og lage tilgangsregler for den. Den generelle fremgangsmåten står i [Opprette ressurs i Ressursadministrasjon]({{< relref "/authorization/guides/resource-owner/create-resource-resource-admin" >}}). Her beskriver vi det som er spesielt for innbyggertjenester.
-
-### Kontrollere at du står som eier av ressursen
-
-Feltet `hasCompetentAuthority` i ressursen viser hvilken organisasjon som eier ressursen. Tjenesteeier-API-et sjekker at organisasjonsnummeret i Maskinporten-tokenet ditt er det samme som `hasCompetentAuthority.organization`. Hvis det ikke stemmer, avviser API-et kallet med feilkoden `AMSO.VLD-00006` («Requested resource is not owned by serviceowner»).
-
-```json
-"hasCompetentAuthority": {
-  "organization": "991825827",
-  "orgcode": "digdir"
-}
-```
-
-{{% notice warning %}}
-**Testorganisasjonen TTD har ikke organisasjonsnummer.** Hvis du lager ressursen under tjenesteeierkoden `ttd`, blir `hasCompetentAuthority.organization` tom. Da avviser både tjenesteeier-API-et (`AMSO.VLD-00006`) og Correspondence-API-et (`CORR-01036`) kallene dine, selv om ressursen finnes. Lag ressursen under din egen tjenesteeierkode, eller legg inn organisasjonsnummeret manuelt i ressursfilen i Gitea.
-{{% /notice %}}
+Før Altinn kan gi tilgang til tjenesten din, må du registrere den som en ressurs i ressursregisteret og lage tilgangsregler for den. Den generelle fremgangsmåten står i [Opprette ressurs i Ressursadministrasjon]({{< relref "/authorization/guides/resource-owner/create-resource-resource-admin" >}}). Her beskriver vi det som gjelder spesielt når tjenesten er for privatpersoner.
 
 ### Gjøre ressursen delegerbar
 
-Hvis innbyggeren eller du som tjenesteeier skal kunne gi fullmakt til tjenesten, må ressursen være delegerbar (`delegable: true`).
+Hvis brukerne eller du som tjenesteeier skal kunne gi fullmakt til tjenesten, må ressursen være delegerbar (`delegable: true`).
 
 ### Gi tilgang til rollen privatperson
 
@@ -77,7 +62,7 @@ Under **Emne** i policyeditoren velger du rollen **Privatperson**. I policyfilen
 </xacml:Match>
 ```
 
-### Gi tilgang til tilgangspakker for innbyggere
+### Gi tilgang til tilgangspakker for privatpersoner
 
 Under **Emne** velger du tilgangspakken eller -pakkene som passer til tjenesten din, for eksempel **Støtte og tilskudd**. I policyfilen bruker du `AttributeId="urn:altinn:accesspackage"` med pakkens URN som verdi.
 
@@ -99,14 +84,14 @@ Når du ber Maskinporten om et token, signerer du en JWT med den private nøkkel
 
 ### Scopes
 
-| Scope | Gir tilgang til |
-|---|---|
-| `altinn:accessmanagement/authorizedparties.resourceowner` | Hente hvem en innbygger kan representere (aktørvalg) |
-| `altinn:authorization/authorize` | Sjekke om en innbygger har tilgang (autorisasjonsoppslag, PDP) |
-| `altinn:serviceowner/delegations:accesspackage.write` | Gi fullmakt til en tilgangspakke |
-| `altinn:serviceowner/delegations:resource.write` | Gi fullmakt til en enkelttjeneste, og hente rettighetene til tjenesten |
-| `altinn:serviceowner/delegationrequests.write` | Be om fullmakt og trekke tilbake en forespørsel |
-| `altinn:serviceowner/delegationrequests.read` | Hente status for en forespørsel |
+| Scope                                                     | Gir tilgang til                                                        |
+| --------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `altinn:accessmanagement/authorizedparties.resourceowner` | Hente hvem en bruker kan representere (aktørvalg)                      |
+| `altinn:authorization/authorize`                          | Sjekke om en bruker har tilgang (autorisasjonsoppslag, PDP)            |
+| `altinn:serviceowner/delegations:accesspackage.write`     | Gi fullmakt til en tilgangspakke                                       |
+| `altinn:serviceowner/delegations:resource.write`          | Gi fullmakt til en enkelttjeneste, og hente rettighetene til tjenesten |
+| `altinn:serviceowner/delegationrequests.write`            | Be om fullmakt og trekke tilbake en forespørsel                        |
+| `altinn:serviceowner/delegationrequests.read`             | Hente status for en forespørsel                                        |
 
 ### Når du må veksle tokenet
 
@@ -121,15 +106,15 @@ Svaret er et Altinn-token i ren tekst, som du bruker videre i `Authorization`-he
 
 ## Gi og be om fullmakt med tjenesteeier-API-et
 
-Med tjenesteeier-API-et kan tjenesten din hjelpe innbyggeren med å gi fullmakt til en annen person, uten at innbyggeren må gå inn i Altinn selv. Du kan bruke det når
+Med tjenesteeier-API-et kan tjenesten din hjelpe brukeren med å gi fullmakt til en annen person, uten at brukeren må gå inn i Altinn selv. Du kan bruke det når
 
-- innbyggeren vil gi en annen person tilgang til tjenesten din rett fra tjenesten
+- brukeren vil gi en annen person tilgang til tjenesten din rett fra tjenesten
 - en person vil be en annen om fullmakt, og du vil sende forespørselen videre til Altinn
 
 API-et har to deler:
 
-- **Gi fullmakt** oppretter fullmakten med en gang. Tjenesten din er ansvarlig for at innbyggeren faktisk ønsker å gi fullmakten, så du må vise hva som blir gitt, og be innbyggeren bekrefte.
-- **Be om fullmakt** oppretter et utkast til en forespørsel. Innbyggeren som ber om fullmakt, må fullføre forespørselen i Altinn. Deretter må den som skal gi fullmakten, godkjenne den i Altinn.
+- **Gi fullmakt** oppretter fullmakten med en gang. Tjenesten din er ansvarlig for at brukeren faktisk ønsker å gi fullmakten, så du må vise hva som blir gitt, og be brukeren bekrefte.
+- **Be om fullmakt** oppretter et utkast til en forespørsel. Brukeren som ber om fullmakt, må fullføre forespørselen i Altinn. Deretter må den som skal gi fullmakten, godkjenne den i Altinn.
 
 Du kan bare gi og be om fullmakt til tilgangspakker og ressurser som organisasjonen din eier. Se [Kontrollere at du står som eier av ressursen](#kontrollere-at-du-står-som-eier-av-ressursen).
 
@@ -179,9 +164,15 @@ Authorization: Bearer {maskinporten-token}
     "key": "01c4d5677a5b1e2c...",
     "name": "Les",
     "resource": [
-      { "type": "urn:altinn:resource", "value": "digdir-altinn-autorisasjon-demo-tilgangsressurs" }
+      {
+        "type": "urn:altinn:resource",
+        "value": "digdir-altinn-autorisasjon-demo-tilgangsressurs"
+      }
     ],
-    "action": { "type": "urn:oasis:names:tc:xacml:1.0:action:action-id", "value": "read" }
+    "action": {
+      "type": "urn:oasis:names:tc:xacml:1.0:action:action-id",
+      "value": "read"
+    }
   }
 ]
 ```
@@ -246,9 +237,23 @@ Svaret er `202 Accepted` med forespørselen som et **utkast** (`Draft`):
     "detailsLink": "https://am.ui.tt02.altinn.no/accessmanagement/ui/requests/resource?requestId=01a1e3ce-f1c9-7974-8d88-764a21a11ce0",
     "statusLink": "https://platform.tt02.altinn.no/accessmanagement/api/v1/serviceowner/delegationrequests/01a1e3ce-f1c9-7974-8d88-764a21a11ce0/status"
   },
-  "from": { "id": "dc663509-...", "name": "...", "type": "Person", "personIdentifier": "02013299997" },
-  "to": { "id": "6b0631ba-...", "name": "...", "type": "Person", "personIdentifier": "16816199852" },
-  "by": { "id": "cdda2f11-...", "name": "DIGITALISERINGSDIREKTORATET", "type": "Organisasjon" }
+  "from": {
+    "id": "dc663509-...",
+    "name": "...",
+    "type": "Person",
+    "personIdentifier": "02013299997"
+  },
+  "to": {
+    "id": "6b0631ba-...",
+    "name": "...",
+    "type": "Person",
+    "personIdentifier": "16816199852"
+  },
+  "by": {
+    "id": "cdda2f11-...",
+    "name": "DIGITALISERINGSDIREKTORATET",
+    "type": "Organisasjon"
+  }
 }
 ```
 
@@ -273,23 +278,23 @@ Content-Type: application/json
 
 Her er `rightKeys` en vanlig liste, ikke et objekt som når du gir fullmakt. Svaret har samme form som for tilgangspakker.
 
-### Slik fullfører innbyggeren forespørselen
+### Slik fullfører brukeren forespørselen
 
-Utkastet blir ikke sendt til den som skal gi fullmakten, før innbyggeren som ber om fullmakt, har bekreftet det i Altinn. Slik gjør du det:
+Utkastet blir ikke sendt til den som skal gi fullmakten, før brukeren som ber om fullmakt, har bekreftet det i Altinn. Slik gjør du det:
 
-1. Åpne `links.detailsLink` i en **ny fane**. Altinn har ingen retur-URL tilbake til tjenesten din, og viser bare en melding om at innbyggeren kan lukke vinduet.
-2. Innbyggeren logger inn og bekrefter forespørselen. Status endres fra `Draft` til `Pending`.
+1. Åpne `links.detailsLink` i en **ny fane**. Altinn har ingen retur-URL tilbake til tjenesten din, og viser bare en melding om at brukeren kan lukke vinduet.
+2. Brukeren logger inn og bekrefter forespørselen. Status endres fra `Draft` til `Pending`.
 3. Den som skal gi fullmakten, godkjenner eller avviser forespørselen i Altinn.
 
 {{% notice tip %}}
-Mange nettlesere blokkerer faner som åpnes etter et asynkront kall. Åpne en tom fane med en gang innbyggeren klikker, og send fanen til `detailsLink` når svaret fra API-et er kommet.
+Mange nettlesere blokkerer faner som åpnes etter et asynkront kall. Åpne en tom fane med en gang brukeren klikker, og send fanen til `detailsLink` når svaret fra API-et er kommet.
 {{% /notice %}}
 
 ### Hente status og trekke tilbake en forespørsel
 
-| Kall | Scope |
-|---|---|
-| `GET /serviceowner/delegationrequests/{id}/status` | `altinn:serviceowner/delegationrequests.read` |
+| Kall                                                 | Scope                                          |
+| ---------------------------------------------------- | ---------------------------------------------- |
+| `GET /serviceowner/delegationrequests/{id}/status`   | `altinn:serviceowner/delegationrequests.read`  |
 | `PUT /serviceowner/delegationrequests/{id}/withdraw` | `altinn:serviceowner/delegationrequests.write` |
 
 Begge kallene svarer med statusen som en ren JSON-streng, ikke som et objekt:
@@ -300,13 +305,13 @@ Begge kallene svarer med statusen som en ren JSON-streng, ikke som et objekt:
 
 Mulige statuser:
 
-| Status | Betyr |
-|---|---|
-| `Draft` | Utkast. Innbyggeren har ikke bekreftet forespørselen i Altinn ennå. |
-| `Pending` | Forespørselen venter på svar fra den som skal gi fullmakten. |
-| `Approved` | Fullmakten er gitt. |
-| `Rejected` | Forespørselen er avvist. |
-| `Withdrawn` | Forespørselen er trukket tilbake. |
+| Status      | Betyr                                                            |
+| ----------- | ---------------------------------------------------------------- |
+| `Draft`     | Utkast. Brukeren har ikke bekreftet forespørselen i Altinn ennå. |
+| `Pending`   | Forespørselen venter på svar fra den som skal gi fullmakten.     |
+| `Approved`  | Fullmakten er gitt.                                              |
+| `Rejected`  | Forespørselen er avvist.                                         |
+| `Withdrawn` | Forespørselen er trukket tilbake.                                |
 
 Tjenesteeier-API-et har ingen kall som lister ut forespørsler. Ta vare på `id` fra svaret når du oppretter forespørselen, hvis du vil vise status senere.
 
@@ -331,16 +336,16 @@ Ved valideringsfeil svarer API-et med `400 Bad Request` og en ProblemDetails-bod
 }
 ```
 
-Vis feilen på en forståelig måte for innbyggeren, og legg gjerne ved den tekniske feilkoden for brukerstøtte.
+Vis feilen på en forståelig måte for brukeren, og legg gjerne ved den tekniske feilkoden for brukerstøtte.
 
 ## Aktørvalg og autorisasjonsoppslag
 
-Når en innbygger logger inn i tjenesten din, trenger du svar på to spørsmål:
+Når en bruker logger inn i tjenesten din, trenger du svar på to spørsmål:
 
-- **Hvem kan innbyggeren representere?** Svaret bruker du til å vise et aktørvalg, der innbyggeren velger om innbyggeren handler for seg selv eller for en annen.
-- **Har innbyggeren tilgang til tjenesten for den valgte personen?** Svaret bruker du til å avgjøre om du skal vise eller lagre data.
+- **Hvem kan brukeren representere?** Svaret bruker du til å vise et aktørvalg, der brukeren velger om de handler for seg selv eller for en annen.
+- **Har brukeren tilgang til tjenesten for den valgte personen?** Svaret bruker du til å avgjøre om du skal vise eller lagre data.
 
-### Hente hvem innbyggeren kan representere
+### Hente hvem brukeren kan representere
 
 `POST /resourceowner/authorizedparties`, med scope `altinn:accessmanagement/authorizedparties.resourceowner`.
 
@@ -355,7 +360,7 @@ Content-Type: application/json
 }
 ```
 
-Svaret er en liste over personer og virksomheter som innbyggeren kan handle på vegne av. Innbyggeren selv er alltid med. Hvis innbyggeren er verge, ser du vergemålspakkene i `authorizedAccessPackages`:
+Svaret er en liste over personer og virksomheter som brukeren kan handle på vegne av. Brukeren selv er alltid med. Hvis brukeren er verge, ser du vergemålspakkene i `authorizedAccessPackages`:
 
 ```json
 [
@@ -376,13 +381,13 @@ Svaret er en liste over personer og virksomheter som innbyggeren kan handle på 
 Merk at pakkene her står med kortnavn (for eksempel `vergemal-husbanken-bostotte`), ikke med hele URN-en. Slik kan du bruke svaret:
 
 - Vis bare personene som har en pakke som tjenesten din krever.
-- Skill mellom vergemål (`vergemal-`) og fullmakt (`innbygger-`) hvis du vil forklare innbyggeren hvorfor innbyggeren har tilgang.
+- Skill mellom vergemål (`vergemal-`) og fullmakt (`innbygger-`) hvis du vil forklare brukeren hvorfor de har tilgang.
 
 Se [Access Management Resource Owner API]({{< relref "/api/accessmanagement/resourceownerOpenAPI" >}}) for alle parametere, og [Ekstern autorisasjon]({{< relref "/authorization/guides/resource-owner/generic-access-resource/integrating-link-service" >}}) for et fullstendig svareksempel.
 
-### Sjekke om innbyggeren har tilgang (PDP)
+### Sjekke om brukeren har tilgang (PDP)
 
-Selv om aktørvalget viser at innbyggeren har en fullmakt, bør du spørre Altinn om tilgang før du viser eller lagrer data. Da får du alltid den gjeldende avgjørelsen, også hvis fullmakten er trukket tilbake.
+Selv om aktørvalget viser at brukeren har en fullmakt, bør du spørre Altinn om tilgang før du viser eller lagrer data. Da får du alltid den gjeldende avgjørelsen, også hvis fullmakten er trukket tilbake.
 
 `POST /authorization/api/v1/authorize`, med scope `altinn:authorization/authorize`. Husk å [veksle Maskinporten-tokenet til et Altinn-token](#når-du-må-veksle-tokenet) først.
 
@@ -414,12 +419,12 @@ Content-Type: application/json
 }
 ```
 
-- `AccessSubject` er den innloggede innbyggeren (for eksempel vergen).
-- `Resource` er tjenesten din og personen innbyggeren handler på vegne av (for eksempel vergehaveren).
-- `Action` er handlingen innbyggeren vil gjøre.
+- `AccessSubject` er den innloggede brukeren (for eksempel vergen).
+- `Resource` er tjenesten din og personen brukeren handler på vegne av (for eksempel vergehaveren).
+- `Action` er handlingen brukeren vil gjøre.
 
 Du må pakke inn forespørselen i et `Request`-objekt. Uten det svarer API-et med en feil.
 
-Svaret inneholder `Decision`, som er `Permit` hvis innbyggeren har tilgang. Andre mulige verdier er `Deny`, `NotApplicable` og `Indeterminate`. Gi bare tilgang ved `Permit`.
+Svaret inneholder `Decision`, som er `Permit` hvis brukeren har tilgang. Andre mulige verdier er `Deny`, `NotApplicable` og `Indeterminate`. Gi bare tilgang ved `Permit`.
 
 Se [Authorization API]({{< relref "/api/authorization/spec" >}}) for den fullstendige API-beskrivelsen, og [XACML-referansen]({{< relref "/authorization/reference/xacml" >}}) for mer om formatet.

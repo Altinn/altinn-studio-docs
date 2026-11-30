@@ -1,68 +1,53 @@
 ---
-title: Authorisations and guardianship in citizen services
-linktitle: Citizen services
-description: How to build a citizen service where users can act on behalf of others, and how to use the service owner APIs to grant, request and check authorisations
+title: Authorisations and guardianship in services for private individuals
+linktitle: Services for private individuals
+description: How to build a service for private individuals where users can act on behalf of others, and how to use the service owner APIs to grant, request and check authorisations
 toc: true
 hidden: true
 ---
 
-This guide is for service owners building services for private individuals. It explains how a logged-in citizen can use your service on behalf of another person, either as a guardian or through an authorisation. The guide shows how to
+This guide is for service owners building services for private individuals. It explains how a logged-in private individual can use your service on behalf of another person, either as a guardian or through an authorisation. The guide shows how to
 
 - set up your service in the Resource Registry
 - connect to Altinn with Maskinporten
-- grant and request authorisations on behalf of the citizen with the service owner API
+- grant and request authorisations on behalf of the user with the service owner API
 - let users choose whom to represent, and check that they have access
 
 We assume your service already uses ID-porten for login. All examples use the TT02 test environment (`platform.tt02.altinn.no`). In production, use `platform.altinn.no`.
 
 ## General information
 
-A citizen can get the right to act on behalf of another person in three ways. Your service decides in its access rules (the policy) which of these grant access.
+A private individual can get the right to act on behalf of another person in three ways. Your service decides in its access rules (the policy) which of these grant access.
 
 ### Private individual (own access)
 
-Everyone in the National Population Register has the **private individual** role, with the role code `priv`. The role gives citizens access to their own services. The role cannot be delegated, and Altinn retrieves it automatically from the National Population Register. If your service should be available to citizens themselves, the access rules must grant access to the `priv` role.
+Everyone in the National Population Register has the **private individual** role, with the role code `priv`. The role gives people access to their own services. The role cannot be delegated, and Altinn retrieves it automatically from the National Population Register. If your service should be available to private individuals themselves, the access rules must grant access to the `priv` role.
 
 Read more about [the private individual role and the access packages that come with it]({{< relref "/authorization/what-do-you-get/accesspackages/citizens/privatperson" >}}).
 
-### Access packages for citizens (authorisation)
+### Access packages for private individuals (authorisation)
 
-An access package is a collection of services within an area, for example "Tax, duties, banking and insurance". A citizen can authorise another person by delegating an access package in Altinn. The recipient gets access to all services linked to the package.
+An access package is a collection of services within an area, for example "Tax, duties, banking and insurance". A private individual can authorise another person by delegating an access package in Altinn. The recipient gets access to all services linked to the package.
 
-Access packages for citizens have URNs starting with `urn:altinn:accesspackage:innbygger-`. See the [overview of access packages for citizens]({{< relref "/authorization/what-do-you-get/accesspackages/citizens" >}}).
+Access packages for private individuals have URNs starting with `urn:altinn:accesspackage:innbygger-`. See the [overview of access packages for private individuals]({{< relref "/authorization/what-do-you-get/accesspackages/citizens" >}}).
 
-Citizens can also authorise access to a single service instead of a whole package.
+Private individuals can also authorise access to a single service instead of a whole package.
 
 ### Guardianship
 
 The County Governor (Statsforvalteren) establishes guardianships and decides what the guardian can do for the person under guardianship. Altinn retrieves guardianships from the Guardianship Register and turns them into access packages with URNs starting with `urn:altinn:accesspackage:vergemal-`, for example `urn:altinn:accesspackage:vergemal-husbanken-bostotte`.
 
-Neither the citizen, the guardian nor the service owner can grant or revoke guardianship authorisations in Altinn. Only the County Governor can. Your service therefore only needs to link to the right guardianship packages, and guardians get access automatically.
+Neither the person under guardianship, the guardian nor the service owner can grant or revoke guardianship authorisations in Altinn. Only the County Governor can. Your service therefore only needs to link to the right guardianship packages, and guardians get access automatically.
 
 Read more about [how guardianship works in Altinn]({{< relref "/authorization/what-do-you-get/guardianship" >}}), and see the [list of all guardianship packages]({{< relref "/authorization/what-do-you-get/accesspackages/citizens/verger" >}}).
 
 ## Creating the service in the Resource Registry
 
-Before Altinn can grant access to your service, you must register it as a resource in the Resource Registry and create access rules for it. The general procedure is described in [Create a resource in Resource Administration]({{< relref "/authorization/guides/resource-owner/create-resource-resource-admin" >}}). This section covers what is specific to citizen services.
-
-### Check that you are registered as owner of the resource
-
-The `hasCompetentAuthority` field shows which organisation owns the resource. The service owner API checks that the organisation number in your Maskinporten token matches `hasCompetentAuthority.organization`. If it does not, the API rejects the call with error code `AMSO.VLD-00006` ("Requested resource is not owned by serviceowner").
-
-```json
-"hasCompetentAuthority": {
-  "organization": "991825827",
-  "orgcode": "digdir"
-}
-```
-
-{{% notice warning %}}
-**The test organisation TTD has no organisation number.** If you create the resource under the service owner code `ttd`, `hasCompetentAuthority.organization` will be empty. Both the service owner API (`AMSO.VLD-00006`) and the Correspondence API (`CORR-01036`) will then reject your calls, even though the resource exists. Create the resource under your own service owner code, or add the organisation number manually to the resource file in Gitea.
-{{% /notice %}}
+Before Altinn can grant access to your service, you must register it as a resource in the Resource Registry and create access rules for it. The general procedure is described in [Create a resource in Resource Administration]({{< relref "/authorization/guides/resource-owner/create-resource-resource-admin" >}}). This section covers what is specific to services for private individuals.
 
 ### Make the resource delegable
 
-If citizens or you as service owner should be able to grant authorisations for the service, the resource must be delegable (`delegable: true`).
+If users or you as service owner should be able to grant authorisations for the service, the resource must be delegable (`delegable: true`).
 
 ### Grant access to the private individual role
 
@@ -77,7 +62,7 @@ Under **Emne** in the policy editor, select the **Privatperson** role. In the po
 </xacml:Match>
 ```
 
-### Grant access to access packages for citizens
+### Grant access to access packages for private individuals
 
 Under **Emne**, select the access package or packages that suit your service, for example **Støtte og tilskudd**. In the policy file, use `AttributeId="urn:altinn:accesspackage"` with the package URN as value.
 
@@ -99,14 +84,14 @@ When you request a token from Maskinporten, you sign a JWT with the client's pri
 
 ### Scopes
 
-| Scope | Gives access to |
-|---|---|
-| `altinn:accessmanagement/authorizedparties.resourceowner` | Retrieve whom a citizen can represent (party selection) |
-| `altinn:authorization/authorize` | Check whether a citizen has access (authorisation lookup, PDP) |
-| `altinn:serviceowner/delegations:accesspackage.write` | Grant an authorisation for an access package |
-| `altinn:serviceowner/delegations:resource.write` | Grant an authorisation for a single service, and retrieve the service's rights |
-| `altinn:serviceowner/delegationrequests.write` | Request an authorisation and withdraw a request |
-| `altinn:serviceowner/delegationrequests.read` | Retrieve the status of a request |
+| Scope                                                     | Gives access to                                                                |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `altinn:accessmanagement/authorizedparties.resourceowner` | Retrieve whom a user can represent (party selection)                           |
+| `altinn:authorization/authorize`                          | Check whether a user has access (authorisation lookup, PDP)                    |
+| `altinn:serviceowner/delegations:accesspackage.write`     | Grant an authorisation for an access package                                   |
+| `altinn:serviceowner/delegations:resource.write`          | Grant an authorisation for a single service, and retrieve the service's rights |
+| `altinn:serviceowner/delegationrequests.write`            | Request an authorisation and withdraw a request                                |
+| `altinn:serviceowner/delegationrequests.read`             | Retrieve the status of a request                                               |
 
 ### When you must exchange the token
 
@@ -121,15 +106,15 @@ The response is an Altinn token in plain text, which you then use in the `Author
 
 ## Granting and requesting authorisations with the service owner API
 
-With the service owner API, your service can help citizens authorise another person without having to go into Altinn themselves. Use it when
+With the service owner API, your service can help users authorise another person without having to go into Altinn themselves. Use it when
 
-- a citizen wants to give another person access to your service directly from the service
+- a user wants to give another person access to your service directly from the service
 - a person wants to ask someone else for an authorisation, and you want to pass the request on to Altinn
 
 The API has two parts:
 
-- **Grant authorisation** creates the authorisation immediately. Your service is responsible for making sure the citizen actually wants to grant it, so you must show what will be granted and ask the citizen to confirm.
-- **Request authorisation** creates a draft request. The citizen making the request must complete it in Altinn. Then the person who will grant the authorisation must approve it in Altinn.
+- **Grant authorisation** creates the authorisation immediately. Your service is responsible for making sure the user actually wants to grant it, so you must show what will be granted and ask the user to confirm.
+- **Request authorisation** creates a draft request. The user making the request must complete it in Altinn. Then the person who will grant the authorisation must approve it in Altinn.
 
 You can only grant and request authorisations for access packages and resources that your organisation owns. See [Check that you are registered as owner of the resource](#check-that-you-are-registered-as-owner-of-the-resource).
 
@@ -179,9 +164,15 @@ Authorization: Bearer {maskinporten-token}
     "key": "01c4d5677a5b1e2c...",
     "name": "Les",
     "resource": [
-      { "type": "urn:altinn:resource", "value": "digdir-altinn-autorisasjon-demo-tilgangsressurs" }
+      {
+        "type": "urn:altinn:resource",
+        "value": "digdir-altinn-autorisasjon-demo-tilgangsressurs"
+      }
     ],
-    "action": { "type": "urn:oasis:names:tc:xacml:1.0:action:action-id", "value": "read" }
+    "action": {
+      "type": "urn:oasis:names:tc:xacml:1.0:action:action-id",
+      "value": "read"
+    }
   }
 ]
 ```
@@ -246,9 +237,23 @@ The response is `202 Accepted` with the request as a **draft** (`Draft`):
     "detailsLink": "https://am.ui.tt02.altinn.no/accessmanagement/ui/requests/resource?requestId=01a1e3ce-f1c9-7974-8d88-764a21a11ce0",
     "statusLink": "https://platform.tt02.altinn.no/accessmanagement/api/v1/serviceowner/delegationrequests/01a1e3ce-f1c9-7974-8d88-764a21a11ce0/status"
   },
-  "from": { "id": "dc663509-...", "name": "...", "type": "Person", "personIdentifier": "02013299997" },
-  "to": { "id": "6b0631ba-...", "name": "...", "type": "Person", "personIdentifier": "16816199852" },
-  "by": { "id": "cdda2f11-...", "name": "DIGITALISERINGSDIREKTORATET", "type": "Organisasjon" }
+  "from": {
+    "id": "dc663509-...",
+    "name": "...",
+    "type": "Person",
+    "personIdentifier": "02013299997"
+  },
+  "to": {
+    "id": "6b0631ba-...",
+    "name": "...",
+    "type": "Person",
+    "personIdentifier": "16816199852"
+  },
+  "by": {
+    "id": "cdda2f11-...",
+    "name": "DIGITALISERINGSDIREKTORATET",
+    "type": "Organisasjon"
+  }
 }
 ```
 
@@ -273,23 +278,23 @@ Content-Type: application/json
 
 Here `rightKeys` is a plain list, not an object as when you grant an authorisation. The response has the same shape as for access packages.
 
-### How the citizen completes the request
+### How the user completes the request
 
-The draft is not sent to the person who will grant the authorisation until the citizen making the request has confirmed it in Altinn. To complete it:
+The draft is not sent to the person who will grant the authorisation until the user making the request has confirmed it in Altinn. To complete it:
 
-1. Open `links.detailsLink` in a **new tab**. Altinn has no return URL to your service and only shows a message saying the citizen can close the window.
-2. The citizen logs in and confirms the request. The status changes from `Draft` to `Pending`.
+1. Open `links.detailsLink` in a **new tab**. Altinn has no return URL to your service and only shows a message saying the user can close the window.
+2. The user logs in and confirms the request. The status changes from `Draft` to `Pending`.
 3. The person who will grant the authorisation approves or rejects the request in Altinn.
 
 {{% notice tip %}}
-Many browsers block tabs opened after an asynchronous call. Open an empty tab as soon as the citizen clicks, and send the tab to `detailsLink` once the API response has arrived.
+Many browsers block tabs opened after an asynchronous call. Open an empty tab as soon as the user clicks, and send the tab to `detailsLink` once the API response has arrived.
 {{% /notice %}}
 
 ### Retrieve status and withdraw a request
 
-| Call | Scope |
-|---|---|
-| `GET /serviceowner/delegationrequests/{id}/status` | `altinn:serviceowner/delegationrequests.read` |
+| Call                                                 | Scope                                          |
+| ---------------------------------------------------- | ---------------------------------------------- |
+| `GET /serviceowner/delegationrequests/{id}/status`   | `altinn:serviceowner/delegationrequests.read`  |
 | `PUT /serviceowner/delegationrequests/{id}/withdraw` | `altinn:serviceowner/delegationrequests.write` |
 
 Both calls respond with the status as a plain JSON string, not as an object:
@@ -300,13 +305,13 @@ Both calls respond with the status as a plain JSON string, not as an object:
 
 Possible statuses:
 
-| Status | Meaning |
-|---|---|
-| `Draft` | Draft. The citizen has not yet confirmed the request in Altinn. |
-| `Pending` | The request is waiting for a response from the person who will grant the authorisation. |
-| `Approved` | The authorisation has been granted. |
-| `Rejected` | The request has been rejected. |
-| `Withdrawn` | The request has been withdrawn. |
+| Status      | Meaning                                                                                 |
+| ----------- | --------------------------------------------------------------------------------------- |
+| `Draft`     | Draft. The user has not yet confirmed the request in Altinn.                            |
+| `Pending`   | The request is waiting for a response from the person who will grant the authorisation. |
+| `Approved`  | The authorisation has been granted.                                                     |
+| `Rejected`  | The request has been rejected.                                                          |
+| `Withdrawn` | The request has been withdrawn.                                                         |
 
 The service owner API has no calls for listing requests. Keep the `id` from the response when you create the request if you want to show its status later.
 
@@ -331,16 +336,16 @@ On validation errors the API responds with `400 Bad Request` and a ProblemDetail
 }
 ```
 
-Show the error in a way the citizen understands, and consider including the technical error code for user support.
+Show the error in a way the user understands, and consider including the technical error code for user support.
 
 ## Party selection and authorisation lookup
 
-When a citizen logs in to your service, you need answers to two questions:
+When a user logs in to your service, you need answers to two questions:
 
-- **Whom can the citizen represent?** You use the answer to show a party selection, where the citizen chooses whether to act for themselves or for someone else.
-- **Does the citizen have access to the service for the selected person?** You use the answer to decide whether to show or store data.
+- **Whom can the user represent?** You use the answer to show a party selection, where the user chooses whether to act for themselves or for someone else.
+- **Does the user have access to the service for the selected person?** You use the answer to decide whether to show or store data.
 
-### Retrieve whom the citizen can represent
+### Retrieve whom the user can represent
 
 `POST /resourceowner/authorizedparties`, with scope `altinn:accessmanagement/authorizedparties.resourceowner`.
 
@@ -355,7 +360,7 @@ Content-Type: application/json
 }
 ```
 
-The response is a list of persons and organisations the citizen can act on behalf of. The citizen is always included. If the citizen is a guardian, the guardianship packages appear in `authorizedAccessPackages`:
+The response is a list of persons and organisations the user can act on behalf of. The user is always included. If the user is a guardian, the guardianship packages appear in `authorizedAccessPackages`:
 
 ```json
 [
@@ -376,13 +381,13 @@ The response is a list of persons and organisations the citizen can act on behal
 Note that packages appear here with short names (for example `vergemal-husbanken-bostotte`), not the full URN. You can use the response to
 
 - show only the persons who have a package your service requires
-- distinguish between guardianship (`vergemal-`) and authorisation (`innbygger-`) if you want to explain to the citizen why they have access
+- distinguish between guardianship (`vergemal-`) and authorisation (`innbygger-`) if you want to explain to the user why they have access
 
 See [Access Management Resource Owner API]({{< relref "/api/accessmanagement/resourceownerOpenAPI" >}}) for all parameters, and [External authorisation]({{< relref "/authorization/guides/resource-owner/generic-access-resource/integrating-link-service" >}}) for a complete response example.
 
-### Check whether the citizen has access (PDP)
+### Check whether the user has access (PDP)
 
-Even if the party selection shows that the citizen has an authorisation, you should ask Altinn for an access decision before showing or storing data. That way you always get the current decision, even if the authorisation has been revoked.
+Even if the party selection shows that the user has an authorisation, you should ask Altinn for an access decision before showing or storing data. That way you always get the current decision, even if the authorisation has been revoked.
 
 `POST /authorization/api/v1/authorize`, with scope `altinn:authorization/authorize`. Remember to [exchange the Maskinporten token for an Altinn token](#when-you-must-exchange-the-token) first.
 
@@ -414,12 +419,12 @@ Content-Type: application/json
 }
 ```
 
-- `AccessSubject` is the logged-in citizen (for example the guardian).
-- `Resource` is your service and the person the citizen acts on behalf of (for example the person under guardianship).
-- `Action` is the action the citizen wants to perform.
+- `AccessSubject` is the logged-in user (for example the guardian).
+- `Resource` is your service and the person the user acts on behalf of (for example the person under guardianship).
+- `Action` is the action the user wants to perform.
 
 You must wrap the request in a `Request` object. Without it, the API responds with an error.
 
-The response contains `Decision`, which is `Permit` if the citizen has access. Other possible values are `Deny`, `NotApplicable` and `Indeterminate`. Only grant access on `Permit`.
+The response contains `Decision`, which is `Permit` if the user has access. Other possible values are `Deny`, `NotApplicable` and `Indeterminate`. Only grant access on `Permit`.
 
 See [Authorization API]({{< relref "/api/authorization/spec" >}}) for the full API description, and the [XACML reference]({{< relref "/authorization/reference/xacml" >}}) for more about the format.
