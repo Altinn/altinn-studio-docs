@@ -1,7 +1,7 @@
 ---
-title: Slette en tjeneste automatisk
+title: Slette instanser og data automatisk når prosessen er avsluttet
 linktitle: Automatisk sletting
-description: Slik konfigurerer du automatisk sletting av en tjeneste når prosessen er slutt.
+description: Slik får du appen til å slette instansen eller enkelte datatyper når prosessen er avsluttet, og slik fjerner Altinn dataene etterpå.
 toc: true
 tags: [needsReview]
 ---
@@ -14,15 +14,17 @@ Du konfigurerer automatisk sletting i `applicationmetadata.json` med flagget `"a
 
 **På instansen** (øverste nivå i `applicationmetadata.json`) markerer appen instansen som slettet når prosessen er avsluttet. Da skjer dette:
 
-- Instansen forsvinner fra meldingsboksen og fra lister i API-et.
+- Instansen forsvinner fra meldingsboksen og fra lister i API-et. Brukeren kan ikke gjenopprette den.
 - Kvitteringssiden viser en kort tekst om at innholdet ikke vil være tilgjengelig i Altinn etterpå, uten lenke til meldingsboksen.
 - Brukeren kan fortsatt hente instansen og dataelementene med direkte oppslag i API-et, så lenge autorisasjonsreglene gir lesetilgang. Flagget på instansnivå stenger altså ikke tilgangen til dataene.
+- Tjenesteeieren ser fortsatt instansen. Vil du ha med slettede instanser når du søker i Storage, bruker du `status.isHardDeleted=true`.
 
 **På en datatype** (`appLogic.autoDeleteOnProcessEnd`) sletter appen alle dataelementer av denne typen når prosessen er avsluttet. Da skjer dette:
 
 - Brukeren får `404 - Not found` hvis de prøver å hente et slettet dataelement, også med direkte lenke.
 - Brukeren ser ikke lenger dataelementet i instansen.
 - Instansen er fortsatt synlig i meldingsboksen, med mindre du også setter flagget på instansen.
+- Tjenesteeieren kan fortsatt hente dataelementet.
 
 Skal brukeren miste tilgangen til dataene, må du sette flagget på hver datatype du vil skjule. Sett det også på instansen hvis instansen skal forsvinne fra meldingsboksen.
 
@@ -38,9 +40,19 @@ Markeringen fjerner ikke dataene fra databasen med en gang. Altinn fjerner insta
 - Det har gått minst sju dager siden bekreftelsen.
 - Det har gått minst sju dager siden appen markerte slettingen.
 
+Bekreftelsen må komme fra tjenesteeieren som eier appen. Bekrefter du mottak med en gang prosessen er avsluttet, fjerner Altinn dataene natten etter at sju dager har gått. Bekrefter du etter 30 dager, fjerner Altinn dataene tidligst sju dager etter det.
+
 Bekrefter tjenesteeieren aldri mottak, blir dataene liggende i databasen uten tidsgrense. Du bør derfor bekrefte mottak så snart du har hentet dataene.
 
+Du kan også be appen bekrefte mottak selv når prosessen er avsluttet, med `"onProcessEnd": { "confirm": true }` i `applicationmetadata.json`. Da fjerner Altinn dataene sju dager etter at prosessen er avsluttet, enten du har hentet dem eller ikke.
+
 ## Slette instans automatisk
+
+{{% notice warning %}}
+Ikke kombiner `autoDeleteOnProcessEnd` for hele appen med `preventInstanceDeletionForDays`. Da kan du ikke bygge appen. Se [ALTINNAPP0902]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0902" >}}).
+{{% /notice %}}
+
+Appen sletter instansen på vegne av tjenesteeieren, så tjenesteeieren må ha handlingen `delete` i `App/config/authorization/policy.xml`.
 
 Eksempel på konfigurasjon i `applicationmetadata.json` for instanser:
 
@@ -101,6 +113,8 @@ App/config/applicationmetadata.json
 ```
 
 ## Slette data automatisk
+
+Har datatypen `taskIds`, sletter appen dataene likevel når prosessen er avsluttet. `preventInstanceDeletionForDays` stopper heller ikke slettingen, fordi sperren bare gjelder instansen.
 
 Eksempel på konfigurasjon i `applicationmetadata.json` for datatype:
 
