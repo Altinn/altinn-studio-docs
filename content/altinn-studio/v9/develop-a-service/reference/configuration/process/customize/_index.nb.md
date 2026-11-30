@@ -57,7 +57,7 @@ App/config/texts/resource.nb.json
 ```
 
 Merk at i eksempelet over har vi brukt html-taggen `<br/>` for å lage linjeskift.
-For lenke og utheving, [bruk markdown]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}#formatere-tekster).
+For lenke og utheving, [bruk markdown]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/formatere" >}}).
 
 Dette resulterer i følgende visning:
 

@@ -187,6 +187,10 @@ Dette er en fullstendig `applicationmetadata.json` med datatyper.
 App/config/applicationmetadata.json
 {{< /code-title >}}
 
+{{< code-title >}}
+App/config/applicationmetadata.json
+{{< /code-title >}}
+
 ```json
 {
   "id": "ttd/bli-applikasjonseier",
