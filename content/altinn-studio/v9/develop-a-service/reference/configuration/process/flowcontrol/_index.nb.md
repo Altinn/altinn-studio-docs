@@ -52,7 +52,7 @@ I eksempelet ovenfor bruker gatewayen skjemadata fra datatypen _Schema_ i uttryk
 Når gatewayen er koblet til en datatype, kan du bruke uttrykksspråket til å avgjøre hvilke flyter ut av gatewayen som er tilgjengelige.
 
 {{% notice warning %}}
-Nøyaktig én flyt må være gyldig når uttrykkene er regnet ut. Hvis ingen eller flere flyter er gyldige, går ikke prosessen videre, og brukeren får en feil. Systemet regner alltid en flyt uten uttrykk som gyldig.
+Appen regner ut uttrykkene på alle flytene ut av gatewayen, unntatt [standardflyten](#slik-gir-du-gatewayen-en-standardflyt). Hvis uttrykket er sant på nøyaktig én flyt, følger prosessen den. Hvis ingen er sanne, følger prosessen standardflyten. Hvis flere er sanne, eller ingen er sanne og gatewayen ikke har noen standardflyt, går ikke prosessen videre, og brukeren får en feil.
 {{% /notice %}}
 
 Nå må du skrive uttrykkene i de utgående flytene fra gatewayen. Eksempelet har to utgående flyter: _Flow_g1_t2_ og _Flow_g1_end_.
@@ -132,6 +132,30 @@ App/config/process/process.bpmn
 Uttrykksfunksjonen _gatewayAction_ gir deg handlingen som ble utført i oppgaven prosessen nettopp forlot. I eksempelet ovenfor er det _Task_2_.
 
 Du kan kombinere _gatewayAction_ med alle de andre funksjonene i [uttrykksspråket]({{< relref "/altinn-studio/v9/develop-a-service/expressions" >}}).
+
+### Slik gir du gatewayen en standardflyt
+
+Standardflyten er flyten prosessen følger når ingen av uttrykkene på de andre flytene er sanne. Du angir den med attributtet `default` på gatewayen. Standardflyten har ikke noe uttrykk, men alle de andre flytene må ha et.
+
+{{< code-title >}}
+App/config/process/process.bpmn
+{{< /code-title >}}
+
+```xml {hl_lines=[1,9]}
+<bpmn:exclusiveGateway id="Gateway_1" default="Flow_g1_end">
+    <bpmn:incoming>Flow_t2_g1</bpmn:incoming>
+    <bpmn:outgoing>Flow_g1_t1</bpmn:outgoing>
+    <bpmn:outgoing>Flow_g1_end</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:sequenceFlow id="Flow_g1_t1" sourceRef="Gateway_1" targetRef="Task_1">
+    <bpmn:conditionExpression>["equals", ["gatewayAction"], "reject"]</bpmn:conditionExpression>
+</bpmn:sequenceFlow>
+<bpmn:sequenceFlow id="Flow_g1_end" sourceRef="Gateway_1" targetRef="EndEvent" />
+```
+
+I eksempelet går prosessen tilbake til _Task_1_ når brukeren avviser dataene, og ellers til slutten.
+
+Du får en byggfeil hvis standardflyten har et uttrykk ([ALTINNAPP1023]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1023" >}})), eller hvis en annen flyt mangler uttrykk når noen av flytene har et ([ALTINNAPP1010]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1010" >}})).
 
 ## Komplekse gateways som krever tilpasset kode
 
@@ -215,6 +239,8 @@ Du bruker `GatewayId` til å identifisere gatewayen i prosessdefinisjonen den er
 I eksempelet setter du `GatewayId` til `Gateway_1` for den første gatewayen, fordi det er verdien i attributtet `id` på den eksklusive gatewayen i prosessdefinisjonen.
 
 I metoden `Filter` skriver du den tilpassede logikken som filtrerer sekvensflytene ut av gatewayen, basert på instansdataene.
+
+`Filter` får alle flytene ut av gatewayen, også standardflyten. Hvis metoden ikke returnerer noen flyt, følger prosessen standardflyten. Hvis den returnerer flere, eller ingen når gatewayen ikke har noen standardflyt, går ikke prosessen videre.
 
 Du finner mer om grensesnittet i XML-dokumentasjonen:
 
