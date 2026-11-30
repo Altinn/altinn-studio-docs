@@ -1,0 +1,16 @@
+{{- /*
+  Ett kort i komponentoversikten. Brukes inne i kortkoden component-cards.
+  Tar imot:
+    name - navnet på komponenten
+    type - det tekniske navnet, som også er mappenavnet under develop-a-service/components
+  Beskrivelsen står mellom start- og sluttkoden, i Markdown, slik at den kan ha kode og lenker (også relref).
+  Bygget stopper hvis komponentsiden ikke finnes, slik som med relref.
+  Har komponentmappen et skjermbilde med samme navn som komponenten (for eksempel Input/Input.png), viser kortet det øverst.
+*/ -}}
+{{- $type := .Get "type" -}}
+{{- $target := .Page.GetPage $type -}}
+{{- if not $target }}{{ errorf "component-card: fant ikke komponentsiden %q under %s" $type .Page.File.Path }}{{ end -}}
+{{- $image := "" -}}
+{{- with $target.Resources.GetMatch (printf "%s.png" $type) }}{{ $image = . }}{{ end -}}
+{{- $text := .Inner | strings.TrimSpace | .Page.RenderString -}}
+{{ partial "designsystemet/link-card.html" (dict "id" (printf "komponent-%s" (lower $type)) "href" $target.RelPermalink "title" (.Get "name") "meta" $type "text" $text "image" $image) }}

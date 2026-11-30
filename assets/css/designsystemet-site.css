@@ -222,12 +222,38 @@
 .studio-link-card .ds-paragraph {
   color: var(--ds-color-neutral-text-subtle);
 }
+/* Det tekniske navnet på kortene i komponentoversikten: liten kodeskrift uten bakgrunn, så tittelen og teksten kommer først. */
+.studio-link-card-meta code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
 .studio-link-card .ds-link {
   text-decoration: none;
 }
 .studio-link-card:hover .ds-link,
 .studio-link-card .ds-link:focus-visible {
   text-decoration: underline;
+}
+/*
+  Kort med bilde øverst (komponentoversikten). Bildet fyller hele bredden på kortet, og teksten og pilen kommer under.
+  Skjermbildene har ulik størrelse. Alle får samme høyde og står midt på en lys flate, så kortene blir like.
+*/
+.studio-link-card--image {
+  flex-wrap: wrap;
+}
+.studio-link-card-image {
+  flex: 1 0 100%;
+  height: var(--ds-size-30);
+  padding: var(--ds-size-3);
+  object-fit: contain;
+  background: var(--ds-color-neutral-background-tinted);
+  border-radius: var(--ds-border-radius-md);
+}
+.studio-link-card--image .studio-link-card-text {
+  flex: 1;
 }
 .studio-link-card-arrow {
   flex-shrink: 0;
