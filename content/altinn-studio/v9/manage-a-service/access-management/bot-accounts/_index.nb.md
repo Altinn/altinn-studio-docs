@@ -66,19 +66,19 @@ Du oppretter bot-kontoen fra innstillingene til organisasjonen i Altinn Studio.
    `https://altinn.studio/settings/{org}/bot-accounts` (erstatt `{org}` med organisasjonskoden din).
 4. Åpne fanen **Bot-kontoer**, og klikk på **Legg til ny bot-konto**.
 5. Fyll inn
-   - **Navn**: et navn som viser hva bot-kontoen skal gjøre, for eksempel `deploy_bot`
+   - **Navn**: et kort navn som viser hva bot-kontoen skal gjøre, for eksempel `deploy`. Altinn Studio lager selve brukernavnet ved å sette `bot_{org}_` foran og fire tilfeldige tegn bak, så du skal ikke skrive dette selv
    - **Miljøer**: miljøene bot-kontoen skal få publisere til, for eksempel `tt02` og `production`
 6. Klikk på **Legg til**.
 
    ![Dialogen Legg til ny bot-konto med navnet deploy_bot og miljøene tt02 og production valgt](./ny-bot-konto.png "Legg til ny bot-konto")
 
-Du kan endre miljøene senere. Altinn Studio melder da bot-kontoen inn i eller ut av Deploy-teamene.
+Du kan endre miljøene senere ved å klikke på blyantikonet på raden for bot-kontoen. Altinn Studio melder da bot-kontoen inn i eller ut av Deploy-teamene.
 
 ## Lage en API-nøkkel
 
 Når bot-kontoen er klar, lager du en API-nøkkel til den.
 
-1. Klikk på **Legg til ny API-nøkkel** på bot-kontoen.
+1. Klikk på pilen foran bot-kontoen i listen, og klikk på **Legg til ny API-nøkkel**.
 2. Fyll inn
    - **Navn**: et navn som viser hva nøkkelen er til, for eksempel `deploy api key`
    - **Utløpsdato**: datoen nøkkelen slutter å virke, høyst ett år frem i tid
@@ -203,8 +203,21 @@ Når arbeidsflyten har publisert appen, viser Altinn Studio bot-kontoen som den 
 
 Nøkkelen slutter å virke på utløpsdatoen, og arbeidsflytene som bruker den, feiler fra da av. Lag en ny nøkkel før den gamle går ut, og bytt verdien i secreten i Gitea.
 
+[[FIX BEFORE MERGE: avklar om Altinn Studio varsler før en nøkkel går ut]]
+
 Hvis du tror at noen uvedkommende har fått tak i nøkkelen, sletter du den med en gang og lager en ny.
 
-Du kan slette én og én nøkkel. Trenger du ikke bot-kontoen lenger, kan du deaktivere den. Da sletter Altinn Studio alle nøklene til bot-kontoen og melder den ut av Deploy-teamene.
+### Slette en API-nøkkel
 
-[[FIX BEFORE MERGE: legg inn knappene i Altinn Studio for å slette en nøkkel og deaktivere en bot-konto, og om Studio varsler før en nøkkel går ut]]
+1. Gå til fanen **Bot-kontoer** i innstillingene til organisasjonen.
+2. Klikk på pilen foran bot-kontoen for å vise nøklene.
+3. Klikk på søppelbøtteikonet ved nøkkelen du vil slette.
+
+Bot-kontoen og de andre nøklene virker som før.
+
+### Slette en bot-konto
+
+Trenger du ikke bot-kontoen lenger, sletter du den. Da sletter Altinn Studio også alle nøklene til bot-kontoen og melder den ut av Deploy-teamene. Arbeidsflytene som bruker nøklene, slutter å virke.
+
+1. Gå til fanen **Bot-kontoer** i innstillingene til organisasjonen.
+2. Klikk på søppelbøtteikonet til høyre på raden for bot-kontoen.
