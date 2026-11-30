@@ -1,160 +1,87 @@
 ---
 title: Events
-description: How to create custom events for an app.
+description: How the app sends events to Altinn Events.
 toc: true
 weight: 400
 ---
 
-## Activate generation of events in your application {#activate-generation-of-events-in-your-application}
+## Turn on the app's events {#activate-generation-of-events-in-your-application}
 
-{{%notice info%}}
-To allow generating events for your application it must refer to nuget version >= 1.2.4.
-See how you update nuget references for your application [here](/en/altinn-studio/v8/guides/administration/maintainance/dependencies/).
-{{% /notice%}}
+By default, the app sends no events. Turn them on in the section _AppSettings_:
 
-Generation and storing of events is not enabled by default in applications per 22.10.2020.
-Because of this, a manual step is required before your application can generate events.
-
-In the file `appsettings.json` in the folder _App_ the following should be added into the section _AppSettings_
+{{< code-title >}}
+App/appsettings.json
+{{< /code-title >}}
 
 ```json
 "RegisterEventsWithEventsComponent": true
 ```
 
-## Pushing self defined events into your application {#pushing-self-defined-events-into-your-application}
+The app then sends these events:
 
-The service `IEvents` is exposed in the application and can be dependency injected
-into the class where you need to generate a self defined event.
+| Event | When the app sends it |
+| --- | --- |
+| `app.instance.created` | When the app has created an instance. |
+| `app.instance.substatus.changed` | When the service owner has changed the instance's substatus. |
+| `app.instance.process.movedTo.<task ID>` | When the process moves on to a new task, for example `app.instance.process.movedTo.Task_2`. The app does not send it for the first task when it creates the instance. |
+| `app.instance.process.completed` | When the process has ended. |
 
-The method _AddEvent_ requires the name of the event type and the instance as input
+## Send your own events {#pushing-self-defined-events-into-your-application}
+
+The service `IEventsClient` in the namespace `Altinn.App.Core.Internal.Events` sends an event with a type you choose. Take it in the constructor of your class, as in the example below. `IEventsClient` sends the event even when `RegisterEventsWithEventsComponent` is `false`.
+
+The method `AddEvent` takes the event type and the instance. It sends the token from the request the app is handling, so call it from code that runs during a request, such as a [process hook]({{< relref "/altinn-studio/v8/reference/configuration/process/pre-post-hooks" >}}).
 
 ### Code example
 
-In this section you can find an example of how to generate a self 
-defined event by instantiation within the application
+The example sends the event `app.test.event` when the process moves on from the task `Task_1`.
 
-The logic is implemented in `InstantiationHandler.cs`
+1. Create a class that implements `IProcessTaskEnd`:
 
-```cs
-using Altinn.App.Services.Interface;
-using Altinn.App.PlatformServices.Interface;
-using Altinn.App.Services.Models.Validation;
-using Altinn.Platform.Storage.Interface.Models;
-using System.Threading.Tasks;
-// using Altinn.App.Models; // Uncomment this line to refer to app model(s)
+    {{< code-title >}}
+    App/logic/SendEventOnTaskEnd.cs
+    {{< /code-title >}}
 
-namespace Altinn.App.AppLogic
-{
-    public class InstantiationHandler
+    ```cs
+    using System.Threading.Tasks;
+    using Altinn.App.Core.Features;
+    using Altinn.App.Core.Internal.Events;
+    using Altinn.Platform.Storage.Interface.Models;
+
+    namespace Altinn.App.Logic;
+
+    public class SendEventOnTaskEnd : IProcessTaskEnd
     {
-        private IProfile _profileService;
-        private IRegister _registerService;
-        private IEvents _eventsService;
+        private readonly IEventsClient _eventsClient;
 
-        /// <summary>
-        /// Set up access to profile and register services
-        /// </summary>
-        public InstantiationHandler(IProfile profileService, IRegister registerService, IEvents eventsService)
+        public SendEventOnTaskEnd(IEventsClient eventsClient)
         {
-            _profileService = profileService;
-            _registerService = registerService;
-            _eventsService = eventsService;
+            _eventsClient = eventsClient;
         }
 
-        /// <summary>
-        /// Run validations related to instantiation
-        /// </summary>
-        /// <example>
-        /// if ([some condition])
-        /// {
-        ///     return new ValidationResult("[error message]");
-        /// }
-        /// return null;
-        /// </example>
-        /// <param name="instance"></param>
-        /// <param name="validationResults"></param>
-        /// <returns>The validation result object (null if no errors) </returns>
-        public async Task<InstantiationValidationResult> RunInstantiationValidation(Instance instance)
+        public async Task End(string taskId, Instance instance)
         {
-            return await Task.FromResult((InstantiationValidationResult)null);
+            if (taskId == "Task_1")
+            {
+                await _eventsClient.AddEvent("app.test.event", instance);
+            }
         }
-
-        /// <summary>
-        /// Run events related to instantiation
-        /// </summary>
-        /// <remarks>
-        /// For example custom prefill.
-        /// </remarks>
-        /// <param name="instance">Instance information</param>
-        /// <param name="data">The data object created</param>
-        public async Task DataCreation(Instance instance, object data)
-        {
-            await _eventsService.AddEvent("app.test.event", instance);
-            await Task.CompletedTask;
-        }
-    }
-}
-```
-
-1. The private variable in the service is included in the class
-
-    ```cs
-    private IEvents _eventsService;
-    ```
-
-2. Namespace for IEvents must be included in the class. 
-    Add the line below among the other _using_ statements in the top of the file.
-
-    ```cs
-    using Altinn.App.PlatformServices.Interface;
-    ```
-
-3. The IEvents service is dependency injected into the class. And the private variable is assigned a value.
-
-    ```cs
-        public InstantiationHandler(IProfile profileService, IRegister registerService, IEvents eventsService)
-        {
-            _profileService = profileService;
-            _registerService = registerService;
-            _eventsService = eventsService;
-        }
-    ```
-
-4. In the method where you need to generate an event you call the service.
-
-    Here the self defined event has received the name `app.test.event`,
-    in addition the instance is sent. This is used to populate remaining metadata about the event
-
-    ```cs
-    await _eventsService.AddEvent("app.test.event", instance);  
-   ```
-
-5. If you try building the solution at this point, it will fail.
-
-    IEvents will be missing the location where the InstantiationHandler is instantiated. 
-    Navigate to `App.cs`and dependency inject the service into App's constructor.
-
-    Further the service must be added into the call where InstantiationHandler is instantiated as shown below.
-
-    ```cs
-    public App(
-        IAppResources appResourcesService,
-        ILogger<App> logger,
-        IData dataService,
-        IProcess processService,
-        IPDF pdfService,
-        IProfile profileService,
-        IRegister registerService,
-        IPrefill prefillService,
-        IEvents eventsService
-        ) : base(appResourcesService, logger, dataService, processService, pdfService, prefillService)
-    {
-        _logger = logger;
-        _validationHandler = new ValidationHandler();
-        _calculationHandler = new CalculationHandler();
-        _instantiationHandler = new InstantiationHandler(profileService, registerService, eventsService);
     }
     ```
 
-6. Your application is now ready to generate a self defined event during instantiation.
-You can [test this locally](https://github.com/Altinn/app-localtest/blob/master/README.md) before eventually deploying to a test environment.
+    The app calls `End` for every task that ends, so the code checks `taskId`.
+
+2. Register the class in `RegisterCustomAppServices`:
+
+    {{< code-title >}}
+    App/Program.cs
+    {{< /code-title >}}
+
+    ```cs
+    services.AddTransient<IProcessTaskEnd, SendEventOnTaskEnd>();
+    ```
+
+    Also add `using Altinn.App.Core.Features;` and `using Altinn.App.Logic;` at the top of the file.
+
+3. The app now sends the event when the process moves on from `Task_1`.
+[Test the app locally]({{< relref "/altinn-studio/v8/guides/development/local-dev#local-testing" >}}) before you deploy it to a test environment.

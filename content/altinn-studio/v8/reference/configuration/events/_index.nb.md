@@ -1,160 +1,87 @@
 ---
 title: Events
-description: Hvordan lage egendefinerte events for en app.
+description: Slik sender appen hendelser til Altinn Events.
 toc: true
 weight: 400
 ---
 
-## Aktivere generering av events i applikasjonen din {#activate-generation-of-events-in-your-application}
+## Slå på hendelsene fra appen {#activate-generation-of-events-in-your-application}
 
-{{%notice info%}}
-For at applikasjonen din skal kunne generere events må den referere til nugetversjon >= 1.2.4.
-Se hvordan du oppdaterer nugetreferanser for applikasjonen din [her](/nb/altinn-studio/v8/guides/administration/maintainance/dependencies/).
-{{% /notice%}}
+Som standard sender appen ingen hendelser. Du slår dem på i seksjonen _AppSettings_:
 
-Generering og lagring av events er ikke enablet som default i applikasjonene per 22.10.2020.
-Det må derfor et manuelt steg til for at applikasjonen din skal generere events.
-
-I filen `appsettings.json` i mappen _App_ må følgende legges til i seksjonen _AppSettings_
+{{< code-title >}}
+App/appsettings.json
+{{< /code-title >}}
 
 ```json
 "RegisterEventsWithEventsComponent": true
 ```
 
-## Pushe egendefinerte events i applikasjonen din {#pushing-self-defined-events-into-your-application}
+Da sender appen disse hendelsene:
 
-Servicen `IEvents` er eksponert i applikasjonen og kan dependency injectes
-i den klassen der du har behov for å generere et egendefinert event. 
+| Hendelse | Når appen sender den |
+| --- | --- |
+| `app.instance.created` | Når appen har opprettet en instans. |
+| `app.instance.substatus.changed` | Når tjenesteeieren har endret substatusen til instansen. |
+| `app.instance.process.movedTo.<oppgave-ID>` | Når prosessen går videre til en ny oppgave, for eksempel `app.instance.process.movedTo.Task_2`. Appen sender den ikke for den første oppgaven når den oppretter instansen. |
+| `app.instance.process.completed` | Når prosessen er ferdig. |
 
-Metoden _AddEvent_ krever navnet på eventypen og instansen som input.
+## Sende egne hendelser {#pushing-self-defined-events-into-your-application}
+
+Tjenesten `IEventsClient` i namespacet `Altinn.App.Core.Internal.Events` sender en hendelse med en type du velger selv. Ta den inn i konstruktøren til klassen din, som i eksempelet under. `IEventsClient` sender hendelsen også når `RegisterEventsWithEventsComponent` er `false`.
+
+Metoden `AddEvent` tar typen til hendelsen og instansen. Den sender med tokenet fra forespørselen appen behandler. Kall den derfor fra kode som kjører under en forespørsel, for eksempel en [prosess-hook]({{< relref "/altinn-studio/v8/reference/configuration/process/pre-post-hooks" >}}).
 
 ### Kodeeksempel
 
-I denne seksjonen finner du et eksempel på hvordan man kan generere
-et egendefinert event ved instansiering av applikasjonen.
+Eksempelet sender hendelsen `app.test.event` når prosessen går videre fra oppgaven `Task_1`.
 
-Logikken er implementert i `InstantiationHandler.cs`
+1. Lag en klasse som implementerer `IProcessTaskEnd`:
 
-```cs
-using Altinn.App.Services.Interface;
-using Altinn.App.PlatformServices.Interface;
-using Altinn.App.Services.Models.Validation;
-using Altinn.Platform.Storage.Interface.Models;
-using System.Threading.Tasks;
-// using Altinn.App.Models; // Uncomment this line to refer to app model(s)
+    {{< code-title >}}
+    App/logic/SendEventOnTaskEnd.cs
+    {{< /code-title >}}
 
-namespace Altinn.App.AppLogic
-{
-    public class InstantiationHandler
+    ```cs
+    using System.Threading.Tasks;
+    using Altinn.App.Core.Features;
+    using Altinn.App.Core.Internal.Events;
+    using Altinn.Platform.Storage.Interface.Models;
+
+    namespace Altinn.App.Logic;
+
+    public class SendEventOnTaskEnd : IProcessTaskEnd
     {
-        private IProfile _profileService;
-        private IRegister _registerService;
-        private IEvents _eventsService;
+        private readonly IEventsClient _eventsClient;
 
-        /// <summary>
-        /// Set up access to profile and register services
-        /// </summary>
-        public InstantiationHandler(IProfile profileService, IRegister registerService, IEvents eventsService)
+        public SendEventOnTaskEnd(IEventsClient eventsClient)
         {
-            _profileService = profileService;
-            _registerService = registerService;
-            _eventsService = eventsService;
+            _eventsClient = eventsClient;
         }
 
-        /// <summary>
-        /// Run validations related to instantiation
-        /// </summary>
-        /// <example>
-        /// if ([some condition])
-        /// {
-        ///     return new ValidationResult("[error message]");
-        /// }
-        /// return null;
-        /// </example>
-        /// <param name="instance"></param>
-        /// <param name="validationResults"></param>
-        /// <returns>The validation result object (null if no errors) </returns>
-        public async Task<InstantiationValidationResult> RunInstantiationValidation(Instance instance)
+        public async Task End(string taskId, Instance instance)
         {
-            return await Task.FromResult((InstantiationValidationResult)null);
+            if (taskId == "Task_1")
+            {
+                await _eventsClient.AddEvent("app.test.event", instance);
+            }
         }
-
-        /// <summary>
-        /// Run events related to instantiation
-        /// </summary>
-        /// <remarks>
-        /// For example custom prefill.
-        /// </remarks>
-        /// <param name="instance">Instance information</param>
-        /// <param name="data">The data object created</param>
-        public async Task DataCreation(Instance instance, object data)
-        {
-            await _eventsService.AddEvent("app.test.event", instance);
-            await Task.CompletedTask;
-        }
-    }
-}
-```
-
-1. Den private variabelen for servicen inkluderes i klassen
-
-    ```cs
-    private IEvents _eventsService;
-    ```
-
-2. Namespce for IEvents må inkluderes i klassen. 
-    Legg til linjen nedenfor blant de andre _using_-statements øverst i filen.
-
-    ```cs
-    using Altinn.App.PlatformServices.Interface;
-    ```
-
-3. IEvents servicen dependency injectes inn i klassen. Og den private variabelen blir assignet en verdi.
-
-    ```cs
-        public InstantiationHandler(IProfile profileService, IRegister registerService, IEvents eventsService)
-        {
-            _profileService = profileService;
-            _registerService = registerService;
-            _eventsService = eventsService;
-        }
-    ```
-
-4. I metoden der man har behov for å genere et event kaller man på servicen.
-
-    Her har det egendefinerte eventet fått navnet `app.test.event`,
-    i tillegg sendes instansen med. Denne brukes til å populere resterende metadata om eventet.
-
-    ```cs
-    await _eventsService.AddEvent("app.test.event", instance);  
-   ```
-
-5. Dersom du prøver å bygge løsningen nå vil det feile.
-
-    IEvents vil mangle der InstantiationHandler instansieres. Naviger til `App.cs`
-    og dependency inject servicen inn i konstruktøren til App.
-
-    Videre må tjenesten legges til i kallet der InstantiationHandler instansieres som vist nedenfor.
-
-    ```cs
-    public App(
-        IAppResources appResourcesService,
-        ILogger<App> logger,
-        IData dataService,
-        IProcess processService,
-        IPDF pdfService,
-        IProfile profileService,
-        IRegister registerService,
-        IPrefill prefillService,
-        IEvents eventsService
-        ) : base(appResourcesService, logger, dataService, processService, pdfService, prefillService)
-    {
-        _logger = logger;
-        _validationHandler = new ValidationHandler();
-        _calculationHandler = new CalculationHandler();
-        _instantiationHandler = new InstantiationHandler(profileService, registerService, eventsService);
     }
     ```
 
-6. Applikasjonen din er nå klar til å generere et egendefinert event under instansiering.
-Dette er mulig å [teste lokalt](https://github.com/Altinn/app-localtest/blob/master/README.md) før det evt. deployes til et testmiljø.
+    Appen kaller `End` for hver oppgave som slutter, så koden sjekker `taskId`.
+
+2. Registrer klassen i `RegisterCustomAppServices`:
+
+    {{< code-title >}}
+    App/Program.cs
+    {{< /code-title >}}
+
+    ```cs
+    services.AddTransient<IProcessTaskEnd, SendEventOnTaskEnd>();
+    ```
+
+    Legg også til `using Altinn.App.Core.Features;` og `using Altinn.App.Logic;` øverst i filen.
+
+3. Appen sender nå hendelsen når prosessen går videre fra `Task_1`.
+[Test appen lokalt]({{< relref "/altinn-studio/v8/guides/development/local-dev#lokal-testing" >}}) før du deployer den til et testmiljø.
