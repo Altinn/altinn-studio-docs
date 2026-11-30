@@ -51,11 +51,11 @@
             </div>
         </div>
         <div class="authz-grid">
-            <a class="authz-card authz-role" href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started/serviceowner") }}">
+            <a class="authz-card authz-role" href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started") }}#tjenesteeiere">
                 <h3>{{ if $nb }}Jeg er tjenesteeier{{ else }}I am a service owner{{ end }}</h3>
                 <p>{{ if $nb }}Lag eller forvalt en digital tjeneste.{{ else }}Protect a service or API.{{ end }}</p>
             </a>
-            <a class="authz-card authz-role" href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started/vendor/") }}">
+            <a class="authz-card authz-role" href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started") }}#systemleverandorer">
                 <h3>{{ if $nb }}Jeg er systemleverandør{{ else }}I am a system vendor{{ end }}</h3>
                 <p>{{ if $nb }}Koble til en digital tjeneste.{{ else }}Connect to a digital service.{{ end }}</p>
             </a>
@@ -110,39 +110,39 @@
                         </h2>
                         <p>{{ if $nb }}Du eier tjenesten.{{ else }}You own the service.{{ end }}</p>
                     </div>
-                    <a href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started/serviceowner/") }}">{{ if $nb }}Se alle
+                    <a href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started") }}#tjenesteeiere">{{ if $nb }}Se alle
                         oppgaver for tjenesteeiere{{ else }}See all service owner tasks{{ end }} →</a>
                 </div>
                 <div class="authz-task-grid">
-                    <a class="authz-card authz-task-card" href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started/serviceowner/") }}">
+                    <a class="authz-card authz-task-card" href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started") }}#tjenesteeiere">
                         <h3>{{ if $nb }}Lag en bruker{{ else }}Protect a service or API{{ end }}</h3>
                         <p>{{ if $nb }}Lag en bruker i Altinn Studio og kom i gang med å lage tjenester{{ else
                             }}Register the resource, create rules and check every request.{{ end }}</p>
                         <span class="authz-card-link">{{ if $nb }}Finn riktig løp{{ else }}Find the right journey{{ end
                             }} →</span>
                     </a>
-                    <a class="authz-card authz-task-card" href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started/serviceowner/") }}">
+                    <a class="authz-card authz-task-card" href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started") }}#tjenesteeiere">
                         <h3>{{ if $nb }}Lag en tjeneste{{ else }}Protect a service or API{{ end }}</h3>
                         <p>{{ if $nb }}Kom i gang med å lage tjenester{{ else }}Register the resource, create rules and
                             check every request.{{ end }}</p>
                         <span class="authz-card-link">{{ if $nb }}Finn riktig løp{{ else }}Find the right journey{{ end
                             }} →</span>
                     </a>
-                    <a class="authz-card authz-task-card" href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started/serviceowner/") }}">
+                    <a class="authz-card authz-task-card" href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started") }}#tjenesteeiere">
                         <h3>{{ if $nb }}Administrer en tjeneste{{ else }}Protect a service or API{{ end }}</h3>
                         <p>{{ if $nb }}Administrer og vedlikehold kjørende tjenester i Altinn Studio.{{ else }}Register
                             the resource, create rules and check every request.{{ end }}</p>
                         <span class="authz-card-link">{{ if $nb }}Finn riktig løp{{ else }}Find the right journey{{ end
                             }} →</span>
                     </a>
-                    <a class="authz-card authz-task-card" href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started/serviceowner/") }}">
+                    <a class="authz-card authz-task-card" href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started") }}#tjenesteeiere">
                         <h3>{{ if $nb }}Administrer din organisasjon{{ else }}Protect a service or API{{ end }}</h3>
                         <p>{{ if $nb }}Styr hvem som skal ha tilgang til hva for din organisasjon i Altinn Studio{{ else
                             }}Register the resource, create rules and check every request.{{ end }}</p>
                         <span class="authz-card-link">{{ if $nb }}Finn riktig løp{{ else }}Find the right journey{{ end
                             }} →</span>
                     </a>
-                    <a class="authz-card authz-task-card" href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started/serviceowner/") }}">
+                    <a class="authz-card authz-task-card" href="{{ partial "studio/v9-url.html" (dict "page" .Page "path" "getting-started") }}#tjenesteeiere">
                         <h3>{{ if $nb }}Integrer mot en tjeneste{{ else }}Protect a service or API{{ end }}</h3>
                         <p>{{ if $nb }}Lag integrasjoner mot tjenestene via API for å hente ut data, sende ut data og
                             utføre handlinger.{{ else }}Register the resource, create rules and check every request.{{
