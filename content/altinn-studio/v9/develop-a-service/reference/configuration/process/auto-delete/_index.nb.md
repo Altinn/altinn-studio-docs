@@ -27,7 +27,7 @@ Du konfigurerer automatisk sletting i `applicationmetadata.json` med flagget `"a
 Skal brukeren miste tilgangen til dataene, må du sette flagget på hver datatype du vil skjule. Sett det også på instansen hvis instansen skal forsvinne fra meldingsboksen.
 
 {{% notice info %}}
-Sletter du alle datatypene, også `ref-data-as-pdf` og vedlegg, har kvitteringssiden ingen vedlegg å vise. I app-frontend eldre enn [[FIX BEFORE MERGE: første app-frontend-versjon med Altinn/app-frontend-react#4414]] blir kvitteringssiden aldri ferdig med å laste i dette tilfellet.
+Sletter du alle datatypene, også `ref-data-as-pdf` og vedlegg, har kvitteringssiden ingen vedlegg å vise.
 {{% /notice %}}
 
 ## Når Altinn fjerner dataene
