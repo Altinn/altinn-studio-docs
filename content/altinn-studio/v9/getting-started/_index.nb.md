@@ -48,7 +48,7 @@ Vil du jobbe med tjenesten på egen maskin, kan du også
 
 Skal systemet ditt sende data til eller hente data fra en tjeneste som er laget i Altinn Studio, kan du
 
-- [sende inn data via API-ene til appen]({{< relref "/altinn-studio/v9/getting-started/use-apis" >}})
+- [sende inn data via API-ene til appen]({{< relref "/altinn-studio/v9/develop-a-service/integration/sbs/apis" >}})
 - [hente ut data fra appen]({{< relref "/altinn-studio/v9/getting-started/receive-data" >}})
 
 Vil du lage tjenester i Altinn Studio selv, følger du stegene i [For tjenesteeiere](#tjenesteeiere).
