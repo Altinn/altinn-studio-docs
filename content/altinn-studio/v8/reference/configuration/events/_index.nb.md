@@ -71,6 +71,8 @@ Eksempelet sender hendelsen `app.test.event` når prosessen går videre fra oppg
 
     Appen kaller `End` for hver oppgave som slutter, så koden sjekker `taskId`.
 
+    Appen kaller `End` før den lagrer at prosessen har gått videre. Hvis et senere steg feiler, blir instansen stående i oppgaven, men appen har allerede sendt hendelsen, og sender den på nytt når brukeren prøver igjen. Bruk `app.instance.process.movedTo.<oppgave-ID>` for å vite at prosessen har gått videre, siden appen sender den først etter at den har lagret overgangen.
+
 2. Registrer klassen i `RegisterCustomAppServices`:
 
     {{< code-title >}}

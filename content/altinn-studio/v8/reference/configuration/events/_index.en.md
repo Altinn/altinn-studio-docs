@@ -71,6 +71,8 @@ The example sends the event `app.test.event` when the process moves on from the 
 
     The app calls `End` for every task that ends, so the code checks `taskId`.
 
+    The app calls `End` before it stores that the process has moved on. If a later step fails, the instance stays in the task, but the app has already sent the event, and sends it again when the user retries. Use `app.instance.process.movedTo.<task ID>` to know that the process has moved on, since the app sends it only after it has stored the move.
+
 2. Register the class in `RegisterCustomAppServices`:
 
     {{< code-title >}}
