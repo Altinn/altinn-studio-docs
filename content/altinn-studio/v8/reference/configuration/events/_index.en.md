@@ -17,14 +17,7 @@ App/appsettings.json
 "RegisterEventsWithEventsComponent": true
 ```
 
-The app then sends these events:
-
-| Event | When the app sends it |
-| --- | --- |
-| `app.instance.created` | When the app has created an instance. |
-| `app.instance.substatus.changed` | When the service owner has changed the instance's substatus. |
-| `app.instance.process.movedTo.<task ID>` | When the process moves on to a new task, for example `app.instance.process.movedTo.Task_2`. The app does not send it for the first task when it creates the instance. |
-| `app.instance.process.completed` | When the process has ended. |
+[Default Altinn App event types]({{< relref "/events/subscribe-to-events/developer-guides/process-app-events#default-altinn-app-event-types" >}}) lists the events the app then sends.
 
 ## Send your own events {#pushing-self-defined-events-into-your-application}
 

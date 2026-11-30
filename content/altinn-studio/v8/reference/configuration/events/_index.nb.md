@@ -17,14 +17,7 @@ App/appsettings.json
 "RegisterEventsWithEventsComponent": true
 ```
 
-Da sender appen disse hendelsene:
-
-| Hendelse | Når appen sender den |
-| --- | --- |
-| `app.instance.created` | Når appen har opprettet en instans. |
-| `app.instance.substatus.changed` | Når tjenesteeieren har endret substatusen til instansen. |
-| `app.instance.process.movedTo.<oppgave-ID>` | Når prosessen går videre til en ny oppgave, for eksempel `app.instance.process.movedTo.Task_2`. Appen sender den ikke for den første oppgaven når den oppretter instansen. |
-| `app.instance.process.completed` | Når prosessen er ferdig. |
+[Standard Altinn App hendelsestyper]({{< relref "/events/subscribe-to-events/developer-guides/process-app-events#standard-altinn-app-hendelsestyper" >}}) viser hvilke hendelser appen da sender.
 
 ## Sende egne hendelser {#pushing-self-defined-events-into-your-application}
 
