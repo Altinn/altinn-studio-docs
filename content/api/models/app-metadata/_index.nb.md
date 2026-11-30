@@ -161,11 +161,11 @@ Configure whether users can make a new instance as a copy of an archived one. Yo
 
 | Name                      | Description                                                                                       |
 | ------------------------- | ------------------------------------------------------------------------------------------------- |
-| enabled                   | A value indicating whether users can create a copy of an instance.                                |
+| enabled                   | true/false if it is possible to create a copy of an instance.                                     |
 | excludedDataTypes         | List of data types that should be excluded when a new copy is made.                               |
 | excludedDataFields        | List of fields in the data model that should be excluded when a new copy is made.                 |
-| includeAttachments        | A value indicating whether the app copies attachments. Defaults to false.                         |
-| includeDueBefore          | A value indicating whether the app copies the due date (`dueBefore`). Defaults to false.          |
+| includeAttachments        | true/false indicating whether attachments should be copied. Defaults to false.                    |
+| includeDueBefore          | true/false indicating whether the due date (`dueBefore`) should be copied. Defaults to false.     |
 | includedDataValues        | List of keys in `dataValues` that should be copied from the source instance.                      |
 | includedPresentationTexts | List of keys in `presentationTexts` that should be copied from the source instance.               |
 
