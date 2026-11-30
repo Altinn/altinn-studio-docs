@@ -152,6 +152,12 @@ Brukeren kan ikke redigere alle typer komponenter i tabellen. Disse skjemakompon
 
 Andre komponenter, for eksempel `Address` og `FileUpload`, viser bare verdien i tabellen. Brukeren må da åpne raden for å endre dem. Hvis `edit.mode` er `"onlyTable"`, kan brukeren ikke åpne raden, og da kan de ikke endre slike komponenter.
 
+### Meldinger ved redigering i tabellen
+
+Redigerer brukeren felt direkte i tabellen, samler appen meldingene for disse feltene og selve raden i et panel under raden. På mobil står feltmeldingene ved feltene.
+
+![Redigerbare felt med piler til en felles meldingsliste under raden](./row-validation-panel.png "Felles meldingsliste i tabellen")
+
 ### Redigere alle felter i tabellen
 
 Hvis brukeren skal redigere alle feltene i tabellen, setter du [`edit.mode` til `"onlyTable"`]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/grouping/repeating/edit#mode" >}}). Da kan brukeren redigere alle feltene i tabellen som er av en type som støtter det, og **Rediger**-knappen forsvinner. De andre feltene viser bare verdien. Hvis det er én kolonne brukeren ikke skal redigere, setter du `editInTable` til `false` for den kolonnen i `tableColumns`.
