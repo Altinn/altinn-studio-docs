@@ -73,8 +73,8 @@ ApplicationLogic inneholder informasjon om hvordan en datatype for et skjema er 
 | autoCreate | Om appen oppretter et dataelement automatisk når en instans går til oppgaven i `taskId` (v8) eller en av oppgavene i `taskIds` (v9). |
 | classRef | Navnet på C#-klassen som representerer skjemaet som modell i app-logikken. |
 | schemaRef | En referanse til det opprinnelige skjemaet modellen er laget fra. |
-| disallowUserCreate | Om brukeren ikke får opprette dataelementer av denne typen. Standardverdien er false, det vil si at brukeren får det. |
-| disallowUserDelete | Om brukeren ikke får slette dataelementer av denne typen. Standardverdien er false, det vil si at brukeren får det. |
+| disallowUserCreate | Om bare tjenesteeieren kan opprette dataelementer av denne typen gjennom API-et til appen. Standardverdien er false. |
+| disallowUserDelete | Om bare tjenesteeieren kan slette dataelementer av denne typen gjennom API-et til appen. Standardverdien er false. |
 | allowAnonymousOnStateless | Om anonym tilgang er tillatt for denne datatypen i en stateless app. |
 | autoDeleteOnProcessEnd | Om appen automatisk markerer data av denne typen for permanent sletting når prosessen er ferdig. Standardverdien er false. |
 | shadowFields | Oppsettet for [hjelpefelter](#shadowfields). |
@@ -182,10 +182,6 @@ Her bestemmer du hva appen gjør når brukeren åpner den uten en instans-ID.
 ## Fullstendig eksempel {#complete-example}
 
 Dette er en fullstendig `applicationmetadata.json` med datatyper.
-
-{{< code-title >}}
-App/config/applicationmetadata.json
-{{< /code-title >}}
 
 {{< code-title >}}
 App/config/applicationmetadata.json
