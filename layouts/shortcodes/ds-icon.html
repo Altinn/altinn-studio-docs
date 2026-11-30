@@ -2,14 +2,14 @@
   Ikon fra Aksel (@navikt/aksel-icons) i løpende tekst eller i en tabell. Brukes i stedet for emojier.
 
   Ferdige varianter, med tekst for skjermlesere på sidens språk:
-    {{< icon yes >}}    grønn hake, leses som «Ja»
-    {{< icon no >}}     rødt kryss, leses som «Nei»
-    {{< icon do >}}     grønn hake, leses som «Slik:», foran et godt eksempel
-    {{< icon dont >}}   rødt kryss, leses som «Ikke slik:», foran et dårlig eksempel
+    {{< ds-icon yes >}}    grønn hake, leses som «Ja»
+    {{< ds-icon no >}}     rødt kryss, leses som «Nei»
+    {{< ds-icon do >}}     grønn hake, leses som «Slik:», foran et godt eksempel
+    {{< ds-icon dont >}}   rødt kryss, leses som «Ikke slik:», foran et dårlig eksempel
 
   Valgfritt ikon:
-    {{< icon name="Trash" >}}
-    {{< icon name="Checkmark" color="success" label="Riktig" >}}
+    {{< ds-icon name="Trash" >}}
+    {{< ds-icon name="Checkmark" color="success" label="Riktig" >}}
 
   name er filnavnet til ikonet i @navikt/aksel-icons, uten .svg.
   color er success eller danger. label er teksten skjermlesere leser.
@@ -27,7 +27,7 @@
   {{- $opts = dict "name" (.Get "name") "color" (.Get "color") "label" (.Get "label") -}}
 {{- else -}}
   {{- $opts = index $presets (.Get 0) -}}
-  {{- if not $opts }}{{ errorf "Ukjent variant %q i shortcoden icon på %s. Bruk yes, no, do, dont eller name=." (.Get 0) .Position }}{{ end -}}
+  {{- if not $opts }}{{ errorf "Ukjent variant %q i shortcoden ds-icon på %s. Bruk yes, no, do, dont eller name=." (.Get 0) .Position }}{{ end -}}
 {{- end -}}
 {{- if not $opts.name }}{{ errorf "Shortcoden icon mangler name på %s." .Position }}{{ end -}}
 <span class="docs-icon"{{ with $opts.color }} data-color="{{ . }}"{{ end }}>
