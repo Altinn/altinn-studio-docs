@@ -235,7 +235,7 @@ Du kan endre tekstene på knappene med `paginationNextButton` og `paginationBack
 
 ## Meldinger i rader
 
-En rad med synlige valideringsmeldinger får et ikon ved radknappene. Ikonet viser den høyeste alvorlighetsgraden: feil, advarsel, informasjon eller suksess. Brukeren klikker på ikonet for å lese meldingene, og på selve meldingsteksten for å gå til feltet. Et suksessikon krever en egen suksessmelding.
+En rad med synlige valideringsmeldinger får et ikon ved radknappene. Ikonet viser den høyeste alvorlighetsgraden: feil, advarsel, informasjon eller suksess. Brukeren klikker på ikonet for å lese meldingene, og på selve meldingsteksten for å gå til feltet. Gjelder meldingen hele raden, går appen til det første synlige feltet i raden. Et suksessikon krever en egen suksessmelding.
 
 ![Rader med ulike meldingsikoner og en åpen liste med feil og advarsel](./row-validation-messages.png "Meldinger i en rad")
 
