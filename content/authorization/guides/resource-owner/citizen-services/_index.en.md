@@ -116,7 +116,7 @@ The API has two parts:
 - **Grant authorisation** creates the authorisation immediately. Your service is responsible for making sure the user actually wants to grant it, so you must show what will be granted and ask the user to confirm.
 - **Request authorisation** creates a draft request. The user making the request must complete it in Altinn. Then the person who will grant the authorisation must approve it in Altinn.
 
-You can only grant and request authorisations for access packages and resources that your organisation owns. See [Check that you are registered as owner of the resource](#check-that-you-are-registered-as-owner-of-the-resource).
+You can only grant and request authorisations for access packages and resources that your organisation owns.
 
 The base address for all calls is `https://platform.tt02.altinn.no/accessmanagement/api/v1`. The full API description is in [Access Management Service Owner API]({{< relref "/api/accessmanagement/serviceownerOpenAPI" >}}).
 

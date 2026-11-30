@@ -116,7 +116,7 @@ API-et har to deler:
 - **Gi fullmakt** oppretter fullmakten med en gang. Tjenesten din er ansvarlig for at brukeren faktisk ønsker å gi fullmakten, så du må vise hva som blir gitt, og be brukeren bekrefte.
 - **Be om fullmakt** oppretter et utkast til en forespørsel. Brukeren som ber om fullmakt, må fullføre forespørselen i Altinn. Deretter må den som skal gi fullmakten, godkjenne den i Altinn.
 
-Du kan bare gi og be om fullmakt til tilgangspakker og ressurser som organisasjonen din eier. Se [Kontrollere at du står som eier av ressursen](#kontrollere-at-du-står-som-eier-av-ressursen).
+Du kan bare gi og be om fullmakt til tilgangspakker og ressurser som organisasjonen din eier.
 
 Grunnadressen for alle kallene er `https://platform.tt02.altinn.no/accessmanagement/api/v1`. Du finner den fullstendige API-beskrivelsen i [Access Management Service Owner API]({{< relref "/api/accessmanagement/serviceownerOpenAPI" >}}).
 
