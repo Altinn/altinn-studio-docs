@@ -7,7 +7,7 @@ weight: 400
 
 ## Slå på hendelsene fra appen {#activate-generation-of-events-in-your-application}
 
-Som standard sender appen ingen hendelser. Du slår dem på i seksjonen _AppSettings_:
+Appen sender ingen av standardhendelsene før du slår dem på. Sett `RegisterEventsWithEventsComponent` til `true` i seksjonen _AppSettings_:
 
 {{< code-title >}}
 App/appsettings.json
@@ -17,11 +17,13 @@ App/appsettings.json
 "RegisterEventsWithEventsComponent": true
 ```
 
-[Standard Altinn App hendelsestyper]({{< relref "/events/subscribe-to-events/developer-guides/process-app-events#standard-altinn-app-hendelsestyper" >}}) viser hvilke hendelser appen da sender.
+App-malen har innstillingen med verdien `false`. Endre verdien som står der.
+
+Se [hvilke hendelser appen da sender]({{< relref "/events/subscribe-to-events/developer-guides/process-app-events#standard-altinn-app-hendelsestyper" >}}).
 
 ## Sende egne hendelser {#pushing-self-defined-events-into-your-application}
 
-Tjenesten `IEventsClient` i namespacet `Altinn.App.Core.Internal.Events` sender en hendelse med en type du velger selv. Ta den inn i konstruktøren til klassen din, som i eksempelet under. `IEventsClient` sender hendelsen også når `RegisterEventsWithEventsComponent` er `false`.
+Med `IEventsClient` i namespacet `Altinn.App.Core.Internal.Events` kan du sende en hendelse med en type du velger selv. Ta den inn i konstruktøren til klassen din, som i eksempelet under. `IEventsClient` sender hendelsen også når `RegisterEventsWithEventsComponent` er `false`.
 
 Metoden `AddEvent` tar typen til hendelsen og instansen. Den sender med tokenet fra forespørselen appen behandler. Kall den derfor fra kode som kjører under en forespørsel, for eksempel en [prosess-hook]({{< relref "/altinn-studio/v8/reference/configuration/process/pre-post-hooks" >}}).
 
@@ -64,7 +66,9 @@ Eksempelet sender hendelsen `app.test.event` når prosessen går videre fra oppg
 
     Appen kaller `End` for hver oppgave som slutter, så koden sjekker `taskId`.
 
-    Appen kaller `End` før den lagrer at prosessen har gått videre. Hvis et senere steg feiler, blir instansen stående i oppgaven, men appen har allerede sendt hendelsen, og sender den på nytt når brukeren prøver igjen. Bruk `app.instance.process.movedTo.<oppgave-ID>` for å vite at prosessen har gått videre, siden appen sender den først etter at den har lagret overgangen.
+    Appen kaller `End` før den lagrer at prosessen har gått videre. Hvis et senere steg feiler, blir instansen stående i oppgaven. Hendelsen har da allerede gått ut, og appen sender den på nytt når brukeren prøver igjen.
+
+    Hvis sendingen feiler, kaster `AddEvent` en `PlatformHttpException`. Da blir instansen stående i oppgaven, og brukeren kommer ikke videre før Altinn Events tar imot hendelsen.
 
 2. Registrer klassen i `RegisterCustomAppServices`:
 
@@ -78,5 +82,4 @@ Eksempelet sender hendelsen `app.test.event` når prosessen går videre fra oppg
 
     Legg også til `using Altinn.App.Core.Features;` og `using Altinn.App.Logic;` øverst i filen.
 
-3. Appen sender nå hendelsen når prosessen går videre fra `Task_1`.
-[Test appen lokalt]({{< relref "/altinn-studio/v8/guides/development/local-dev#lokal-testing" >}}) før du deployer den til et testmiljø.
+3. [Test appen lokalt]({{< relref "/altinn-studio/v8/guides/development/local-dev#lokal-testing" >}}) før du deployer den til et testmiljø.
