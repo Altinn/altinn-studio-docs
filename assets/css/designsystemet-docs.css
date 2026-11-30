@@ -428,3 +428,22 @@
     padding: 0;
   }
 }
+
+/*
+  Ikoner fra shortcoden icon (layouts/shortcodes/icon.html), som erstatter emojier i innholdet.
+  Ikonet er like stort som teksten rundt og står på samme linje. Fargen kommer fra Designsystemet og har nok kontrast mot bakgrunnen.
+*/
+.docs-icon {
+  display: inline-flex;
+  vertical-align: -0.15em;
+}
+.docs-icon .ds-site-icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+.docs-icon[data-color='success'] {
+  color: var(--ds-color-success-text-subtle);
+}
+.docs-icon[data-color='danger'] {
+  color: var(--ds-color-danger-text-subtle);
+}

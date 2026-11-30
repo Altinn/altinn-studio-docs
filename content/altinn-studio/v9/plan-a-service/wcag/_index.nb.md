@@ -40,11 +40,11 @@ Hvis du har spørsmål eller ønsker å dele erfaringer, kan du enkelt ta kontak
 
    Eksempler:
 
-   ❌ «Feil format»
+   {{< icon dont >}} «Feil format»
 
-   ✅ «Fødselsnummer må være 11 siffer»
+   {{< icon do >}} «Fødselsnummer må være 11 siffer»
 
-   ✅ «E-post: Skriv e-post som brukernavn@domene.no»
+   {{< icon do >}} «E-post: Skriv e-post som brukernavn@domene.no»
 
 4. **Lenker og knapper**
    - Bruk **knapp** for å sende inn eller lagre.

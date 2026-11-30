@@ -13,8 +13,8 @@ Prøv å få verbet så tidlig som mulig i setningen og så nært subjektet (den
 
 **Eksempel:**
 
-- ❌ Arbeidstaker har en del plikter som må oppfylles
-- ✅ Arbeidstaker må oppfylle en del plikter
+- {{< icon dont >}} Arbeidstaker har en del plikter som må oppfylles
+- {{< icon do >}} Arbeidstaker må oppfylle en del plikter
 
 ## Bruk verb fremfor substantiver
 
@@ -28,9 +28,9 @@ Når vi lager substantiv av verb, blir teksten tung å lese. Det høres kanskje 
 
 **Skriv heller slik:**
 
-- ❌ Ved avtaleinngå**elsen** → ✅ Da avtalen ble inngått
-- ❌ Ny henvend**else** → ✅ Kontakt oss
-- ❌ Innmeld**ing** av feil → ✅ Meld inn feil
+- {{< icon dont >}} Ved avtaleinngå**elsen** → {{< icon do >}} Da avtalen ble inngått
+- {{< icon dont >}} Ny henvend**else** → {{< icon do >}} Kontakt oss
+- {{< icon dont >}} Innmeld**ing** av feil → {{< icon do >}} Meld inn feil
 
 Mange ord som slutter på **-ing** og **-else**, er laget av verb. Når du ser slike ord, spør deg selv: Kan jeg bruke verbet i stedet?
 Teksten blir mer konkret med verb.
@@ -46,5 +46,5 @@ I lovspråk blir det ofte skrevet at noe skal gjøres, uten å si hvem som skal 
 
 **Eksempel:**
 
-- ❌ Forberedelser og planleggingsaktiviteter må gjennomføres før utviklingen av tjenesten(e) kan og bør starte
-- ✅ Gjør forberedelser og planlegg godt før du utvikler tjenesten
+- {{< icon dont >}} Forberedelser og planleggingsaktiviteter må gjennomføres før utviklingen av tjenesten(e) kan og bør starte
+- {{< icon do >}} Gjør forberedelser og planlegg godt før du utvikler tjenesten

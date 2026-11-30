@@ -15,83 +15,83 @@ Disse funksjonene er tilgjengelige for bruk i uttrykk:
 
 | Funksjonsnavn                                | Parametre                                 | Returverdi | Frontend | Backend |
 | -------------------------------------------- | ----------------------------------------- | ---------- | -------- | ------- |
-| [`compare`](#func-compare)                   | [Se detaljert beskrivelse](#func-compare) | Boolsk     | ✅       | ✅      |
-| [`equals`](#func-equals)                     | Streng, Streng                            | Boolsk     | ✅       | ✅      |
-| [`notEquals`](#func-equals)                  | Streng, Streng                            | Boolsk     | ✅       | ✅      |
-| [`not`](#func-not)                           | Boolsk                                    | Boolsk     | ✅       | ✅      |
-| [`greaterThan`](#func-gt)                    | Tall, Tall                                | Boolsk     | ✅       | ✅      |
-| [`greaterThanEq`](#func-gt)                  | Tall, Tall                                | Boolsk     | ✅       | ✅      |
-| [`lessThan`](#func-gt)                       | Tall, Tall                                | Boolsk     | ✅       | ✅      |
-| [`lessThanEq`](#func-gt)                     | Tall, Tall                                | Boolsk     | ✅       | ✅      |
-| [`concat`](#func-concat)                     | Ingen eller flere strenger                | Streng     | ✅       | ✅      |
-| [`contains`](#func-contains-not-contains)    | Streng, Streng                            | Boolsk     | ✅       | ✅      |
-| [`notContains`](#func-contains-not-contains) | Streng, Streng                            | Boolsk     | ✅       | ✅      |
-| [`commaContains`](#func-commaContains)       | Streng, Streng                            | Boolsk     | ✅       | ✅      |
-| [`startsWith`](#func-starts-ends-with)       | Streng, Streng                            | Boolsk     | ✅       | ✅      |
-| [`endsWith`](#func-starts-ends-with)         | Streng, Streng                            | Boolsk     | ✅       | ✅      |
+| [`compare`](#func-compare)                   | [Se detaljert beskrivelse](#func-compare) | Boolsk     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`equals`](#func-equals)                     | Streng, Streng                            | Boolsk     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`notEquals`](#func-equals)                  | Streng, Streng                            | Boolsk     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`not`](#func-not)                           | Boolsk                                    | Boolsk     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`greaterThan`](#func-gt)                    | Tall, Tall                                | Boolsk     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`greaterThanEq`](#func-gt)                  | Tall, Tall                                | Boolsk     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`lessThan`](#func-gt)                       | Tall, Tall                                | Boolsk     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`lessThanEq`](#func-gt)                     | Tall, Tall                                | Boolsk     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`concat`](#func-concat)                     | Ingen eller flere strenger                | Streng     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`contains`](#func-contains-not-contains)    | Streng, Streng                            | Boolsk     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`notContains`](#func-contains-not-contains) | Streng, Streng                            | Boolsk     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`commaContains`](#func-commaContains)       | Streng, Streng                            | Boolsk     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`startsWith`](#func-starts-ends-with)       | Streng, Streng                            | Boolsk     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`endsWith`](#func-starts-ends-with)         | Streng, Streng                            | Boolsk     | {{< icon yes >}}       | {{< icon yes >}}      |
 
 ### Logikk
 
 | Funksjonsnavn      | Parametre                                | Returverdi                           | Frontend | Backend |
 | ------------------ | ---------------------------------------- | ------------------------------------ | -------- | ------- |
-| [`and`](#func-and) | En eller flere boolske verdier           | Boolsk                               | ✅       | ✅      |
-| [`or`](#func-and)  | En eller flere boolske verdier           | Boolsk                               | ✅       | ✅      |
-| [`if`](#func-if)   | [Se detaljert beskrivelse](#func-if)     | [Se detaljert beskrivelse](#func-if) | ✅       | ✅      |
+| [`and`](#func-and) | En eller flere boolske verdier           | Boolsk                               | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`or`](#func-and)  | En eller flere boolske verdier           | Boolsk                               | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`if`](#func-if)   | [Se detaljert beskrivelse](#func-if)     | [Se detaljert beskrivelse](#func-if) | {{< icon yes >}}       | {{< icon yes >}}      |
 
 ### Strenger og tall
 
 | Funksjonsnavn                             | Parametre                        | Returverdi | Frontend | Backend |
 | ----------------------------------------- | -------------------------------- | ---------- | -------- | ------- |
-| [`lowerCase`](#func-lowerCase-upperCase)  | Streng                           | Streng     | ✅       | ✅      |
-| [`upperCase`](#func-lowerCase-upperCase)  | Streng                           | Streng     | ✅       | ✅      |
-| [`lowerCaseFirst`](#func-lcFirst-ucFirst) | Streng                           | Streng     | ✅       | ✅      |
-| [`upperCaseFirst`](#func-lcFirst-ucFirst) | Streng                           | Streng     | ✅       | ✅      |
-| [`stringLength`](#func-stringLength)      | Streng                           | Tall       | ✅       | ✅      |
-| [`stringIndexOf`](#func-stringIndexOf)    | Streng, Streng                   | Tall       | ✅       | ✅      |
-| [`stringSlice`](#func-stringSlice)        | Streng, Tall, valgfritt Tall     | Streng     | ✅       | ✅      |
-| [`stringReplace`](#func-stringReplace)    | Streng, Streng, Streng           | Streng     | ✅       | ✅      |
-| [`text`](#func-text)                      | Streng                           | Streng     | ✅       | ❌      |
-| [`language`](#func-language)              | Ingenting                        | Streng     | ✅       | ❌      |
-| [`displayValue`](#func-displayValue)      | Streng                           | Streng     | ✅       | ❌      |
-| [`round`](#func-round)                    | Tall, valgfritt Tall             | Streng     | ✅       | ✅      |
-| [`formatNumber`](#func-formatNumber)      | Tall, valgfritt Objekt           | Streng     | ✅       | ❌      |
-| [`formatDate`](#func-formatDate)          | Dato/tid, valgfri Streng         | Streng     | ✅       | ✅      |
-| [`plus`](#func-plus)                      | Ett eller flere tall             | Tall       | ✅       | ✅      |
-| [`minus`](#func-minus)                    | Tall, tall                       | Tall       | ✅       | ✅      |
-| [`multiply`](#func-multiply)              | Ett eller flere tall             | Tall       | ✅       | ✅      |
-| [`divide`](#func-divide)                  | Tall, tall                       | Tall       | ✅       | ✅      |
+| [`lowerCase`](#func-lowerCase-upperCase)  | Streng                           | Streng     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`upperCase`](#func-lowerCase-upperCase)  | Streng                           | Streng     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`lowerCaseFirst`](#func-lcFirst-ucFirst) | Streng                           | Streng     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`upperCaseFirst`](#func-lcFirst-ucFirst) | Streng                           | Streng     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`stringLength`](#func-stringLength)      | Streng                           | Tall       | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`stringIndexOf`](#func-stringIndexOf)    | Streng, Streng                   | Tall       | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`stringSlice`](#func-stringSlice)        | Streng, Tall, valgfritt Tall     | Streng     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`stringReplace`](#func-stringReplace)    | Streng, Streng, Streng           | Streng     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`text`](#func-text)                      | Streng                           | Streng     | {{< icon yes >}}       | {{< icon no >}}      |
+| [`language`](#func-language)              | Ingenting                        | Streng     | {{< icon yes >}}       | {{< icon no >}}      |
+| [`displayValue`](#func-displayValue)      | Streng                           | Streng     | {{< icon yes >}}       | {{< icon no >}}      |
+| [`round`](#func-round)                    | Tall, valgfritt Tall             | Streng     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`formatNumber`](#func-formatNumber)      | Tall, valgfritt Objekt           | Streng     | {{< icon yes >}}       | {{< icon no >}}      |
+| [`formatDate`](#func-formatDate)          | Dato/tid, valgfri Streng         | Streng     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`plus`](#func-plus)                      | Ett eller flere tall             | Tall       | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`minus`](#func-minus)                    | Tall, tall                       | Tall       | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`multiply`](#func-multiply)              | Ett eller flere tall             | Tall       | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`divide`](#func-divide)                  | Tall, tall                       | Tall       | {{< icon yes >}}       | {{< icon yes >}}      |
 
 ### Lister og objekter
 
 | Funksjonsnavn                | Parametre                                                     | Returverdi                                     | Frontend | Backend |
 |------------------------------|---------------------------------------------------------------|------------------------------------------------|----------|---------|
-| [`jmespath`](#func-jmespath) | Vilkårlig type, streng                                        | Liste, objekt, streng, tall, boolsk eller null | ✅        | ✅       |
-| [`list`](#func-list)         | Ubegrenset antall verdier                                     | Liste                                          | ✅        | ✅       |
-| [`object`](#func-object)     | Et partall antall verdier, hvor oddetallsverdiene er strenger | Objekt                                         | ✅        | ✅       |
-| [`count`](#func-count)       | Liste                                                         | Tall                                           | ✅        | ✅       |
-| [`sum`](#func-sum)           | Liste                                                         | Tall                                           | ✅        | ✅       |
-| [`average`](#func-average)   | Liste, tall                                                   | Tall                                           | ✅        | ✅       |
+| [`jmespath`](#func-jmespath) | Vilkårlig type, streng                                        | Liste, objekt, streng, tall, boolsk eller null | {{< icon yes >}}        | {{< icon yes >}}       |
+| [`list`](#func-list)         | Ubegrenset antall verdier                                     | Liste                                          | {{< icon yes >}}        | {{< icon yes >}}       |
+| [`object`](#func-object)     | Et partall antall verdier, hvor oddetallsverdiene er strenger | Objekt                                         | {{< icon yes >}}        | {{< icon yes >}}       |
+| [`count`](#func-count)       | Liste                                                         | Tall                                           | {{< icon yes >}}        | {{< icon yes >}}       |
+| [`sum`](#func-sum)           | Liste                                                         | Tall                                           | {{< icon yes >}}        | {{< icon yes >}}       |
+| [`average`](#func-average)   | Liste, tall                                                   | Tall                                           | {{< icon yes >}}        | {{< icon yes >}}       |
 
 ### Oppslag, komponenter og data
 
 | Funksjonsnavn                                  | Parametre                        | Returverdi                 | Frontend | Backend |
 |------------------------------------------------|----------------------------------|----------------------------|----------|---------|
-| [`instanceContext`](#func-instancecontext)     | Streng                           | Streng                     | ✅       | ✅      |
-| [`frontendSettings`](#func-frontendsettings)   | Streng                           | Streng                     | ✅       | ✅      |
-| [`countDataElements`](#func-countDataElements) | Streng                           | Tall                       | ✅       | ✅      |
-| [`dataModel`](#func-datamodel)                 | Streng, valgfri streng           | Streng, liste eller objekt | ✅       | ✅      |
-| [`component`](#func-component)                 | Streng                           | Streng, liste eller objekt | ✅       | ✅      |
-| [`linkToPage`](#func-linkToPage)               | Streng, Streng, Boolsk (valgfri) | Streng                     | ✅       | ❌      |
-| [`linkToComponent`](#func-linkToComponent)     | Streng, Streng, Boolsk (valgfri) | Streng                     | ✅       | ❌      |
-| [`optionLabel`](#func-optionLabel)             | Streng, Streng                   | Streng                     | ✅       | ❌      |
-| [`externalApi`](#func-externalApi)             | Streng, Streng                   | Streng                     | ✅       | ❌      |
+| [`instanceContext`](#func-instancecontext)     | Streng                           | Streng                     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`frontendSettings`](#func-frontendsettings)   | Streng                           | Streng                     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`countDataElements`](#func-countDataElements) | Streng                           | Tall                       | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`dataModel`](#func-datamodel)                 | Streng, valgfri streng           | Streng, liste eller objekt | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`component`](#func-component)                 | Streng                           | Streng, liste eller objekt | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`linkToPage`](#func-linkToPage)               | Streng, Streng, Boolsk (valgfri) | Streng                     | {{< icon yes >}}       | {{< icon no >}}      |
+| [`linkToComponent`](#func-linkToComponent)     | Streng, Streng, Boolsk (valgfri) | Streng                     | {{< icon yes >}}       | {{< icon no >}}      |
+| [`optionLabel`](#func-optionLabel)             | Streng, Streng                   | Streng                     | {{< icon yes >}}       | {{< icon no >}}      |
+| [`externalApi`](#func-externalApi)             | Streng, Streng                   | Streng                     | {{< icon yes >}}       | {{< icon no >}}      |
 
 ### Spesialfunksjoner
 
 | Funksjonsnavn          | Parametre      | Returverdi | Frontend | Backend |
 | ---------------------- | -------------- | ---------- | -------- | ------- |
-| [`argv`](#func-argv)   | Tall           | Streng     | ✅       | ✅      |
-| [`value`](#func-value) | valgfri Streng | Streng     | ✅       | ❌      |
+| [`argv`](#func-argv)   | Tall           | Streng     | {{< icon yes >}}       | {{< icon yes >}}      |
+| [`value`](#func-value) | valgfri Streng | Streng     | {{< icon yes >}}       | {{< icon no >}}      |
 
 Detaljerte beskrivelser og eksempler
 

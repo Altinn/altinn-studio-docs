@@ -28,7 +28,7 @@ You can view your app's current outbound IPs via the monitoring dashboards:
 
 An [ai-dev user]({{< relref "/altinn-studio/v9/manage-a-service/access-management/apps" >}}) is required to view the dashboards.
 
-➡️ Navigate to:
+Navigate to:
 `Dashboards → Altinn → PublicIPs`
 
 #### IP Naming Convention
