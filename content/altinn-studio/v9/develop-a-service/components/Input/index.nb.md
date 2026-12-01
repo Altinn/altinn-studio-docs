@@ -1,5 +1,7 @@
 ---
 title: Input
+description: '`Input` gir brukere muligheten til å skrive fritekst eller tall.'
+componentName: "Lite tekstfelt"
 tags: [needsReview, missingContent]
 ---
 

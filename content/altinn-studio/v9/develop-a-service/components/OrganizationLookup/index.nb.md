@@ -1,5 +1,6 @@
 ---
 title: OrganizationLookup
+componentName: "Finn virksomhet"
 description: Slik lar du brukerne slå opp en virksomhet i Enhetsregisteret.
 toc: true
 tags: [needsReview]

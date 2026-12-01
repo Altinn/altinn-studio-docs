@@ -1,5 +1,6 @@
 ---
 title: PersonLookup
+componentName: "Finn person"
 description: Slik lar du brukerne slå opp en person i Folkeregisteret.
 toc: true
 tags: [needsReview]

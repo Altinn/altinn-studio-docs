@@ -8,7 +8,8 @@
     {{- .Title }}{{ with .Params.titleSup }}<sup>{{ . }}</sup>{{ end -}}
   </h1>
   {{- with .Description }}
-  <p class="ds-paragraph docs-lead" data-size="lg">{{ . }}</p>
+  {{- /* Komponentsidene (de med componentName) har en beskrivelse i Markdown, den samme som kortet på komponentoversikten. */}}
+  <p class="ds-paragraph docs-lead" data-size="lg">{{ if $.Params.componentName }}{{ $.RenderString . }}{{ else }}{{ . }}{{ end }}</p>
   {{- end }}
   <p class="ds-paragraph docs-page-meta" data-size="sm" data-pagefind-ignore>
     {{- if .Params.preview }}

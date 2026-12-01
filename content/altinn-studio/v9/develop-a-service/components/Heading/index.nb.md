@@ -1,5 +1,7 @@
 ---
 title: Heading
+description: '`Heading` brukes til å strukturere innhold og skape hierarki på siden.'
+componentName: "Tittel"
 aliases:
   - /altinn-studio/v9/develop-a-service/look-and-feel/components/header/
 ---
