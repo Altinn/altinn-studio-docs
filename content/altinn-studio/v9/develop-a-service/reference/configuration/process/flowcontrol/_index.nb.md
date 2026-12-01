@@ -52,7 +52,7 @@ I eksempelet ovenfor bruker gatewayen skjemadata fra datatypen _Schema_ i uttryk
 Når gatewayen er koblet til en datatype, kan du bruke uttrykksspråket til å avgjøre hvilke flyter ut av gatewayen som er tilgjengelige.
 
 {{% notice warning %}}
-Appen regner ut uttrykkene på alle flytene ut av gatewayen, unntatt [standardflyten](#slik-gir-du-gatewayen-en-standardflyt). Hvis uttrykket er sant på nøyaktig én flyt, følger prosessen den. Hvis ingen er sanne, følger prosessen standardflyten. Hvis flere er sanne, eller ingen er sanne og gatewayen ikke har noen standardflyt, går ikke prosessen videre, og brukeren får en feil.
+Prosessen følger flyten der uttrykket er sant. Hvis ingen uttrykk er sanne, følger den [standardflyten](#slik-gir-du-gatewayen-en-standardflyt). Brukeren får en feil hvis flere uttrykk er sanne, eller hvis ingen er sanne og det ikke finnes noen standardflyt.
 {{% /notice %}}
 
 Nå må du skrive uttrykkene i de utgående flytene fra gatewayen. Eksempelet har to utgående flyter: _Flow_g1_t2_ og _Flow_g1_end_.
