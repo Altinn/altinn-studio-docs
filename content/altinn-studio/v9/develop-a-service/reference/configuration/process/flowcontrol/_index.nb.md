@@ -155,7 +155,7 @@ App/config/process/process.bpmn
 
 I eksempelet går prosessen tilbake til _Task_1_ når brukeren avviser dataene, og ellers til slutten.
 
-Du får en byggfeil hvis standardflyten har et uttrykk ([ALTINNAPP1023]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1023" >}})), eller hvis en annen flyt mangler uttrykk når noen av flytene har et ([ALTINNAPP1010]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1010" >}})).
+Du får en byggfeil hvis standardflyten har et uttrykk, eller hvis en av de andre flytene mangler et.
 
 ## Komplekse gateways som krever tilpasset kode
 
