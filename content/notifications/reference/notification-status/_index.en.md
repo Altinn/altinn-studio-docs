@@ -67,10 +67,10 @@ Order status describes how far a notification order has progressed in processing
 | Enum value            | API status string        | Description                                                                 | Type                         |
 |-----------------------|--------------------------|-----------------------------------------------------------------------------|------------------------------|
 | `Registered`          | `Order_Registered`       | The order has been created and stored, processing has not yet started.     | Temporary                    |
-| `Processing`          | `Order_Processing`       | The order is currently being processed (recipient lookup, send condition evaluation, etc.). | Temporary        |
+| `Processing`          | `Order_Processing`     | The order is currently being processed (recipient lookup, etc.). | Temporary        |
 | `Processed`           | `Order_Processed`        | The order has been fully processed and handed off to the email and SMS channels. | Temporary              |
 | `Completed`           | `Order_Completed`        | The order has been fully processed, and all notifications have reached a final delivery status. | Final          |
-| `SendConditionNotMet` | `Order_SendConditionNotMet` | The send condition was not met, so no notifications were sent.        | Final                        |
+| `SendConditionNotMet` | `Order_SendConditionNotMet` | No longer set for new orders. The send condition is evaluated per notification, and the result is shown as `Email_SendConditionNotMet` or `SMS_SendConditionNotMet` at recipient level. | Final                        |
 | `Cancelled`           | `Order_Cancelled`        | The order was cancelled before sending.                                    | Final                        |
 
 **Difference between `Completed` and `Processed`**
@@ -89,7 +89,7 @@ Status for a single email notification to one recipient.
 | Enum value                     | API status string                 | Description                                                  | Type        |
 |--------------------------------|-----------------------------------|--------------------------------------------------------------|-------------|
 | `New`                          | `Email_New`                       | The email has been created, but not yet sent further.        | Temporary   |
-| `Sending`                      | `Email_Sending`                   | The email is currently being sent.                           | Temporary   |
+| `Sending`                      | `Email_Sending`                   | The email is currently being sent. The status is also shown while the email waits for a new attempt after an inconclusive send condition check. | Temporary   |
 | `Succeeded`                    | `Email_Succeeded`                 | The email has been accepted by the email provider, and before any delivery confirmation           | Temporary   |
 | `Delivered`                    | `Email_Delivered`                 | The provider has confirmed that the email was delivered.     | Final       |
 | `Failed`                       | `Email_Failed`                    | Failure without a more specific reason.                      | Final       |
@@ -104,6 +104,7 @@ Status for a single email notification to one recipient.
 | `Failed_TTL`                   | `Email_Failed_TTL`                | The email expired before it could be delivered.              | Final       |
 | `Failed_PayloadTooLarge`       | `Email_Failed_PayloadTooLarge`    | The total size of the attachments exceeds the email service limit. | Final       |
 | `Failed_ContentTooLarge`       | `Email_Failed_ContentTooLarge`    | The email is too large to be queued for sending. See [When the content is too large](#when-the-content-is-too-large). | Final       |
+| `SendConditionNotMet`          | `Email_SendConditionNotMet`       | The send condition was not met, so the email was not sent.   | Final       |
 
 ## SmsNotificationResultType (SMS result)
 
@@ -112,7 +113,7 @@ Status for a single SMS to one recipient.
 | Enum value                     | API status string                 | Description                                                  | Type        |
 |--------------------------------|-----------------------------------|--------------------------------------------------------------|-------------|
 | `New`                          | `SMS_New`                         | The SMS has been created, but not yet sent further.          | Temporary   |
-| `Sending`                      | `SMS_Sending`                     | The SMS is currently being sent.                             | Temporary   |
+| `Sending`                      | `SMS_Sending`                     | The SMS is currently being sent. The status is also shown while the SMS waits for a new attempt after an inconclusive send condition check. | Temporary   |
 | `Accepted`                     | `SMS_Accepted`                    | Accepted by the SMS gateway.                                 | Temporary   |
 | `Delivered`                    | `SMS_Delivered`                   | Confirmed delivered to the recipient's handset.              | Final       |
 | `Failed`                       | `SMS_Failed`                      | Failure without a more specific reason.                      | Final       |
@@ -126,6 +127,7 @@ Status for a single SMS to one recipient.
 | `Failed_Rejected`              | `SMS_Failed_Rejected`             | Rejected by provider or operator.                            | Final       |
 | `Failed_TTL`                   | `SMS_Failed_TTL`                  | The notification reached its time-to-live (TTL) in Altinn without a final delivery report arriving. See the explanation below. | Final       |
 | `Failed_ContentTooLarge`       | `SMS_Failed_ContentTooLarge`      | The SMS is too large to be queued for sending. See [When the content is too large](#when-the-content-is-too-large). | Final       |
+| `SendConditionNotMet`          | `SMS_SendConditionNotMet`         | The send condition was not met, so the SMS was not sent.     | Final       |
 
 ## When the content is too large
 

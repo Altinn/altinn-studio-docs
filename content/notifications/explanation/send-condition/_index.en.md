@@ -22,6 +22,16 @@ both the initial notification requesting the action and the reminder notificatio
 
 A send condition is evaluated as either **true** or **false**, and it is considered **true** when the condition for sending the notification is met.
 
+The condition is evaluated separately for each notification, at the time the notification is about to be sent.
+This means that the condition endpoint is called when the notification is picked up for sending, not when the order is registered or processed.
+For notifications with the `Daytime` sending time policy, this is when the send window is open.
+An order with several recipients can therefore result in several calls to the condition endpoint, and the outcome can differ between notifications in the same order.
+
+- If the condition is **true**, the notification is sent.
+- If the condition is **false**, the notification is not sent and gets the final status `Email_SendConditionNotMet` or `SMS_SendConditionNotMet`.
+  See [Status values]({{< relref "/notifications/reference/notification-status" >}}).
+- If the condition could not be evaluated, the notification is retried once. See [Inconclusive condition check](#inconclusive-condition-check).
+
 ## Condition Endpoint
 
 The send condition is checked by the application through the condition endpoint
@@ -90,7 +100,8 @@ After evaluating the condition specified in the request,
 the endpoint should respond with a JSON object indicating whether the notification should be sent.
 The response code must be 200 OK, regardless of whether the condition is met.
 
-Any other status code results in a retry attempt from the API client.
+Any other status code, or no response from the endpoint, means that the condition check is inconclusive.
+See [Inconclusive condition check](#inconclusive-condition-check).
 
 #### Example Response
 
