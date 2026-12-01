@@ -13,7 +13,7 @@ build:
 
 ## Hva endrer seg for systemleverandører og virksomheter?
 
-Oppdatert 30. november 2026
+Oppdatert 1. desember 2026
 
 **Det du har laget i dag, virker som før.** Endringene gir nye muligheter som du kan ta i bruk når du vil.
 
@@ -177,14 +177,14 @@ POST /authentication/api/v2/systemuser/vendor/{systemUserId}/clientaccesssets
 Endepunktene for å endre og slette et sett er ikke bestemt ennå.
 
 - **Legger du til en fullmakt i et sett, mangler klientene den.** Altinn gir ingen fullmakt av seg selv. Klientene står som ufullstendige i raden til byrået legger dem til i settet på nytt.
-- **Fjerner du en fullmakt fra et sett, eller sletter settet, blir fullmaktene stående.** Det som ikke lenger er i noe sett, står i en egen rad under systembrukeren i Klientadministrasjon. Der kan byrået fjerne det (se «Scenario: fullmakter som ikke er i noe alternativ»).
+- **Fjerner du en fullmakt fra et sett, eller sletter settet, blir fullmaktene stående.** Byrået ser dem i raden **Alle fullmakter** under systembrukeren i Klientadministrasjon. Det som ikke lenger er i noe sett, kan byrået slette der (se «Scenario: fullmakter som ikke er i noe alternativ»).
 - **Du kan endre navnet på et sett.** Send samme id med de samme tilgangene og det nye navnet. Altinn endrer navnet og svarer 200.
 - **Du kan trygt sende samme kall på nytt.** Sender du en id som finnes fra før, med likt innhold, svarer Altinn 200 og endrer ingenting. Er tilgangene ulike, svarer Altinn 409.
 - **Et nytt sett kan ikke ha samme navn eller samme innhold som et sett du har fra før.** Da svarer Altinn 409. Det gjelder også når du endrer navnet.
 - **Det nye settet blir en ny rad under systembrukeren i Klientadministrasjon,** etter radene for settene du har fra før.
 - **Det er ingen grense for hvor mange sett du kan legge til.** Men hvert sett er en rad i Klientadministrasjon hos byrået, og mange rader gjør listen tung å bruke. Legg derfor bare til et nytt sett når du må.
 - **Kunden trenger ikke godkjenne det nye settet.** Settet gir ingen fullmakt før virksomheten knytter klienter til det.
-- **Vil du at byrået skal slutte å bruke et sett, sletter du det.** Klientene beholder fullmaktene, og byrået ser dem i raden for fullmakter som ikke er i noe sett.
+- **Vil du at byrået skal slutte å bruke et sett, sletter du det.** Klientene beholder fullmaktene, og byrået ser dem i raden **Alle fullmakter**, der de kan slettes.
 - **Du kan ikke si at et nytt sett erstatter et gammelt.** Altinn har ingen kobling mellom settene, så bare navnene kan vise byrået hvilket sett som er det nye.
 - **Altinn knytter ingen klienter til det nye settet.** Virksomheten åpner raden og legger klientene til, én og én eller med **Legg til alle**.
 - **Klientene i de gamle settene beholder det de har.** Altinn verken gir eller fjerner fullmakter. Virksomheten kan selv fjerne klienter fra et gammelt sett.
@@ -230,13 +230,13 @@ Endepunktene for å endre og slette et sett er ikke bestemt ennå.
 | `GET /clients` | Viser hver klient og status for hvert sett, med det som mangler |
 | `POST /clientaccesssets/{setId}/clients` | Gir systembrukeren hele settet fra mange klienter i ett kall |
 | `DELETE /clientaccesssets/{setId}/clients/{clientId}` og `POST …/clients/delete` | Fjerner settet for én eller mange klienter |
-| `DELETE /outsidesets/clients/{clientId}` og `POST …/clients/delete` | Fjerner fullmakter som ikke er i noe sett |
+| `DELETE /clients/{clientId}/accesspackages` og `…/resources` | Sletter én fullmakt som ikke er i noe sett |
 
 - **Altinn lagrer ikke hvilket sett en klient er knyttet til.** Altinn regner ut status fra fullmaktene systembrukeren har fra klienten: `complete`, `incomplete`, `available`, `partial` eller `none`.
 - **Hver klient får hele settet eller ingenting.** Mangler klienten noe, svarer Altinn hva som mangler for den klienten, og gir ingenting.
 - **Å legge en klient til på nytt gir bare det som mangler.**
 - **Fjerner du en klient fra et sett, fjerner Altinn alle fullmaktene i settet,** også dem som ligger i andre sett. Påvirker det andre sett, må du sende `confirm=true`. Uten det svarer Altinn hvilke sett det påvirker, og endrer ingenting.
-- **Fullmakter som ikke er i noe sett,** for eksempel etter at du har slettet et sett, kan byrået se og fjerne, men ikke legge til.
+- **Fullmakter som ikke er i noe sett,** for eksempel etter at du har slettet et sett, kan byrået slette én og én. En fullmakt som er i et sett, kan ikke slettes på den måten. Ingen kan gi fullmakter utenfor settene.
 
 Et svar fra `GET /clients` for én klient, forkortet:
 
@@ -648,26 +648,27 @@ Fjellvik Bygg AS oppfyller begge alternativene, så byrået kan legge klienten t
 
 **Situasjon:** Eksempel Programvare AS har slettet alternativet «Merverdiavgift» på Personalportalen. Eksempelklient AS var lagt til i både «Merverdiavgift» og «Registrert regnskapsfører», så Personalportalen har fortsatt Merverdiavgift fra klienten. Pakken finnes ikke i noe alternativ lenger.
 
-**Det byrået ser:** Under Personalportalen i Klientadministrasjon står en ekstra rad, **Andre fullmakter**. Raden viser klientene som har fullmakter utenfor alternativene, og hva de har.
+**Det byrået ser:** Under Personalportalen i Klientadministrasjon står alltid en rad etter alternativene, **Alle fullmakter**. Raden viser alle klientene og alle fullmaktene Personalportalen har fra hver av dem.
 
-- Raden står der bare når minst én klient har slike fullmakter.
-- Byrået kan fjerne fullmaktene, men ikke legge til nye.
+- En fullmakt som ikke er i noe alternativ, har knappen **Slett fullmakt**. Byrået sletter én tilgangspakke eller enkelttjeneste om gangen.
+- En fullmakt som er i et alternativ, har ingen knapp. Den fjerner byrået ved å fjerne klienten fra alternativet.
+- Byrået kan ikke gi nye fullmakter her. Siden ligner siden for en systembruker der virksomheten bestemmer, men uten **Gi fullmakt**.
 - Vi har ikke bestemt hva raden skal hete.
 
-**Når det skjer:** Raden kommer når leverandøren sletter et alternativ eller tar en fullmakt ut av et alternativ. Det gjelder bare fullmakter som ikke finnes i et annet alternativ. Legger leverandøren noe til i et alternativ, mangler klientene det i stedet, og det kommer ingen ekstra rad.
+**Når det skjer:** Fullmakter havner utenfor alternativene når leverandøren sletter et alternativ eller tar en fullmakt ut av et. Det gjelder bare fullmakter som ikke finnes i et annet alternativ. Legger leverandøren noe til i et alternativ, mangler klientene det i stedet.
 
-<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-klientadm-andre-fullmakter.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klientadm-andre-fullmakter.png" alt="Klientadministrasjon, fanen Brukere: Personalportalen åpen med radene Registrert regnskapsfører, Uten regnskapsførerrolle og Andre fullmakter, der den siste har linjen Fullmakter som ikke er i noe alternativ · 1 klient"></a><a href="/images/authorization/systemuser/2026-11-09/ux-andre-fullmakter.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-andre-fullmakter.png" alt="Personalportalen – Andre fullmakter: Eksempelklient AS åpen under Har disse klientene, med Merverdiavgift i blått og knappen Fjern fullmaktene. Teksten under sier at fullmaktene i «Registrert regnskapsfører» blir stående. Siden har ingen Legg til alle"></a></div>
+<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-klientadm-alle-fullmakter.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klientadm-alle-fullmakter.png" alt="Klientadministrasjon, fanen Brukere: Personalportalen åpen med radene Registrert regnskapsfører, Uten regnskapsførerrolle og Alle fullmakter, der den siste har linjen Alle fullmaktene Personalportalen har fra klientene · 2 klienter"></a><a href="/images/authorization/systemuser/2026-11-09/ux-alle-fullmakter.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-alle-fullmakter.png" alt="Personalportalen – Alle fullmakter: Eksempelklient AS åpen med fire fullmakter i blått. Regnskapsfører lønn og de to pakkene med særlig kategori har ingen knapp, og Merverdiavgift har knappen Slett fullmakt. Fjellvik Bygg AS står lukket under"></a></div>
 
 *Skisser, ikke designforslag. Klikk på et bilde for full størrelse.*
 
 ---
-## Byrået fjerner fullmakter som ikke er i noe alternativ
+## Byrået sletter fullmakter som ikke er i noe alternativ
 
-Byrået åpner raden **Andre fullmakter** og fjerner fullmaktene for én klient om gangen. Bekreftelsen sier hva systembrukeren mister, og at fullmaktene i alternativene blir stående.
+Byrået åpner raden **Alle fullmakter** og sletter én fullmakt om gangen. Bekreftelsen sier hva systembrukeren mister, og at fullmaktene i alternativene blir stående.
 
 På siden for systembrukeren står raden for seg selv etter fullmaktssettene, med antall klienter, fordi den ikke er et fullmaktssett.
 
-<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-fjern-andre-fullmakter.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-fjern-andre-fullmakter.png" alt="Bekreftelsen Fjerne fullmaktene fra Eksempelklient AS? Personalportalen mister Merverdiavgift fra klienten. Fullmaktene i «Registrert regnskapsfører» blir stående. Knappene Fjern fullmaktene og Avbryt"></a><a href="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor-andre.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor-andre.png" alt="Personalportalen: under Fullmaktssett for klienter står Registrert regnskapsfører og Uten regnskapsførerrolle. Under listen står Andre fullmakter, 1 klient, med teksten Fullmakter som ikke er i noe fullmaktssett"></a></div>
+<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-slett-fullmakt-alle.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-slett-fullmakt-alle.png" alt="Bekreftelsen Slette Merverdiavgift fra Eksempelklient AS? Personalportalen mister Merverdiavgift fra klienten. Fullmaktene i alternativene blir stående. Knappene Slett fullmakt og Avbryt"></a><a href="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor-alle.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor-alle.png" alt="Personalportalen: under Fullmaktssett for klienter står Registrert regnskapsfører og Uten regnskapsførerrolle. Under listen står Alle fullmakter, 2 klienter, med teksten Alle fullmaktene Personalportalen har fra klientene"></a></div>
 
 *Skisser, ikke designforslag. Klikk på et bilde for full størrelse.*
 
@@ -883,7 +884,7 @@ Klienten ser systembrukere hos byrået på samme måte som byråets ansatte, uan
 | R7 | Siden forklarer at leverandøren bestemmer fullmaktene, og at endringer kommer som en endringsforespørsel. |
 | R8 | Siden for en rad viser bare det fullmaktssettet. Virksomheten knytter klienten til settet og gir hele settet. En klient kan være knyttet til flere sett, altså flere rader. |
 | R8a | Leverandøren kan legge til, endre og slette fullmaktssett. Et nytt sett blir en ny rad etter de andre radene for systembrukeren, uten klienter. Når leverandøren endrer eller sletter et sett, blir fullmaktene klientene har gitt, stående. Når leverandøren fjerner låsen, sletter Altinn alle settene (R25). |
-| R8b | Har systembrukeren fullmakter fra en klient som ikke er i noe sett, står en ekstra rad etter settene, **Andre fullmakter**. Navnet er ikke bestemt. Raden viser bare disse fullmaktene. Virksomheten kan fjerne dem, men ikke legge til nye. Raden forsvinner når ingen klienter har slike fullmakter. |
+| R8b | Etter settene står alltid en rad, **Alle fullmakter**. Navnet er ikke bestemt. Raden viser alle fullmaktene systembrukeren har fra hver klient. Fullmakter som ikke er i noe sett, kan virksomheten slette én og én. Fullmakter som er i et sett, har ingen knapp, og raden sier ikke hvilket sett de er i. Virksomheten kan ikke gi fullmakter her. Alle fullmaktene er blå, som i R9a, fordi systembrukeren har dem. |
 | R9 | Virksomheten kan ikke knytte en klient til et sett klienten ikke oppfyller. Siden for raden viser klienten likevel. Når byrået åpner klienten, ser de hva klienten har gitt, og hva som mangler til settet. Altinn vurderer hvert sett for seg. |
 | R9a | Når byrået åpner en klient i en rad, har hver fullmakt i alternativet én av tre farger. Blå: systembrukeren har den fra klienten, også gjennom et annet alternativ. Grå: byrået har den fra klienten, men har ikke gitt den til systembrukeren. Rød med merket **Mangler**: klienten har ikke gitt den til byrået. Tekstene under forklarer fargene, så de kan leses uten farge. |
 | R10 | Virksomheten kan fjerne en klient fra settet i raden. Altinn fjerner alle fullmaktene i settet fra systembrukeren, også dem som ligger i et annet sett. Har klienten et annet sett med de samme fullmaktene, blir det settet ufullstendig. |
