@@ -66,11 +66,13 @@ Du oppretter bot-kontoen fra innstillingene til organisasjonen i Altinn Studio.
    `https://altinn.studio/settings/{org}/bot-accounts` (erstatt `{org}` med organisasjonskoden din).
 4. Åpne fanen **Bot-kontoer**, og klikk på **Legg til ny bot-konto**.
 5. Fyll inn
-   - **Navn**: et kort navn som viser hva bot-kontoen skal gjøre, for eksempel `deploy`. Altinn Studio lager selve brukernavnet ved å sette `bot_{org}_` foran og fire tilfeldige tegn bak, så du skal ikke skrive dette selv
+   - **Navn**: et kort navn som viser hva bot-kontoen skal gjøre, for eksempel `deploy_bot`
    - **Miljøer**: miljøene bot-kontoen skal få publisere til, for eksempel `tt02` og `production`
 6. Klikk på **Legg til**.
 
    ![Dialogen Legg til ny bot-konto med navnet deploy_bot og miljøene tt02 og production valgt](./ny-bot-konto.png "Legg til ny bot-konto")
+
+Altinn Studio lager selve brukernavnet ved å sette `bot_{org}_` foran navnet du skrev, og fire tilfeldige tegn bak, for eksempel `bot_ttd_deploy_bot_3f9a`. Skriv derfor bare det korte navnet i feltet **Navn**.
 
 Du kan endre miljøene senere ved å klikke på blyantikonet på raden for bot-kontoen. Altinn Studio melder da bot-kontoen inn i eller ut av Deploy-teamene.
 
@@ -201,9 +203,9 @@ Når arbeidsflyten har publisert appen, viser Altinn Studio bot-kontoen som den 
 
 ## Fornye eller slette en API-nøkkel
 
-Nøkkelen slutter å virke på utløpsdatoen, og arbeidsflytene som bruker den, feiler fra da av. Lag en ny nøkkel før den gamle går ut, og bytt verdien i secreten i Gitea.
+Nøkkelen slutter å virke på utløpsdatoen. Altinn Studio varsler ikke før det skjer. Lag en ny nøkkel før den gamle går ut, og bytt verdien i secreten i Gitea. Sett gjerne av en påminnelse i kalenderen når du lager nøkkelen.
 
-[[FIX BEFORE MERGE: avklar om Altinn Studio varsler før en nøkkel går ut]]
+Når nøkkelen har gått ut, feiler arbeidsflyten, og ingenting blir bygget eller publisert. Versjonen som allerede ligger i miljøet, virker som før, så brukerne merker ingenting. Du ser at arbeidsflyten har feilet, i fanen **Actions** i app-repoet. Dit bør du gå først hvis en ny versjon ikke dukker opp i miljøet.
 
 Hvis du tror at noen uvedkommende har fått tak i nøkkelen, sletter du den med en gang og lager en ny.
 
