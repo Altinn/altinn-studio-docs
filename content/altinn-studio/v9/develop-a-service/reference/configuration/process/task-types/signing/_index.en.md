@@ -160,7 +160,7 @@ App/config/applicationmetadata.json
 
 ### Require a signature in the task
 
-Set `<altinn:runDefaultValidator>` to `true` in `<altinn:signatureConfig>`, as in the first example. The default validator then runs. It checks that everyone who is to sign has signed, and that the number of signatures is at least `minCount` on the signature data type. Set `minCount` to the number of signatures the task needs, at least 1.
+Set `<altinn:runDefaultValidator>` to `true` in `<altinn:signatureConfig>`, as in the first example. The default validator then runs. It checks that everyone who is to sign has signed, and that the number of signatures is at least `minCount` on the signature data type. Set `minCount` to the number of signatures the task needs, at least 1, and `maxCount` to at least as many.
 
 If the task requires no signature, the build reports the warning [ALTINNAPP1031]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1031" >}}).
 
@@ -290,6 +290,8 @@ Grant the action `signature-access` to the service owner, and only to the servic
 If an application has multiple signing steps it is possible to ensure that one person cannot sign both steps even if they have the necessary roles.
 
 Example if two members of the board should sign, but the same person cannot perform both signing steps.
+
+Unique signatures work together with `actionRequiredToRead` on the signature data types from version [[FIX BEFORE MERGE: first version of Altinn.App after 9.0.0-preview.16, with the fix from altinn-studio#22200]] of the app.
 
 To configure this we need to add the first signature dataobject to the list in `<altinn:uniqueFromSignaturesInDataTypes>` for signing task two
 

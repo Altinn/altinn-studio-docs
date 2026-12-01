@@ -19,7 +19,7 @@ its own that requires the signatures.
 You fix it like this:
 
 - Set `<altinn:runDefaultValidator>` to `true` in `<altinn:signatureConfig>`.
-- Set `minCount` on the signature data type to the number of signatures the task needs, at least 1.
+- Set `minCount` on the signature data type to the number of signatures the task needs, at least 1, and `maxCount` to at least as many.
 
 If a validator of the app's own requires the signatures, you can suppress the warning.
 

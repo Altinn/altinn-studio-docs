@@ -157,7 +157,7 @@ App/config/applicationmetadata.json
 
 ### Krev signatur i oppgaven
 
-Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`, som i eksempelet øverst. Da kjører standardvalidatoren. Den kontrollerer at alle som skal signere, har signert, og at antallet signaturer er minst `minCount` på signaturdatatypen. Sett `minCount` til antallet signaturer oppgaven trenger, minst 1.
+Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`, som i eksempelet øverst. Da kjører standardvalidatoren. Den kontrollerer at alle som skal signere, har signert, og at antallet signaturer er minst `minCount` på signaturdatatypen. Sett `minCount` til antallet signaturer oppgaven trenger, minst 1, og `maxCount` til minst like mange.
 
 Krever ikke oppgaven noen signatur, melder bygget fra med advarselen [ALTINNAPP1031]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1031" >}}).
 
@@ -286,6 +286,8 @@ Gi handlingen `signature-access` til tjenesteeieren, og bare til tjenesteeieren,
 Hvis en app har flere signeringstrinn, kan du sørge for at én person ikke kan signere begge trinnene selv om de har nødvendige roller.
 
 For eksempel hvis to styremedlemmer skal signere, men samme person ikke kan utføre begge signeringstrinnene.
+
+Unike signaturer virker sammen med `actionRequiredToRead` på signaturdatatypene fra versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.16, med rettelsen fra altinn-studio#22200]] av appen.
 
 For å sette opp dette må du legge til det første signaturdataobjektet i listen `<altinn:uniqueFromSignaturesInDataTypes>` for signeringsoppgave to:
 

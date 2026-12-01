@@ -142,13 +142,13 @@ Eksempel på en applicationmetadata.json-fil med en signaturdatatypen kalt "sign
 
 ### Kreve signatur i oppgaven
 
-Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`, som i eksempelet øverst. Da kjører standardvalidatoren. Den kontrollerer at antallet signaturer er minst `minCount` på signaturdatatypen. Sett `minCount` til antallet signaturer oppgaven trenger, minst 1.
+Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`, som i eksempelet øverst. Da kjører standardvalidatoren. Den kontrollerer at antallet signaturer er minst `minCount` på signaturdatatypen. Sett `minCount` til antallet signaturer oppgaven trenger, minst 1, og `maxCount` til minst like mange.
 
 ### Holde signaturene i appen
 
 Sett `allowedContributors` til `["app:owned"]` på signaturdatatypen, som i eksempelet over. Det samme gjelder datatypen i `<altinn:signeeStatesDataTypeId>`, hvis oppgaven har en.
 
-Vi anbefaler også å sette `actionRequiredToRead` og `actionRequiredToWrite` til `signature-access` på de samme datatypene, og gi handlingen til tjenesteeieren som vist i [Gi tjenesteeieren tilgang til signaturene](#gi-tjenesteeieren-tilgang-til-signaturene). Da holder appen signaturene for seg selv. Det lønner seg når andre enn den som signerer kan lese instansen, for eksempel ved brukerstyrt signering, når appen har flere signeringssteg, eller når en virksomhet eier instansen. Appen leser og skriver da signaturene som tjenesteeier, så du må [sette opp Maskinporten i appen](/nb/altinn-studio/v8/guides/integration/maskinporten/).
+Vi anbefaler også å sette `actionRequiredToRead` og `actionRequiredToWrite` til `signature-access` på de samme datatypene, og gi handlingen til tjenesteeieren som vist i [Gi tjenesteeieren tilgang til signaturene](#gi-tjenesteeieren-tilgang-til-signaturene). Da holder appen signaturene for seg selv. Det lønner seg når andre enn den som signerer kan lese instansen, for eksempel ved brukerstyrt signering, når appen har flere signeringssteg, eller når en virksomhet eier instansen. Appen leser og skriver da signaturene som tjenesteeier, så du må [sette opp Maskinporten i appen](/nb/altinn-studio/v8/guides/integration/maskinporten/). Bruker oppgaven [unike signaturer](#konfigurere-unike-signaturer), trenger du versjon [[FIX BEFORE MERGE: første v8-versjon av Altinn.App med rettelsen fra app-lib-dotnet#1910]] eller nyere av appen for å sette disse feltene.
 
 ### Design layout for signeringssteget
 

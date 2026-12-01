@@ -144,13 +144,13 @@ Example of a applicationmetadata.json with a signature datatype named signature:
 
 ### Require a signature in the task
 
-Set `<altinn:runDefaultValidator>` to `true` in `<altinn:signatureConfig>`, as in the first example. The default validator then runs. It checks that the number of signatures is at least `minCount` on the signature data type. Set `minCount` to the number of signatures the task needs, at least 1.
+Set `<altinn:runDefaultValidator>` to `true` in `<altinn:signatureConfig>`, as in the first example. The default validator then runs. It checks that the number of signatures is at least `minCount` on the signature data type. Set `minCount` to the number of signatures the task needs, at least 1, and `maxCount` to at least as many.
 
 ### Keep the signatures to the app
 
 Set `allowedContributors` to `["app:owned"]` on the signature data type, as in the example above. The same applies to the data type in `<altinn:signeeStatesDataTypeId>`, if the task has one.
 
-We also recommend setting `actionRequiredToRead` and `actionRequiredToWrite` to `signature-access` on the same data types, and granting the action to the service owner as shown in [Give the service owner access to the signatures](#give-the-service-owner-access-to-the-signatures). The app then keeps the signatures to itself. This is worth doing when others than the signee can read the instance, for example with runtime delegated signing, when the app has several signing steps, or when an organisation owns the instance. In that case, the app reads and writes the signatures as the service owner, so you need to [set up Maskinporten in the app](/en/altinn-studio/v8/guides/integration/maskinporten/).
+We also recommend setting `actionRequiredToRead` and `actionRequiredToWrite` to `signature-access` on the same data types, and granting the action to the service owner as shown in [Give the service owner access to the signatures](#give-the-service-owner-access-to-the-signatures). The app then keeps the signatures to itself. This is worth doing when others than the signee can read the instance, for example with runtime delegated signing, when the app has several signing steps, or when an organisation owns the instance. In that case, the app reads and writes the signatures as the service owner, so you need to [set up Maskinporten in the app](/en/altinn-studio/v8/guides/integration/maskinporten/). If the task uses [unique signatures](#configure-unique-signatures), you need version [[FIX BEFORE MERGE: first v8 version of Altinn.App with the fix from app-lib-dotnet#1910]] or later of the app to set these properties.
 
 ### Design layout for the signing step
 

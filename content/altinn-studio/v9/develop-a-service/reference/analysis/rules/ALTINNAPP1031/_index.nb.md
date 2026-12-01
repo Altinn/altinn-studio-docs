@@ -18,7 +18,7 @@ validator som krever signaturene.
 Du retter det slik:
 
 - Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`.
-- Sett `minCount` på signaturdatatypen til antallet signaturer oppgaven trenger, minst 1.
+- Sett `minCount` på signaturdatatypen til antallet signaturer oppgaven trenger, minst 1, og `maxCount` til minst like mange.
 
 Krever en egen validator i appen signaturene, kan du undertrykke advarselen.
 
