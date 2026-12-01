@@ -14,6 +14,7 @@ Du konfigurerer automatisk sletting i `applicationmetadata.json` med flagget `"a
 **På instansen** (øverste nivå i `applicationmetadata.json`) markerer appen instansen som slettet når prosessen er avsluttet. Da skjer dette:
 
 - Instansen forsvinner fra meldingsboksen og fra lister i API-et.
+- Brukeren har tilgang til instansen og dataene i noen minutter etter slettingen, slik at appen kan vise kvitteringen. Etter det får brukeren `404 - Not found`, også med direkte lenke.
 - Kvitteringssiden viser en kort tekst om at innholdet ikke vil være tilgjengelig i Altinn etterpå, uten lenke til meldingsboksen.
 
 **På en datatype** (`appLogic.autoDeleteOnProcessEnd`) sletter appen alle dataelementer av denne typen når prosessen er avsluttet. Da skjer dette:
@@ -22,7 +23,7 @@ Du konfigurerer automatisk sletting i `applicationmetadata.json` med flagget `"a
 - Brukeren ser ikke lenger dataelementet i instansen.
 - Instansen er fortsatt synlig i meldingsboksen, med mindre du også setter flagget på instansen.
 
-Skal brukeren miste tilgangen til dataene, må du sette flagget på hver datatype du vil skjule. Sett det også på instansen hvis instansen skal forsvinne fra meldingsboksen.
+Skal instansen bli i meldingsboksen mens brukeren mister tilgangen til enkelte data, setter du flagget bare på de datatypene du vil skjule.
 
 {{% notice info %}}
 Sletter du alle datatypene, også `ref-data-as-pdf` og vedlegg, har kvitteringssiden ingen vedlegg å vise. I app-frontend eldre enn v4.37.2 blir kvitteringssiden aldri ferdig med å laste i dette tilfellet.

@@ -14,7 +14,7 @@ Du konfigurerer automatisk sletting i `applicationmetadata.json` med flagget `"a
 |---|---|---|
 | Hvor du slår det på | `"autoDeleteOnProcessEnd": true` på øverste nivå | `"autoDeleteOnProcessEnd": true` under `appLogic` for datatypen |
 | Hva appen sletter | Instansen med alle dataelementer og hendelser | Dataelementene av denne datatypen. Instansen og andre data blir værende. |
-| Brukeren | Ser ikke instansen i meldingsboksen eller i lister | Får `404 - Not found` på dataelementene, også med direkte lenke |
+| Brukeren | Ser ikke instansen i meldingsboksen eller i lister. Etter noen minutter får brukeren `404 - Not found`, også med direkte lenke | Får `404 - Not found` på dataelementene, også med direkte lenke |
 | Tjenesteeieren | Har tilgang helt til Altinn fjerner instansen | Har tilgang helt til Altinn fjerner dataene |
 | Når Altinn fjerner dataene | Tidligst sju dager etter slettingen og sju dager etter at tjenesteeieren har bekreftet mottak | Som for hele instansen |
 
@@ -23,6 +23,7 @@ Du konfigurerer automatisk sletting i `applicationmetadata.json` med flagget `"a
 **På instansen** (øverste nivå i `applicationmetadata.json`) markerer appen instansen som slettet når prosessen er avsluttet. Da skjer dette:
 
 - Instansen forsvinner fra meldingsboksen og fra lister i API-et. Brukeren kan ikke gjenopprette den.
+- Brukeren har tilgang til instansen og dataene i noen minutter etter slettingen, slik at appen kan vise kvitteringen. Etter det får brukeren `404 - Not found`, også med direkte lenke.
 - Kvitteringssiden viser en kort tekst om at innholdet ikke vil være tilgjengelig i Altinn etterpå, uten lenke til meldingsboksen.
 - Tjenesteeieren ser fortsatt instansen. Vil du ha med slettede instanser når du søker i Storage, bruker du `status.isHardDeleted=true`.
 
@@ -33,7 +34,7 @@ Du konfigurerer automatisk sletting i `applicationmetadata.json` med flagget `"a
 - Instansen er fortsatt synlig i meldingsboksen, med mindre du også setter flagget på instansen.
 - Tjenesteeieren kan fortsatt hente dataelementet.
 
-Skal brukeren miste tilgangen til dataene, må du sette flagget på hver datatype du vil skjule. Sett det også på instansen hvis instansen skal forsvinne fra meldingsboksen.
+Skal instansen bli i meldingsboksen mens brukeren mister tilgangen til enkelte data, setter du flagget bare på de datatypene du vil skjule.
 
 {{% notice info %}}
 Sletter du alle datatypene, også `ref-data-as-pdf` og vedlegg, har kvitteringssiden ingen vedlegg å vise.

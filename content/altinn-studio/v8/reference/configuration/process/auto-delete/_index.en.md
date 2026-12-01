@@ -14,6 +14,7 @@ You configure automatic deletion in `applicationmetadata.json` with the flag `"a
 **On the instance** (top level in `applicationmetadata.json`) the app marks the instance as deleted when the process ends. This is what happens:
 
 - The instance disappears from the message box and from lists in the API.
+- The end user can still open the instance and its data for a few minutes after the deletion, so that the app can show the receipt. After that, the end user receives `404 - Not found`, also with a direct link.
 - The receipt page shows a short text saying that the content will not be available in Altinn afterwards, without a link to the message box.
 
 **On a data type** (`appLogic.autoDeleteOnProcessEnd`) the app deletes all data elements of that type when the process ends. This is what happens:
@@ -22,7 +23,7 @@ You configure automatic deletion in `applicationmetadata.json` with the flag `"a
 - The data element is no longer listed on the instance for the end user.
 - The instance is still visible in the message box unless you also set the flag on the instance.
 
-If the end user should lose access to the data, set the flag on every data type that should be hidden. Also set it on the instance if the instance should disappear from the message box.
+To keep the instance in the message box while the end user loses access to some of the data, set the flag only on the data types that should be hidden.
 
 {{% notice info %}}
 If you delete all data types, including `ref-data-as-pdf` and attachments, the receipt page has no attachments to show. In app-frontend versions older than v4.37.2 the receipt page never finishes loading in this case.
