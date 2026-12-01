@@ -21,7 +21,7 @@ Application er hovedmodellen for metadata om appen.
 | processId | ID-en til prosessmodellen appen bruker. (Ikke i bruk nå.) |
 | dataTypes | En liste over alle datatypene til appen. Se [DataType](#datatype). |
 | partyTypesAllowed | Flagg som bestemmer hvilke typer instanseiere brukerne kan opprette nye instanser for. Se [PartyTypesAllowed](#partytypesallowed). |
-| autoDeleteOnProcessEnd | Om appen sletter instansen automatisk når prosessen er ferdig. Apper med svært sensitive data kan bruke dette til å slette instansen i stedet for å sende den til arkivet. |
+| autoDeleteOnProcessEnd | Om appen sletter instansen når prosessen er ferdig. Brukeren har tilgang for en periode etterpå, slik at appen rekker å vise kvitteringen. Tjenesteeieren har tilgang helt til Altinn fjerner instansen. Det skjer tidligst sju dager etter at prosessen er ferdig, og tidligst sju dager etter at tjenesteeieren har bekreftet mottak. Se [automatisk sletting]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/auto-delete" >}}). |
 | preventInstanceDeletionForDays | Hvor mange dager Altinn Storage nekter å slette en instans etter at den er arkivert. Ikke kombiner innstillingen med `autoDeleteOnProcessEnd: true`. Da kan du ikke bygge en v9-app. Se [minimum levetid for persistens]({{< relref "/altinn-studio/v8/reference/data/persistence#konfigurer-minimum-levetid-for-persistens" >}}). |
 | presentationFields | En samling presentasjonsfelter. Se [PresentationField](#presentationfield). |
 | dataFields | En samling datafelter. Se [DataField](#datafield). |
@@ -76,7 +76,7 @@ ApplicationLogic inneholder informasjon om hvordan en datatype for et skjema er 
 | disallowUserCreate | Om bare tjenesteeieren kan opprette dataelementer av denne typen gjennom API-et til appen. Standardverdien er false. |
 | disallowUserDelete | Om bare tjenesteeieren kan slette dataelementer av denne typen gjennom API-et til appen. Standardverdien er false. |
 | allowAnonymousOnStateless | Om anonym tilgang er tillatt for denne datatypen i en stateless app. |
-| autoDeleteOnProcessEnd | Om appen automatisk markerer data av denne typen for permanent sletting når prosessen er ferdig. Standardverdien er false. |
+| autoDeleteOnProcessEnd | Om appen sletter data av denne typen når prosessen er ferdig. Brukeren mister tilgangen med en gang. Tjenesteeieren har tilgang helt til Altinn fjerner dataene, på samme vilkår som for instansen. Instansen blir værende. Standardverdien er false. |
 | shadowFields | Oppsettet for [hjelpefelter](#shadowfields). |
 
 ### ShadowFields
