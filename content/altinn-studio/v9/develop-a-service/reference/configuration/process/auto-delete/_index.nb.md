@@ -14,7 +14,7 @@ Du konfigurerer automatisk sletting i `applicationmetadata.json` med flagget `"a
 |---|---|---|
 | Hvor du slår det på | `"autoDeleteOnProcessEnd": true` på øverste nivå | `"autoDeleteOnProcessEnd": true` under `appLogic` for datatypen |
 | Hva appen sletter | Instansen med alle dataelementer og hendelser | Dataelementene av denne datatypen. Instansen og andre data blir værende. |
-| Brukeren | Ser ikke instansen i meldingsboksen eller i lister, men kan fortsatt hente den med direkte oppslag | Får `404 - Not found` på dataelementene, også med direkte lenke |
+| Brukeren | Ser ikke instansen i meldingsboksen eller i lister | Får `404 - Not found` på dataelementene, også med direkte lenke |
 | Tjenesteeieren | Har tilgang helt til Altinn fjerner instansen | Har tilgang helt til Altinn fjerner dataene |
 | Når Altinn fjerner dataene | Tidligst sju dager etter slettingen og sju dager etter at tjenesteeieren har bekreftet mottak | Som for hele instansen |
 
@@ -24,7 +24,6 @@ Du konfigurerer automatisk sletting i `applicationmetadata.json` med flagget `"a
 
 - Instansen forsvinner fra meldingsboksen og fra lister i API-et. Brukeren kan ikke gjenopprette den.
 - Kvitteringssiden viser en kort tekst om at innholdet ikke vil være tilgjengelig i Altinn etterpå, uten lenke til meldingsboksen.
-- Brukeren kan fortsatt hente instansen og dataelementene med direkte oppslag i API-et, så lenge autorisasjonsreglene gir lesetilgang. Flagget på instansnivå stenger altså ikke tilgangen til dataene.
 - Tjenesteeieren ser fortsatt instansen. Vil du ha med slettede instanser når du søker i Storage, bruker du `status.isHardDeleted=true`.
 
 **På en datatype** (`appLogic.autoDeleteOnProcessEnd`) sletter appen alle dataelementer av denne typen når prosessen er avsluttet. Da skjer dette:

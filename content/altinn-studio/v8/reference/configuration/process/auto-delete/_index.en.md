@@ -15,7 +15,6 @@ You configure automatic deletion in `applicationmetadata.json` with the flag `"a
 
 - The instance disappears from the message box and from lists in the API.
 - The receipt page shows a short text saying that the content will not be available in Altinn afterwards, without a link to the message box.
-- The end user can still fetch the instance and its data elements with direct lookups in the API, as long as the authorisation rules grant read access. The instance-level flag does not block access to the data.
 
 **On a data type** (`appLogic.autoDeleteOnProcessEnd`) the app deletes all data elements of that type when the process ends. This is what happens:
 

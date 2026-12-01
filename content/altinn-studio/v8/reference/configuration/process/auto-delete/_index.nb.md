@@ -15,7 +15,6 @@ Du konfigurerer automatisk sletting i `applicationmetadata.json` med flagget `"a
 
 - Instansen forsvinner fra meldingsboksen og fra lister i API-et.
 - Kvitteringssiden viser en kort tekst om at innholdet ikke vil være tilgjengelig i Altinn etterpå, uten lenke til meldingsboksen.
-- Brukeren kan fortsatt hente instansen og dataelementene med direkte oppslag i API-et, så lenge autorisasjonsreglene gir lesetilgang. Flagget på instansnivå stenger altså ikke tilgangen til dataene.
 
 **På en datatype** (`appLogic.autoDeleteOnProcessEnd`) sletter appen alle dataelementer av denne typen når prosessen er avsluttet. Da skjer dette:
 
