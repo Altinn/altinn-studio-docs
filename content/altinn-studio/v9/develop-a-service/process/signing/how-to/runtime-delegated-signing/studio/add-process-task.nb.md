@@ -4,4 +4,17 @@ hidden: true
 tags: [needsReview]
 ---
 
-{{% insert "content/altinn-studio/v9/develop-a-service/process/signing/placeholder-manual-task.nb.md" %}}
+Når du drar inn en signeringsoppgave for brukerstyrt signering i prosessdesigneren, setter Altinn Studio opp
+
+- datatypene for signaturer og signeringsstatus, med `allowedContributors` satt til `["app:owned"]` og `actionRequiredToRead` og `actionRequiredToWrite` satt til `signature-access`
+- `minCount` 1 på signaturdatatypen og `runDefaultValidator` på oppgaven, slik at oppgaven krever minst én signatur
+- en regel i `policy.xml` som gir tjenesteeieren `signature-access`
+
+Dette må du fortsatt gjøre selv:
+
+- Velg hvilke data som skal signeres (`dataTypesToSign`).
+- Oppgi hvilken signee provider oppgaven skal bruke (`signeeProviderId`).
+- Øk `maxCount` på signaturdatatypen hvis flere skal signere.
+- Sett opp Maskinporten i appen. Appen leser og skriver signaturene som tjenesteeier.
+
+Se fanen **Manuelt oppsett** for hva innstillingene betyr.

@@ -74,9 +74,13 @@ The value of the `id` property _must_ match the value specified in the [signing 
 
 It is important to set `allowedContributors` to `"app:owned"`. This ensures that these data items cannot be edited via the app’s API but only by the app itself. Before version 8.6, this was misspelled `allowedContributers`.
 
-We recommend placing [access restrictions](/en/altinn-studio/v8/guides/development/restricted-data/) on the signature objects, by specifying the `actionRequiredToRead` and `actionRequiredToWrite` properties on the data type definition. If this is not something you wish to do, those properties can be removed from the configuration.
+The `actionRequiredToRead` and `actionRequiredToWrite` properties place [access restrictions](/en/altinn-studio/v8/guides/development/restricted-data/) on the signature objects, so the app keeps them to itself. Include both properties.
 
 #### Access control
 Give `read`, `write` and alternatively `sign` to the instance owner. Others who should sign also need `read` and `write`.
 
 More information about action attributes can be found [here](/en/altinn-studio/v8/reference/configuration/authorization/#action-attributes).
+
+Give `signature-access` to the service owner, and only to the service owner. The app reads and writes the signature objects as the service owner, through Maskinporten.
+
+{{% insert "content/altinn-studio/v8/guides/development/signing/runtime-delegated-signing/backend-manual/add-process-task-code-04.en.md" %}}

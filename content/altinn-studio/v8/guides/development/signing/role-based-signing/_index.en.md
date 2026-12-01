@@ -17,7 +17,7 @@ aliases:
 ## Prerequisites
 
 ### Maskinporten
-Maskinporten is required if you wish to use the [message service](#correspondence) and/or place [access restrictions](/en/altinn-studio/v8/guides/development/restricted-data/) on the signature objects.
+You need Maskinporten, because the app reads and writes the signature objects as the service owner. Read about [access restrictions](/en/altinn-studio/v8/guides/development/restricted-data/). The [message service](#correspondence) needs Maskinporten too.
 
 If you need help setting up a Maskinporten integration for your app, you can find all the information you need in [this guide](/en/altinn-studio/v8/guides/integration/maskinporten/).
 

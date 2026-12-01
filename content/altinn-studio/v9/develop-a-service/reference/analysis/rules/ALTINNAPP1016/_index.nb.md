@@ -17,7 +17,7 @@ Appen sjekker dette når den starter i Development-miljøet, og starter ikke der
 starter appen, men da kan andre enn appen kanskje endre dataene gjennom API-et til appen: alle
 hvis listen er tom, ellers tjenesteeierne den navngir.
 
-Kategori `Process`, alvorlighetsgrad **advarsel**.
+Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
 
 Sett `allowedContributors` til `["app:owned"]`. Har datatypen også det gamle feltet
 `allowedContributers` med verdier, fjerner du det eller setter det til `["app:owned"]` også.

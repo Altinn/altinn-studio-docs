@@ -79,9 +79,13 @@ Verdien av `id`-feltet _må_ samstemme med verdien som har blitt spesifisert i [
 
 Det er viktig å sette `allowedContributors` til `"app:owned"`, slik at bare appen selv kan redigere disse dataene – ikke via appens API. Før versjon 8.6 var denne konfigurasjonen feilstavet `allowedContributers`.
 
-Vi anbefaler å sette opp [databeskyttelse](/nb/altinn-studio/v9/develop-a-service/data/restricted-data/) for signaturobjektene, ved å spesifisere feltene for `actionRequiredToRead` og `actionRequiredToWrite` i definisjonen ovenfor. Hvis du ikke ønsker å sette opp det, kan du fjerne disse feltene.
+Feltene `actionRequiredToRead` og `actionRequiredToWrite` setter opp [databeskyttelse](/nb/altinn-studio/v9/develop-a-service/data/restricted-data/) for signaturobjektene, slik at appen holder dem for seg selv. Du må ha med begge feltene. Uten dem stopper bygget med feilen [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}).
 
 #### Sett opp tilgangsstyring
 De som skal signere, trenger `read` og `sign`. Med `SigningActions` ser bare brukere med `write` knappen **Send inn skjemaet** etter signeringen.
 
 [Les om action-attributter i tilgangsstyring](/nb/altinn-studio/v9/develop-a-service/reference/configuration/authorization/#action-attributter).
+
+Gi `signature-access` til tjenesteeieren, og bare til tjenesteeieren. Appen leser og skriver signaturobjektene som tjenesteeier, via Maskinporten.
+
+{{% insert "content/altinn-studio/v9/develop-a-service/process/signing/how-to/runtime-delegated-signing/backend-manual/add-process-task-code-04.en.md" %}}

@@ -14,6 +14,8 @@ aliases:
 {{% insert "content/altinn-studio/v8/guides/development/signing/sign-and-submit/intro.nb.md" %}}
 
 ## Avhengigheter
+Appen leser og skriver signaturene som tjenesteeier. Derfor må du [sette opp Maskinporten i appen](/nb/altinn-studio/v8/guides/integration/maskinporten/).
+
 Dersom appen skal kunne sende signeringskvittering til innboksen til den som signerer så må oppsett for bruk av meldingstjenesten i Altinn være satt opp.
 
 ## Konverter data-prosesssteget til et signeringssteg
@@ -25,7 +27,8 @@ Steget vil fremdeles fungere som et vanlig datasteg, bare at man i tillegg kan s
 1. Endre `taskType` på datasteget til `signing`.
 2. Legg til `sign` action som en mulig handling.
 3. Anngi hvilke data som skal signeres på i `<altinn:dataTypesToSign>`, f.eks. skjemadataene i datamodellen.
-5. Oppgi en datatype i `<altinn:signatureDataType>`. Hvordan den bør se ut finner du nedenfor.
+4. Oppgi en datatype i `<altinn:signatureDataType>`. Hvordan den bør se ut finner du nedenfor.
+5. Gi tjenesteeieren handlingen `signature-access` i `policy.xml`. Se [Tilgangsstyring](#tilgangsstyring).
 
 Ferdig konvertert eksempel i `process.xml`:
 
@@ -63,12 +66,16 @@ Datatypen i `applicationmetadata.json`:
   "id": "signatures",
   "allowedContentTypes": ["application/json"],
   "allowedContributors": ["app:owned"],
+  "actionRequiredToRead": "signature-access",
+  "actionRequiredToWrite": "signature-access",
   "maxCount": 1,
   "minCount": 1
 }
 ```
 
 Det er viktig å sette `allowedContributors` til `"app:owned"`. Det gjør at disse dataene ikke kan redigeres via appens API, men kun av appen selv. Før versjon 8.6 var denne konfigurasjonen feilstavet `allowedContributers`.
+
+Sett også `actionRequiredToRead` og `actionRequiredToWrite` til `signature-access`, og gi handlingen til tjenesteeieren som vist under [Tilgangsstyring](#tilgangsstyring). Da holder appen signaturene for seg selv.
 
 ## Tilgangsstyring
 Sørg for at den som fyller ut skjemaet har rettighet til å utføre action `sign`.
@@ -98,3 +105,7 @@ Man kan f.eks. legge til dette rett ved der vedkommende får `read` og `write`:
   </xacml:AllOf>
 </xacml:AnyOf>
 ```
+
+Gi tjenesteeieren handlingen `signature-access` i en egen regel. Det er handlingen signaturdatatypen krever for å lese og skrive.
+
+{{% insert "content/altinn-studio/v8/guides/development/signing/runtime-delegated-signing/backend-manual/add-process-task-code-04.en.md" %}}

@@ -13,7 +13,7 @@ tags: [rollebasert, signering, missingDesignerDocs]
 ## Avhengigheter
 
 ### Maskinporten
-Du trenger Maskinporten hvis du vil bruke [meldingstjenesten](#meldingstjenesten-i-altinn) og/eller begrense tilgangen på signaturobjektene.
+Du trenger Maskinporten, fordi appen leser og skriver signaturobjektene som tjenesteeier. [Meldingstjenesten](#meldingstjenesten-i-altinn) trenger også Maskinporten.
 
 Hvis du trenger hjelp med å sette opp Maskinporten i appen din, finner du det du trenger i [denne veiledningen](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/).
 

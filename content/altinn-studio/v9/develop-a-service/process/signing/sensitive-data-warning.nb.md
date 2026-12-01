@@ -4,5 +4,5 @@ tags: [needsReview]
 ---
 
 {{% notice warning %}}
-Alle med tilgang til en instans kan lese signaturdokumentene. Disse kan inneholde sensitiv informasjon som fødselsnummer. Du kan begrense tilgangen til disse dokumentene med [ekstra databeskyttelse](/nb/altinn-studio/v9/develop-a-service/data/restricted-data/).
+Signaturdokumentene kan inneholde sensitiv informasjon som fødselsnummer. Du må derfor begrense tilgangen til dem med [ekstra databeskyttelse](/nb/altinn-studio/v9/develop-a-service/data/restricted-data/): sett `actionRequiredToRead` og `actionRequiredToWrite` på datatypene for signaturer og signeringsstatus. Uten dem bygger ikke appen.
 {{% /notice %}}

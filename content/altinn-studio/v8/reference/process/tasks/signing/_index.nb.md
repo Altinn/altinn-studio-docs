@@ -33,6 +33,7 @@ En signeringoppgave i sin enkleste form ser omtrent slik ut:
                     <altinn:dataType>Modell</altinn:dataType>
                 </altinn:dataTypesToSign>
                 <altinn:signatureDataType>signatur</altinn:signatureDataType>
+                <altinn:runDefaultValidator>true</altinn:runDefaultValidator>
             </altinn:signatureConfig>
         </altinn:taskExtension>
     </bpmn:extensionElements>
@@ -117,10 +118,13 @@ Eksempel på en applicationmetadata.json-fil med en signaturdatatypen kalt "sign
       "allowedContentTypes": [
         "application/json"
       ],
+      "allowedContributors": ["app:owned"],
+      "actionRequiredToRead": "signature-access",
+      "actionRequiredToWrite": "signature-access",
       "taskId": "Task_2",
       "maxSize": 25,
       "maxCount": 1,
-      "minCount": 0,
+      "minCount": 1,
       "enablePdfCreation": false
     }
   ],
@@ -137,6 +141,16 @@ Eksempel på en applicationmetadata.json-fil med en signaturdatatypen kalt "sign
   "lastChangedBy": "appdeveloper"
 }
 ```
+
+### Kreve signatur i oppgaven
+
+Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`, som i eksempelet øverst. Da kjører standardvalidatoren. Den kontrollerer at antallet signaturer er minst `minCount` på signaturdatatypen. Sett `minCount` til antallet signaturer oppgaven trenger, minst 1.
+
+### Holde signaturene i appen
+
+Sett `allowedContributors` til `["app:owned"]` på signaturdatatypen, og `actionRequiredToRead` og `actionRequiredToWrite` til `signature-access`, som i eksempelet over. Gi så handlingen til tjenesteeieren, som vist i [Gi tjenesteeieren tilgang til signaturene](#gi-tjenesteeieren-tilgang-til-signaturene). Da holder appen signaturene for seg selv. Det samme gjelder datatypen i `<altinn:signeeStatesDataTypeId>`, hvis oppgaven har en.
+
+Appen leser og skriver signaturene som tjenesteeier. Derfor må du [sette opp Maskinporten i appen](/nb/altinn-studio/v8/guides/integration/maskinporten/).
 
 ### Design layout for signeringssteget
 
@@ -238,6 +252,12 @@ Eksempel på en autorisasjonsregel som gir disse tilgangene for _DAGL_-rollen p�
 </xacml:Rule>
 ```
 
+### Gi tjenesteeieren tilgang til signaturene
+
+Gi handlingen `signature-access` til tjenesteeieren, og bare til tjenesteeieren, i `App/config/authorization/policy.xml`. Det er handlingen datatypene for signaturer og signeringsstatus krever for å lese og skrive.
+
+{{% insert "content/altinn-studio/v8/guides/development/signing/runtime-delegated-signing/backend-manual/add-process-task-code-04.en.md" %}}
+
 ### Konfigurere unike signaturer
 
 Hvis en applikasjon har flere signeringstrinn, kan du sørge for at én person ikke kan signere begge trinnene selv om de har nødvendige roller.
@@ -261,6 +281,7 @@ For å konfigurere dette må vi legge til det første signaturdataobjektet i lis
                     <altinn:dataType>Model</altinn:dataType>
                 </altinn:dataTypesToSign>
                 <altinn:signatureDataType>signatur</altinn:signatureDataType>
+                <altinn:runDefaultValidator>true</altinn:runDefaultValidator>
             </altinn:signatureConfig>
         </altinn:taskExtension>
     </bpmn:extensionElements>
@@ -282,13 +303,33 @@ For å konfigurere dette må vi legge til det første signaturdataobjektet i lis
                 <altinn:uniqueFromSignaturesInDataTypes>
                     <altinn:dataType>signatur</altinn:dataType>
                 </altinn:uniqueFromSignaturesInDataTypes>
+                <altinn:runDefaultValidator>true</altinn:runDefaultValidator>
             </altinn:signatureConfig>
         </altinn:taskExtension>
     </bpmn:extensionElements>
 </bpmn:task>
 ```
 
-I eksempelet blir signeringobjektet for oppgave Task_2 lagret i datatypen "signature", og i "signature2" for oppgave Task_3.
+I eksempelet blir signeringobjektet for oppgave Task_2 lagret i datatypen "signatur", og i "signatur2" for oppgave Task_3.
+
+Datatypen "signatur2" trenger du i `App/config/applicationmetadata.json` i tillegg til "signatur", med de samme innstillingene:
+
+```json
+{
+  "id": "signatur2",
+  "allowedContentTypes": [
+    "application/json"
+  ],
+  "allowedContributors": ["app:owned"],
+  "actionRequiredToRead": "signature-access",
+  "actionRequiredToWrite": "signature-access",
+  "taskId": "Task_3",
+  "maxSize": 25,
+  "maxCount": 1,
+  "minCount": 1,
+  "enablePdfCreation": false
+}
+```
 
 I tillegg har Task_3s `<altinn:signatureConfig>` definert at den skal være unik blant alle signaturobjekter som er lagret i datatypen "signatur".
 

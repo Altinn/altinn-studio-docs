@@ -14,6 +14,8 @@ aliases:
 {{% insert "content/altinn-studio/v8/guides/development/signing/sign-and-submit/intro.en.md" %}}
 
 ## Prerequisites
+The app reads and writes the signatures as the service owner. You therefore need to [set up Maskinporten in the app](/en/altinn-studio/v8/guides/integration/maskinporten/).
+
 If the service should send a signature receipt to the inbox of the signee, the Altinn message service (Correspondence) must be enabled.
 
 ## Convert data task step to a signing task
@@ -25,6 +27,7 @@ The task will still work like a normal data task, except that the instance owner
 2. Add `sign` to possible actions.
 3. Configure what data types should be signed, for instance the raw data model, in `<altinn:dataTypesToSign>`.
 4. Configure in which data type the actual signature should be stored. The data type is examplified below.
+5. Grant the action `signature-access` to the service owner in `policy.xml`. See [Access control](#access-control).
 
 Finished converted example in `process.xml`:
 
@@ -65,12 +68,16 @@ The data type in `applicationmetadata.json`:
     "application/json"
   ],
   "allowedContributors": ["app:owned"],
+  "actionRequiredToRead": "signature-access",
+  "actionRequiredToWrite": "signature-access",
   "maxCount": 1,
   "minCount": 1
 }
 ```
 
 It is important to set `allowedContributors` to `"app:owned"`. This ensures that these data items cannot be edited via the app’s API but only by the app itself. Before version 8.6, this was misspelled `allowedContributers`.
+
+Also set `actionRequiredToRead` and `actionRequiredToWrite` to `signature-access`, and grant the action to the service owner as shown under [Access control](#access-control). The app then keeps the signatures to itself.
 
 ## Access control
 Make sure that the instance owner has rights to do the `sign` action.
@@ -100,3 +107,7 @@ For this scenario you can likely add `sign` right next to where they get access 
   </xacml:AllOf>
 </xacml:AnyOf>
 ```
+
+Grant the action `signature-access` to the service owner in a rule of its own. It is the action the signature data type requires to read and to write.
+
+{{% insert "content/altinn-studio/v8/guides/development/signing/runtime-delegated-signing/backend-manual/add-process-task-code-04.en.md" %}}

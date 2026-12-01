@@ -340,6 +340,17 @@ Appen har ikke lenger endepunktet `GET .../data/{dataGuid}/validate`. Bruk `GET 
 - `ignoredValidators`: en kommaseparert liste med `ValidationSource` for validatorer som ikke skal kjøre.
 - `language`: språket på valideringsmeldingene.
 
+### Signeringsoppgaver må kreve signatur og holde signaturene i appen
+
+Har appen en signeringsoppgave, sjekker bygget nå at oppgaven krever en signatur, og at appen holder signaturene og signeringsstatusene for seg selv. Oppgraderingen gjør ikke disse endringene for deg, så du må gjøre dem selv før appen bygger:
+
+- Gi datatypene i `signatureDataType` og `signeeStatesDataTypeId` både `actionRequiredToRead` og `actionRequiredToWrite`, for eksempel `signature-access`. Ellers stopper bygget med feilen [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}).
+- Gi handlingen til tjenesteeieren, og bare til tjenesteeieren, i `App/config/authorization/policy.xml`. Appen leser og skriver da signaturene som tjenesteeier, så den trenger [Maskinporten]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten" >}}).
+- Sett `allowedContributors` til `["app:owned"]` på de samme datatypene. Ellers stopper bygget med feilen [ALTINNAPP1016]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1016" >}}).
+- Sett `runDefaultValidator` til `true` på oppgaven og `minCount` på signaturdatatypen til minst 1. Ellers gir bygget advarselen [ALTINNAPP1031]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1031" >}}).
+
+Se [referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}) for eksempler.
+
 ### Mindre endringer
 
 Oppgraderingen ordner disse endringene uten at du trenger å gjøre noe, men det er greit å kjenne til dem:

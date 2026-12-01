@@ -3,4 +3,4 @@ headless: true
 hidden: true
 ---
 
-{{% insert "content/altinn-studio/v8/guides/development/signing/placeholder-manual-task.nb.md" %}}
+Når du drar inn en signeringsoppgave i prosessdesigneren, lager Altinn Studio datatypene oppgaven trenger, og setter `minCount` til 1 på signaturdatatypen. Resten av oppsettet må du gjøre manuelt. Se fanen **Manuelt oppsett** for veiledning.

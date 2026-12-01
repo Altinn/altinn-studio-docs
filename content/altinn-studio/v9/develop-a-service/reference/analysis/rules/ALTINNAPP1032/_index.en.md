@@ -1,0 +1,55 @@
+---
+draft: true
+title: "ALTINNAPP1032: signing data type must require an action to read and write"
+description: "A data type for signatures or signee states lacks actionRequiredToRead or actionRequiredToWrite"
+weight: 132
+---
+
+This diagnostic is reported when a signing task in `config/process/process.bpmn` keeps
+signatures or signee states in a data type that lacks `actionRequiredToRead`,
+`actionRequiredToWrite` or both. That applies to the data types in `signatureDataType` and
+`signeeStatesDataTypeId` in `<altinn:signatureConfig>`. The message names the task, the data
+type and what the data type lacks.
+
+When the data type requires an action to read and to write, and only the service owner has that
+action, the app keeps the signatures and signee states to itself. The app then reads and writes
+them as the service owner.
+
+Category `Process`, severity **error**. The rule therefore fails the build.
+
+To fix it:
+
+1. Set `actionRequiredToRead` and `actionRequiredToWrite` on the data type to an action, such as
+   `signature-access`.
+2. Grant the action to the service owner, and only to the service owner, in
+   `App/config/authorization/policy.xml`.
+3. Set up [Maskinporten in the app](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/)
+   (documentation available in Norwegian only), so the app can read and write the data as the
+   service owner.
+
+When you add a signing task in Altinn Studio Designer, Designer sets up the first two steps for
+you.
+
+The data type for the signatures:
+
+{{< code-title >}}
+App/config/applicationmetadata.json
+{{< /code-title >}}
+
+```json
+{
+  "id": "signatures",
+  "allowedContentTypes": ["application/json"],
+  "allowedContributors": ["app:owned"],
+  "actionRequiredToRead": "signature-access",
+  "actionRequiredToWrite": "signature-access",
+  "minCount": 1
+}
+```
+
+The rule that grants the action to the service owner:
+
+{{% insert "content/altinn-studio/v9/develop-a-service/process/signing/how-to/runtime-delegated-signing/backend-manual/add-process-task-code-04.en.md" %}}
+
+See the [signing task reference]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}})
+and the [guide to restricted data]({{< relref "/altinn-studio/v9/develop-a-service/data/restricted-data" >}}).

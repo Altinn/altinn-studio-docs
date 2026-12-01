@@ -18,7 +18,7 @@ The app checks this when it starts in the Development environment, and does not 
 other environments the app starts, but parties other than the app may then be able to change the
 data through the app's API: anyone if the list is empty, otherwise the service owners it names.
 
-Category `Process`, severity **warning**.
+Category `Process`, severity **error**. The rule therefore fails the build.
 
 Set `allowedContributors` to `["app:owned"]`. If the data type also has the legacy field
 `allowedContributers` with values, remove it or set it to `["app:owned"]` too.

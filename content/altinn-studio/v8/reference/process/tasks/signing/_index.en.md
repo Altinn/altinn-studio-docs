@@ -34,6 +34,7 @@ A signing task in its simples format looks something like this:
                     <altinn:dataType>Model</altinn:dataType>
                 </altinn:dataTypesToSign>
                 <altinn:signatureDataType>signature</altinn:signatureDataType>
+                <altinn:runDefaultValidator>true</altinn:runDefaultValidator>
             </altinn:signatureConfig>
         </altinn:taskExtension>
     </bpmn:extensionElements>
@@ -119,10 +120,13 @@ Example of a applicationmetadata.json with a signature datatype named signature:
       "allowedContentTypes": [
         "application/json"
       ],
+      "allowedContributors": ["app:owned"],
+      "actionRequiredToRead": "signature-access",
+      "actionRequiredToWrite": "signature-access",
       "taskId": "Task_2",
       "maxSize": 25,
       "maxCount": 1,
-      "minCount": 0,
+      "minCount": 1,
       "enablePdfCreation": false
     }
   ],
@@ -139,6 +143,16 @@ Example of a applicationmetadata.json with a signature datatype named signature:
   "lastChangedBy": "appdeveloper"
 }
 ```
+
+### Require a signature in the task
+
+Set `<altinn:runDefaultValidator>` to `true` in `<altinn:signatureConfig>`, as in the first example. The default validator then runs. It checks that the number of signatures is at least `minCount` on the signature data type. Set `minCount` to the number of signatures the task needs, at least 1.
+
+### Keep the signatures to the app
+
+Set `allowedContributors` to `["app:owned"]` on the signature data type, and `actionRequiredToRead` and `actionRequiredToWrite` to `signature-access`, as in the example above. Then grant the action to the service owner, as shown in [Give the service owner access to the signatures](#give-the-service-owner-access-to-the-signatures). The app then keeps the signatures to itself. The same applies to the data type in `<altinn:signeeStatesDataTypeId>`, if the task has one.
+
+The app reads and writes the signatures as the service owner. You therefore need to [set up Maskinporten in the app](/en/altinn-studio/v8/guides/integration/maskinporten/).
 
 ### Design layout for the signing step
 
@@ -241,6 +255,12 @@ An example of an authorization rule granting these permissions for the _DAGL_ ro
 </xacml:Rule>
 ```
 
+### Give the service owner access to the signatures
+
+Grant the action `signature-access` to the service owner, and only to the service owner, in `App/config/authorization/policy.xml`. It is the action the data types for signatures and signee states require to read and to write.
+
+{{% insert "content/altinn-studio/v8/guides/development/signing/runtime-delegated-signing/backend-manual/add-process-task-code-04.en.md" %}}
+
 ### Configure unique signatures
 
 If an application has multiple signing steps it is possible to ensure that one person cannot sign both steps even if they have the necessary roles.
@@ -264,6 +284,7 @@ To configure this we need to add the first signature dataobject to the list in `
                     <altinn:dataType>Model</altinn:dataType>
                 </altinn:dataTypesToSign>
                 <altinn:signatureDataType>signature</altinn:signatureDataType>
+                <altinn:runDefaultValidator>true</altinn:runDefaultValidator>
             </altinn:signatureConfig>
         </altinn:taskExtension>
     </bpmn:extensionElements>
@@ -285,6 +306,7 @@ To configure this we need to add the first signature dataobject to the list in `
                 <altinn:uniqueFromSignaturesInDataTypes>
                     <altinn:dataType>signature</altinn:dataType>
                 </altinn:uniqueFromSignaturesInDataTypes>
+                <altinn:runDefaultValidator>true</altinn:runDefaultValidator>
             </altinn:signatureConfig>
         </altinn:taskExtension>
     </bpmn:extensionElements>
@@ -292,6 +314,25 @@ To configure this we need to add the first signature dataobject to the list in `
 ```
 
 In the example the signing object for Task_2 is stored in the dataType signature, and in signature2 for Task_3. 
+
+You need the data type `signature2` in `App/config/applicationmetadata.json` as well as `signature`, with the same settings:
+
+```json
+{
+  "id": "signature2",
+  "allowedContentTypes": [
+    "application/json"
+  ],
+  "allowedContributors": ["app:owned"],
+  "actionRequiredToRead": "signature-access",
+  "actionRequiredToWrite": "signature-access",
+  "taskId": "Task_3",
+  "maxSize": 25,
+  "maxCount": 1,
+  "minCount": 1,
+  "enablePdfCreation": false
+}
+```
 
 In addition Task_3s `<altinn:signatureConfig>` has defined that it should be unique from all signature objects stored in dataType `signature`.
 
