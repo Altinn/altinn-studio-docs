@@ -78,7 +78,7 @@ Komponenter for valg fra forhåndsdefinerte alternativer.
 `Checkboxes` gir brukerne mulighet til å velge ett eller flere alternativer. Den kan også brukes i tilfeller der brukeren skal bekrefte noe.
 {{< /component-card >}}
 {{< component-card name="Radioknapper" type="RadioButtons" >}}
-`RadioButtons` er er ett eller fleer alternativ brukeren kan velge. Brukeren kan bytte mellom alternativene, men kan kun velge ett.
+`RadioButtons` er ett eller flere alternativer brukeren kan velge. Brukeren kan bytte mellom alternativene, men kan kun velge ett.
 {{< /component-card >}}
 {{< component-card name="Nedtrekksliste" type="Dropdown" >}}
 `Dropdown` lar brukeren velge ett alternativ fra en liste.
