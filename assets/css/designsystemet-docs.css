@@ -334,6 +334,66 @@
   border-radius: var(--ds-border-radius-full);
   background-color: var(--ds-color-accent-base-default);
 }
+/*
+  «På denne siden» som en rad med lenker øverst i innholdet (kortkoden jump-links), på sider med toc: false.
+  Lenkene står ved siden av hverandre og går over på neste linje når det ikke er plass.
+*/
+.docs-jumplinks {
+  margin-block: var(--ds-size-6) var(--ds-size-10);
+  padding: var(--ds-size-4) var(--ds-size-5);
+  background: var(--ds-color-neutral-background-tinted);
+  border-radius: var(--ds-border-radius-md);
+}
+.docs-jumplinks-title {
+  margin: 0 0 var(--ds-size-2);
+  color: var(--ds-color-neutral-text-subtle);
+  font-weight: var(--ds-font-weight-semibold);
+}
+.docs-jumplinks-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-size-2) var(--ds-size-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.docs-jumplinks-list > li {
+  margin: 0;
+  padding: 0;
+}
+.docs-jumplinks-list > li::before {
+  content: none;
+}
+/* Temaet gir lenker en blå strek under (border-bottom) i tillegg til understrekingen fra Designsystemet. Her står bare den ene. */
+.docs-jumplinks-list a {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+/* Gruppen brukeren leser (markert av assets/js/docs-toc.js), får mørkere blå og halvfet skrift. */
+.docs-jumplinks-list a[aria-current='location'] {
+  color: var(--ds-color-accent-base-active);
+  font-weight: var(--ds-font-weight-semibold);
+}
+/*
+  På store skjermer fester raden seg øverst i vinduet når brukeren ruller, slik som «På denne siden» i kolonnen til høyre.
+  Overskriftene får luft over seg (scroll-margin), så raden ikke dekker overskriften brukeren hopper til.
+  På mobil står raden fast øverst på siden, fordi lenkene går over flere linjer og ville tatt mye av skjermen.
+*/
+@media (min-width: 64em) {
+  .docs-jumplinks {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    box-shadow: 0 var(--ds-size-2) var(--ds-size-4) calc(var(--ds-size-2) * -1) var(--ds-color-neutral-border-subtle);
+  }
+  /* Temaet gir innholdet overflow: auto (.highlightable i theme.css). Da fester ikke raden seg, så vi slår det av på disse sidene. */
+  .docs-content:has(.docs-jumplinks) {
+    overflow: visible;
+  }
+  .docs-content:has(.docs-jumplinks) :is(h2, h3) {
+    scroll-margin-top: calc(var(--ds-size-30) + var(--ds-size-10));
+  }
+}
 /* Kode i overskriftene, for eksempel komponentnavn, vises som vanlig lenketekst. */
 .docs-toc-link code {
   padding: 0;
