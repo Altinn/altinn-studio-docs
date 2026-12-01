@@ -666,11 +666,9 @@ Fjellvik Bygg AS oppfyller begge alternativene, så byrået kan legge klienten t
 
 Byrået åpner raden **Alle fullmakter** og sletter én fullmakt om gangen. Bekreftelsen sier hva systembrukeren mister, og at fullmaktene i alternativene blir stående.
 
-På siden for systembrukeren står raden for seg selv etter fullmaktssettene, med antall klienter, fordi den ikke er et fullmaktssett.
+<div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-slett-fullmakt-alle.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-slett-fullmakt-alle.png" alt="Bekreftelsen Slette Merverdiavgift fra Eksempelklient AS? Personalportalen mister Merverdiavgift fra klienten. Fullmaktene i alternativene blir stående. Knappene Slett fullmakt og Avbryt"></a></div>
 
-<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-slett-fullmakt-alle.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-slett-fullmakt-alle.png" alt="Bekreftelsen Slette Merverdiavgift fra Eksempelklient AS? Personalportalen mister Merverdiavgift fra klienten. Fullmaktene i alternativene blir stående. Knappene Slett fullmakt og Avbryt"></a><a href="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor-alle.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor-alle.png" alt="Personalportalen: under Fullmaktssett for klienter står Registrert regnskapsfører og Uten regnskapsførerrolle. Under listen står Alle fullmakter, 2 klienter, med teksten Alle fullmaktene Personalportalen har fra klientene"></a></div>
-
-*Skisser, ikke designforslag. Klikk på et bilde for full størrelse.*
+*Skisse, ikke et designforslag. Klikk på bildet for full størrelse.*
 
 ---
 ## Scenario: klienten står i et alternativ som er en del av et annet
