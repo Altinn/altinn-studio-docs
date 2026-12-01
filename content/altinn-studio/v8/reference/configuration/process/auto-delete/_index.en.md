@@ -14,7 +14,7 @@ You configure automatic deletion in `applicationmetadata.json` with the flag `"a
 **On the instance** (top level in `applicationmetadata.json`) the app marks the instance as deleted when the process ends. This is what happens:
 
 - The instance disappears from the message box and from lists in the API.
-- The end user can still open the instance and its data for a few minutes after the deletion, so that the app can show the receipt. After that, the end user receives `404 - Not found`, also with a direct link.
+- The end user can still open the instance and its data for a while after the deletion, so that the app can show the receipt. After that, the end user receives `404 - Not found`, also with a direct link.
 - The receipt page shows a short text saying that the content will not be available in Altinn afterwards, without a link to the message box.
 
 **On a data type** (`appLogic.autoDeleteOnProcessEnd`) the app deletes all data elements of that type when the process ends. This is what happens:
