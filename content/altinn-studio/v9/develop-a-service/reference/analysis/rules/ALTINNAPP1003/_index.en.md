@@ -24,5 +24,5 @@ Category `Process`, severity **error**. The rule therefore fails the build.
 
 Change the task to the element the message gives.
 
-See [the task types and the elements they use](/nb/altinn-studio/v9/develop-a-service/process/reference/task-types/) (documentation available in
+See [the task types and the elements they use](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/) (documentation available in
 Norwegian only).

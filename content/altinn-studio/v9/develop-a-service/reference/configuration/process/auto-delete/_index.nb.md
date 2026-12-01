@@ -4,6 +4,7 @@ linktitle: Automatisk sletting
 description: Slik konfigurerer du automatisk sletting av en tjeneste når prosessen er slutt.
 toc: true
 tags: [needsReview]
+weight: 70
 ---
 
 Hvis du ønsker å begrense sluttbrukerens tilgang til en instans eller data etter innsending, kan du konfigurere automatisk sletting. I praksis blir ressursen utilgjengelig for sluttbrukeren etter innsending, mens tjenesteeieren fremdeles har tilgang i tråd med tjenestens autorisasjonsregler. 

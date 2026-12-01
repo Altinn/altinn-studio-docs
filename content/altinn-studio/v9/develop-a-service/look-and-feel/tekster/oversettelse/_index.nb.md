@@ -1,6 +1,7 @@
 ---
 title: Oversette tekster i appen
 description: Slik lar du brukeren velge språk for tekstene i appen.
+weight: 60
 toc: true
 tags: [needsReview, translate]
 ---

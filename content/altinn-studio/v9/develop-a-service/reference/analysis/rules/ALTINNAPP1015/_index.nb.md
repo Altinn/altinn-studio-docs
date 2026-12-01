@@ -33,4 +33,4 @@ Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
 Rett datatypen slik meldingen sier: fjern `appLogic.classRef` eller bruk en datatype uten, legg
 til innholdstypen i `allowedContentTypes`, eller legg til signeringsoppgaven i `taskIds`.
 
-Se [referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/tasks/signing" >}}).
+Se [referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}).

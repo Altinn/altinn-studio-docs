@@ -31,4 +31,4 @@ Rett id-en slik at den stemmer nøyaktig med en datatype, eller legg til datatyp
 En ukjent id som appen bare hopper over, melder bygget som advarselen
 [ALTINNAPP1018]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1018" >}}).
 
-Se [referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/tasks/signing" >}}).
+Se [referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}).

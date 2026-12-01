@@ -18,4 +18,4 @@ Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
 La elementet ha én utgående sekvensflyt til en eksklusiv gateway, og la gatewayen velge mellom
 veiene videre.
 
-Se [veiledningen for flytkontroll]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/flowcontrol" >}}).
+Se [veiledningen for flytkontroll]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol" >}}).

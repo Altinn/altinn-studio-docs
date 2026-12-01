@@ -19,5 +19,5 @@ such conditions, and to the app's own code for the gateway.
 
 Correct the id, or add the data type to `applicationmetadata.json`.
 
-See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/process/flowcontrol/)
+See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol/)
 (documentation available in Norwegian only).

@@ -28,4 +28,4 @@ If none of the data types in `<altinn:dataTypesToSign>` exists, the build report
 [ALTINNAPP1013]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1013" >}})
 instead.
 
-See the [signing task reference]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/tasks/signing" >}}).
+See the [signing task reference]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}).
