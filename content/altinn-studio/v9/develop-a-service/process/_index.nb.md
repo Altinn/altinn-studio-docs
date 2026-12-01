@@ -26,4 +26,15 @@ I *overgangene* mellom hendelser/oppgaver kjøres noe standard logikk, som f.eks
 
 ## Oppgavetyper
 
-En prosess kan ha oppgaver av flere typer, for eksempel utfylling, signering, betaling og systemoppgaver som lager PDF. [Oppgavetyper]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types" >}}) beskriver alle typene og hvordan du angir dem i prosessen.
+Det er definert et sett med oppgavetyper som kan brukes i en Altinn-app. Se kort oversikt under, og les mer om de 
+forskjellige oppgavetypene under [Referanse]({{<relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types" >}})
+
+### Datainnsamling (`data`)
+
+### Signering (`signing`)
+
+### Betaling (`payment`)
+
+### Tilbakemelding (`feedback`)
+
+### Bekreftelse (`confirmation`)
