@@ -4,6 +4,9 @@ description: Bruk og integrasjon med app-API.
 weight: 20
 toc: true
 tags: [needsReview]
+# Den tomme siden «Send inn data via appens API-er» under Kom i gang er fjernet. Adressen sender videre hit.
+aliases:
+- /altinn-studio/v9/getting-started/use-apis/
 ---
 
 Appens API-er er dokumentert med OpenAPI. Det finnes to varianter av OpenAPI-spesifikasjonen:
