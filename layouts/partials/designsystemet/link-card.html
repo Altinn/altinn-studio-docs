@@ -10,7 +10,12 @@
 <li>
     <div class="ds-card studio-link-card{{ if .image }} studio-link-card--image{{ end }}" data-clickdelegatefor="{{ .id }}"{{ with .color }} data-color="{{ . }}" data-variant="tinted"{{ else }} data-color="accent"{{ end }}>
         {{- with .image }}
+        {{- if eq .MediaType.SubType "svg" }}
+        {{- /* Illustrasjonene til komponentoversikten er SVG uten pikselstørrelse. Alle er tegnet på et lerret på 216 x 106. */}}
+        <img class="studio-link-card-image studio-link-card-image--illustration" src="{{ .RelPermalink }}" width="216" height="106" alt="" loading="lazy">
+        {{- else }}
         <img class="studio-link-card-image" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">
+        {{- end }}
         {{- end }}
         <div class="studio-link-card-text">
             <h3 class="ds-heading" data-size="xs"><a class="ds-link" id="{{ .id }}" href="{{ .href }}">{{ .title }}</a></h3>

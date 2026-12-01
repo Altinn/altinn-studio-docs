@@ -255,6 +255,65 @@
 .studio-link-card--image .studio-link-card-text {
   flex: 1;
 }
+/*
+  Kort med illustrasjon (komponentoversikten), slik som komponentkortene på designsystemet.no.
+  Illustrasjonen går helt ut til kantene øverst i kortet, med en strek under, i stedet for å stå i en egen grå boks inne i kortet.
+  Tittel og pil starter øverst under illustrasjonen, så titlene i samme rad står på linje uansett hvor lang teksten er.
+*/
+.studio-link-card--image:has(.studio-link-card-image--illustration) {
+  align-items: flex-start;
+  align-content: flex-start;
+}
+/* Illustrasjonen fyller bredden på kortet og skalerer med det (SVG, så den er skarp i alle størrelser), med samme luft rundt som på designsystemet.no. */
+.studio-link-card-image--illustration {
+  flex: 0 0 calc(100% + 2 * var(--dsc-card-padding));
+  width: calc(100% + 2 * var(--dsc-card-padding));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 216 / 106;
+  box-sizing: content-box;
+  margin: calc(-1 * var(--dsc-card-padding)) calc(-1 * var(--dsc-card-padding)) 0;
+  padding: var(--ds-size-6) 0;
+  object-fit: contain;
+  background: none;
+  border-bottom: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+  border-radius: var(--dsc-card-border-radius) var(--dsc-card-border-radius) 0 0;
+}
+.studio-link-card--image:has(.studio-link-card-image--illustration) > .studio-link-card-text,
+.studio-link-card--image:has(.studio-link-card-image--illustration) > .studio-link-card-arrow {
+  margin-block-start: var(--ds-size-5);
+}
+/*
+  Teksten i kortene med illustrasjon har tre nivåer, så øyet går fra bilde til tittel og kan hoppe over resten:
+  1. Tittelen er det eneste som er stort og farget.
+  2. Det tekniske navnet står tett under tittelen (de hører sammen), i liten, dempet kodeskrift.
+  3. Beskrivelsen er liten og grå, med litt luft over seg, så den leses som tilleggsinformasjon. Den er der for den som vil vite mer.
+  Kodeord i beskrivelsen (som oftest det tekniske navnet en gang til) får ingen egen bakgrunn, så de ikke trekker blikket.
+*/
+.studio-link-card--image:has(.studio-link-card-image--illustration) .studio-link-card-text {
+  gap: 0;
+}
+.studio-link-card--image:has(.studio-link-card-image--illustration) .studio-link-card-meta {
+  margin: 0;
+  font-size: var(--ds-body-xs-font-size);
+  line-height: var(--ds-body-xs-line-height);
+  color: var(--ds-color-neutral-text-subtle);
+}
+.studio-link-card--image:has(.studio-link-card-image--illustration) .studio-link-card-meta ~ .ds-paragraph,
+.studio-link-card--image:has(.studio-link-card-image--illustration) .studio-link-card-text > .ds-paragraph:not(.studio-link-card-meta) {
+  margin-block-start: var(--ds-size-3);
+  font-size: var(--ds-body-xs-font-size);
+  line-height: var(--ds-body-xs-line-height);
+  color: var(--ds-color-neutral-text-subtle);
+}
+.studio-link-card--image:has(.studio-link-card-image--illustration) .studio-link-card-text > .ds-paragraph:not(.studio-link-card-meta) code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+}
 .studio-link-card-arrow {
   flex-shrink: 0;
   color: var(--ds-color-base-default);
