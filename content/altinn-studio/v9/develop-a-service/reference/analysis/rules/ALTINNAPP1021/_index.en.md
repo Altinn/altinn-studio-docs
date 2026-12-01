@@ -28,5 +28,5 @@ element is.
 Correct the name or the namespace as the message suggests, or remove the element. If you have
 two of an element the app reads only one of, keep just one.
 
-See [the task types and their settings](/nb/altinn-studio/v9/develop-a-service/process/reference/task-types/)
+See [the task types and their settings](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/)
 (documentation available in Norwegian only).

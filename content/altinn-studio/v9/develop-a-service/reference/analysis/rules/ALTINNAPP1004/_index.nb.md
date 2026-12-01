@@ -31,4 +31,4 @@ Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
 Pek sekvensflyten mot en oppgave, en systemoppgave, en eksklusiv gateway eller en slutthendelse,
 eller fjern den.
 
-Se [veiledningen for flytkontroll]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/flowcontrol" >}}).
+Se [veiledningen for flytkontroll]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol" >}}).

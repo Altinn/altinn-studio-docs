@@ -21,4 +21,4 @@ at appen vurderer betingelsen. Da kan ikke betingelsen være tom (se
 [ALTINNAPP1012]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1012" >}})),
 og uten standardflyt må én av betingelsene være sann for hver instans som kommer til gatewayen.
 
-Se [veiledningen for flytkontroll]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/flowcontrol" >}}).
+Se [veiledningen for flytkontroll]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol" >}}).

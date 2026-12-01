@@ -42,5 +42,5 @@ App/config/process/process.bpmn
 <bpmn:sequenceFlow id="Flow_3" sourceRef="Gateway_1" targetRef="EndEvent_1" />
 ```
 
-See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/process/flowcontrol/)
+See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol/)
 (documentation available in Norwegian only).

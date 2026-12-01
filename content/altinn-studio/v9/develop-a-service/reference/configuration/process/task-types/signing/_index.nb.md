@@ -5,6 +5,8 @@ description: Slik setter du opp en signeringsoppgave i prosessen.
 tags: [altinn-apps, process, bpmn, task, sign, signing]
 toc: true
 weight: 10
+aliases:
+  - /altinn-studio/v9/develop-a-service/reference/process/tasks/signing/
 ---
 
 {{% insert "content/altinn-studio/v9/develop-a-service/process/signing/auth-requirements.nb.md" %}}
@@ -330,7 +332,7 @@ Hvis du vil at signereren skal kunne avslå å signere og for eksempel sende ins
 
 Du legger også handlingen til i autorisasjonsregelen. Hvis layouten bruker `SigningActions`, viser komponenten knappen **Avbryt signering** for brukere som har `reject`. Bruker du ikke `SigningActions`, må du legge til en `ActionButton` med `"action": "reject"`.
 
-Se [Slik styrer du prosessflyten](/nb/altinn-studio/v9/develop-a-service/reference/process/flowcontrol/) for mer informasjon.
+Se [Slik styrer du prosessflyten](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol/) for mer informasjon.
 
 ### Slik lagres signaturobjektet når brukeren signerer
 

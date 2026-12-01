@@ -17,4 +17,4 @@ noe for slike betingelser, og for appens egen kode for gatewayen.
 
 Rett id-en, eller legg til datatypen i `applicationmetadata.json`.
 
-Se [veiledningen for flytkontroll]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/flowcontrol" >}}).
+Se [veiledningen for flytkontroll]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol" >}}).

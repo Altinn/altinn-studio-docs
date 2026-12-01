@@ -4,6 +4,7 @@ linktitle: Tilpasse visninger
 description: Slik tilpasser du visninger i forskjellige steg av en prosess.
 toc: true
 tags: [needsReview]
+weight: 50
 ---
 
 En applikasjon har en prosess som brukeren følger. Avhengig av hvilken type steg brukeren er i, viser applikasjonen forskjellige ting. Denne siden forklarer hvordan du kan tilpasse visningen til de forskjellige stegene.

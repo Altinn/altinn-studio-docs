@@ -71,7 +71,7 @@ Appen kjører `IDataWriteProcessor` når
 Appen kjører den ikke når
 
 - brukeren går videre til neste steg i prosessen
-- brukeren klikker på en knapp som kjører en [serverhandling]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/actions/serveraction" >}})
+- brukeren klikker på en knapp som kjører en [serverhandling]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/actions/serveraction" >}})
 - appen lager PDF
 - et annet system erstatter et vedlegg som finnes fra før, gjennom API-et til appen
 - appen fyller ut data på forhånd med [forhåndsutfylling]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill" >}}) når et steg i prosessen starter

@@ -63,4 +63,4 @@ App/config/process/process.bpmn
 <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_Pdf" targetRef="EndEvent_1" />
 ```
 
-Se [hvordan du styrer flyten ut av en gateway med brukerhandlingen]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/flowcontrol" >}}#slik-styrer-du-flyten-ut-av-en-gateway-med-brukerhandlingen).
+Se [hvordan du styrer flyten ut av en gateway med brukerhandlingen]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol" >}}#slik-styrer-du-flyten-ut-av-en-gateway-med-brukerhandlingen).

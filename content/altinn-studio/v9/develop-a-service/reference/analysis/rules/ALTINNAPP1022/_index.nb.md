@@ -34,4 +34,4 @@ ment for et miljønavn appen heller ikke kjenner igjen.
 Bruk et miljønavn fra listen, skriv attributtet som `env`, eller flytt det til elementet som tar
 imot det.
 
-Se [oppgavetypene og innstillingene deres]({{< relref "/altinn-studio/v9/develop-a-service/process/reference/task-types" >}}).
+Se [oppgavetypene og innstillingene deres]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types" >}}).
