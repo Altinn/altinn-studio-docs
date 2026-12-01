@@ -11,13 +11,14 @@ This guide is for service owners building services for private individuals. It e
 - set up your service in the Resource Registry
 - connect to Altinn with Maskinporten
 - grant and request authorisations on behalf of the user with the service owner API
+- let a caseworker grant digital access based on a paper authorisation
 - let users choose whom to represent, and check that they have access
 
 We assume your service already uses ID-porten for login. All examples use the TT02 test environment (`platform.tt02.altinn.no`). In production, use `platform.altinn.no`.
 
 ## General information
 
-A private individual can get the right to act on behalf of another person in three ways. Your service decides in its access rules (the policy) which of these grant access.
+A private individual can use your service for themselves, through an authorisation, or as a guardian. Your service decides in its access rules (the policy) which of these grant access.
 
 ### Private individual (own access)
 
@@ -33,9 +34,15 @@ Access packages for private individuals have URNs starting with `urn:altinn:acce
 
 Private individuals can also authorise access to a single service instead of a whole package.
 
+The authorisation can be granted by the private individual in Altinn, or by your service with the [service owner API](#granting-and-requesting-authorisations-with-the-service-owner-api).
+
+### Paper authorisation (caseworker)
+
+Many service owners receive authorisations on paper today, for example lasting powers of attorney (fremtidsfullmakt). A caseworker in your organisation can assess such an authorisation and then give the representative digital access, without the person who granted it having to do anything in Altinn. See [Grant access based on a paper authorisation](#grant-access-based-on-a-paper-authorisation).
+
 ### Guardianship
 
-The County Governor (Statsforvalteren) establishes guardianships and decides what the guardian can do for the person under guardianship. Altinn retrieves guardianships from the Guardianship Register and turns them into access packages with URNs starting with `urn:altinn:accesspackage:vergemal-`, for example `urn:altinn:accesspackage:vergemal-husbanken-bostotte`.
+The County Governor (Statsforvalteren) decides on guardianships and updates the National Population Register with them. The Norwegian Civil Affairs Authority (Sivilrettsforvaltningen) manages the guardianship mandates, that is, what a guardian can do for the person under guardianship. Altinn retrieves guardianships from the National Population Register and turns them into access packages with URNs starting with `urn:altinn:accesspackage:vergemal-`, for example `urn:altinn:accesspackage:vergemal-husbanken-bostotte`.
 
 Neither the person under guardianship, the guardian nor the service owner can grant or revoke guardianship authorisations in Altinn. Only the County Governor can. Your service therefore only needs to link to the right guardianship packages, and guardians get access automatically.
 
@@ -47,7 +54,9 @@ Before Altinn can grant access to your service, you must register it as a resour
 
 ### Make the resource delegable
 
-If users or you as service owner should be able to grant authorisations for the service, the resource must be delegable (`delegable: true`).
+The resource must be delegable (`delegable: true`) if anyone should be able to grant or request an authorisation for this particular service (single service), whether the user does it in Altinn or you do it with the service owner API.
+
+Access through the `priv` role, access packages for private individuals and guardianship packages does not depend on the resource being delegable.
 
 ### Grant access to the private individual role
 
@@ -88,10 +97,12 @@ When you request a token from Maskinporten, you sign a JWT with the client's pri
 | --------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | `altinn:accessmanagement/authorizedparties.resourceowner` | Retrieve whom a user can represent (party selection)                           |
 | `altinn:authorization/authorize`                          | Check whether a user has access (authorisation lookup, PDP)                    |
-| `altinn:serviceowner/delegations:accesspackage.write`     | Grant an authorisation for an access package                                   |
-| `altinn:serviceowner/delegations:resource.write`          | Grant an authorisation for a single service, and retrieve the service's rights |
+| `altinn:serviceowner/delegations:accesspackage.write`     | Grant and revoke an authorisation for an access package                        |
+| `altinn:serviceowner/delegations:resource.write`          | Grant and revoke an authorisation for a single service, and retrieve the service's rights |
 | `altinn:serviceowner/delegationrequests.write`            | Request an authorisation and withdraw a request                                |
 | `altinn:serviceowner/delegationrequests.read`             | Retrieve the status of a request                                               |
+
+You only need the scopes for what your service will do. If it only shows party selection and checks access, the first two are enough.
 
 ### When you must exchange the token
 
@@ -110,21 +121,25 @@ With the service owner API, your service can help users authorise another person
 
 - a user wants to give another person access to your service directly from the service
 - a person wants to ask someone else for an authorisation, and you want to pass the request on to Altinn
+- a caseworker in your organisation needs to grant digital access based on a paper authorisation
 
 The API has two parts:
 
 - **Grant authorisation** creates the authorisation immediately. Your service is responsible for making sure the user actually wants to grant it, so you must show what will be granted and ask the user to confirm.
 - **Request authorisation** creates a draft request. The user making the request must complete it in Altinn. Then the person who will grant the authorisation must approve it in Altinn.
 
-You can only grant and request authorisations for access packages and resources that your organisation owns.
+What you can grant authorisations for:
+
+- **Single services:** only resources your organisation owns.
+- **Access packages:** only packages your organisation is allowlisted for. The allowlist applies to each package. Contact servicedesk@altinn.no to be allowlisted. Without it, the API rejects the call.
 
 The base address for all calls is `https://platform.tt02.altinn.no/accessmanagement/api/v1`. The full API description is in [Access Management Service Owner API]({{< relref "/api/accessmanagement/serviceownerOpenAPI" >}}).
 
-Specify persons as URNs: `urn:altinn:person:identifier-no:{national identity number}`. The API also accepts `urn:altinn:organization:identifier-no:{orgnr}` and `urn:altinn:party:uuid:{partyUuid}`.
+Specify persons as URNs: `urn:altinn:person:identifier-no:{national identity number}`. Specify organisations as `urn:altinn:organization:identifier-no:{orgnr}`. When you grant or revoke an authorisation, the API also accepts `urn:altinn:party:uuid:{partyUuid}`. When you request an authorisation, it only accepts national identity numbers and organisation numbers.
 
 ### Grant an authorisation for an access package
 
-`POST /serviceowner/connections/accesspackages`, with scope `altinn:serviceowner/delegations:accesspackage.write`.
+`POST /serviceowner/connections/accesspackages`, with scope `altinn:serviceowner/delegations:accesspackage.write`. Your organisation must be allowlisted for the package.
 
 ```http
 POST https://platform.tt02.altinn.no/accessmanagement/api/v1/serviceowner/connections/accesspackages
@@ -139,8 +154,6 @@ Content-Type: application/json
 ```
 
 `from` is the person granting the authorisation, and `to` is the person receiving it. Both must be URNs. If you send only the national identity number, the API rejects the call. The response is `200 OK` with the new assignment.
-
-To revoke the authorisation, send the same body to `POST /serviceowner/connections/accesspackages/revoke`.
 
 ### Grant an authorisation for a single service
 
@@ -202,7 +215,51 @@ Note that `rightKeys` is an object with the list `directRightKeys`, not a list.
 If you send action names such as `read` in `directRightKeys`, the API responds with the error "Policy does not contain all rightkeys in delegation request". Always use the keys from step 1.
 {{% /notice %}}
 
-To revoke the authorisation, send the same body to `POST /serviceowner/connections/resources/revoke`.
+### Revoke an authorisation
+
+To revoke an authorisation, `POST` to the `/revoke` variant of the call you used to grant it:
+
+| Call                                                   | Scope                                                 |
+| ------------------------------------------------------ | ----------------------------------------------------- |
+| `POST /serviceowner/connections/accesspackages/revoke` | `altinn:serviceowner/delegations:accesspackage.write` |
+| `POST /serviceowner/connections/resources/revoke`      | `altinn:serviceowner/delegations:resource.write`      |
+
+The body is the same as when you granted the authorisation:
+
+```http
+POST https://platform.tt02.altinn.no/accessmanagement/api/v1/serviceowner/connections/accesspackages/revoke
+Authorization: Bearer {maskinporten-token}
+Content-Type: application/json
+
+{
+  "from": "urn:altinn:person:identifier-no:02013299997",
+  "to": "urn:altinn:person:identifier-no:16816199852",
+  "packageUrn": "urn:altinn:accesspackage:innbygger-stotte-tilskudd"
+}
+```
+
+- The response is `204 No Content`. You get the same response if there was no authorisation to revoke.
+- You can only revoke authorisations your organisation granted. The API rejects authorisations the private individual granted in Altinn.
+- For access packages, your organisation must still be allowlisted for the package.
+- For a single service, you revoke the whole authorisation for the service, with all actions. You do not need to send `rightKeys`.
+
+### Grant access based on a paper authorisation
+
+The caseworker API is not a separate API. It is the same calls as above, to [grant an authorisation for an access package](#grant-an-authorisation-for-an-access-package) or [for a single service](#grant-an-authorisation-for-a-single-service), and to [revoke it](#revoke-an-authorisation). The difference is who fills in `from` and `to`:
+
+- When the user grants an authorisation in your service, `from` is the logged-in user.
+- When a caseworker grants access, the caseworker enters both `from` (the person who granted the authorisation) and `to` (the representative) in your case management system.
+
+The process can look like this:
+
+1. The representative presents an authorisation, for example a lasting power of attorney.
+2. The caseworker assesses whether the authorisation is valid and what it covers.
+3. The caseworker enters the national identity numbers of both persons and selects the access package or service the authorisation covers. Your system calls the service owner API.
+4. The representative logs in with their own electronic ID and uses the service on behalf of the other person.
+
+{{% notice warning %}}
+Your organisation is responsible for there being a valid basis for the access. Keep the documentation of the authorisation, and revoke the access when the authorisation ends or is withdrawn.
+{{% /notice %}}
 
 ### Request an authorisation for an access package
 
@@ -269,14 +326,13 @@ Content-Type: application/json
 {
   "from": "urn:altinn:person:identifier-no:02013299997",
   "to": "urn:altinn:person:identifier-no:16816199852",
-  "resource": "digdir-altinn-autorisasjon-demo-tilgangsressurs",
-  "rightKeys": ["read"]
+  "resource": "digdir-altinn-autorisasjon-demo-tilgangsressurs"
 }
 ```
 
-<!-- TODO: Confirm whether rightKeys here should be action names or keys from /connections/resources/rights. -->
+The request covers the whole service, with all the actions in the access rules. It is not yet possible to request only some of the actions. The API has a `rightKeys` field, but it is not used yet. The person approving the request in Altinn can choose to grant fewer actions.
 
-Here `rightKeys` is a plain list, not an object as when you grant an authorisation. The response has the same shape as for access packages.
+The response has the same shape as for access packages.
 
 ### How the user completes the request
 
@@ -309,9 +365,11 @@ Possible statuses:
 | ----------- | --------------------------------------------------------------------------------------- |
 | `Draft`     | Draft. The user has not yet confirmed the request in Altinn.                            |
 | `Pending`   | The request is waiting for a response from the person who will grant the authorisation. |
-| `Approved`  | The authorisation has been granted.                                                     |
+| `Approved`  | The authorisation has been granted, fully or partly. See the note below.                |
 | `Rejected`  | The request has been rejected.                                                          |
 | `Withdrawn` | The request has been withdrawn.                                                         |
+
+When the person approving a request for a single service grants fewer actions than requested, the status is still `Approved`. The status call does not say which actions were granted. Use the [authorisation lookup](#check-whether-the-user-has-access-pdp) to find out whether the user has access to a particular action.
 
 The service owner API has no calls for listing requests. Keep the `id` from the response when you create the request if you want to show its status later.
 
@@ -425,6 +483,47 @@ Content-Type: application/json
 
 You must wrap the request in a `Request` object. Without it, the API responds with an error.
 
-The response contains `Decision`, which is `Permit` if the user has access. Other possible values are `Deny`, `NotApplicable` and `Indeterminate`. Only grant access on `Permit`.
+The response is a list with one result per request:
+
+```json
+{
+  "Response": [
+    {
+      "Decision": "Permit",
+      "Status": {
+        "StatusCode": {
+          "Value": "urn:oasis:names:tc:xacml:1.0:status:ok"
+        }
+      },
+      "Obligations": [
+        {
+          "id": "urn:altinn:obligation:authenticationLevel1",
+          "attributeAssignment": [
+            {
+              "attributeId": "urn:altinn:obligation-assignment:1",
+              "value": "3",
+              "category": "urn:altinn:minimum-authenticationlevel",
+              "dataType": "http://www.w3.org/2001/XMLSchema#integer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+`Decision` can have these values:
+
+| Value           | Meaning                                                                                      |
+| --------------- | -------------------------------------------------------------------------------------------- |
+| `Permit`        | The user has access.                                                                         |
+| `Deny`          | The user does not have access.                                                               |
+| `NotApplicable` | No rule in the access rules matches the request, for example because the action does not exist. |
+| `Indeterminate` | Altinn could not make a decision, for example because the request is malformed. See `Status` for details. |
+
+Only grant access on `Permit`. Treat all other values as a denial.
+
+`Obligations` can contain requirements you must enforce yourself, for example the minimum security level the user must have logged in with (`urn:altinn:minimum-authenticationlevel`). Check this against the security level of the ID-porten login.
 
 See [Authorization API]({{< relref "/api/authorization/spec" >}}) for the full API description, and the [XACML reference]({{< relref "/authorization/reference/xacml" >}}) for more about the format.
