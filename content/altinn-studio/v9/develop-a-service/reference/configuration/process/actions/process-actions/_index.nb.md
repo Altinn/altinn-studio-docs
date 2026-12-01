@@ -5,6 +5,8 @@ description: Slik autoriserer du handlinger og skriver tilpasset logikk for pros
 tags: [altinn-apps, process, bpmn, gateway, action, actions, needsReview]
 toc: true
 weight: 10
+aliases:
+  - /altinn-studio/v9/develop-a-service/reference/process/actions/process-actions/
 ---
 
 Versjon 8 av appen introduserte "NuGet-handlinger i oppgaver". Dette gjør det mulig for deg som utvikler å knytte `ActionButtons` i grensesnittet med `UserActions` i backenden.
@@ -20,7 +22,7 @@ Standardhandling som systemet utfører når en data- eller tilbakemeldingsoppgav
 Standardhandling som systemet utfører når en bekreftelsesoppgave sendes inn.
 
 ### sign
-Handling som genererer et signaturobjekt basert på konfigurasjonen av oppgaven. Se [Signering](../../tasks/signing/).
+Handling som genererer et signaturobjekt basert på konfigurasjonen av oppgaven. Se [Signering]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}).
 
 ### reject
 Handling du bruker når du flytter tilbake fra en oppgave til en annen. Handlingen "reject" sørger for at dataelementene i måloppgaven blir låst opp.

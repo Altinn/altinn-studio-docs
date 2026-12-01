@@ -3,8 +3,13 @@ title: Oppgavetyper
 linktitle: Oppgavetyper
 description: Oversikt over de forskjellige oppgavetypene i Altinn Studio
 tags: [needsReview]
-
+weight: 10
+aliases:
+  - /altinn-studio/v9/develop-a-service/process/reference/task-types/
+  - /altinn-studio/v9/develop-a-service/reference/process/tasks/
 ---
+
+Du angir typen til en oppgave i `<altinn:taskType>` inne i `<altinn:taskExtension>` på oppgaven i `process.bpmn`.
 
 ## Brukeroppgaver
 Brukeroppgaver er oppgaver som krever input fra en bruker, enten sluttbruker eller tjenesteeier.
@@ -96,11 +101,11 @@ App/config/process/process.bpmn
 </bpmn:task>
 ```
 
-Som eksempelet ovenfor viser, krever en signaturoppgave ekstra informasjon. Se [Konfigurering av signering](/nb/altinn-studio/v9/develop-a-service/reference/process/tasks/signing/) for detaljer om hvordan du konfigurerer en signaturoppgave og dens effekter.
+Som eksempelet ovenfor viser, krever en signaturoppgave ekstra informasjon. Se [Konfigurering av signering]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}) for detaljer om hvordan du konfigurerer en signaturoppgave og dens effekter. Siden om [signering]({{< relref "/altinn-studio/v9/develop-a-service/process/signing" >}}) viser hvilke måter brukerne kan signere på.
 
 ### Tilbakemelding (`feedback`)
 
-En tilbakemeldingsoppgave lar tjenesteeieren eller andre gi tilbakemeldinger til enheten som rapporterer data. Dette lar brukeren laste opp data og fortsette prosessen.
+En tilbakemeldingsoppgave lar tjenesteeieren gi tilbakemelding til den som sendte inn. Brukeren venter mens et system hos tjenesteeieren oppdaterer instansen, og systemet flytter prosessen videre når det er ferdig.
 
 Eksempel på en tilbakemeldingsoppgave:
 
@@ -109,7 +114,7 @@ App/config/process/process.bpmn
 {{< /code-title >}}
 
 ```xml
-<bpmn:task id="Task_2" name="Bekreftelse">
+<bpmn:task id="Task_2" name="Tilbakemelding">
     <bpmn:incoming>Flow1</bpmn:incoming>
     <bpmn:outgoing>Flow2</bpmn:outgoing>
     <bpmn:extensionElements>
@@ -123,7 +128,7 @@ App/config/process/process.bpmn
 ### Betaling (`payment`)
 
 En betalingsoppgave lar brukeren betale for tjenester direkte i app-flyten. Ved inngang til betalingssteget omdirigeres 
-brukeren til en ekstern betalingsleverandør, og returneres til tjenesten når betalingen er fullført.
+brukeren til en ekstern betalingsleverandør, og returneres til tjenesten når betalingen er fullført. Se [Slik setter du opp betaling i appen]({{< relref "/altinn-studio/v9/develop-a-service/process/payment" >}}) for hele oppsettet.
 
 Eksempel på betalingsoppgave:
 
@@ -188,6 +193,9 @@ App/config/process/process.bpmn
   <bpmn:outgoing>Flow_03hp1dt</bpmn:outgoing>
 </bpmn:serviceTask>
 ```
+
+### Generere PDF for underskjema (`subformPdf`)
+Oppgaven lager én PDF for hver oppføring i et underskjema. Se [PDF-generering for underskjema]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/subform/subform-pdf" >}}) for hele oppsettet.
 
 ### Overføre data via eFormidling (`eFormidling`)
 Sender instansdata via eFormidling når prosessen når oppgaven. Oppgaven venter deretter på at integrasjonspunktet bekrefter at meldingen er levert, og prosessen går først videre når bekreftelsen har kommet. Du skal derfor ikke legge en tilbakemeldingsoppgave etter den. All konfigurasjon for meldingen ligger på selve oppgaven, i `<altinn:eFormidlingConfig>`. Plasser oppgaven der du vil at meldingen skal sendes, vanligvis etter oppgaven som produserer dataene du vil sende. Se [Slik setter du opp eFormidling]({{< relref "/altinn-studio/v9/receive-data/eFormidling" >}}) for hele oppsettet.

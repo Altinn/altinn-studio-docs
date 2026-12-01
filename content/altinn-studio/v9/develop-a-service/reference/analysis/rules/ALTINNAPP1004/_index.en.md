@@ -32,5 +32,5 @@ Category `Process`, severity **error**. The rule therefore fails the build.
 Point the sequence flow at a task, a service task, an exclusive gateway or an end event, or
 remove it.
 
-See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/process/flowcontrol/)
+See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol/)
 (documentation available in Norwegian only).

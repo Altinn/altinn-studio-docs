@@ -18,5 +18,5 @@ flows may keep every instance out of the loop.
 
 Put a task in the loop, or remove one of its sequence flows.
 
-See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/process/flowcontrol/)
+See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol/)
 (documentation available in Norwegian only).

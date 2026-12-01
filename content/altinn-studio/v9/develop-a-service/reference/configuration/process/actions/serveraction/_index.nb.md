@@ -5,6 +5,8 @@ description: Slik skriver du egendefinerte serverhandlinger som kan utføres av 
 toc: true
 tags: [needsReview]
 weight: 20
+aliases:
+  - /altinn-studio/v9/develop-a-service/reference/process/actions/serveraction/
 ---
 
 ## Oversikt
@@ -171,4 +173,4 @@ void RegisterCustomAppServices(IServiceCollection services, IConfiguration confi
 - `UserActionResult.FailureResult(new ActionError { Message = "..." })`: Handlingen mislyktes, og API-et returnerer en feil til brukeren. `errorType` bestemmer statuskoden, for eksempel `ProcessErrorType.BadRequest` for 400. Standard er 500.
 - `UserActionResult.RedirectResult(uri)`: Appen sender brukeren videre til en annen URL.
 
-I motsetning til prosesshandlinger flytter serverhandlinger **ikke** prosessen til neste oppgave. Hvis prosessen skal gå videre, bruker du en [prosesshandling]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/actions/process-actions" >}}) i stedet.
+I motsetning til prosesshandlinger flytter serverhandlinger **ikke** prosessen til neste oppgave. Hvis prosessen skal gå videre, bruker du en [prosesshandling]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/actions/process-actions" >}}) i stedet.

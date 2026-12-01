@@ -3,6 +3,10 @@ title: Flytkontroll
 description: Slik styrer du hvilken vei prosessen følger med gateways, uttrykk og tilpasset kode.
 tags: [altinn-apps, process, bpmn, gateway, needsReview]
 toc: true
+weight: 20
+aliases:
+  - /altinn-studio/v9/develop-a-service/reference/process/flowcontrol/
+  - /altinn-studio/v9/develop-a-service/reference/configuration/process/exclusive-gateways/
 ---
 
 ## Eksklusive gateways
@@ -106,7 +110,7 @@ App/config/process/process.bpmn
 <bpmn:sequenceFlow id="Flow_g1_end" sourceRef="Gateway_1" targetRef="EndEvent" />
 ```
 
-I eksempelet ovenfor har _Task_2_ to handlinger: `confirm` og `reject`. Du kan [lese mer om handlinger]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/actions" >}}).
+I eksempelet ovenfor har _Task_2_ to handlinger: `confirm` og `reject`. Du kan [lese mer om handlinger]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/actions" >}}).
 
 Prosessen skal følge _Flow_g1_t1_ hvis brukeren utfører handlingen _reject_, og _Flow_g1_end_ hvis handlingen var _confirm_.
 

@@ -23,5 +23,5 @@ gateway so that the app evaluates the condition. The condition must then not be 
 and without a default flow, one of the conditions must be true for every instance that reaches the
 gateway.
 
-See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/process/flowcontrol/)
+See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol/)
 (documentation available in Norwegian only).

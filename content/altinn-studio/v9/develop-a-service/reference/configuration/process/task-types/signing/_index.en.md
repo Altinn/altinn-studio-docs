@@ -4,6 +4,8 @@ title: Signing task
 description: Defining signing process tasks
 tags: [altinn-apps, process, bpmn, task, sign, signing]
 toc: true
+aliases:
+  - /altinn-studio/v9/develop-a-service/reference/process/tasks/signing/
 ---
 
 {{% panel theme="warning" %}}
@@ -334,7 +336,7 @@ If it should be possible to decline signing and, for example send the instance b
 
 You also add the action to the authorization rule. If the layout uses `SigningActions`, the component shows the **Avbryt signering** button to users who have `reject`. If you do not use `SigningActions`, you must add an `ActionButton` with `"action": "reject"`.
 
-See [Controlling process flow](/nb/altinn-studio/v9/develop-a-service/reference/process/flowcontrol/) (in Norwegian) for more information.
+See [Controlling process flow](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol/) (in Norwegian) for more information.
 
 
 ### Signing object stored when user signs

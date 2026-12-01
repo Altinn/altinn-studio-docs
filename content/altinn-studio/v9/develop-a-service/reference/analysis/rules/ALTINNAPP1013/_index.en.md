@@ -32,4 +32,4 @@ Correct the id so that it matches a data type exactly, or add the data type to
 The build reports an unknown id that the app merely skips as the warning
 [ALTINNAPP1018]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1018" >}}).
 
-See the [signing task reference]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/tasks/signing" >}}).
+See the [signing task reference]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}).

@@ -23,5 +23,5 @@ Category `Process`, severity **warning**.
 Set `allowedContributors` to `["app:owned"]`. If the data type also has the legacy field
 `allowedContributers` with values, remove it or set it to `["app:owned"]` too.
 
-See the [signing task reference]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/tasks/signing" >}})
+See the [signing task reference]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}})
 and the [guide to payment in the app]({{< relref "/altinn-studio/v9/develop-a-service/process/payment" >}}).

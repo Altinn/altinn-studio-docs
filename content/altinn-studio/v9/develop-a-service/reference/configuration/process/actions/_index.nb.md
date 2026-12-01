@@ -5,6 +5,8 @@ description: Slik definerer du hva en bruker kan gjøre i en oppgave.
 tags: [altinn-apper, prosess, bpmn, gateway, handling, handlinger, needsReview]
 toc: false
 weight: 30
+aliases:
+  - /altinn-studio/v9/develop-a-service/reference/process/actions/
 ---
 
 Du bruker handlinger til å definere hva en bruker kan gjøre i en oppgave. Du definerer handlinger i prosessen (BPMN) og setter tilgangsregler i tilgangskontrollfilen (XACML) som styrer hvem som kan utføre dem. Vi har to typer handlinger:

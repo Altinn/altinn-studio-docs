@@ -65,5 +65,5 @@ App/config/process/process.bpmn
 <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_Pdf" targetRef="EndEvent_1" />
 ```
 
-See [how to route out of a gateway by the user's action](/nb/altinn-studio/v9/develop-a-service/reference/process/flowcontrol/#slik-styrer-du-flyten-ut-av-en-gateway-med-brukerhandlingen)
+See [how to route out of a gateway by the user's action](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol/#slik-styrer-du-flyten-ut-av-en-gateway-med-brukerhandlingen)
 (documentation available in Norwegian only).
