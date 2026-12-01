@@ -119,8 +119,6 @@ Eksempel på en applicationmetadata.json-fil med en signaturdatatypen kalt "sign
         "application/json"
       ],
       "allowedContributors": ["app:owned"],
-      "actionRequiredToRead": "signature-access",
-      "actionRequiredToWrite": "signature-access",
       "taskId": "Task_2",
       "maxSize": 25,
       "maxCount": 1,
@@ -148,9 +146,9 @@ Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`, som
 
 ### Holde signaturene i appen
 
-Sett `allowedContributors` til `["app:owned"]` på signaturdatatypen, og `actionRequiredToRead` og `actionRequiredToWrite` til `signature-access`, som i eksempelet over. Gi så handlingen til tjenesteeieren, som vist i [Gi tjenesteeieren tilgang til signaturene](#gi-tjenesteeieren-tilgang-til-signaturene). Da holder appen signaturene for seg selv. Det samme gjelder datatypen i `<altinn:signeeStatesDataTypeId>`, hvis oppgaven har en.
+Sett `allowedContributors` til `["app:owned"]` på signaturdatatypen, som i eksempelet over. Det samme gjelder datatypen i `<altinn:signeeStatesDataTypeId>`, hvis oppgaven har en.
 
-Appen leser og skriver signaturene som tjenesteeier. Derfor må du [sette opp Maskinporten i appen](/nb/altinn-studio/v8/guides/integration/maskinporten/).
+Vi anbefaler også å sette `actionRequiredToRead` og `actionRequiredToWrite` til `signature-access` på de samme datatypene, og gi handlingen til tjenesteeieren som vist i [Gi tjenesteeieren tilgang til signaturene](#gi-tjenesteeieren-tilgang-til-signaturene). Da holder appen signaturene for seg selv. Det lønner seg når andre enn den som signerer kan lese instansen, for eksempel ved brukerstyrt signering, når appen har flere signeringssteg, eller når en virksomhet eier instansen. Appen leser og skriver da signaturene som tjenesteeier, så du må [sette opp Maskinporten i appen](/nb/altinn-studio/v8/guides/integration/maskinporten/).
 
 ### Design layout for signeringssteget
 
@@ -254,7 +252,7 @@ Eksempel på en autorisasjonsregel som gir disse tilgangene for _DAGL_-rollen p�
 
 ### Gi tjenesteeieren tilgang til signaturene
 
-Gi handlingen `signature-access` til tjenesteeieren, og bare til tjenesteeieren, i `App/config/authorization/policy.xml`. Det er handlingen datatypene for signaturer og signeringsstatus krever for å lese og skrive.
+Hvis datatypene for signaturer og signeringsstatus krever `signature-access` for å lese og skrive, gi handlingen til tjenesteeieren, og bare til tjenesteeieren, i `App/config/authorization/policy.xml`.
 
 {{% insert "content/altinn-studio/v8/guides/development/signing/runtime-delegated-signing/backend-manual/add-process-task-code-04.en.md" %}}
 
@@ -321,8 +319,6 @@ Datatypen "signatur2" trenger du i `App/config/applicationmetadata.json` i tille
     "application/json"
   ],
   "allowedContributors": ["app:owned"],
-  "actionRequiredToRead": "signature-access",
-  "actionRequiredToWrite": "signature-access",
   "taskId": "Task_3",
   "maxSize": 25,
   "maxCount": 1,

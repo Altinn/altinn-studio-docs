@@ -121,8 +121,6 @@ Example of a applicationmetadata.json with a signature datatype named signature:
         "application/json"
       ],
       "allowedContributors": ["app:owned"],
-      "actionRequiredToRead": "signature-access",
-      "actionRequiredToWrite": "signature-access",
       "taskId": "Task_2",
       "maxSize": 25,
       "maxCount": 1,
@@ -150,9 +148,9 @@ Set `<altinn:runDefaultValidator>` to `true` in `<altinn:signatureConfig>`, as i
 
 ### Keep the signatures to the app
 
-Set `allowedContributors` to `["app:owned"]` on the signature data type, and `actionRequiredToRead` and `actionRequiredToWrite` to `signature-access`, as in the example above. Then grant the action to the service owner, as shown in [Give the service owner access to the signatures](#give-the-service-owner-access-to-the-signatures). The app then keeps the signatures to itself. The same applies to the data type in `<altinn:signeeStatesDataTypeId>`, if the task has one.
+Set `allowedContributors` to `["app:owned"]` on the signature data type, as in the example above. The same applies to the data type in `<altinn:signeeStatesDataTypeId>`, if the task has one.
 
-The app reads and writes the signatures as the service owner. You therefore need to [set up Maskinporten in the app](/en/altinn-studio/v8/guides/integration/maskinporten/).
+We also recommend setting `actionRequiredToRead` and `actionRequiredToWrite` to `signature-access` on the same data types, and granting the action to the service owner as shown in [Give the service owner access to the signatures](#give-the-service-owner-access-to-the-signatures). The app then keeps the signatures to itself. This is worth doing when others than the signee can read the instance, for example with runtime delegated signing, when the app has several signing steps, or when an organisation owns the instance. In that case, the app reads and writes the signatures as the service owner, so you need to [set up Maskinporten in the app](/en/altinn-studio/v8/guides/integration/maskinporten/).
 
 ### Design layout for the signing step
 
@@ -257,7 +255,7 @@ An example of an authorization rule granting these permissions for the _DAGL_ ro
 
 ### Give the service owner access to the signatures
 
-Grant the action `signature-access` to the service owner, and only to the service owner, in `App/config/authorization/policy.xml`. It is the action the data types for signatures and signee states require to read and to write.
+If the data types for signatures and signee states require `signature-access` to read and to write, grant the action to the service owner, and only to the service owner, in `App/config/authorization/policy.xml`.
 
 {{% insert "content/altinn-studio/v8/guides/development/signing/runtime-delegated-signing/backend-manual/add-process-task-code-04.en.md" %}}
 
@@ -324,8 +322,6 @@ You need the data type `signature2` in `App/config/applicationmetadata.json` as 
     "application/json"
   ],
   "allowedContributors": ["app:owned"],
-  "actionRequiredToRead": "signature-access",
-  "actionRequiredToWrite": "signature-access",
   "taskId": "Task_3",
   "maxSize": 25,
   "maxCount": 1,

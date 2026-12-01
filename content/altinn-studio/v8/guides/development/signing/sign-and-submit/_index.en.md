@@ -14,7 +14,7 @@ aliases:
 {{% insert "content/altinn-studio/v8/guides/development/signing/sign-and-submit/intro.en.md" %}}
 
 ## Prerequisites
-The app reads and writes the signatures as the service owner. You therefore need to [set up Maskinporten in the app](/en/altinn-studio/v8/guides/integration/maskinporten/).
+If you want to keep the signatures to the app, as described below, you need to [set up Maskinporten in the app](/en/altinn-studio/v8/guides/integration/maskinporten/).
 
 If the service should send a signature receipt to the inbox of the signee, the Altinn message service (Correspondence) must be enabled.
 
@@ -27,7 +27,6 @@ The task will still work like a normal data task, except that the instance owner
 2. Add `sign` to possible actions.
 3. Configure what data types should be signed, for instance the raw data model, in `<altinn:dataTypesToSign>`.
 4. Configure in which data type the actual signature should be stored. The data type is examplified below.
-5. Grant the action `signature-access` to the service owner in `policy.xml`. See [Access control](#access-control).
 
 Finished converted example in `process.xml`:
 
@@ -68,8 +67,6 @@ The data type in `applicationmetadata.json`:
     "application/json"
   ],
   "allowedContributors": ["app:owned"],
-  "actionRequiredToRead": "signature-access",
-  "actionRequiredToWrite": "signature-access",
   "maxCount": 1,
   "minCount": 1
 }
@@ -77,7 +74,7 @@ The data type in `applicationmetadata.json`:
 
 It is important to set `allowedContributors` to `"app:owned"`. This ensures that these data items cannot be edited via the app’s API but only by the app itself. Before version 8.6, this was misspelled `allowedContributers`.
 
-Also set `actionRequiredToRead` and `actionRequiredToWrite` to `signature-access`, and grant the action to the service owner as shown under [Access control](#access-control). The app then keeps the signatures to itself.
+We also recommend setting `actionRequiredToRead` and `actionRequiredToWrite` to `signature-access` on the data type, and granting the action to the service owner as shown under [Access control](#access-control). The app then keeps the signatures to itself. This is worth doing when others than the signee can read the instance, for example when an organisation owns the instance. In that case, the app reads and writes the signatures as the service owner, through Maskinporten.
 
 ## Access control
 Make sure that the instance owner has rights to do the `sign` action.
@@ -108,6 +105,6 @@ For this scenario you can likely add `sign` right next to where they get access 
 </xacml:AnyOf>
 ```
 
-Grant the action `signature-access` to the service owner in a rule of its own. It is the action the signature data type requires to read and to write.
+If the signature data type requires `signature-access`, grant the action to the service owner in a rule of its own:
 
 {{% insert "content/altinn-studio/v8/guides/development/signing/runtime-delegated-signing/backend-manual/add-process-task-code-04.en.md" %}}
