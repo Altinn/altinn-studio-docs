@@ -17,6 +17,11 @@
                     resetStyles: true,
                     showImages: true,
                     processResult: function (result) {
+                        // Vis versjonen (for eksempel «v9») foran tittelen, slik at det er lett å se hvilken versjon treffet gjelder.
+                        var version = result?.meta?.version;
+                        if (version && result?.meta?.title) {
+                            result.meta.title = version + ' · ' + result.meta.title;
+                        }
                         if (result?.meta?.image) {
                             let resultBase = new URL(result.url, window.location);
                             let remappedImage = new URL(result.meta.image, resultBase);
