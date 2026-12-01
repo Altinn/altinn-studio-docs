@@ -10,6 +10,14 @@ Hvis du ønsker å begrense sluttbrukerens tilgang til en instans eller data ett
 
 Du konfigurerer automatisk sletting i `applicationmetadata.json` med flagget `"autoDeleteOnProcessEnd": true`. Flagget virker forskjellig avhengig av om du setter det på instansen eller på en datatype.
 
+| | Hele instansen | Én datatype |
+|---|---|---|
+| Hvor du slår det på | `"autoDeleteOnProcessEnd": true` på øverste nivå | `"autoDeleteOnProcessEnd": true` under `appLogic` for datatypen |
+| Hva appen sletter | Instansen med alle dataelementer og hendelser | Dataelementene av denne datatypen. Instansen og andre data blir værende. |
+| Brukeren | Ser ikke instansen i meldingsboksen eller i lister, men kan fortsatt hente den med direkte oppslag | Får `404 - Not found` på dataelementene, også med direkte lenke |
+| Tjenesteeieren | Har tilgang helt til Altinn fjerner instansen | Har tilgang helt til Altinn fjerner dataene |
+| Når Altinn fjerner dataene | Tidligst sju dager etter slettingen og sju dager etter at tjenesteeieren har bekreftet mottak | Som for hele instansen |
+
 ## Slik virker de to nivåene
 
 **På instansen** (øverste nivå i `applicationmetadata.json`) markerer appen instansen som slettet når prosessen er avsluttet. Da skjer dette:
