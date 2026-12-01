@@ -9,7 +9,7 @@ weight: 300
 
 En bot-konto er en konto i Altinn Studio som ikke tilhører en person. Du bruker den når en automatisk prosess skal gjøre oppgaver for organisasjonen din, for eksempel når en arbeidsflyt i Gitea Actions skal bygge og publisere en app.
 
-Med en bot-konto slipper dere å bruke den personlige tilgangsnøkkelen til en ansatt i automatiske prosesser. Tilgangen hører til organisasjonen, ikke til en person. Den virker derfor videre selv om den som opprettet bot-kontoen, bytter rolle eller slutter.
+Med en bot-konto slipper dere å bruke den personlige tilgangsnøkkelen til en ansatt i automatiske prosesser. Bot-kontoen virker videre selv om den som opprettet den, bytter rolle eller slutter.
 
 ## Dette kan en bot-konto gjøre
 
@@ -24,7 +24,7 @@ En bot-konto bruker en API-nøkkel i stedet for brukernavn og passord. Med nøkk
 I tillegg kan nøkkelen søke i repositoriene til organisasjonen og hente (clone) repositoriene som bot-kontoen har tilgang til i Gitea.
 
 {{% notice info %}}
-I Altinn Studio heter det å _bygge en ny versjon_. I API-et og i Gitea Actions-stegene heter den samme handlingen _release_. Når du lager en release, bygger Altinn Studio appen. Det er altså én handling, ikke to.
+I Altinn Studio heter det å _bygge en ny versjon_. I API-et og i Gitea Actions-stegene heter den samme handlingen _release_. Når du lager en release, bygger Altinn Studio appen.
 {{% /notice %}}
 
 ## Dette kan en bot-konto ikke gjøre
@@ -41,23 +41,21 @@ Med standardtilgangene kan bot-kontoen lese repositoriene, men ikke pushe kode. 
 
 ## Slik henger bot-kontoen og tilgangene sammen
 
-- **Bot-kontoen er en bruker i Gitea.** Brukernavnet har formen `bot_{org}_{navn}_{fire tilfeldige tegn}`, for eksempel `bot_ttd_deploy_bot_3f9a`. Du finner bot-kontoen i teamene på samme måte som andre brukere.
-- **Du oppretter bot-kontoen i Altinn Studio, ikke i Gitea.** Altinn Studio holder styr på hvilken organisasjon bot-kontoen hører til, og hvem som opprettet den. Derfor kan du ikke lage en bot-konto direkte i Gitea.
-- **Altinn Studio eier API-nøkkelen.** Bot-kontoen har ikke eget passord eller egen tilgangsnøkkel (PAT) i Gitea. Når en prosess bruker nøkkelen, kontrollerer Altinn Studio den, finner bot-kontoen som nøkkelen hører til, og utfører handlingen på vegne av bot-kontoen.
-- **Nøkkelen har alltid en utløpsdato.** Du velger datoen selv, men den kan ikke være mer enn ett år frem i tid.
-- **Altinn Studio lagrer ikke selve nøkkelen.** Studio lagrer bare en kodet form av den (en hash), og ingen kan gjøre den om til nøkkelen igjen. Derfor kan heller ikke Altinn Studio vise deg nøkkelen på nytt etter at du har laget den.
-- **Team styrer tilgangen, akkurat som for andre brukere.** For å publisere til et miljø må bot-kontoen være medlem av Deploy-teamet for miljøet, for eksempel **Deploy-TT02** eller **Deploy-Production**. Når du velger miljøer for bot-kontoen, melder Altinn Studio den inn i disse teamene. Deploy-teamene gir lesetilgang til repositoriene. [Se oversikt over standardteamene og tilgangene de gir]({{< relref "/altinn-studio/v9/develop-a-service/reference/administration/access-management/studio" >}}).
+- **Bot-kontoen er en bruker i Gitea.** Du finner den i teamene på samme måte som andre brukere.
+- **Du oppretter bot-kontoen i Altinn Studio, ikke i Gitea.** Altinn Studio holder styr på hvilken organisasjon bot-kontoen hører til, og hvem som opprettet den.
+- **Altinn Studio eier API-nøkkelen.** Bot-kontoen har ikke eget passord eller egen tilgangsnøkkel (PAT) i Gitea. Når en prosess bruker nøkkelen, kontrollerer Altinn Studio den og utfører handlingen på vegne av bot-kontoen.
+- **Team styrer tilgangen, akkurat som for andre brukere.** For å publisere til et miljø må bot-kontoen være medlem av Deploy-teamet for miljøet, for eksempel **Deploy-TT02** eller **Deploy-Production**. Når du velger miljøer for bot-kontoen, melder Altinn Studio den inn i disse teamene. [Se oversikt over standardteamene og tilgangene de gir]({{< relref "/altinn-studio/v9/develop-a-service/reference/administration/access-management/studio" >}}).
 
 ## Før du starter
 
-Du må være medlem av teamet **Owners** i organisasjonen. Bare eiere av organisasjonen kan opprette bot-kontoer og API-nøkler.
+Du må være medlem av teamet **Owners** i organisasjonen for å opprette bot-kontoer og API-nøkler.
 
 ## Opprette en bot-konto
 
 Du oppretter bot-kontoen fra innstillingene til organisasjonen i Altinn Studio.
 
 1. Logg inn i Altinn Studio, og klikk på navnet ditt øverst til høyre.
-2. Velg organisasjonen din i menyen. Velg organisasjonen, ikke brukeren din, fordi bot-kontoer hører til organisasjonen.
+2. Velg organisasjonen din i menyen, ikke brukeren din. Bot-kontoer hører til organisasjonen.
 3. Klikk på **Innstillinger** i samme meny.
 
    ![Menyen øverst til høyre i Altinn Studio, med organisasjonen valgt og Innstillinger markert](./meny-innstillinger.png "Velg organisasjonen og klikk på Innstillinger")
@@ -74,7 +72,7 @@ Du oppretter bot-kontoen fra innstillingene til organisasjonen i Altinn Studio.
 
 Altinn Studio lager selve brukernavnet ved å sette `bot_{org}_` foran navnet du skrev, og fire tilfeldige tegn bak, for eksempel `bot_ttd_deploy_bot_3f9a`. Skriv derfor bare det korte navnet i feltet **Navn**.
 
-Du kan endre miljøene senere ved å klikke på blyantikonet på raden for bot-kontoen. Altinn Studio melder da bot-kontoen inn i eller ut av Deploy-teamene.
+Du kan endre miljøene senere ved å klikke på blyantikonet på raden for bot-kontoen.
 
 ## Lage en API-nøkkel
 
@@ -93,7 +91,7 @@ Når bot-kontoen er klar, lager du en API-nøkkel til den.
    ![Den nye API-nøkkelen med knappen Kopier og en melding om å kopiere nøkkelen nå](./api-nokkel-opprettet.png "Kopier API-nøkkelen")
 
 {{% notice warning %}}
-Altinn Studio viser nøkkelen bare én gang. Hvis du lukker vinduet uten å kopiere den, må du slette nøkkelen og lage en ny.
+Altinn Studio viser nøkkelen bare én gang, fordi Studio ikke lagrer selve nøkkelen. Hvis du lukker vinduet uten å kopiere den, må du slette nøkkelen og lage en ny.
 
 Behandle nøkkelen som et passord. Ikke lim den inn i kode, e-post eller chat. Lagre den som en secret i systemet som skal bruke den.
 {{% /notice %}}
@@ -129,7 +127,7 @@ Skal hele organisasjonen bruke nøkkelen, gjør du det samme fra innstillingene 
 
 ### Sette opp arbeidsflyten
 
-Arbeidsflyten er en fil i app-repoet. Du legger den inn selv, fordi bot-kontoen ikke kan pushe kode eller lage filer i repositoriet.
+Arbeidsflyten er en fil i app-repoet. Du legger den inn selv, fordi bot-kontoen ikke kan lage filer i repositoriet.
 
 Arbeidsflyten i eksempelet bygger en ny versjon i én jobb og publiserer den til TT02 i en annen. Hvis publiseringen feiler, kan du kjøre bare den jobben på nytt. Den samme API-nøkkelen henter også stegene fra `als/actions`, så du trenger ikke en egen tilgangsnøkkel til det.
 
@@ -199,7 +197,7 @@ jobs:
 I filen heter jobben som bygger versjonen, `release`. `release-tag` er versjonsnummeret du ser i fanen **Publiser** i Altinn Studio. `v3` i `git clone`-kommandoen viser hvilken utgave av stegene du bruker. Du finner alle innstillingene og en oversikt over utgavene i
 [README-filen i als/actions](https://altinn.studio/repos/als/actions).
 
-Når arbeidsflyten har publisert appen, viser Altinn Studio bot-kontoen som den som publiserte, ikke personen som committet endringen.
+Når arbeidsflyten har publisert appen, viser Altinn Studio bot-kontoen som den som publiserte.
 
 ## Fornye eller slette en API-nøkkel
 
