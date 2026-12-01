@@ -197,28 +197,6 @@ App/config/process/process.bpmn
 ### Generere PDF for underskjema (`subformPdf`)
 Oppgaven lager én PDF for hver oppføring i et underskjema. Se [PDF-generering for underskjema]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/subform/subform-pdf" >}}) for hele oppsettet.
 
-Eksempel på systemoppgave som lager PDF for underskjema:
-
-{{< code-title >}}
-App/config/process/process.bpmn
-{{< /code-title >}}
-
-```xml
-<bpmn:serviceTask id="PdfSubform" name="PDF - underskjema">
-    <bpmn:extensionElements>
-        <altinn:taskExtension>
-            <altinn:taskType>subformPdf</altinn:taskType>
-            <altinn:subformPdfConfig>
-                <altinn:filenameTextResourceKey>subformPdfFileName</altinn:filenameTextResourceKey>
-                <altinn:subformUiFolder>underskjema</altinn:subformUiFolder>
-            </altinn:subformPdfConfig>
-        </altinn:taskExtension>
-    </bpmn:extensionElements>
-    <bpmn:incoming>Flow_1d4qgf7</bpmn:incoming>
-    <bpmn:outgoing>Flow_1psipb3</bpmn:outgoing>
-</bpmn:serviceTask>
-```
-
 ### Overføre data via eFormidling (`eFormidling`)
 Sender instansdata via eFormidling når prosessen når oppgaven. Oppgaven venter deretter på at integrasjonspunktet bekrefter at meldingen er levert, og prosessen går først videre når bekreftelsen har kommet. Du skal derfor ikke legge en tilbakemeldingsoppgave etter den. All konfigurasjon for meldingen ligger på selve oppgaven, i `<altinn:eFormidlingConfig>`. Plasser oppgaven der du vil at meldingen skal sendes, vanligvis etter oppgaven som produserer dataene du vil sende. Se [Slik setter du opp eFormidling]({{< relref "/altinn-studio/v9/receive-data/eFormidling" >}}) for hele oppsettet.
 
