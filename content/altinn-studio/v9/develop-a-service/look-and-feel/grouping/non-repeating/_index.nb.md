@@ -40,18 +40,18 @@ Tabellen viser de egenskapene du bruker mest. Se [Group]({{< relref "/altinn-stu
 
 | Egenskap                                      | Påkrevd | Beskrivelse                                                                                       |
 |-----------------------------------------------|---------|---------------------------------------------------------------------------------------------------|
-| id                                            | Ja      | Unik ID, som for andre komponenter. Må være unik i layoutfilen og bør være unik på tvers av sider. |
+| id                                            | Ja      | Unik ID, som for andre komponenter. Må være unik på tvers av alle sidene i mappen.                 |
 | type                                          | Ja      | Må være `Group`.                                                                                  |
 | [textResourceBindings](#textresourcebindings) | Nei     | Tekstene til gruppen. Se [textResourceBindings](#textresourcebindings).                           |
 | children                                      | Ja      | Listen over ID-ene til komponentene som er med i gruppen.                                         |
 | groupingIndicator                             | Nei     | Viser komponentene i gruppen samlet. Kan være `"indented"` eller `"panel"`.                       |
-| headingLevel                                  | Nei     | Overskriftsnivået for tittelen på gruppen. Kan være `2`, `3`, `4`, `5` eller `6`.                 |
+| headingLevel                                  | Nei     | Overskriftsnivået for tittelen på gruppen. Kan være `2`, `3`, `4`, `5` eller `6`. Uten verdi får en gruppe nivå 2, og nivået øker med én for hver komponent gruppen ligger inni, opptil 6. |
 
 ## textResourceBindings
 
 Du kan bruke disse nøklene i `textResourceBindings`:
 
-- `title`: Tittelen på gruppen. Hvis du ikke setter en tittel, viser appen komponentene som om de ikke var i en gruppe, uten tittel over.
+- `title`: Tittelen på gruppen. Hvis du ikke setter en tittel, viser appen komponentene som om de ikke var i en gruppe. Har gruppen `groupingIndicator`, viser appen likevel komponentene samlet.
 - `description`: En beskrivelse som appen viser under tittelen og over komponentene i gruppen. Krever at du har satt `title`.
 - `help`: En hjelpetekst. Appen viser et spørsmålstegn ved siden av tittelen, og brukeren ser hjelpeteksten når de klikker på det. Krever at du har satt `title`.
 
