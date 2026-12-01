@@ -240,7 +240,41 @@ I eksempelet setter du `GatewayId` til `Gateway_1` for den første gatewayen, fo
 
 I metoden `Filter` skriver du den tilpassede logikken som filtrerer sekvensflytene ut av gatewayen, basert på instansdataene.
 
-`Filter` får alle flytene ut av gatewayen, også standardflyten. Hvis metoden ikke returnerer noen flyt, følger prosessen standardflyten. Hvis den returnerer flere, eller ingen når gatewayen ikke har noen standardflyt, går ikke prosessen videre.
+{{< code-title >}}
+App/logic/GatewayOne.cs
+{{< /code-title >}}
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Internal.Process.Elements;
+using Altinn.App.Core.Models.Process;
+using Altinn.Platform.Storage.Interface.Models;
+
+namespace Altinn.App.Logic;
+
+public class GatewayOne : IProcessExclusiveGateway
+{
+    public string GatewayId => "Gateway_1";
+
+    public Task<List<SequenceFlow>> Filter(
+        List<SequenceFlow> outgoingFlows,
+        Instance instance,
+        IInstanceDataAccessor dataAccessor,
+        ProcessGatewayInformation processGatewayInformation
+    )
+    {
+        string flowId = instance.InstanceOwner.OrganisationNumber is null ? "Flow_g1_t2" : "Flow_g1_g2";
+        return Task.FromResult(outgoingFlows.Where(flow => flow.Id == flowId).ToList());
+    }
+}
+```
+
+I eksempelet går prosessen rett til _Gateway_2_ når instanseieren er en organisasjon, og hopper over bekreftelsen i _Task_2_. Ellers går den til _Task_2_.
+
+`outgoingFlows` inneholder alle flytene ut av gatewayen, også standardflyten. Hvis `Filter` ikke returnerer noen flyt, følger prosessen standardflyten. Hvis den returnerer flere, eller ingen når gatewayen ikke har noen standardflyt, går ikke prosessen videre.
 
 Du finner mer om grensesnittet i XML-dokumentasjonen:
 
