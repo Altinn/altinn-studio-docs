@@ -135,7 +135,7 @@ Du kan kombinere _gatewayAction_ med alle de andre funksjonene i [uttrykksspråk
 
 ### Slik gir du gatewayen en standardflyt
 
-Standardflyten er flyten prosessen følger når ingen av uttrykkene på de andre flytene er sanne. Du angir den med attributtet `default` på gatewayen. Standardflyten har ikke noe uttrykk, men alle de andre flytene må ha et.
+Standardflyten er flyten prosessen følger når ingen av uttrykkene på de andre flytene er sanne. Du angir den med attributtet `default` på gatewayen.
 
 {{< code-title >}}
 App/config/process/process.bpmn
@@ -153,13 +153,13 @@ App/config/process/process.bpmn
 <bpmn:sequenceFlow id="Flow_g1_end" sourceRef="Gateway_1" targetRef="EndEvent" />
 ```
 
-I eksempelet går prosessen tilbake til _Task_1_ når brukeren avviser dataene, og ellers til slutten.
+I eksempelet går prosessen tilbake til _Task_1_ når brukeren avviser dataene, og ellers til _EndEvent_.
 
 Du får en byggfeil hvis standardflyten har et uttrykk, eller hvis en av de andre flytene mangler et.
 
 ## Komplekse gateways som krever tilpasset kode
 
-Hvis uttrykk ikke er nok til å styre gatewayen din, kan du skrive tilpasset kode som tar valget om hvilken flyt prosessen skal følge.
+Hvis uttrykk ikke er nok til å styre gatewayen din, kan du skrive tilpasset kode som tar valget om hvilken flyt prosessen skal følge. Appen bruker koden din bare når ingen av flytene ut av gatewayen har et uttrykk.
 
 ### Forutsetninger
 
@@ -274,7 +274,7 @@ public class GatewayOne : IProcessExclusiveGateway
 
 I eksempelet går prosessen rett til _Gateway_2_ når instanseieren er en organisasjon, og hopper over bekreftelsen i _Task_2_. Ellers går den til _Task_2_.
 
-`outgoingFlows` inneholder alle flytene ut av gatewayen, også standardflyten. Hvis `Filter` ikke returnerer noen flyt, følger prosessen standardflyten. Hvis den returnerer flere, eller ingen når gatewayen ikke har noen standardflyt, går ikke prosessen videre.
+`outgoingFlows` inneholder alle flytene ut av gatewayen, også standardflyten. Hvis `Filter` ikke returnerer noen flyt, følger prosessen standardflyten. Har gatewayen ingen standardflyt, får brukeren en feil. Det samme skjer hvis `Filter` returnerer flere flyter.
 
 Du finner mer om grensesnittet i XML-dokumentasjonen:
 
@@ -289,6 +289,9 @@ App/Program.cs
 {{< /code-title >}}
 
 ```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Logic;
+
 void RegisterCustomAppServices(
     IServiceCollection services, 
     IConfiguration config, 
