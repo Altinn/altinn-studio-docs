@@ -9,6 +9,8 @@ aliases:
 
 Med komponenten **Finn virksomhet** (`OrganizationLookup`) kan brukerne slå opp en virksomhet i Enhetsregisteret med organisasjonsnummer. Appen lagrer organisasjonsnummeret og navnet på virksomheten i datamodellen.
 
+{{< component-screenshot src="OrganizationLookup.png" alt="Skjermbilde av OrganizationLookup: et felt for organisasjonsnummer og knappen «Hent opplysninger»" >}}
+
 ## Slik fungerer komponenten
 
 - Brukeren skriver inn organisasjonsnummeret og klikker på **Hent opplysninger** eller trykker Enter.

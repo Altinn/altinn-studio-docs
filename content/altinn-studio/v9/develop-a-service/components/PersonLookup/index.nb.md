@@ -7,6 +7,8 @@ tags: [needsReview]
 
 Med komponenten **Finn person** (`PersonLookup`) kan brukerne slå opp en person i Folkeregisteret. Appen lagrer opplysningene om personen i datamodellen.
 
+{{< component-screenshot src="PersonLookup.png" alt="Skjermbilde av PersonLookup: feltene for fødselsnummer og etternavn og knappen «Hent opplysninger»" >}}
+
 ## Slik fungerer komponenten
 
 - Brukeren skriver inn både fødselsnummer (eller D-nummer) og etternavn, og klikker på **Hent opplysninger** eller trykker Enter. Etternavnet må høre til samme person som nummeret.
