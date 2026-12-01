@@ -3,14 +3,14 @@ title: Innstillinger for underskjema
 linktitle: Innstillinger
 description: Oversikt over innstillingene for komponenten Tabell for underskjema (Subform)
 
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
-Denne siden beskriver innstillingene du kan sette på komponenten **Tabell for underskjema** (`Subform`) i layoutfilen til hovedskjemaet. Du finner en fullstendig liste over egenskaper i [komponentoversikten]({{< relref "/altinn-studio/v9/develop-a-service/components/Subform" >}}).
+Denne siden beskriver innstillingene du kan sette på komponenten **Tabell for underskjema** (`Subform`) i layoutfilen til hovedskjemaet. Du finner alle egenskapene til komponenten på siden om [Subform]({{< relref "/altinn-studio/v9/develop-a-service/components/Subform" >}}).
 
 ## Innstillinger
 
-| Innstilling                                   | Type   | Obligatorisk | Beskrivelse                                                                                                                                                     |
+| Innstilling                                   | Type   | Påkrevd      | Beskrivelse                                                                                                                                                     |
 | --------------------------------------------- | ------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | id                                            | string | Ja      | En unik ID, som på andre komponenter. Må være unik på tvers av alle sidene i mappen.                                                                             |
 | type                                          | string | Ja      | Må være `Subform`.                                                                                                                                              |
@@ -42,7 +42,7 @@ Du kan tilpasse disse tekstene i `textResourceBindings`-objektet:
 
 `tableColumns` er en liste med kolonnene i tabellen. Hver kolonne må ha `headerContent` og `cellContent`.
 
-| Innstilling           | Obligatorisk | Beskrivelse                                                                                                                         |
+| Innstilling           | Påkrevd      | Beskrivelse                                                                                                                         |
 | --------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | headerContent         | Ja      | Overskriften på kolonnen. Kan være en tekstressurs, men kan ikke hente verdier fra datamodellen.                                    |
 | cellContent.value     | Ja      | Et uttrykk som henter verdien i cellen fra datamodellen til underskjemaet, vanligvis `["dataModel", "feltnavn"]`. Eldre apper kan bruke `query` i stedet, se under. |

@@ -2,7 +2,7 @@
 title: PDF-generering for underskjema
 linktitle: PDF-generering
 description: Slik setter du opp PDF-generering for underskjema
-tags: [underskjema, pdf, needsReview]
+tags: [underskjema, pdf, Reviewed]
 weight: 16
 ---
 
