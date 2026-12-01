@@ -16,7 +16,7 @@ Skriv lettforståelige navn som forklarer hva appen gjør.
 
 <table style="width: 100%">
 <colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
-<thead><tr><th>✅ Gjør</th><th>⛔️ Ikke gjør</th></tr></thead>
+<thead><tr><th>{{< ds-icon name="Checkmark" color="success" >}} Gjør</th><th>{{< ds-icon name="XMark" color="danger" >}} Ikke gjør</th></tr></thead>
 <tbody><tr><td>Rapporter omsetning for serveringssteder</td><td>RF-1200 Innsending</td></tr></tbody>
 </table>
 
@@ -26,7 +26,7 @@ Beskriv hvem som skal bruke appen og hva de skal bruke den til. Skriv kort, gjer
 
 <table style="width: 100%">
 <colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
-<thead><tr><th>✅ Gjør</th><th>⛔️ Ikke gjør</th></tr></thead>
+<thead><tr><th>{{< ds-icon name="Checkmark" color="success" >}} Gjør</th><th>{{< ds-icon name="XMark" color="danger" >}} Ikke gjør</th></tr></thead>
 <tbody><tr><td>Denne tjenesten hjelper serveringssteder med å rapportere omsetning til kommunen.</td><td>Skjema for rapportering</td></tr></tbody>
 </table>
 
@@ -36,7 +36,7 @@ Bestem først om appen skal vises i Altinn Tilgangsstyring. Hvis ja, skriv en ko
 
 <table style="width: 100%">
 <colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
-<thead><tr><th>✅ Gjør</th><th>⛔️ Ikke gjør</th></tr></thead>
+<thead><tr><th>{{< ds-icon name="Checkmark" color="success" >}} Gjør</th><th>{{< ds-icon name="XMark" color="danger" >}} Ikke gjør</th></tr></thead>
 <tbody><tr><td>Du kan dele dette skjemaet med daglig leder, styreleder eller en regnskapsfører som skal rapportere omsetningen for restauranten din. De får da tilgang til å lese, fylle ut og sende inn skjemaet på vegne av virksomheten.</td><td>Gir tilgang til roller</td></tr></tbody>
 </table>
 

@@ -93,7 +93,7 @@ hvor autentiseringsinformasjonen er tilgjengelig, så der er det trygt. Prosess-
 og der er `IAuthenticationContext.Current` appen selv, ikke brukeren.
 {{% /notice %}}
 
-### ✅ Altinn-portalbrukere
+### Altinn-portalbrukere
 
 Her er et eksempel på hvordan du implementerer `IInstantiationValidator` for å bare tillate
 instansiering for brukere som er innlogget via Altinn-portalen:
@@ -181,7 +181,7 @@ app.Use(
 );
 ```
 
-### ✅ Systembrukere
+### Systembrukere
 
 I dette eksempelet tillater vi bare forespørsler fra systembrukere:
 
