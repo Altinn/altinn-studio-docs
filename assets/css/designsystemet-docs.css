@@ -511,3 +511,35 @@
 .docs-icon[data-color='danger'] {
   color: var(--ds-color-danger-text-subtle);
 }
+/*
+  Skjermbilde av en komponent på komponentsiden (kortkoden component-screenshot).
+  Bildet står i en tonet ramme, så det ikke blander seg med siden. Uten ramme ser et skjermbilde av et tekstfelt
+  eller en knapp ut som noe brukeren kan skrive i eller klikke på.
+  Store skjermbilder (som Summary2 og Map) blir ikke høyere enn 32em, så egenskapene kommer raskt.
+*/
+.docs-screenshot {
+  margin: var(--ds-size-6) 0 var(--ds-size-8);
+}
+.docs-screenshot-frame {
+  display: flex;
+  justify-content: center;
+  padding: var(--ds-size-6);
+  background: var(--ds-color-neutral-background-tinted);
+  border: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+}
+.docs-screenshot-frame img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 32em;
+  object-fit: contain;
+  background: var(--ds-color-neutral-background-default);
+  border-radius: var(--ds-border-radius-sm);
+  box-shadow: var(--ds-shadow-sm);
+}
+.docs-screenshot figcaption {
+  margin-block-start: var(--ds-size-2);
+  color: var(--ds-color-neutral-text-subtle);
+}
