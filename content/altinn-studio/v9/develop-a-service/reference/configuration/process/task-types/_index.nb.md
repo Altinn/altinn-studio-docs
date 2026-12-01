@@ -105,7 +105,7 @@ Som eksempelet ovenfor viser, krever en signaturoppgave ekstra informasjon. Se [
 
 ### Tilbakemelding (`feedback`)
 
-I en tilbakemeldingsoppgave venter brukeren mens et system hos tjenesteeieren oppdaterer instansen. Systemet flytter prosessen videre når det er ferdig.
+En tilbakemeldingsoppgave lar tjenesteeieren gi tilbakemelding til den som sendte inn. Brukeren venter mens et system hos tjenesteeieren oppdaterer instansen, og systemet flytter prosessen videre når det er ferdig.
 
 Eksempel på en tilbakemeldingsoppgave:
 
