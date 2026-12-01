@@ -245,6 +245,57 @@ Dette resulterer i følgende visning:
 
 ![Kvitteringsvisningen](receipt-step-custom.png "Kvitteringsvisningen med overstyrte tekster")
 
+### Kvittering i arkivet
+
+Kvitteringen i arkivet er siden brukeren ser når de åpner et innsendt skjema i arkivet i Altinn. Du kan overstyre tekstene på denne siden ved å legge til tekstene i `App/config/texts/resource.{språk}.json`.
+
+{{% notice info %}}
+Når du overstyrer tekster i kvitteringen, påvirker det alle kvitteringer for appen. Det betyr at skjemaer som allerede er sendt inn, også får de oppdaterte tekstene på kvitteringssiden. Dette påvirker ikke den genererte PDF-filen.
+{{% /notice %}}
+
+Du kan bruke markdown og variabler i kvitteringstekstene. Variablene kan bare hente verdier fra instansen (`instanceContext`). Se [Datakilder]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/variabler" >}}#datakilder).
+
+Dette er tekstnøklene du kan bruke til å overstyre standardtekstene:
+
+```json
+receipt_platform.attachments
+receipt_platform.date_sent
+receipt_platform.helper_text
+receipt_platform.is_sent
+receipt_platform.receipt
+receipt_platform.receiver
+receipt_platform.reference_number
+receipt_platform.sender
+receipt_platform.sent_content
+
+```
+
+Vil du for eksempel overstyre hjelpeteksten, legger du dette til i `App/config/texts/resource.nb.json`:
+
+{{< code-title >}}
+App/config/texts/resource.nb.json
+{{< /code-title >}}
+
+```json
+{
+  "language": "nb",
+  "resources": [
+    {
+      "id": "receipt_platform.helper_text",
+      "value": "Min egendefinerte hjelpetekst"
+    }
+  ]
+}
+```
+
+Bildet under viser hvilke tekstnøkler som styrer hvilken del av brukergrensesnittet:
+
+![Tekster og tekstnøkler](./archive-receipt-texts.png "Tekster og tekstnøkler")
+
+{{% notice info %}}
+Du ser ikke disse tekstendringene når du tester appen lokalt, bare i et testmiljø som **TT02**. Åpne et arkivert skjema i arkivet, og klikk på **Se innsendt skjema**. Endringene gjelder bare kvitteringen i arkivet, ikke kvitteringen brukeren ser rett etter innsending. Se [Overstyre tekster](#overstyre-tekster) og [Egendefinert kvittering](#egendefinert-kvittering) for hvordan du tilpasser kvitteringen i appen.
+{{% /notice %}}
+
 ### Egendefinert kvittering
 
 Du lager en egendefinert kvittering på samme måte som andre skjemasider.
