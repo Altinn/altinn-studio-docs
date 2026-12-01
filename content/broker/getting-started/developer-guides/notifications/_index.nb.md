@@ -45,7 +45,7 @@ En varslingsbestilling gjøres ved å legge til følgende når du initialiserer 
       {
         "emailAddress": string?,
         "mobileNumber": string?,
-        "relatedOrganizationNumber": string?
+        "relatedOrganizationNumber": string
       }
     ]
   }
@@ -78,8 +78,8 @@ Dette gjøres ved å bruke `customRecipients`-feltet under `notification` for å
     ...,
     "customRecipients": [
       {
-        "organizationNumber": "string?",
-        "nationalIdentityNumber": "string?",
+        "mobileNumber": "string",
+        "emailAddress": "string",
         "relatedOrganizationNumber": "string"
       },
       {

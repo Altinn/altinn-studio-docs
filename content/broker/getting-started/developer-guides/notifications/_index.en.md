@@ -44,7 +44,7 @@ To order a notification, add the following when you initialise a file transfer:
       {
         "emailAddress": string?,
         "mobileNumber": string?,
-        "relatedOrganizationNumber": string?
+        "relatedOrganizationNumber": string
       }
     ]
   }
@@ -77,8 +77,8 @@ This is achieved by using the `customRecipients` field under `notification` to s
     ...,
     "customRecipients": [
       {
-        "organizationNumber": "string",
-        "nationalIdentityNumber": "string",
+        "mobileNumber": "string",
+        "emailAddress": "string",
         "relatedOrganizationNumber": "string"
       },
       {

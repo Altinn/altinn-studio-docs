@@ -347,7 +347,10 @@
                   },
                   "Metadata.Checksum": {
                     "type": "string",
-                    "description": "MD5 checksum for file data."
+                    "description": "Checksum for file data.\nLeave empty to have Broker calculate it after upload."
+                  },
+                  "Metadata.ChecksumAlgorithm": {
+                    "$ref": "#/components/schemas/ChecksumAlgorithmExt"
                   },
                   "Metadata.DisableVirusScan": {
                     "type": "boolean",
@@ -391,6 +394,9 @@
                   "style": "form"
                 },
                 "Metadata.Checksum": {
+                  "style": "form"
+                },
+                "Metadata.ChecksumAlgorithm": {
                   "style": "form"
                 },
                 "Metadata.DisableVirusScan": {
@@ -1354,6 +1360,13 @@
   },
   "components": {
     "schemas": {
+      "ChecksumAlgorithmExt": {
+        "enum": [
+          "MD5",
+          "SHA256"
+        ],
+        "type": "string"
+      },
       "DeploymentStatusExt": {
         "enum": [
           "NotStarted",
@@ -1420,8 +1433,11 @@
           },
           "checksum": {
             "type": "string",
-            "description": "MD5 checksum for file data.",
+            "description": "Checksum for file data.\nLeave empty to have Broker calculate it after upload.",
             "nullable": true
+          },
+          "checksumAlgorithm": {
+            "$ref": "#/components/schemas/ChecksumAlgorithmExt"
           },
           "disableVirusScan": {
             "type": "boolean",
@@ -1693,6 +1709,9 @@
         "description": "Represents the response from uploading a file transfer."
       },
       "NotificationRecipientExt": {
+        "required": [
+          "relatedOrganizationNumber"
+        ],
         "type": "object",
         "properties": {
           "emailAddress": {
@@ -1705,8 +1724,7 @@
           },
           "relatedOrganizationNumber": {
             "type": "string",
-            "description": "The organization number of the file transfer recipient this custom recipient should be notified on behalf of.\nRequired, and must be one of the file transfer's recipients.",
-            "nullable": true
+            "description": "The organization number of the file transfer recipient this custom recipient should be notified on behalf of.\nRequired, and must be one of the file transfer's recipients."
           }
         },
         "additionalProperties": false,
