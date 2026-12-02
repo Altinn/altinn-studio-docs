@@ -605,7 +605,7 @@ Systembrukerne står i den samme listen som personer og virksomheter på den van
 
 <div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-brukere.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-brukere.png" alt="Brukere for Tallmakerne AS: én liste der personer og systembrukere står sammen. Hver systembruker er én rad med systemnavnet: Egen integrasjon, Personalportalen, Rapportrobot og SmartRegnskap"></a><a href="/images/authorization/systemuser/2026-11-09/ux-klientadm-brukere.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klientadm-brukere.png" alt="Klientadministrasjon, fanen Brukere: Kari Nordmann og Ada Eksempel, Personalportalen åpen med radene Registrert regnskapsfører og Uten regnskapsførerrolle under, og Rapportrobot som én rad. Fullmakter for egen virksomhet står ikke her"></a><a href="/images/authorization/systemuser/2026-11-09/ux-slett-systembruker.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-slett-systembruker.png" alt="Bekreftelsen Slette systembrukeren Personalportalen? Alle radene for Personalportalen forsvinner, og Personalportalen mister alle fullmaktene for 2 klienter"></a></div>
 
-*Skisser, ikke designforslag. Klikk på et bilde for full størrelse.*
+*Konseptskisser, ikke designforslag. Klikk på et bilde for full størrelse.*
 
 ---
 ## Brukersiden når leverandøren bestemmer
@@ -618,7 +618,7 @@ Siden for systembrukeren er bygget som dagens side for en bruker, med fanene **T
 
 <div style="display:flex;gap:16px;align-items:flex-start;margin-top:16px"><a href="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor.png" alt="Personalportalen uten fullmakter for egen virksomhet: merket Har klienttilgang, det blå varselet og teksten Denne brukeren har ingen tilgangspakker"></a><a href="/images/authorization/systemuser/2026-11-09/ux-systembruker-klienttilgang.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-systembruker-klienttilgang.png" alt="Dialogen Har klienttilgang med dagens tekst: brukeren har tilgang til en eller flere av virksomhetens klienter, med lenke til klientadministrasjon og en lukkeknapp"></a></div>
 
-*Skisser, ikke designforslag. Antall tjenester per tilgangspakke er eksempler. Klikk på et bilde for full størrelse.*
+*Konseptskisser, ikke designforslag. Antall tjenester per tilgangspakke er eksempler. Klikk på et bilde for full størrelse.*
 
 ---
 ## Klienter når leverandøren bestemmer
@@ -632,7 +632,7 @@ Byrået åpner raden for ett alternativ i Klientadministrasjon. Siden viser bare
 
 <div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-havbris.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-havbris.png" alt="Raden Personalportalen – Registrert regnskapsfører åpnet: Eksempelklient AS under Har disse klientene, Fjellvik Bygg AS under Kan få disse klientene med Legg til alle, og seks klienter som ikke kan legges til ennå, for eksempel Nordavind Bygg AS med linjen Mangler Regnskapsfører lønn. Kan legges til i «Uten regnskapsførerrolle»."></a><a href="/images/authorization/systemuser/2026-11-09/ux-eksempelklient.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-eksempelklient.png" alt="Eksempelklient AS åpen i raden for «Registrert regnskapsfører»: de tre fullmaktene i alternativet er blå, fordi Personalportalen har dem, og knappen Fjern klienten fra alternativet"></a></div>
 
-*Skisser, ikke designforslag. Klikk på et bilde for full størrelse.*
+*Konseptskisser, ikke designforslag. Klikk på et bilde for full størrelse.*
 
 ---
 ## Klienten oppfyller flere alternativer
@@ -682,7 +682,7 @@ Fjellvik Bygg AS oppfyller begge alternativene, så byrået kan legge klienten t
 
 <div style="display:flex;gap:16px;align-items:flex-start;margin-top:16px"><a href="/images/authorization/systemuser/2026-11-09/ux-alle-fullmakter-undertittel.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-alle-fullmakter-undertittel.png" alt="Samme side, men I bruk i et alternativ står som undertittel på de tre pakkene, i stedet for antall tjenester. Merverdiavgift har knappen Slett fullmakt"></a><div style="flex:1 1 0"></div></div>
 
-*Skisser, ikke designforslag. Klikk på et bilde for full størrelse.*
+*Konseptskisser, ikke designforslag. Klikk på et bilde for full størrelse.*
 
 ---
 ## Byrået sletter fullmakter som ikke er i noe alternativ
@@ -755,7 +755,7 @@ Siden er dagens side for en bruker. Hver tilgangspakke har knappen **Slett fullm
 
 <div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-vb-systembruker.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-vb-systembruker.png" alt="Egen integrasjon (systemtilgang) der virksomheten bestemmer: knappen Gi fullmakt, og områdene Skatt, avgift, regnskap og toll og Personale åpne med Skattegrunnlag og A-ordningen, begge med knappen Slett fullmakt"></a><a href="/images/authorization/systemuser/2026-11-09/ux-vb-gi-tilganger.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-vb-gi-tilganger.png" alt="Dialogen Hva skal Egen integrasjon jobbe med? med søk, filteret Alle tjenesteeiere og alle fullmaktsområdene. Skatt, avgift, regnskap og toll er åpent med tolv tilgangspakker: Skattegrunnlag har Slett fullmakt, og de andre har Gi fullmakt"></a></div>
 
-*Skisser, ikke designforslag. Antall tjenester per tilgangspakke er eksempler. Klikk på et bilde for full størrelse.*
+*Konseptskisser, ikke designforslag. Antall tjenester per tilgangspakke er eksempler. Klikk på et bilde for full størrelse.*
 
 ---
 ## Systembruker uten fullmakter
@@ -777,7 +777,7 @@ Når virksomheten bestemmer, har systembrukeren ingen fullmaktssett. På **Bruke
 
 <div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-uten-forslag-liste.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-uten-forslag-liste.png" alt="Rapportrobot der virksomheten bestemmer, i samme mønster som en ansatt i Klientadministrasjon: søket Søk etter klient, Vis slettede, og gruppene Har disse klientene og Kan få disse klientene, uten knapp for å legge til alle klienter"></a><a href="/images/authorization/systemuser/2026-11-09/ux-uten-forslag-apen.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-uten-forslag-apen.png" alt="Rapportrobot med Nordavind Bygg AS åpen under Kan få disse klientene: de fire fullmaktene klienten har gitt, hver med Gi fullmakt, og knappene Gi alle og Slett alle"></a></div>
 
-*Skisser, ikke designforslag. Klikk på et bilde for full størrelse.*
+*Konseptskisser, ikke designforslag. Klikk på et bilde for full størrelse.*
 
 ---
 ## Klientens side viser systembrukerne
@@ -789,7 +789,7 @@ På siden for en klient ser virksomheten hvilke brukere som har fullmakt fra kli
 
 <div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-klient-havbris.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klient-havbris.png" alt="Siden for Solvang Transport AS: ingen brukere har fullmakt fra klienten ennå. Under Brukere som kan få fullmakt viser Personalportalen – Registrert regnskapsfører at Regnskapsfører lønn mangler, og Personalportalen – Uten regnskapsførerrolle er åpen med Legg klienten til og de fire fullmaktene i grått, fordi byrået har dem, men ikke har gitt dem videre"></a><a href="/images/authorization/systemuser/2026-11-09/ux-klient-elvebakken.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klient-elvebakken.png" alt="Siden for Elvebakken Kafé AS: ingen brukere har fullmakt fra klienten. Raden Personalportalen – Registrert regnskapsfører er åpen med alle tre fullmaktene røde og merket Mangler, og begge radene for Personalportalen viser at klienten ikke har gitt noe av det alternativet krever"></a></div>
 
-*Skisser, ikke designforslag. Klikk på et bilde for full størrelse.*
+*Konseptskisser, ikke designforslag. Klikk på et bilde for full størrelse.*
 
 ---
 ## Scenario: klienten har gitt en helt annen pakke
@@ -871,7 +871,7 @@ Klienten ser systembrukere hos byrået på samme måte som byråets ansatte, uan
 
 <div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-klienten-ser-byraa.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klienten-ser-byraa.png" alt="Brukere hos Fjellvik Bygg AS med Vis brukere med klienttilgang slått på: én flat liste med to ansatte i Fjellvik, Tallmakerne AS med merket Regnskapsfører, Ola Nordmann og Personalportalen med merket Systembruker, der de to siste har linjen Regnskapsfører for Tallmakerne AS"></a><a href="/images/authorization/systemuser/2026-11-09/ux-klienten-ser-systembruker.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klienten-ser-systembruker.png" alt="Siden for Personalportalen sett fra Fjellvik Bygg AS: området Personale åpent med de fire tilgangspakkene systembrukeren har fra klienten gjennom Tallmakerne AS, uten sett og uten knapper for å slette dem"></a></div>
 
-*Skisser, ikke designforslag. Antall tjenester per tilgangspakke er eksempler. Klikk på et bilde for full størrelse.*
+*Konseptskisser, ikke designforslag. Antall tjenester per tilgangspakke er eksempler. Klikk på et bilde for full størrelse.*
 
 ---
 ## Mer informasjon
