@@ -112,3 +112,17 @@ See [Inconclusive condition check](#inconclusive-condition-check).
 ```
 
 - sendNotification: A boolean value (true or false) indicating whether the notification should be sent (true) or not (false).
+
+### Inconclusive condition check
+
+A condition check is inconclusive when the endpoint does not respond with `200 OK` and a valid response, for example because it is unavailable or returns an error.
+Altinn Notifications then handles the notification as follows:
+
+1. The notification is not sent, and its status is shown as `Email_Sending` or `SMS_Sending` while it waits for a new attempt.
+2. After about 90 seconds (the default delay), the condition endpoint is called again for the same notification.
+   The retry only happens if the notification has not expired.
+3. If the second attempt also fails, the condition is treated as **met** and the notification is sent.
+   An unavailable condition endpoint therefore does not hold back notifications, but it can cause notifications to be sent even though the condition would have stopped them.
+4. If the second attempt returns a valid response, that response decides: `true` sends the notification and `false` prevents it.
+
+The notification is retried only once. Make sure the condition endpoint is available and responds with `200 OK` when the condition is checked.

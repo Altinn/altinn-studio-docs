@@ -85,6 +85,6 @@ Altinn offers recipient lookup functionality to determine names, contact details
 The send condition feature ensures notifications are sent only when specific criteria are met. These conditions can be evaluated immediately or scheduled for future evaluation.
 
 - **Use Case**: Ideal for scenarios like reminders, where a notification is sent only if a required action has not been completed.
-- **Evaluation**: Conditions are checked per notification at send time, using the condition endpoint provided in the notification order. If the endpoint cannot be reached, the check is retried once, and the condition is then treated as met.
+- **Evaluation**: Conditions are checked per notification at send time, using the condition endpoint provided in the notification order. If the endpoint cannot be reached, the check is retried once, but only if the notification has not expired. The condition is treated as met only if the retry is also inconclusive. A valid false result on retry prevents sending.
 
 [Learn more about send conditions in the explanation documentation.](/en/notifications/explanation/send-condition)
