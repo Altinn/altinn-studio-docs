@@ -69,6 +69,7 @@ Behandling av `null` og utelatte lister for egen virksomhet må beskrives i kont
 {{< mermaid >}}
 graph TD
   APPROVE["Forespørselen aksepteres"] --> CREATE["Systembrukeren opprettes"]
+  CREATE --> LINKED["Systembrukeren knyttes til eieren med rollene Rightholder og Agent, så den vises på Brukere og i Klientadministrasjon"]
   CREATE --> OWN["Forespurte fullmakter for egen virksomhet delegeres"]
   CREATE --> CLIENTCONFIG["Fullmaktssettene lagres på systembrukeren som ramme for senere delegering"]
   CLIENTCONFIG --> LINK["En klient knyttes til systembrukeren"]
@@ -77,6 +78,8 @@ graph TD
 {{< /mermaid >}}
 
 Ved `vendorLocked=false` har forespørselen verken lister eller fullmaktssett, og aksepten oppretter systembrukeren uten fullmakter (endret 2. desember 2026). Klienttilgangene delegerer virksomheten først når den knytter en klient til systembrukeren og velger dem. Aksept er alt eller ingenting på listene. Den som godkjenner, må alltid være tilgangsstyrer, uansett flagg. Er listene for egen virksomhet tomme, er det eneste Altinn kontrollerer ved aksept. Pakker og enkeltrettigheter kan deretter legges til og fjernes i GUI. Flagget gjelder både egen virksomhet og klienter.
+
+Ved aksept lager Altinn assignment fra eieren til systembrukeren med rollen Rightholder og med rollen Agent, for alle systembrukere og uansett `vendorLocked`. Da står systembrukeren på **Brukere** og i Klientadministrasjon før noe er delegert (vedtatt 2. desember 2026). Agent for systembrukere som ikke er agent-systembrukere i dag, krever at sikkerhetsvurderingen av klientfullmakter er godkjent.
 
 ## Vedtatt: Vanlige bruker- og klientflater
 

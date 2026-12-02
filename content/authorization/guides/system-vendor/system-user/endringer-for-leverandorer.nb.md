@@ -277,6 +277,7 @@ Kunden godkjenner forespørselen på samme måte som i dag, med lenken fra `conf
 - **Alt eller ingenting.** Kunden godkjenner hele forespørselen eller avviser den. Kunden kan ikke fjerne enkelte rettigheter mens de godkjenner.
 - **Den som godkjenner, må være tilgangsstyrer for virksomheten.** Det gjelder alle forespørsler, som i dag, og uansett flagg.
 - **Fullmakter for egen virksomhet krever myndighet til hver fullmakt.** Mangler kunden myndighet til én av dem, kan de ikke godkjenne.
+- **Systembrukeren vises med en gang.** Altinn knytter systembrukeren til kunden både som bruker for egen virksomhet og som mulig mottaker av klientfullmakter. Den står derfor på **Brukere** og i Klientadministrasjon rett etter godkjenningen, også før den har fått noen fullmakter (vedtatt 2. desember 2026).
 
 Eventuelle endringer gjør kunden etterpå, og bare når virksomheten bestemmer fullmaktene.
 

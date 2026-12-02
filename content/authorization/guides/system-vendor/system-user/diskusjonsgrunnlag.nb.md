@@ -134,7 +134,7 @@ Forespørsel om fullmakter for klienter er ikke planlagt i denne endringen. Vedt
 
 Fullmaktssettene tildeler ingen klienttilgang på dette tidspunktet. De definerer hvilke fullmakter som kan delegeres senere.
 
-Aksept krever alltid at den som godkjenner er tilgangsstyrer, uansett flagg. Fullmakter for egen virksomhet krever i tillegg myndighet til hver fullmakt. Er listene for egen virksomhet tomme, er tilgangsstyrer det eneste Altinn kontrollerer ved aksept. Med `vendorLocked=false` kan virksomheten gi fullmaktene senere i GUI.
+Aksept krever alltid at den som godkjenner er tilgangsstyrer, uansett flagg. Fullmakter for egen virksomhet krever i tillegg myndighet til hver fullmakt. Er listene for egen virksomhet tomme, er tilgangsstyrer det eneste Altinn kontrollerer ved aksept. Med `vendorLocked=false` kan virksomheten gi fullmaktene senere i GUI. Ved aksept knytter Altinn systembrukeren til eieren med rollene Rightholder og Agent, så den står på **Brukere** og i Klientadministrasjon før noe er delegert (vedtatt 2. desember 2026).
 
 ---
 ## Vedtatt: Fullmakter når klienten knyttes til
