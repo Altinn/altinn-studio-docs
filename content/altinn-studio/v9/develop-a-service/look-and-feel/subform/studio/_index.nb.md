@@ -13,7 +13,7 @@ Klikk på **Utforming** i toppmenyen for å gå dit.
    - Har du allerede en datamodell for underskjemaet, velger du den på fanen **Velg**. Vil du lage en ny, går du til fanen **Lag ny** og skriver inn **Navn på datamodell**. En ny datamodell får tre felter fra start: `property1`, `property2` og `property3`.
    - Klikk på **Lagre**.
 
-   Underskjemaet får sitt eget kort på **Utforming**, ved siden av kortet for oppgaven.
+   Underskjemaet får sitt eget kort på **Utforming**, etter kortene for oppgavene.
 
    ![Kortet på Utforming der du lager et underskjema, med navn og ny datamodell fylt ut](/nb/altinn-studio/v9/develop-a-service/look-and-feel/subform/studio/create-subform-studio.png "Lage et underskjema")
 
@@ -36,8 +36,6 @@ Klikk på **Utforming** i toppmenyen for å gå dit.
    - Klikk på knappen med haken for å lagre kolonnen.
 
    Er knappen grå, finner ikke Designer hvilket datamodellfelt komponenten er koblet til, og **Celleinnhold** er tomt. Sjekk at komponenten i underskjemaet er koblet til et felt i datamodellen.
-
-   Åpner du en lagret kolonne på nytt, kan listen over komponenter se tom ut. Kolonnen er likevel satt opp riktig så lenge **Celleinnhold** viser et felt.
 
    ![Valg for tabell i Designer: Kolonne 1 er åpen med komponenten regnr, kolonnetittelen Registreringsnummer og celleinnholdet property1](/nb/altinn-studio/v9/develop-a-service/look-and-feel/subform/studio/add-subform-column-studio.png "Sette opp kolonnene")
 
