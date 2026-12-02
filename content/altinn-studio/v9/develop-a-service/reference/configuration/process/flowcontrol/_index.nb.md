@@ -155,7 +155,7 @@ App/config/process/process.bpmn
 
 I eksempelet går prosessen tilbake til _Task_1_ når brukeren avviser dataene, og ellers til _EndEvent_.
 
-Du får en byggfeil hvis standardflyten har et uttrykk, eller hvis en av de andre flytene mangler et.
+Du får en byggfeil hvis standardflyten har et uttrykk, eller hvis noen, men ikke alle, av de andre flytene har et uttrykk.
 
 ## Komplekse gateways som krever tilpasset kode
 
