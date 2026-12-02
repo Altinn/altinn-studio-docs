@@ -614,44 +614,44 @@ Virksomheten ser fullmaktene, men kan ikke slette eller gi enkelte fullmakter. D
 
 Siden for systembrukeren er bygget som dagens side for en bruker, med fanene **Tilgangspakker**, **Enkelttjenester**, **Delt fra innboks** og **Roller**, og med tilgangspakkene gruppert i fullmaktsområder. Varselet er det eneste nye. Siden viser fullmaktene for byrået selv. Har systembrukeren klienttilgang, står merket **Har klienttilgang** under navnet, og merket åpner en dialog med lenke til Klientadministrasjon. Fullmaktssettene står ikke på siden, bare under systembrukeren i Klientadministrasjon.
 
-<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-lb-systembruker.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-lb-systembruker.png" alt="SmartRegnskap (systemtilgang) for Tallmakerne AS: det blå varselet om at Eksempel Programvare AS bestemmer fullmaktene, og fanen Tilgangspakker med området Skatt, avgift, regnskap og toll åpent. Skattegrunnlag står uten knapp, og øverst til høyre står Slett bruker"></a><a href="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor-begge.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor-begge.png" alt="Personalportalen (systemtilgang): merket Har klienttilgang under navnet, det blå varselet om at Eksempel Programvare AS bestemmer fullmaktene, og Skattegrunnlag i området Skatt, avgift, regnskap og toll. Siden viser ingen fullmaktssett"></a></div>
+<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-lb-systembruker.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-lb-systembruker.png" alt="SmartRegnskap (systemtilgang) for Tallmakerne AS: informasjonsvarselet om at Eksempel Programvare AS bestemmer fullmaktene, og fanen Tilgangspakker med området Skatt, avgift, regnskap og toll åpent. Skattegrunnlag står uten knapp, og øverst til høyre står Slett bruker"></a><a href="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor-begge.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor-begge.png" alt="Personalportalen (systemtilgang): merket Har klienttilgang under navnet, informasjonsvarselet om at Eksempel Programvare AS bestemmer fullmaktene, og Skattegrunnlag i området Skatt, avgift, regnskap og toll. Siden viser ingen fullmaktssett"></a></div>
 
-<div style="display:flex;gap:16px;align-items:flex-start;margin-top:16px"><a href="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor.png" alt="Personalportalen uten fullmakter for egen virksomhet: merket Har klienttilgang, det blå varselet og teksten Denne brukeren har ingen tilgangspakker"></a><a href="/images/authorization/systemuser/2026-11-09/ux-systembruker-klienttilgang.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-systembruker-klienttilgang.png" alt="Dialogen Har klienttilgang med dagens tekst: brukeren har tilgang til en eller flere av virksomhetens klienter, med lenke til klientadministrasjon og en lukkeknapp"></a></div>
+<div style="display:flex;gap:16px;align-items:flex-start;margin-top:16px"><a href="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor.png" alt="Personalportalen uten fullmakter for egen virksomhet: merket Har klienttilgang, informasjonsvarselet og teksten Denne brukeren har ingen tilgangspakker"></a><a href="/images/authorization/systemuser/2026-11-09/ux-systembruker-klienttilgang.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-systembruker-klienttilgang.png" alt="Dialogen Har klienttilgang med dagens tekst: brukeren har tilgang til en eller flere av virksomhetens klienter, med lenke til klientadministrasjon og en lukkeknapp"></a></div>
 
 *Konseptskisser, ikke designforslag. Antall tjenester per tilgangspakke er eksempler. Klikk på et bilde for full størrelse.*
 
 ---
 ## Klienter når leverandøren bestemmer
 
-Byrået åpner raden for ett alternativ i Klientadministrasjon. Siden viser bare det alternativet, med tre grupper: **Har disse klientene**, **Kan få disse klientene** og **Du mangler fullmakter fra disse klientene**. Den siste gruppen skiller ikke mellom en rolle som mangler og en fullmakt som mangler. Altinn krysser ikke av for noe alternativ på forhånd.
+Byrået åpner raden for ett alternativ i Klientadministrasjon. Siden viser bare det alternativet, med fire grupper: **Har disse klientene**, **Mangler noe av alternativet**, **Kan få disse klientene** og **Du mangler fullmakter fra disse klientene**. Har systembrukeren noe, men ikke alt, av alternativet, står klienten under **Mangler noe av alternativet**, også når det er fordi to alternativer har fullmakter felles. Den siste gruppen skiller ikke mellom en rolle som mangler og en fullmakt som mangler. Altinn krysser ikke av for noe alternativ på forhånd.
 
 - Byrået legger en klient til alternativet, eller bruker **Legg til alle**.
 - Systembrukeren får alle fullmaktene i alternativet, både tilgangspakker og enkelttjenester, eller ingen av dem.
 - Byrået vil se et annet alternativ, går de tilbake til listen og åpner en annen rad.
 - Altinn vurderer hvert alternativ for seg. En klient kan være komplett i ett alternativ og mangle noe i et annet.
 
-<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-havbris.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-havbris.png" alt="Raden Personalportalen – Registrert regnskapsfører åpnet: Eksempelklient AS under Har disse klientene, Fjellvik Bygg AS under Kan få disse klientene med Legg til alle, og seks klienter som ikke kan legges til ennå, for eksempel Nordavind Bygg AS med linjen Mangler Regnskapsfører lønn. Kan legges til i «Uten regnskapsførerrolle»."></a><a href="/images/authorization/systemuser/2026-11-09/ux-eksempelklient.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-eksempelklient.png" alt="Eksempelklient AS åpen i raden for «Registrert regnskapsfører»: de tre fullmaktene i alternativet er blå, fordi Personalportalen har dem, og knappen Fjern klienten fra alternativet"></a></div>
+<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-havbris.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-havbris.png" alt="Raden Personalportalen – Registrert regnskapsfører åpnet: Eksempelklient AS under Har disse klientene, Fjellvik Bygg AS under Mangler noe av alternativet med linjen Personalportalen har 2 av 3 fullmakter. Mangler Regnskapsfører lønn, og seks klienter under Du mangler fullmakter fra disse klientene, for eksempel Nordavind Bygg AS med linjen Mangler Regnskapsfører lønn. Kan legges til i «Uten regnskapsførerrolle»."></a><a href="/images/authorization/systemuser/2026-11-09/ux-eksempelklient.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-eksempelklient.png" alt="Eksempelklient AS åpen i raden for «Registrert regnskapsfører»: de tre fullmaktene i alternativet har heltrukken kant, fordi Personalportalen har dem, og knappen Fjern klienten fra alternativet"></a></div>
 
 *Konseptskisser, ikke designforslag. Klikk på et bilde for full størrelse.*
 
 ---
 ## Klienten oppfyller flere alternativer
 
-Fjellvik Bygg AS oppfyller begge alternativene, så byrået kan legge klienten til i begge radene. Klienten er knyttet til «Uten regnskapsførerrolle», og står som mulig klient i raden for «Registrert regnskapsfører». Byrået knytter klienten til ett alternativ om gangen, og kan knytte den til begge.
+Fjellvik Bygg AS oppfyller begge alternativene, så byrået kan legge klienten til i begge radene. Klienten er knyttet til «Uten regnskapsførerrolle». I raden for «Registrert regnskapsfører» står den under **Mangler noe av alternativet**, fordi Personalportalen allerede har to av de tre fullmaktene gjennom det andre alternativet. Byrået fullfører med **Legg klienten til**. Byrået knytter klienten til ett alternativ om gangen, og kan knytte den til begge.
 
 - Er klienten knyttet til flere alternativer, får systembrukeren alle fullmaktene i dem.
 - Uansett hvilken rad byrået åpner, viser klienten fullmakter systembrukeren har fra klienten utenfor alternativet. Det gjelder fullmakter fra andre alternativer. Ingen fullmakt skal være skjult.
 
-<div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-nordavind.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-nordavind.png" alt="Fjellvik Bygg AS åpen i raden for «Registrert regnskapsfører», med knappen Legg klienten til. Regnskapsfører lønn er grå, fordi byrået har den, men ikke har gitt den til Personalportalen. De to pakkene med særlig kategori er blå, fordi Personalportalen har dem gjennom «Uten regnskapsførerrolle»"></a></div>
+<div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-nordavind.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-nordavind.png" alt="Fjellvik Bygg AS åpen under Mangler noe av alternativet i raden for «Registrert regnskapsfører», med linjen Personalportalen har 2 av 3 fullmakter og knappen Legg klienten til. Regnskapsfører lønn har stiplet kant, fordi byrået har den, men ikke har gitt den til Personalportalen. De to pakkene med særlig kategori har heltrukken kant, fordi Personalportalen har dem gjennom «Uten regnskapsførerrolle»"></a></div>
 
-*Skisse, ikke et designforslag. Klikk på bildet for full størrelse.*
+*Konseptskisse, ikke et designforslag. Klikk på bildet for full størrelse.*
 
 ---
 ## Klienten har allerede et annet alternativ
 
 **Situasjon:** Eksempelklient AS er knyttet til «Registrert regnskapsfører», så Personalportalen har de tre fullmaktene i det alternativet. Klienten har også gitt Tallmakerne AS A-ordningen, men ikke Lønn. Byrået åpner raden for «Uten regnskapsførerrolle».
 
-**Det byrået ser:** Klienten står blant dem som mangler noe. Når byrået åpner klienten, viser fargen hvor hver fullmakt står:
+**Det byrået ser:** Klienten står under **Mangler noe av alternativet**, med linjen «Personalportalen har 2 av 4 fullmakter. Mangler A-ordningen og Lønn. Klienten har ikke gitt Lønn.» Når byrået åpner klienten, viser fargen hvor hver fullmakt står:
 
 - **Blå:** Lønn med personopplysninger av særlig kategori og Sykefravær med personopplysninger av særlig kategori. Personalportalen har dem allerede, gjennom «Registrert regnskapsfører».
 - **Grå:** A-ordningen. Byrået har den fra klienten, men har ikke gitt den til Personalportalen.
@@ -659,9 +659,9 @@ Fjellvik Bygg AS oppfyller begge alternativene, så byrået kan legge klienten t
 
 **Det byrået gjør:** Ingenting, så lenge klienten er komplett i «Registrert regnskapsfører». Skal klienten også inn i «Uten regnskapsførerrolle», må klienten gi Lønn først.
 
-<div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-eksempelklient-annet-alternativ.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-eksempelklient-annet-alternativ.png" alt="Eksempelklient AS åpen i raden for «Uten regnskapsførerrolle»: A-ordningen grå, Lønn rød med merket Mangler, og Lønn med personopplysninger av særlig kategori og Sykefravær med personopplysninger av særlig kategori blå, fordi Personalportalen har dem gjennom «Registrert regnskapsfører»"></a></div>
+<div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-eksempelklient-annet-alternativ.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-eksempelklient-annet-alternativ.png" alt="Eksempelklient AS åpen under Mangler noe av alternativet i raden for «Uten regnskapsførerrolle», med linjen Personalportalen har 2 av 4 fullmakter. Mangler A-ordningen og Lønn. Klienten har ikke gitt Lønn. A-ordningen har stiplet kant, Lønn har tykk kant og merket Mangler, og Lønn med personopplysninger av særlig kategori og Sykefravær med personopplysninger av særlig kategori har heltrukken kant, fordi Personalportalen har dem gjennom «Registrert regnskapsfører»"></a></div>
 
-*Skisse, ikke et designforslag. Klikk på bildet for full størrelse.*
+*Konseptskisse, ikke et designforslag. Klikk på bildet for full størrelse.*
 
 ---
 ## Scenario: fullmakter som ikke er i noe alternativ
@@ -678,7 +678,7 @@ Fjellvik Bygg AS oppfyller begge alternativene, så byrået kan legge klienten t
 
 **Når det skjer:** Fullmakter havner utenfor alternativene når leverandøren sletter et alternativ eller tar en fullmakt ut av et. Det gjelder bare fullmakter som ikke finnes i et annet alternativ. Legger leverandøren noe til i et alternativ, mangler klientene det i stedet.
 
-<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-klientadm-alle-fullmakter.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klientadm-alle-fullmakter.png" alt="Klientadministrasjon, fanen Brukere: Personalportalen åpen med radene Registrert regnskapsfører, Uten regnskapsførerrolle og Alle fullmakter, der den siste har linjen Alle fullmaktene Personalportalen har fra klientene · 2 klienter"></a><a href="/images/authorization/systemuser/2026-11-09/ux-alle-fullmakter.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-alle-fullmakter.png" alt="Personalportalen – Alle fullmakter: Eksempelklient AS åpen med fire fullmakter i blått. Regnskapsfører lønn og de to pakkene med særlig kategori har teksten I bruk i et alternativ til høyre, og Merverdiavgift har knappen Slett fullmakt. Fjellvik Bygg AS står lukket under"></a></div>
+<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-klientadm-alle-fullmakter.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klientadm-alle-fullmakter.png" alt="Klientadministrasjon, fanen Brukere: Personalportalen åpen med radene Registrert regnskapsfører, Uten regnskapsførerrolle og Alle fullmakter, der den siste har linjen Alle fullmaktene Personalportalen har fra klientene · 2 klienter"></a><a href="/images/authorization/systemuser/2026-11-09/ux-alle-fullmakter.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-alle-fullmakter.png" alt="Personalportalen – Alle fullmakter: Eksempelklient AS åpen med fire fullmakter med heltrukken kant. Regnskapsfører lønn og de to pakkene med særlig kategori har teksten I bruk i et alternativ til høyre, og Merverdiavgift har knappen Slett fullmakt. Fjellvik Bygg AS står lukket under"></a></div>
 
 <div style="display:flex;gap:16px;align-items:flex-start;margin-top:16px"><a href="/images/authorization/systemuser/2026-11-09/ux-alle-fullmakter-undertittel.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-alle-fullmakter-undertittel.png" alt="Samme side, men I bruk i et alternativ står som undertittel på de tre pakkene, i stedet for antall tjenester. Merverdiavgift har knappen Slett fullmakt"></a><div style="flex:1 1 0"></div></div>
 
@@ -691,7 +691,7 @@ Byrået åpner raden **Alle fullmakter** og sletter én fullmakt om gangen. Bekr
 
 <div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-slett-fullmakt-alle.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-slett-fullmakt-alle.png" alt="Bekreftelsen Slette Merverdiavgift fra Eksempelklient AS? Personalportalen mister Merverdiavgift fra klienten. Fullmaktene i alternativene blir stående. Knappene Slett fullmakt og Avbryt"></a></div>
 
-*Skisse, ikke et designforslag. Klikk på bildet for full størrelse.*
+*Konseptskisse, ikke et designforslag. Klikk på bildet for full størrelse.*
 
 ---
 ## Scenario: klienten står i et alternativ som er en del av et annet
@@ -710,7 +710,7 @@ Påvirker fjerningen ingen andre alternativer, er bekreftelsen som før. Forslag
 
 <div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-fjern-pavirker-andre.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-fjern-pavirker-andre.png" alt="Bekreftelsen Fjerne Eksempelklient AS fra «Registrert regnskapsfører»? Personalportalen mister Regnskapsfører lønn og de to pakkene med særlig kategori. En advarsel sier at «Registrert regnskapsfører, med nærmeste leder» også blir ufullstendig, og at Personalportalen beholder Oppgi nærmeste leder. Knappene Fjern klienten likevel og Avbryt"></a></div>
 
-*Skisse, ikke et designforslag. Klikk på bildet for full størrelse.*
+*Konseptskisse, ikke et designforslag. Klikk på bildet for full størrelse.*
 
 ---
 ## Fullmaktssettene må ha navn
@@ -744,7 +744,7 @@ En klient som oppfyller flere alternativer, blir bare knyttet til alternativet b
 
 <div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-legg-til-alle.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-legg-til-alle.png" alt="Bekreftelsen Legge til 2 klienter i Personalportalen – Uten regnskapsførerrolle? Personalportalen får fullmaktene i «Uten regnskapsførerrolle» for Nordavind Bygg AS og Solvang Transport AS"></a></div>
 
-*Skisse, ikke et designforslag. Klikk på bildet for full størrelse.*
+*Konseptskisse, ikke et designforslag. Klikk på bildet for full størrelse.*
 
 ---
 ## Brukersiden når virksomheten bestemmer
@@ -764,7 +764,7 @@ Sender du `vendorLocked: false` med tomme lister, starter systembrukeren uten fu
 
 <div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-vb-uten-tilganger.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-vb-uten-tilganger.png" alt="Rapportrobot (systemtilgang) med Fullmakt til 0 tilgangspakker, teksten Denne brukeren har ingen tilgangspakker og knappen Gi fullmakt"></a></div>
 
-*Skisse, ikke et designforslag. Klikk på bildet for full størrelse.*
+*Konseptskisse, ikke et designforslag. Klikk på bildet for full størrelse.*
 
 ---
 ## Klienter når virksomheten bestemmer
@@ -787,20 +787,20 @@ På siden for en klient ser virksomheten hvilke brukere som har fullmakt fra kli
 - Solvang Transport AS: «Personalportalen – Uten regnskapsførerrolle» kan få klienten. Raden for «Registrert regnskapsfører» viser at Regnskapsfører lønn mangler. Rapportrobot kan også få klienten.
 - Elvebakken Kafé AS har bare gitt Merverdiavgift. Rapportrobot kan få klienten, fordi virksomheten bestemmer. Begge radene for Personalportalen viser hva som mangler, og byrået må kontakte klienten.
 
-<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-klient-havbris.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klient-havbris.png" alt="Siden for Solvang Transport AS: ingen brukere har fullmakt fra klienten ennå. Under Brukere som kan få fullmakt viser Personalportalen – Registrert regnskapsfører at Regnskapsfører lønn mangler, og Personalportalen – Uten regnskapsførerrolle er åpen med Legg klienten til og de fire fullmaktene i grått, fordi byrået har dem, men ikke har gitt dem videre"></a><a href="/images/authorization/systemuser/2026-11-09/ux-klient-elvebakken.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klient-elvebakken.png" alt="Siden for Elvebakken Kafé AS: ingen brukere har fullmakt fra klienten. Raden Personalportalen – Registrert regnskapsfører er åpen med alle tre fullmaktene røde og merket Mangler, og begge radene for Personalportalen viser at klienten ikke har gitt noe av det alternativet krever"></a></div>
+<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-klient-havbris.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klient-havbris.png" alt="Siden for Solvang Transport AS: ingen brukere har fullmakt fra klienten ennå. Under Brukere som kan få fullmakt viser Personalportalen – Registrert regnskapsfører at Regnskapsfører lønn mangler, og Personalportalen – Uten regnskapsførerrolle er åpen med Legg klienten til og de fire fullmaktene med stiplet kant, fordi byrået har dem, men ikke har gitt dem videre"></a><a href="/images/authorization/systemuser/2026-11-09/ux-klient-elvebakken.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klient-elvebakken.png" alt="Siden for Elvebakken Kafé AS: ingen brukere har fullmakt fra klienten. Raden Personalportalen – Registrert regnskapsfører er åpen med alle tre fullmaktene med tykk kant og merket Mangler, og begge radene for Personalportalen viser at klienten ikke har gitt noe av det alternativet krever"></a></div>
 
 *Konseptskisser, ikke designforslag. Klikk på et bilde for full størrelse.*
 
 ---
 ## Scenario: klienten har gitt en helt annen pakke
 
-**Situasjon:** Elvebakken Kafé AS har bare gitt Merverdiavgift. Klienten har ikke gitt noe av det alternativene krever, og Altinn kan ikke vite hvilket kundeforhold klienten skal ha. Derfor står klienten blant dem som mangler noe i raden for hvert alternativ.
+**Situasjon:** Elvebakken Kafé AS har bare gitt Merverdiavgift. Klienten har ikke gitt noe av det alternativene krever, og Altinn kan ikke vite hvilket kundeforhold klienten skal ha. Derfor står klienten under **Du mangler fullmakter fra disse klientene** i raden for hvert alternativ.
 
 **Det byrået gjør:** Åpner klienten i en av radene, avklarer kundeforholdet, og ber klienten gi det som mangler. Merverdiavgift-pakken påvirker ikke Personalportalen.
 
-<div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-elvebakken.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-elvebakken.png" alt="Elvebakken Kafé AS åpen i raden for «Registrert regnskapsfører»: klienten har bare gitt Merverdiavgift, og alle tre fullmaktene i alternativet er røde med merket Mangler"></a></div>
+<div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-elvebakken.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-elvebakken.png" alt="Elvebakken Kafé AS åpen i raden for «Registrert regnskapsfører»: klienten har bare gitt Merverdiavgift, og alle tre fullmaktene i alternativet har tykk kant og merket Mangler"></a></div>
 
-*Skisse, ikke et designforslag. Klikk på bildet for full størrelse.*
+*Konseptskisse, ikke et designforslag. Klikk på bildet for full størrelse.*
 
 ---
 ## Scenario: pakke med nesten likt navn
@@ -809,9 +809,9 @@ På siden for en klient ser virksomheten hvilke brukere som har fullmakt fra kli
 
 **Det byrået gjør:** Åpner klienten i listen, ser hva klienten ga, og ber klienten gi riktig pakke. Da slipper byrået å gå via support. Når pakken er gitt, kan byrået legge til klienten.
 
-<div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-fjordbakeriet.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-fjordbakeriet.png" alt="Fjordbakeriet AS åpen i raden for «Registrert regnskapsfører»: Regnskapsfører lønn og Lønn med personopplysninger av særlig kategori er grå, og Sykefravær med personopplysninger av særlig kategori er rød med merket Mangler, fordi klienten har gitt Sykefravær, som er en annen tilgangspakke"></a></div>
+<div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-fjordbakeriet.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-fjordbakeriet.png" alt="Fjordbakeriet AS åpen i raden for «Registrert regnskapsfører»: Regnskapsfører lønn og Lønn med personopplysninger av særlig kategori har stiplet kant, og Sykefravær med personopplysninger av særlig kategori har tykk kant og merket Mangler, fordi klienten har gitt Sykefravær, som er en annen tilgangspakke"></a></div>
 
-*Skisse, ikke et designforslag. Klikk på bildet for full størrelse.*
+*Konseptskisse, ikke et designforslag. Klikk på bildet for full størrelse.*
 
 ---
 ## Scenario: klienten mangler like mye til flere alternativer
@@ -820,9 +820,9 @@ På siden for en klient ser virksomheten hvilke brukere som har fullmakt fra kli
 
 **Det byrået gjør:** Avklarer kundeforholdet. Er byrået regnskapsfører, registrerer klienten det i Enhetsregisteret. Ellers kan klienten gi A-ordningen direkte.
 
-<div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-kystlinjen.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-kystlinjen.png" alt="Kystlinjen Eiendom AS åpen i raden for «Registrert regnskapsfører»: Regnskapsfører lønn er rød med merket Mangler og kommer fra regnskapsførerrollen, de to pakkene med særlig kategori er grå, og klienten mangler også A-ordningen til «Uten regnskapsførerrolle»"></a></div>
+<div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-kystlinjen.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-kystlinjen.png" alt="Kystlinjen Eiendom AS åpen i raden for «Registrert regnskapsfører»: Regnskapsfører lønn har tykk kant og merket Mangler og kommer fra regnskapsførerrollen, de to pakkene med særlig kategori har stiplet kant, og klienten mangler også A-ordningen til «Uten regnskapsførerrolle»"></a></div>
 
-*Skisse, ikke et designforslag. Klikk på bildet for full størrelse.*
+*Konseptskisse, ikke et designforslag. Klikk på bildet for full størrelse.*
 
 ---
 ## Scenario: klienten står ikke i listen
@@ -833,7 +833,7 @@ På siden for en klient ser virksomheten hvilke brukere som har fullmakt fra kli
 
 <div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-sok-uten-treff.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-sok-uten-treff.png" alt="Søk etter Granly Hage uten treff, med forklaring om at en virksomhet vises først når den har gitt Tallmakerne AS en fullmakt"></a></div>
 
-*Skisse, ikke et designforslag. Klikk på bildet for full størrelse.*
+*Konseptskisse, ikke et designforslag. Klikk på bildet for full størrelse.*
 
 ---
 ## Scenario: klienten er slettet i Enhetsregisteret
@@ -844,7 +844,7 @@ På siden for en klient ser virksomheten hvilke brukere som har fullmakt fra kli
 
 <div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-slettede.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-slettede.png" alt="Gruppen Slettede klienter med to klienter. Gamle Verksted AS har Personalportalen fortsatt, og kan fjernes"></a></div>
 
-*Skisse, ikke et designforslag. Klikk på bildet for full størrelse.*
+*Konseptskisse, ikke et designforslag. Klikk på bildet for full størrelse.*
 
 ---
 ## Scenario: byrået fjerner fullmakter når virksomheten bestemmer
@@ -857,7 +857,7 @@ Når virksomheten bestemmer, finnes det ikke noe forslag fra leverandøren for k
 
 <div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-vb-endre.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-vb-endre.png" alt="Rapportrobot med Havbris Fiskeoppdrett AS åpen under Har disse klientene: Sykefravær med personopplysninger av særlig kategori og Lønn med Slett fullmakt, de to andre fullmaktene med Gi fullmakt, og knappene Gi alle og Slett alle"></a></div>
 
-*Skisse, ikke et designforslag. Klikk på bildet for full størrelse.*
+*Konseptskisse, ikke et designforslag. Klikk på bildet for full størrelse.*
 
 ---
 ## Klienten ser systembrukerne hos byrået
