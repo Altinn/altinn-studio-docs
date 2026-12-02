@@ -15,7 +15,7 @@ Hvis appen bare trenger standardscopene for tjenesteeier, `altinn:serviceowner`,
 
 ## Legg til scopes
 
-1. Åpne appen i Altinn Studio. Gå til **Innstillinger**, og åpne fanen **Maskinporten**. Hvis knappen **Legg til standard-scopes** vises, kan du bruke den til å legge til standardscopene. Klikk på **Legg til** for å legge til andre scopes manuelt.
+1. Åpne appen i Altinn Studio. Gå til **Innstillinger**, og åpne fanen **Maskinporten**. Klikk på **Legg til** for å legge til scopes.
 
    ![Maskinporten-fanen i appinnstillingene med knappene Legg til standard-scopes og Legg til](maskinporten-scopes-overview.nb.png "Maskinporten-fanen i appinnstillingene.")
 
