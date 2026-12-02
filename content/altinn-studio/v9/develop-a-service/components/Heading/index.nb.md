@@ -8,6 +8,18 @@ aliases:
 
 {{< component-screenshot src="Heading.png" alt="Skjermbilde av Heading: overskrifter i størrelsene H2, H3 og H4" >}}
 
+## Størrelser
+
+Skjermbildet viser tre av størrelsene du kan velge med egenskapen `size`:
+
+| Verdi for `size` | Størrelse i skjermbildet |
+|---|---|
+| `h2` | Stor overskrift |
+| `h3` | Mellomstor overskrift |
+| `h4` | Liten overskrift |
+
+Du kan også velge verdiene `L`, `M` og `S`.
+
 ## Egenskaper
 
 {{< component-props "Heading" >}}
