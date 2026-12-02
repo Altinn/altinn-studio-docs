@@ -110,8 +110,12 @@ Begge stegene trenger API-nøkkelen til bot-kontoen.
 
 Du kan lagre nøkkelen på to nivåer:
 
-- **Repositoriet**: Bare arbeidsflytene i dette repositoriet kan bruke nøkkelen.
-- **Organisasjonen**: Alle repositoriene i organisasjonen kan bruke nøkkelen. Velg dette hvis flere apper skal bruke samme bot-konto.
+- **Repositoriet**: Bare arbeidsflytene i dette repositoriet kan bruke nøkkelen. Dette er det tryggeste valget.
+- **Organisasjonen**: Alle repositoriene i organisasjonen kan bruke nøkkelen.
+
+{{% notice warning %}}
+Alle som kan endre en arbeidsflyt, kan også bruke secretene arbeidsflyten har tilgang til. Lagrer du nøkkelen i organisasjonen, kan derfor alle med skrivetilgang til et hvilket som helst repositorium i organisasjonen bruke nøkkelen med alle tilgangene til bot-kontoen, for eksempel til å publisere apper til produksjon. Velg organisasjonen bare hvis alle disse skal ha den tilgangen.
+{{% /notice %}}
 
 Eksemplene under bruker navnet `ALTINN_STUDIO_API_KEY`. Du kan velge et annet navn, men da må du bruke samme navn i arbeidsflyten.
 
