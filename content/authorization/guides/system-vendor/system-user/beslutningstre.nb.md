@@ -46,13 +46,13 @@ graph TD
   SETS -->|Ja| ERROR3["Valideringsfeil: fullmaktssett krever vendorLocked=true"]
   SETS -->|Nei| EMPTY{"Er listene for egen virksomhet tomme?"}
   EMPTY -->|Ja| FREE["Gyldig: Virksomheten bestemmer, ingen fullmakter ved aksept"]
-  EMPTY -->|Nei| PROPOSAL["Gyldig: Virksomheten bestemmer, og Altinn delegerer listene ved aksept som initialt forslag"]
+  EMPTY -->|Nei| ERROR4["Valideringsfeil: lister krever vendorLocked=true"]
   FLAG -->|true| CONTENT{"Minst én pakke, rettighet eller ett fullmaktssett?"}
   CONTENT -->|Ja| PRESET["Gyldig: Leverandøren bestemmer, bindende krav"]
   CONTENT -->|Nei| ERROR2["Valideringsfeil: mangler fullmakter"]
 {{< /mermaid >}}
 
-Fullmaktssett (`clientAccessSets`) er bare lov med `vendorLocked=true` (vedtatt 23. november 2026). Når virksomheten bestemmer, velger byrået selv hva hver klient gir, så settene har ingen funksjon.
+Fullmaktssett (`clientAccessSets`) er bare lov med `vendorLocked=true` (vedtatt 23. november 2026). Det samme gjelder listene for egen virksomhet, `rights` og `accessPackages` (endret 2. desember 2026, erstatter vedtaket 26. oktober om initialt forslag). Når virksomheten bestemmer, velger byrået selv hva hver klient gir, så settene har ingen funksjon.
 
 Gyldig kombinasjon betyr at reglene for flagg og lister er oppfylt. Øvrig validering og autorisasjon gjelder fortsatt.
 
@@ -76,7 +76,7 @@ graph TD
   CHECK --> DELEGATE["Deleger hele settet samlet"]
 {{< /mermaid >}}
 
-Ved `vendorLocked=false` delegerer Altinn eventuelle lister for egen virksomhet ved aksept, som initialt forslag. Systembrukeren har da ingen fullmaktssett. Klienttilgangene delegerer virksomheten først når den knytter en klient til systembrukeren og velger dem. Aksept er alt eller ingenting på listene. Den som godkjenner, må alltid være tilgangsstyrer, uansett flagg. Er listene for egen virksomhet tomme, er det eneste Altinn kontrollerer ved aksept. Pakker og enkeltrettigheter kan deretter legges til og fjernes i GUI. Flagget gjelder både egen virksomhet og klienter.
+Ved `vendorLocked=false` har forespørselen verken lister eller fullmaktssett, og aksepten oppretter systembrukeren uten fullmakter (endret 2. desember 2026). Klienttilgangene delegerer virksomheten først når den knytter en klient til systembrukeren og velger dem. Aksept er alt eller ingenting på listene. Den som godkjenner, må alltid være tilgangsstyrer, uansett flagg. Er listene for egen virksomhet tomme, er det eneste Altinn kontrollerer ved aksept. Pakker og enkeltrettigheter kan deretter legges til og fjernes i GUI. Flagget gjelder både egen virksomhet og klienter.
 
 ## Vedtatt: Vanlige bruker- og klientflater
 

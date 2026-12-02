@@ -152,7 +152,7 @@ Hvis klientens delegering til eiervirksomheten slettes, skal tilhørende videred
 { "vendorLocked": false }
 ```
 
-Med `false` styrer eiervirksomheten fullmaktene etter aksept og kan legge til og fjerne pakker og enkeltrettigheter. Listene for egen virksomhet er da leverandørens initiale forslag. Forespørselen kan ikke ha fullmaktssett for klienter (vedtatt 23. november 2026).
+Med `false` styrer eiervirksomheten fullmaktene etter aksept og kan legge til og fjerne pakker og enkeltrettigheter. Forespørselen kan verken ha lister for egen virksomhet eller fullmaktssett for klienter, og systembrukeren starter uten fullmakter (fullmaktssett vedtatt 23. november 2026, lister endret 2. desember 2026).
 
 **Ett flagg gjelder både egen virksomhet og klienter.** Virksomhetens delegeringsmyndighet og fullmakter gjelder fortsatt.
 
@@ -160,7 +160,7 @@ Flagget heter `vendorLocked` (tidligere forslag: `ownerControlledAccess` og `wit
 
 I grensesnittet heter de to måtene «Leverandøren bestemmer» (`vendorLocked=true`) og «Virksomheten bestemmer» (`vendorLocked=false`). Vedtatt 27. oktober 2026.
 
-Oppdatert 26. oktober 2026: flagget kan kombineres med lister, aksepten er alltid alt eller ingenting på listene, og flagget kan endres i etterkant.
+Oppdatert 26. oktober 2026: flagget kan kombineres med lister (endret 2. desember 2026: bare med `vendorLocked=true`), aksepten er alltid alt eller ingenting på listene, og flagget kan endres i etterkant.
 
 ---
 ## Vedtatt: Validering av flagg og krav
@@ -172,7 +172,7 @@ Krav betyr fullmakter i `rights` eller `accessPackages`, eller minst ett fullmak
 | `true` | Minst ett | Gyldig kombinasjon |
 | `true` | Ingen | Valideringsfeil |
 | `false` | Ingen | Gyldig kombinasjon |
-| `false` | Minst ett i `rights` eller `accessPackages`, ingen fullmaktssett | Gyldig kombinasjon, listene er initialt forslag |
+| `false` | Minst ett i `rights` eller `accessPackages` | Valideringsfeil (endret 2. desember 2026) |
 | `false` | Minst ett fullmaktssett | Valideringsfeil (vedtatt 23. november 2026) |
 | Ikke satt | Uansett | Valideringsfeil i versjon 2 |
 

@@ -69,7 +69,7 @@ Når virksomheten bestemmer, blir systembrukeren likere vanlige brukere. Virksom
 | | Leverandøren bestemmer | Virksomheten bestemmer |
 |---|---|---|
 | `vendorLocked` | `true`, som i dag | `false` |
-| Listene for egen virksomhet | Bindende | Et forslag kunden starter med |
+| Listene for egen virksomhet | Bindende | Ikke lov. Systembrukeren starter uten fullmakter |
 | Fullmaktssett for klienter | Bindende | Ikke lov. Virksomheten velger hva hver klient gir |
 | Hvem endrer fullmaktene etterpå | Du, med endringsforespørsel eller endepunktet for fullmaktssett | Kunden selv, i Tilgangsstyring |
 | Kan kunden fjerne én fullmakt | Nei, bare slette hele systembrukeren | Ja |
@@ -303,11 +303,11 @@ Fullmakter betyr her noe i `accessPackages` eller `rights`, eller minst ett full
 | `vendorLocked` | Fullmakter i forespørselen | Resultat | Typisk bruk |
 |---|---|---|---|
 | `true` | Minst én | Gyldig. Fullmaktene er bindende, som i dag. | Systemet trenger et fast sett fullmakter. |
-| `false` | Minst én, men ingen fullmaktssett | Gyldig. Fullmaktene er et forslag, og kunden kan endre dem etterpå. | Du vet hva de fleste trenger, men behovet varierer. |
 | `false` | Ingen | Gyldig. Systembrukeren starter uten fullmakter, og kunden trenger bare å være tilgangsstyrer for å godkjenne. | Kunden vil gi alle fullmakter selv. |
+| `false` | Minst én | Avvist (endret 2. desember 2026) | – |
 | `true` | Ingen | Avvist | – |
 
-I versjon 2 avviser Altinn forespørselen hvis `vendorLocked` mangler. Altinn avviser også fullmaktssett sammen med `vendorLocked: false`, og et fullmaktssett uten fullmakter. Flagget gir aldri fullmakter av seg selv. Kunden kan bare gi fullmakter de har myndighet til å gi.
+I versjon 2 avviser Altinn forespørselen hvis `vendorLocked` mangler. Altinn avviser også lister og fullmaktssett sammen med `vendorLocked: false`, og et fullmaktssett uten fullmakter. Flagget gir aldri fullmakter av seg selv. Kunden kan bare gi fullmakter de har myndighet til å gi.
 
 ---
 ## Dette er som i dag for virksomhetene
@@ -532,7 +532,7 @@ Eksempel fra scenario 1: Fjellvik Bygg AS har regnskapsførerrollen, og har ogs�
 ---
 ## Slik lar du kunden styre fullmaktene selv
 
-Sett `vendorLocked` til `false`. Listene for egen virksomhet blir da et forslag kunden får når de godkjenner. Du kan ikke sende fullmaktssett for klienter. Virksomheten velger selv hva hver klient gir systembrukeren.
+Sett `vendorLocked` til `false`, og send ingen lister og ingen fullmaktssett. Systembrukeren starter uten fullmakter. Virksomheten gir fullmaktene selv, både for egen virksomhet og for hver klient.
 
 ```json
 POST /authentication/api/v2/systemuser/request/vendor
@@ -542,14 +542,11 @@ POST /authentication/api/v2/systemuser/request/vendor
   "partyOrgNo": "310000001",
   "externalRef": "kunde-4712",
   "vendorLocked": false,
-  "accessPackages": [
-    { "urn": "urn:altinn:accesspackage:skattegrunnlag" }
-  ],
   "redirectUrl": "https://regnskap.example.no/altinn/callback"
 }
 ```
 
-Vil kunden gi alle fullmakter selv, sender du `vendorLocked: false` med tomme lister.
+Sender du lister eller fullmaktssett sammen med `vendorLocked: false`, avviser Altinn forespørselen (endret 2. desember 2026). Fortell kunden hvilke fullmakter systemet trenger, slik at de kan gi dem etter at de har godkjent.
 
 Når virksomheten bestemmer, har byrået ikke **Legg til alle klienter**. Byrået åpner hver klient og velger fullmakter. Trenger byrået å legge til mange klienter samtidig, bør du bruke `vendorLocked: true`.
 
@@ -558,7 +555,7 @@ Når virksomheten bestemmer, har byrået ikke **Legg til alle klienter**. Byråe
 
 Når kunden styrer fullmaktene, kan de fjerne noe systemet ditt trenger. Det kan også skje lenge etter godkjenningen.
 
-- **Ikke anta at godkjent betyr at systemet har alt du foreslo.** Kunden kan endre fullmaktene når som helst.
+- **Ikke anta at godkjent betyr at systemet har fullmakter.** Systembrukeren starter uten fullmakter, og kunden kan endre dem når som helst.
 - **Håndter avvist fullmakt i systemet ditt.** Får du `403` fra en tjeneste, bør du vise kunden hvilken fullmakt som mangler.
 - **Fortell kunden hva systemet trenger.** Dokumenter hvilke tilgangspakker og enkeltrettigheter de ulike funksjonene i systemet ditt bruker.
 - **Be om det som mangler.** Mangler systembrukeren en fullmakt for egen virksomhet, kan du sende kunden en forespørsel om fullmakt.
@@ -572,9 +569,9 @@ Vi vurderer et API og varsling slik at du kan se hvilke fullmakter systembrukere
 |---|---|
 | Systemet trenger alltid de samme fullmaktene, og bare du skal kunne endre dem | Leverandøren bestemmer, som i dag |
 | Byrået har mange klienter og vil legge dem til samtidig | Leverandøren bestemmer. Bare da finnes **Legg til alle** |
-| Kundene trenger ulike fullmakter, eller behovet endrer seg ofte | Virksomheten bestemmer, med et forslag |
-| Kunden har egen kompetanse på tilgangsstyring og vil bestemme alt selv | Virksomheten bestemmer, uten lister |
-| Du vil unngå mange endringsforespørsler for små justeringer | Virksomheten bestemmer, med et forslag |
+| Kundene trenger ulike fullmakter, eller behovet endrer seg ofte | Virksomheten bestemmer |
+| Kunden har egen kompetanse på tilgangsstyring og vil bestemme alt selv | Virksomheten bestemmer |
+| Du vil unngå mange endringsforespørsler for små justeringer | Virksomheten bestemmer. Kunden gir og justerer fullmaktene selv |
 
 Er du i tvil, velg `vendorLocked: true`. Da virker systembrukeren som i dag. Du kan fjerne låsen senere, men ikke låse en systembruker som har vært åpen.
 
@@ -749,7 +746,7 @@ En klient som oppfyller flere alternativer, blir bare knyttet til alternativet b
 ---
 ## Brukersiden når virksomheten bestemmer
 
-Siden er dagens side for en bruker. Hver tilgangspakke har knappen **Slett fullmakt**, og virksomheten kan slette alle, også dem som kom fra forespørselen. Siden viser ikke hvor en fullmakt kom fra.
+Siden er dagens side for en bruker. Hver tilgangspakke har knappen **Slett fullmakt**, og virksomheten kan slette alle, også dem som ble gitt før låsen ble fjernet. Siden viser ikke hvor en fullmakt kom fra.
 
 **Gi fullmakt** åpner dagens dialog, «Hva skal Egen integrasjon jobbe med?». Den viser alle fullmaktsområdene, og hver tilgangspakke har **Gi fullmakt** eller **Slett fullmakt**. Vi har ikke skissert hvordan dialogen viser fullmakter virksomheten ikke har lov til å gi.
 
@@ -760,7 +757,7 @@ Siden er dagens side for en bruker. Hver tilgangspakke har knappen **Slett fullm
 ---
 ## Systembruker uten fullmakter
 
-Sender du `vendorLocked: false` med tomme lister, starter systembrukeren uten fullmakter. Virksomheten ser at systemet ikke kan gjøre noe før de gir fullmakter.
+Sender du `vendorLocked: false`, starter systembrukeren alltid uten fullmakter. Virksomheten ser at systemet ikke kan gjøre noe før de gir fullmakter.
 
 <div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-vb-uten-tilganger.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-vb-uten-tilganger.png" alt="Rapportrobot (systemtilgang) med Fullmakt til 0 tilgangspakker, teksten Denne brukeren har ingen tilgangspakker og knappen Gi fullmakt"></a></div>
 
@@ -853,7 +850,7 @@ På siden for en klient ser virksomheten hvilke brukere som har fullmakt fra kli
 
 **Det byrået ser etterpå:** Har systembrukeren ingen fullmakter igjen fra klienten, står klienten under **Kan få disse klientene**. **Slett alle** fjerner alle fullmaktene fra klienten på én gang.
 
-Når virksomheten bestemmer, finnes det ikke noe forslag fra leverandøren for klienter. De tidligere scenariene der byrået velger noe annet enn forslaget, er derfor tatt ut.
+Når virksomheten bestemmer, finnes det ikke noe forslag fra leverandøren, verken for egen virksomhet eller for klienter. De tidligere scenariene der byrået velger noe annet enn forslaget, er derfor tatt ut.
 
 <div style="max-width:720px"><a href="/images/authorization/systemuser/2026-11-09/ux-vb-endre.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-vb-endre.png" alt="Rapportrobot med Havbris Fiskeoppdrett AS åpen under Har disse klientene: Sykefravær med personopplysninger av særlig kategori og Lønn med Slett fullmakt, de to andre fullmaktene med Gi fullmakt, og knappene Gi alle og Slett alle"></a></div>
 
@@ -921,7 +918,7 @@ Klienten ser systembrukere hos byrået på samme måte som byråets ansatte, uan
 |---|---|
 | R13 | Virksomheten kan fjerne hver tilgangspakke og enkelttjeneste for seg. For klienter skjer det med **Slett fullmakt** og **Slett alle**, som for en ansatt i Klientadministrasjon i dag. |
 | R14 | Virksomheten kan gi nye fullmakter, men bare det de selv har lov til å gi. Siden viser resten med en forklaring. |
-| R15 | For egen virksomhet går det fram om en fullmakt kom fra leverandørens forslag, eller om virksomheten la den til. En fullmakt virksomheten godkjenner etter en forespørsel om fullmakt, får merket «Lagt til av virksomheten». Virksomheten kan fjerne begge typene. |
+| R15 | Det finnes ikke noe forslag fra leverandøren (endret 2. desember 2026). Alle fullmakter for egen virksomhet er gitt av virksomheten, direkte eller etter en forespørsel om fullmakt, og virksomheten kan fjerne dem. |
 | R16 | En systembruker uten fullmakter forklarer at systemet ikke kan gjøre noe ennå, og har en tydelig inngang til å gi fullmakter. |
 | R17 | Virksomheten kan slette hele systembrukeren. |
 | R18 | For klientene er systembrukeren lik en vanlig ansatt med klienttilganger. For hver klient velger virksomheten tilgangspakker og enkelttjenester én og én, blant fullmaktene klienten har gitt. |
