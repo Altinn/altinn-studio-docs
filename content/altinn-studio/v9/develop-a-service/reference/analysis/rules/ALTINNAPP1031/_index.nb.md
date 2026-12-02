@@ -15,7 +15,7 @@ En signeringsoppgave krever signatur når `minCount` på signaturdatatypen er mi
 - `taskIds` på signaturdatatypen inneholder oppgaven
 
 Regelen melder også fra når en signeringsoppgave bruker samme signaturdatatype som en tidligere
-signeringsoppgave.
+signeringsoppgave, altså en signeringsoppgave som en instans kan gå videre fra til denne.
 
 Kategori `Process`, alvorlighetsgrad **advarsel**. Det er en advarsel fordi appen kan ha en egen
 validator som krever signaturene.
@@ -23,7 +23,7 @@ validator som krever signaturene.
 Du retter det slik:
 
 - Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`.
-- Sett `minCount` på signaturdatatypen til antallet signaturer oppgaven trenger, minst 1, og `maxCount` til minst like mange.
+- Sett `minCount` på signaturdatatypen til det minste antallet signaturer oppgaven trenger, minst 1, og `maxCount` til minst like mange.
 - Gi oppgaven en egen signaturdatatype hvis den deler signaturdatatype med en tidligere signeringsoppgave.
 
 Når du legger til en signeringsoppgave i Altinn Studio Designer, setter Designer
