@@ -2,24 +2,24 @@
 title: Sortering
 description: Slik sorterer du valgene i listen
 weight: 300
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
-Systemet viser svaralternativer vanligvis i rekkefølgen de er definert i, men det er også mulig å sortere dem alfabetisk etter ledetekst (`label`). Dette kan være nyttig for å gjøre det enklere for brukeren å finne det alternativet de leter etter når listen ikke må være i en spesifikk rekkefølge.
+Systemet viser vanligvis svaralternativene i den rekkefølgen du har satt dem opp i. Du kan også sortere dem alfabetisk etter ledeteksten (`label`). Det gjør det lettere for brukeren å finne alternativet de leter etter, når rekkefølgen ikke betyr noe.
 
-Verdt å vite:
+Dette er verdt å vite:
 
-- Sorteringen kan endre seg underveis dersom brukeren endrer språk i skjemaet.
-- Systemet sorterer etter at det har funnet [forhåndsvalgt verdi](../preselection/). Det betyr at sorteringsrekkefølgen ikke skal påvirke hvilket svaralternativ som er forhåndsvalgt.
+- Rekkefølgen kan endre seg hvis brukeren bytter språk i skjemaet.
+- Systemet finner det [forhåndsvalgte alternativet](../preselection/) før det sorterer. Sorteringen påvirker derfor ikke hvilket alternativ som er forhåndsvalgt.
 
-## Konfigurasjon
+## Sette opp sorteringen
 
-Egenskapen `sortOrder` er valgfri, og du kan sette den til en av følgende verdier:
+Egenskapen `sortOrder` er valgfri. Du kan sette den til en av disse verdiene:
 
-- `asc` (ascending) - sorterer i stigende rekkefølge. Systemet sorterer tekster alfabetisk fra A til Å.
-- `desc` (descending) - sorterer i synkende rekkefølge. Systemet sorterer tekster alfabetisk fra Å til A.
+- `asc` (stigende): Systemet sorterer tekstene fra A til Å.
+- `desc` (synkende): Systemet sorterer tekstene fra Å til A.
 
-Eksempel-konfigurasjon:
+Eksempel:
 
 {{< code-title >}}
 App/ui/{taskId}/layouts/{page}.json
@@ -40,4 +40,4 @@ App/ui/{taskId}/layouts/{page}.json
 }
 ```
 
-I konfigurasjonen over vil systemet sortere svaralternativene alfabetisk i stigende rekkefølge, og "Ku" vil være forhåndsvalgt selv om det ikke er det første alternativet systemet viser for brukeren.
+I eksempelet over sorterer systemet svaralternativene fra A til Å. «Ku» er forhåndsvalgt, selv om det kommer sist i listen brukeren ser.
