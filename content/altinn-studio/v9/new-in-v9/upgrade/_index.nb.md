@@ -255,21 +255,46 @@ Se [Lage en egendefinert systemoppgave]({{< relref "/altinn-studio/v9/develop-a-
 
 ### Signeringsoppgaver krever signatur og holder signaturene i appen
 
-Har appen en signeringsoppgave, sjekker bygget i v9 at oppgaven krever en signatur, og at appen holder signaturene og signeringsstatusene for seg selv. Oppgraderingen setter opp dette for deg. Den
+Har appen en signeringsoppgave, sjekker bygget i v9 at oppgaven krever en signatur, og at appen holder signaturene og signeringsstatusene for seg selv. Oppgraderingen setter opp det meste av dette for deg.
 
-- setter `allowedContributors` til `["app:owned"]` på datatypene i `signatureDataType` og `signeeStatesDataTypeId` (se [ALTINNAPP1016]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1016" >}}))
-- setter `actionRequiredToRead` og `actionRequiredToWrite` til `signature-access` på de samme datatypene, hvis de ikke krever en handling fra før (se [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}))
-- gir tjenesteeieren handlingene i `App/config/authorization/policy.xml`
-- legger til `runDefaultValidator` på signeringsoppgaver som har handlingen `sign` og ikke krever en signatur fra før, og setter `minCount` på signaturdatatypen til 1 hvis oppgaven ikke har en `signeeProviderId` (se [ALTINNAPP1031]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1031" >}}))
+#### Dette setter oppgraderingen opp
+
+Datatypene i `signatureDataType` og `signeeStatesDataTypeId` får
+
+- `allowedContributors` satt til `["app:owned"]`, slik at bare appen skriver dataene (se [ALTINNAPP1016]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1016" >}}))
+- `actionRequiredToRead` og `actionRequiredToWrite` satt til `signature-access`, hvis de ikke krever en handling fra før (se [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}))
+
+Oppgraderingen legger også til en regel i `App/config/authorization/policy.xml` som gir tjenesteeieren handlingene i alle steg i prosessen. Da holder appen signaturene og signeringsstatusene for seg selv. Appen leser og skriver dem som tjenesteeier, med [Maskinporten-klienten]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten" >}}) som alle v9-apper har.
+
+En signeringsoppgave som ikke krever noen signatur, endrer oppgraderingen slik (se [ALTINNAPP1031]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1031" >}})):
+
+- Signaturdatatypen får `minCount` 1 hvis den ikke har en `minCount` over 0.
+- Har signaturdatatypen ingen `taskIds`, setter oppgraderingen `taskIds` til oppgaven. Da gjelder `minCount` og `maxCount` på datatypen i den oppgaven, og dataene kan bare endre seg i den oppgaven. Sjekk at `maxCount` er 0, som betyr ingen øvre grense, eller høy nok for alle som skal signere.
+- Har oppgaven en `signeeProviderId`, legger oppgraderingen også til `runDefaultValidator`. Da må alle som `ISigneeProvider` oppgir, signere, og hver signatur må ha et fødselsnummer eller et organisasjonsnummer. Du får en TODO om å sjekke dette. Lar en egen validator i appen oppgaven bli ferdig med færre signaturer, eller signerer noen uten et av disse numrene, setter du `runDefaultValidator` til `false`.
+
+En signeringsoppgave som mangler handlingen `sign` og lagrer signaturene i samme datatype som en annen signeringsoppgave, får en egen signaturdatatype.
 
 Utskriften fra oppgraderingen viser hvilke oppgaver og datatyper den har endret. En oppgave som oppgraderingen har endret, går ikke videre før den er signert. Skal appen la en instans gå videre fra oppgaven uten signatur, endrer du innstillingene tilbake.
 
-Dette må du sjekke selv:
+#### Dette må du sjekke selv
 
-- Oppgraderingen endrer ikke en signeringsoppgave som mangler handlingen `sign`, der `runDefaultValidator` står som `false`, eller der `minCount` på signaturdatatypen også ville gjelde i en annen oppgave. Da får du en TODO. Har appen en egen validator som krever signaturene, kan du la oppgaven være. Ellers setter du `runDefaultValidator` til `true` og `minCount` til minst 1.
-- Klarer ikke oppgraderingen å lese `policy.xml`, har policyen regler med `Deny`, eller dekker ikke `<Target>` for hele policyen handlingen, setter oppgraderingen handlingene på datatypene, men gir deg en TODO om å gi dem til tjenesteeieren. Signeringen virker ikke før du har gitt tjenesteeieren handlingene, og bare tjenesteeieren.
-- Krevde en datatype en handling fra før, beholder oppgraderingen den. Sjekk at `policy.xml` gir den handlingen til tjenesteeieren, og bare til tjenesteeieren.
-- Appen leser og skriver signaturene og signeringsstatusene som tjenesteeier, med [Maskinporten-klienten]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten" >}}) som alle v9-apper har. Har appen egen kode som leser eller skriver disse dataene, må koden også gjøre det som tjenesteeier.
+Oppgraderingen lar en signeringsoppgave som ikke krever noen signatur, være som den er, og gir deg en TODO, når
+
+- oppgaven mangler handlingen `sign`, med mindre `reject` er den eneste handlingen
+- `runDefaultValidator` står som `false`
+- `taskIds` på signaturdatatypen bare inneholder andre oppgaver
+- `minCount` på signaturdatatypen også ville gjelde i en oppgave som oppgraderingen ikke endrer
+- oppgaven bruker samme signaturdatatype som en tidligere signeringsoppgave, altså en som en instans kan gå videre fra til denne uten å avslå den
+
+Har appen en egen validator som krever signaturene, kan du la oppgaven være. Ellers følger du TODO-en. Som regel betyr det å gi oppgaven en egen signaturdatatype med oppgaven i `taskIds` og `minCount` på minst 1.
+
+Du får også en TODO i disse tilfellene:
+
+- Oppgraderingen finner ikke `policy.xml`, klarer ikke å lese den, eller policyen har regler med `Deny`. Da setter oppgraderingen handlingene på datatypene, men du må selv gi dem til tjenesteeieren. Signeringen virker ikke før du har gjort det.
+- En regel i `policy.xml` kan gi handlingen til andre enn tjenesteeieren. Det gjelder også en handling som en datatype krevde fra før. Sørg for at bare tjenesteeieren har handlingen.
+- En signeringsoppgave oppgir en datatype som ikke finnes i `applicationmetadata.json`.
+
+Har appen egen kode som leser eller skriver signaturene eller signeringsstatusene, må koden gjøre det som tjenesteeier.
 
 Se [referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}) for eksempler.
 
