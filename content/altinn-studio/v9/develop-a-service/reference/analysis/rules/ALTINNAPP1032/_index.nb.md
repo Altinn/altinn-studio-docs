@@ -23,9 +23,11 @@ Slik retter du feilen:
 2. Gi handlingen til tjenesteeieren, og bare til tjenesteeieren, i
    `App/config/authorization/policy.xml`.
 
-Bruker appen versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.16, med rettelsen fra altinn-studio#22200]] eller nyere, setter Altinn Studio Designer opp
-begge punktene for deg når du legger til en signeringsoppgave, så sant Designer får lagret regelen i
-`policy.xml`.
+Bruker appen versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.16, med rettelsen fra altinn-studio#22200]] eller nyere, setter Altinn Studio Designer
+handlingen på datatypene når du legger til en signeringsoppgave, så sant `policy.xml` gir
+tjenesteeieren handlingen for oppgaven. Gir ingen regel det fra før, legger Designer til en regel
+som gjør det. Designer sjekker ikke om andre enn tjenesteeieren har handlingen i regler som finnes
+fra før, så det må du sjekke selv.
 
 Datatypen for signaturene:
 
