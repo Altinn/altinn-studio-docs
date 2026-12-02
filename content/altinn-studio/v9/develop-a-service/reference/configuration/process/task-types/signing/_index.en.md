@@ -160,7 +160,7 @@ App/config/applicationmetadata.json
 
 ### Require a signature in the task
 
-Set `<altinn:runDefaultValidator>` to `true` in `<altinn:signatureConfig>`, as in the first example. The default validator then runs. It checks that everyone who is to sign has signed, and that the number of signatures is at least `minCount` on the signature data type. Set `minCount` to the number of signatures the task needs, at least 1, and `maxCount` to at least as many.
+Set `<altinn:runDefaultValidator>` to `true` in `<altinn:signatureConfig>`, as in the first example. The default validator then runs. It checks that everyone who is to sign has signed, and that the number of signatures is at least `minCount` on the signature data type. Set `minCount` to the number of signatures the task needs, at least 1. `maxCount` must be 0, which means no upper limit, or at least as high as `minCount`.
 
 If the task requires no signature, the build reports the warning [ALTINNAPP1031]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1031" >}}).
 

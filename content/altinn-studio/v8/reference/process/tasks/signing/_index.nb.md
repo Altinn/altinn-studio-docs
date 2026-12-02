@@ -142,7 +142,7 @@ Eksempel på en applicationmetadata.json-fil med en signaturdatatypen kalt "sign
 
 ### Kreve signatur i oppgaven
 
-Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`, som i eksempelet øverst. Da kjører standardvalidatoren. Den kontrollerer at antallet signaturer er minst `minCount` på signaturdatatypen. Sett `minCount` til antallet signaturer oppgaven trenger, minst 1, og `maxCount` til minst like mange.
+Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`, som i eksempelet øverst. Da kjører standardvalidatoren. Den kontrollerer at antallet signaturer er minst `minCount` på signaturdatatypen. Sett `minCount` til antallet signaturer oppgaven trenger, minst 1. `maxCount` må være 0, som betyr ingen øvre grense, eller minst like høy som `minCount`.
 
 ### Holde signaturene i appen
 

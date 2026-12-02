@@ -15,7 +15,7 @@ En signeringsoppgave krever signatur når `minCount` på signaturdatatypen er mi
 - `taskIds` på signaturdatatypen inneholder oppgaven
 
 Regelen melder også fra når en signeringsoppgave bruker samme signaturdatatype som en tidligere
-signeringsoppgave, altså en signeringsoppgave som en instans kan gå videre fra til denne.
+signeringsoppgave, altså en signeringsoppgave som en instans kan fullføre og gå videre fra til denne.
 
 Kategori `Process`, alvorlighetsgrad **advarsel**. Det er en advarsel fordi appen kan ha en egen
 validator som krever signaturene.
@@ -23,14 +23,15 @@ validator som krever signaturene.
 Du retter det slik:
 
 - Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`.
-- Sett `minCount` på signaturdatatypen til det minste antallet signaturer oppgaven trenger, minst 1, og `maxCount` til minst like mange.
+- Sett `minCount` på signaturdatatypen til det minste antallet signaturer oppgaven trenger, minst 1. `maxCount` må være 0, som betyr ingen øvre grense, eller minst like høy som `minCount`.
 - Gi oppgaven en egen signaturdatatype hvis den deler signaturdatatype med en tidligere signeringsoppgave.
 
 Når du legger til en signeringsoppgave i Altinn Studio Designer, setter Designer
 `runDefaultValidator` og `minCount` for deg, og gir oppgaven en egen signaturdatatype.
 
-Krever en egen validator i appen signaturene, kan du undertrykke advarselen. Legg da til
-`ALTINNAPP1031` i `NoWarn` i prosjektfilen:
+Krever en egen validator i appen signaturene i alle signeringsoppgavene, kan du undertrykke
+advarselen. Legg da til `ALTINNAPP1031` i `NoWarn` i prosjektfilen. `NoWarn` slår av regelen for
+hele appen, så gjør det bare når alle signeringsoppgavene er dekket:
 
 {{< code-title >}}
 App/App.csproj

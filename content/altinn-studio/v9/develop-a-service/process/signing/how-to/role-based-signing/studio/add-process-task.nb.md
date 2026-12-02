@@ -8,12 +8,12 @@ Når du drar inn en signeringsoppgave i prosessdesigneren, setter Altinn Studio 
 
 - datatypen for signaturene, med `allowedContributors` satt til `["app:owned"]`
 - `minCount` 1 på signaturdatatypen og `runDefaultValidator` på oppgaven, slik at oppgaven krever minst én signatur
+- `maxCount` 0 på signaturdatatypen, altså ingen øvre grense for antallet signaturer
 
 Bruker appen versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.16, med rettelsen fra altinn-studio#22200]] eller nyere, lager Altinn Studio i tillegg en regel i `policy.xml` som gir tjenesteeieren `signature-access`. Når regelen er lagret, setter Studio også `actionRequiredToRead` og `actionRequiredToWrite` til `signature-access` på datatypene. Ellers må du gjøre begge deler selv, som vist i fanen **Manuelt oppsett**.
 
 Dette må du fortsatt gjøre selv:
 
 - Velg hvilke data som skal signeres (`dataTypesToSign`).
-- Øk `maxCount` på signaturdatatypen hvis flere skal signere.
 
 Se fanen **Manuelt oppsett** for hva innstillingene betyr.

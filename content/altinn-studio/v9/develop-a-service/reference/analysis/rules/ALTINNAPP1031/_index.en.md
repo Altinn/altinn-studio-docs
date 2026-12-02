@@ -16,7 +16,7 @@ and that `minCount` applies in the task. It applies in the task when
 - `taskIds` on the signature data type lists the task
 
 The rule also reports a signing task that uses the same signature data type as an earlier
-signing task, meaning a signing task that an instance can move on from to this one.
+signing task, meaning a signing task that an instance can complete and move on from to this one.
 
 Category `Process`, severity **warning**. It is a warning because the app may have a validator of
 its own that requires the signatures.
@@ -24,14 +24,15 @@ its own that requires the signatures.
 You fix it like this:
 
 - Set `<altinn:runDefaultValidator>` to `true` in `<altinn:signatureConfig>`.
-- Set `minCount` on the signature data type to the fewest signatures the task needs, at least 1, and `maxCount` to at least as many.
+- Set `minCount` on the signature data type to the fewest signatures the task needs, at least 1. `maxCount` must be 0, which means no upper limit, or at least as high as `minCount`.
 - Give the task a signature data type of its own if it shares one with an earlier signing task.
 
 When you add a signing task in Altinn Studio Designer, Designer sets `runDefaultValidator` and
 `minCount` for you, and gives the task a signature data type of its own.
 
-If a validator of the app's own requires the signatures, you can suppress the warning. Add
-`ALTINNAPP1031` to `NoWarn` in the project file:
+If a validator of the app's own requires the signatures of every signing task, you can suppress
+the warning. Add `ALTINNAPP1031` to `NoWarn` in the project file. `NoWarn` turns the rule off for
+the whole app, so do it only when every signing task is covered:
 
 {{< code-title >}}
 App/App.csproj
