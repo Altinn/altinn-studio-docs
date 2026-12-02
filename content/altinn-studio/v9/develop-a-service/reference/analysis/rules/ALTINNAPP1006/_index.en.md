@@ -20,5 +20,5 @@ default flow starts at the gateway but is missing from the list, the build also 
 [ALTINNAPP1005]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1005" >}}).
 Then add it to `<bpmn:outgoing>`.
 
-See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/process/flowcontrol/)
+See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol/)
 (documentation available in Norwegian only).

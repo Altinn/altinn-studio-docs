@@ -1,0 +1,4 @@
+<!-- Illustrasjon til komponentoversikten, tegnet etter reglene i stilen til Designsystemet (github.com/digdir/designsystemet, MIT). Ikoner fra Aksel (github.com/navikt/aksel, MIT). -->
+<svg width="216" height="106" viewBox="0 0 216 106" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="54" y="18" width="108" height="70" rx="3" fill="#1B88DD"/><rect x="66" y="30" width="22" height="16" rx="3" fill="#D2EAFD"/><rect x="66" y="62" width="22" height="6" rx="3" fill="#D2EAFD"/><rect x="94" y="62" width="22" height="6" rx="3" fill="#D2EAFD"/><rect x="122" y="62" width="22" height="6" rx="3" fill="#D2EAFD"/><rect x="66" y="74" width="44" height="6" rx="3" fill="#4BADF7"/>
+</svg>

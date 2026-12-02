@@ -22,5 +22,5 @@ Kategori `Process`, alvorlighetsgrad **advarsel**.
 Sett `allowedContributors` til `["app:owned"]`. Har datatypen også det gamle feltet
 `allowedContributers` med verdier, fjerner du det eller setter det til `["app:owned"]` også.
 
-Se [referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/tasks/signing" >}})
+Se [referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}})
 og [veiledningen for betaling i appen]({{< relref "/altinn-studio/v9/develop-a-service/process/payment" >}}).

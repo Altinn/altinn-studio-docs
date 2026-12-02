@@ -224,7 +224,7 @@ Appen setter `Source` selv. Du skal ikke sette den.
 | `Informational` | En informasjonsmelding | Nei |
 | `Success` | En bekreftelse | Nei |
 
-Advarsler, informasjon og bekreftelser er [_myke valideringer_]({{< relref "/altinn-studio/v9/develop-a-service/data/validation" >}}#myke-valideringer). Bruk dem for å be brukeren kontrollere en verdi som virker feil, men som ikke er ugyldig. Appen viser myke valideringer bare ved et felt, så de må ha `Field`, og med `IValidator` også `DataElementId`.
+Advarsler, informasjon og bekreftelser er [_myke valideringer_]({{< relref "/altinn-studio/v9/develop-a-service/data/validation" >}}#myke-valideringer). Bruk dem for å be brukeren kontrollere en verdi som virker feil, men som ikke er ugyldig. De må ha `Field`, og med `IValidator` også `DataElementId`. `Field` kan peke på et felt, et radobjekt eller hele listen i en repeterende gruppe.
 
 ### Knytte meldingen til et felt
 
@@ -237,7 +237,19 @@ For at appen skal vise meldingen ved riktig komponent, må `Field` være nøyakt
 
 Med `GenericFormDataValidator<T>` og `CreateValidationIssue` lager appen stien for deg. Med `IValidator` må du også sette `DataElementId`.
 
-Feil uten `Field`, eller med et felt som ikke har noen synlig komponent, ser brukeren bare i feiloppsummeringen etter et mislykket forsøk på å gå videre. Gjelder feltet en skjult komponent, stopper feilen likevel innsendingen. Se [Slik er valideringen bygget opp](#slik-er-valideringen-bygget-opp).
+#### Knytte meldingen til en rad eller hele listen
+
+For en repeterende gruppe med binding til `Pets` kan `Field` peke på hele listen, en rad eller et felt:
+
+| `Field` | Meldingen gjelder |
+| --- | --- |
+| `Pets` | Hele listen |
+| `Pets[2]` | Hele den tredje raden |
+| `Pets[2].Name` | Feltet `Name` i den tredje raden |
+
+Den første raden har indeks `0`. Se [hvordan brukeren ser meldingene i en repeterende gruppe]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/grouping/repeating#meldinger-i-rader" >}}).
+
+Feil uten `Field`, eller med en feltsti som verken peker på en synlig komponent eller en synlig rad, ser brukeren bare i feiloppsummeringen etter et mislykket forsøk på å gå videre. Gjelder feltet en skjult komponent, stopper feilen likevel innsendingen. Se [Slik er valideringen bygget opp](#slik-er-valideringen-bygget-opp).
 
 ### Tekster og flere språk
 

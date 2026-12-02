@@ -5,7 +5,9 @@ toc: true
 tags: [needsReview]
 ---
 
-⚠️ Denne siden er foreløpig ikke fullstendig. Mer informasjon vil komme på et senere tidspunkt.
+{{% notice warning %}}
+Denne siden er foreløpig ikke fullstendig. Mer informasjon vil komme på et senere tidspunkt.
+{{% /notice %}}
 
 En instansiert applikasjon vil ha et tilhørende instansobjekt. Dette objektet inneholder metadata om den spesifikke instansen.
 

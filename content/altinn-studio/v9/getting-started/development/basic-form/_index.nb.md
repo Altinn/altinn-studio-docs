@@ -163,7 +163,7 @@ Kommunen vil i første omgang samle inn disse opplysningene om innflyttere:
   - telefon
 
 #### Lag datamodellen
-1. Sjekk at modellen `model` er valgt. Slett de eksisterende feltene i modellen ved å klikke på søppelbøtteikonet (🗑️) ved siden av feltet.
+1. Sjekk at modellen `model` er valgt. Slett de eksisterende feltene i modellen ved å klikke på søppelbøtteikonet ({{< ds-icon name="Trash" >}}) ved siden av feltet.
 2. Klikk på **Legg til** øverst på siden og velg **Objekt**.
 3. Endre navnet på den nye gruppen til "person".
 4. Klikk på **Legg til felt** i gruppen `person` og velg **Tekst**.
@@ -199,7 +199,7 @@ Gå til **Utforming** i toppmenyen, og klikk på **Utform** på kortet for oppga
 
 #### Lag en ny side
 1. Klikk på **Legg til ny side**. Altinn Studio legger til en ny side med navnet "Side2".
-2. Klikk på **Side-ID** i konfigurasjonskolonnen og endre navnet på siden til "om-innflytter". Klikk på **✓** for å lagre.
+2. Klikk på **Side-ID** i konfigurasjonskolonnen og endre navnet på siden til "om-innflytter". Klikk på haken ({{< ds-icon name="Checkmark" >}}) for å lagre.
 3. Klikk på **Visningsnavn** og legg inn en visningstekst for siden, for eksempel "Om innflytter". Klikk på **Lagre**.
 
 Altinn Studio legger automatisk til komponenten **Navigasjonsknapper** på sidene, slik at brukeren kan bla mellom sidene med
@@ -346,4 +346,4 @@ Klikk på **Til Utforming** for å gå tilbake til utformingen.
 Del endringene dine til appens sentrale område på samme måte som tidligere. Klikk på **Del dine endringer** i menylinjen,
 beskriv endringene og klikk på **Del endringer**.
 
-Du kan lese mer i [oversikten over komponentene du kan bruke i Altinn Studio]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/components" >}}).
+Du kan lese mer i [oversikten over komponentene du kan bruke i Altinn Studio]({{< relref "/altinn-studio/v9/develop-a-service/components" >}}).

@@ -75,6 +75,10 @@
 :where(.docs-content) :where(ul, ol):where(:not([role='list'], .ds-list--unstyled)) > li {
   margin-block: var(--ds-size-2);
 }
+/* Temaet gir kulepunktene Altinn-blå farge. Kulepunktene får samme farge som teksten, slik som numrene i nummererte lister. */
+:where(.docs-content) :where(ul):where(:not([role='list'], .ds-list--unstyled)) > li::before {
+  color: var(--ds-color-neutral-text-default);
+}
 /* Nummererte lister er som regel steg i en fremgangsmåte. Hvert steg får mer luft, så stegene ikke flyter sammen. */
 :where(.docs-content) :where(ol):where(:not([role='list'], .ds-list--unstyled)) > li {
   margin-block: var(--ds-size-6);
@@ -334,6 +338,66 @@
   border-radius: var(--ds-border-radius-full);
   background-color: var(--ds-color-accent-base-default);
 }
+/*
+  «På denne siden» som en rad med lenker øverst i innholdet (kortkoden jump-links), på sider med toc: false.
+  Lenkene står ved siden av hverandre og går over på neste linje når det ikke er plass.
+*/
+.docs-jumplinks {
+  margin-block: var(--ds-size-6) var(--ds-size-10);
+  padding: var(--ds-size-4) var(--ds-size-5);
+  background: var(--ds-color-neutral-background-tinted);
+  border-radius: var(--ds-border-radius-md);
+}
+.docs-jumplinks-title {
+  margin: 0 0 var(--ds-size-2);
+  color: var(--ds-color-neutral-text-subtle);
+  font-weight: var(--ds-font-weight-semibold);
+}
+.docs-jumplinks-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-size-2) var(--ds-size-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.docs-jumplinks-list > li {
+  margin: 0;
+  padding: 0;
+}
+.docs-jumplinks-list > li::before {
+  content: none;
+}
+/* Temaet gir lenker en blå strek under (border-bottom) i tillegg til understrekingen fra Designsystemet. Her står bare den ene. */
+.docs-jumplinks-list a {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+/* Gruppen brukeren leser (markert av assets/js/docs-toc.js), får mørkere blå og halvfet skrift. */
+.docs-jumplinks-list a[aria-current='location'] {
+  color: var(--ds-color-accent-base-active);
+  font-weight: var(--ds-font-weight-semibold);
+}
+/*
+  På store skjermer fester raden seg øverst i vinduet når brukeren ruller, slik som «På denne siden» i kolonnen til høyre.
+  Overskriftene får luft over seg (scroll-margin), så raden ikke dekker overskriften brukeren hopper til.
+  På mobil står raden fast øverst på siden, fordi lenkene går over flere linjer og ville tatt mye av skjermen.
+*/
+@media (min-width: 64em) {
+  .docs-jumplinks {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    box-shadow: 0 var(--ds-size-2) var(--ds-size-4) calc(var(--ds-size-2) * -1) var(--ds-color-neutral-border-subtle);
+  }
+  /* Temaet gir innholdet overflow: auto (.highlightable i theme.css). Da fester ikke raden seg, så vi slår det av på disse sidene. */
+  .docs-content:has(.docs-jumplinks) {
+    overflow: visible;
+  }
+  .docs-content:has(.docs-jumplinks) :is(h2, h3) {
+    scroll-margin-top: calc(var(--ds-size-30) + var(--ds-size-10));
+  }
+}
 /* Kode i overskriftene, for eksempel komponentnavn, vises som vanlig lenketekst. */
 .docs-toc-link code {
   padding: 0;
@@ -405,4 +469,77 @@
     overscroll-behavior: contain;
     scrollbar-width: thin;
   }
+}
+
+/*
+  Forsiden (layouts/_default/designsystemet.html) har den samme sidemenyen, men innholdet fyller hele kolonnen.
+  Da går heroen og de fargede seksjonene helt ut til kantene. Skillelinjen mot sidemenyen står som på de andre sidene.
+  Rammen har ingen luft rundt seg, så knappen som åpner menyen på mobil, får luften selv.
+  Reglene står til slutt og bruker to klasser, så de vinner over reglene for rammen over.
+*/
+.docs-layout.docs-layout--landing {
+  gap: 0;
+  padding: 0;
+}
+.docs-layout--landing .docs-mobile-nav {
+  padding: var(--ds-size-4);
+}
+@media (min-width: 64em) {
+  .docs-layout.docs-layout--landing {
+    padding-inline: var(--ds-size-8) 0;
+  }
+  .docs-main.docs-landing {
+    padding: 0;
+  }
+}
+
+/*
+  Ikoner fra shortcoden icon (layouts/shortcodes/icon.html), som erstatter emojier i innholdet.
+  Ikonet er like stort som teksten rundt og står på samme linje. Fargen kommer fra Designsystemet og har nok kontrast mot bakgrunnen.
+*/
+.docs-icon {
+  display: inline-flex;
+  vertical-align: -0.15em;
+}
+.docs-icon .ds-site-icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+.docs-icon[data-color='success'] {
+  color: var(--ds-color-success-text-subtle);
+}
+.docs-icon[data-color='danger'] {
+  color: var(--ds-color-danger-text-subtle);
+}
+/*
+  Skjermbilde av en komponent på komponentsiden (kortkoden component-screenshot).
+  Bildet står i en tonet ramme, så det ikke blander seg med siden. Uten ramme ser et skjermbilde av et tekstfelt
+  eller en knapp ut som noe brukeren kan skrive i eller klikke på.
+  Store skjermbilder (som Summary2 og Map) blir ikke høyere enn 32em, så egenskapene kommer raskt.
+*/
+.docs-screenshot {
+  margin: var(--ds-size-6) 0 var(--ds-size-8);
+}
+.docs-screenshot-frame {
+  display: flex;
+  justify-content: center;
+  padding: var(--ds-size-6);
+  background: var(--ds-color-neutral-background-tinted);
+  border: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+}
+.docs-screenshot-frame img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 32em;
+  object-fit: contain;
+  background: var(--ds-color-neutral-background-default);
+  border-radius: var(--ds-border-radius-sm);
+  box-shadow: var(--ds-shadow-sm);
+}
+.docs-screenshot figcaption {
+  margin-block-start: var(--ds-size-2);
+  color: var(--ds-color-neutral-text-subtle);
 }

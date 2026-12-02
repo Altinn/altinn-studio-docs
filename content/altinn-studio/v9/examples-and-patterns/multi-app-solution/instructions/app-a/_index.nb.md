@@ -37,7 +37,7 @@ For å legge til steg og utvide appprosessen, må du oppdatere `process.bpmn` og
    [prosessdokumentasjonen](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process).
    <br><br>Når du bruker stegtypen _confirm_, må du tillate å gå tilbake til en tidligere stegtype, noe som også betyr
    at du må bruke _exclusive gateways_. Les mer om exclusive
-   gateways [her](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/exclusive-gateways).
+   gateways [her](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol/).
 2. Filen `policy.xml`, der autorisasjonsreglene er definert, trenger oppdateringer slik at du kan utføre lese- og skriveoperasjoner
    på det nye steget. <br><br>Se [XACML-policy](/nb/authorization/reference/xacml),
    [policyredigerer](/nb/altinn-studio/v9/develop-a-service/reference/configuration/authorization)

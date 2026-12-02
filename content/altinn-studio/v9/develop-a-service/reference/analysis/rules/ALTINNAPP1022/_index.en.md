@@ -33,5 +33,5 @@ environment name the app does not recognise either.
 Use an environment name from the list, write the attribute as `env`, or move it to the element
 that takes it.
 
-See [the task types and their settings](/nb/altinn-studio/v9/develop-a-service/process/reference/task-types/)
+See [the task types and their settings](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/)
 (documentation available in Norwegian only).

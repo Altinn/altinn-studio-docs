@@ -34,4 +34,4 @@ Category `Process`, severity **error**. The rule therefore fails the build.
 Correct the data type as the message says: remove `appLogic.classRef` or use a data type without
 one, add the content type to `allowedContentTypes`, or add the signing task to `taskIds`.
 
-See the [signing task reference]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/tasks/signing" >}}).
+See the [signing task reference]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}).

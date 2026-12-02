@@ -4,6 +4,7 @@ linktitle: Prosess-hooks
 description: Slik kjører du egen kode når en oppgave starter, avsluttes eller avbrytes, og etter at prosessen er avsluttet.
 toc: true
 tags: [needsReview]
+weight: 40
 ---
 
 Med prosess-hooks kan appen kjøre egen kode på faste punkter i prosessen. Det finnes fire:

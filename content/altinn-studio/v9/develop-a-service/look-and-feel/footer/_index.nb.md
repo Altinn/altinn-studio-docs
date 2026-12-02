@@ -37,7 +37,7 @@ Du kan legge til nye komponenter i `footer`-listen.
 | Egenskap | Verdi                                                                                                                        |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | type     | `Email`                                                                                                                      |
-| title    | Tekstressursen du vil vise. Du kan ikke [formatere]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}#formatere-tekster) denne teksten. |
+| title    | Tekstressursen du vil vise. Du kan ikke [formatere]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/formatere" >}}) denne teksten. |
 | target   | E-postadressen lenken peker til.                                                                                             |
 
 ### E-posteksempel
@@ -63,7 +63,7 @@ App/ui/footer.json
 | Egenskap | Verdi                                                                                                                        |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | type     | `Phone`                                                                                                                      |
-| title    | Tekstressursen du vil vise. Du kan ikke [formatere]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}#formatere-tekster) denne teksten. |
+| title    | Tekstressursen du vil vise. Du kan ikke [formatere]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/formatere" >}}) denne teksten. |
 | target   | Telefonnummeret lenken peker til.                                                                                            |
 
 ### Telefoneksempel
@@ -89,7 +89,7 @@ App/ui/footer.json
 | Egenskap | Verdi                                                                                                                        |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | type     | `Link`                                                                                                                       |
-| title    | Tekstressursen du vil vise. Du kan ikke [formatere]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}#formatere-tekster) denne teksten. |
+| title    | Tekstressursen du vil vise. Du kan ikke [formatere]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/formatere" >}}) denne teksten. |
 | target   | URL-en lenken peker til.                                                                                                     |
 | icon     | Ikonet ved siden av lenken. Enten `information`, `email` eller `phone`.                                                      |
 
@@ -117,7 +117,7 @@ App/ui/footer.json
 | Egenskap | Verdi                                                                                                                |
 | -------- | ----------------------------------------------------------------------------------------------------------------------- |
 | type     | `Text`                                                                                                              |
-| title    | Tekstressursen du vil vise. Du kan [formatere]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}#formatere-tekster) denne teksten. |
+| title    | Tekstressursen du vil vise. Du kan [formatere]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/formatere" >}}) denne teksten. |
 
 ### Teksteksempel
 

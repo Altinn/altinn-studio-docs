@@ -19,7 +19,7 @@ En instans er ikke ferdig for Altinn når prosessen er slutt. Den er ferdig når
 Bekreftelsen gjør to ting:
 
 - **Den skiller nytt fra gammelt når du poller.** Spør du Storage med `excludeConfirmedBy={org}`, får du bare instanser du ikke har bekreftet ennå. Uten bekreftelsen må du selv holde rede på hva du har hentet.
-- **Den lar Altinn slette instansen.** Når brukeren sletter en arkivert instans permanent fra meldingsboksen, eller appen sletter den med `autoDeleteOnProcessEnd`, fjerner Altinn dataene sju dager etter slettingen. Det skjer bare hvis du har bekreftet mottak. Bekrefter du aldri, blir dataene liggende.
+- **Den lar Altinn fjerne en slettet instans.** Når brukeren sletter en arkivert instans permanent fra innboksen, eller appen sletter den med `autoDeleteOnProcessEnd`, forsvinner den for brukeren med en gang. Du har fortsatt tilgang til den. En jobb som kjører hver natt, fjerner instansen og dataene for godt når det har gått minst sju dager både siden slettingen og siden du bekreftet mottak. Bekrefter du aldri, blir instansen liggende. Se [Slette instanser og data automatisk]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/auto-delete" >}}).
 
 ### Bekrefte selv
 

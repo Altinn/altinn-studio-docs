@@ -38,7 +38,7 @@ To add steps and extend the app process, you must update `process.bpmn` and `pol
    the [process documentation](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process).
    <br><br>When using the _confirm_ step type, you must allow going back to a previous step type, which also means
    that you need to use _exclusive gateways_. Read more about exclusive
-   gateways [here](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/exclusive-gateways).
+   gateways [here](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol/).
 2. The `policy.xml` file, where the authorisation rules are defined, needs updates so that you can perform read and write operations
    on the new step. <br><br>See [XACML policy](/nb/authorization/reference/xacml),
    [policy editor](/nb/altinn-studio/v9/develop-a-service/reference/configuration/authorization)

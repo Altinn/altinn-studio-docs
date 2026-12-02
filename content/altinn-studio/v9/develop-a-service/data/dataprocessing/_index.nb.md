@@ -71,7 +71,7 @@ Appen kjører `IDataWriteProcessor` når
 Appen kjører den ikke når
 
 - brukeren går videre til neste steg i prosessen
-- brukeren klikker på en knapp som kjører en [serverhandling]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/actions/serveraction" >}})
+- brukeren klikker på en knapp som kjører en [serverhandling]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/actions/serveraction" >}})
 - appen lager PDF
 - et annet system erstatter et vedlegg som finnes fra før, gjennom API-et til appen
 - appen fyller ut data på forhånd med [forhåndsutfylling]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill" >}}) når et steg i prosessen starter
@@ -284,7 +284,7 @@ services.AddTransient<IDataProcessor, AvsenderProsessor>();
 
 ### Slik virker det i stateless-apper
 
-En [stateless app]({{< relref "/altinn-studio/v9/develop-a-service/process/stateless" >}}) viser skjemaet uten å lagre data, for eksempel en kalkulator eller et oppslag. Der er `ProcessDataRead` den eneste dataprosesseringen som kjører. Appen lagrer ingenting, så skriveprosessorer og kalkulering med uttrykk kjører aldri.
+En [stateless app]({{< relref "/altinn-studio/v9/develop-a-service/process/stateless" >}}) viser skjemaet uten å lagre data, for eksempel en kalkulator eller et oppslag. Der er `ProcessDataRead` den eneste dataprosesseringen som kjører. Appen lagrer ingenting, så skriveprosessorer kjører aldri, og kalkulering med uttrykk kjører bare i nettleseren.
 
 Hver gang brukeren endrer noe i skjemaet, sender nettleseren alle dataene til appen. Appen kjører forhåndsutfyllingen på nytt og deretter `ProcessDataRead`, og sender de oppdaterte dataene tilbake uten å lagre dem. Tillater appen anonyme brukere, kjører appen bare `ProcessDataRead`.
 
