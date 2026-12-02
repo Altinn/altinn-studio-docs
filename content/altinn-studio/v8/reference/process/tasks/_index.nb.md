@@ -100,6 +100,7 @@ Eksempel på en signeringsoppgave (bare tilgjengelig fra versjon 8):
         <altinn:uniqueFromSignaturesInDataTypes>
             <altinn:dataType>signature1</altinn:dataType>
         </altinn:uniqueFromSignaturesInDataTypes>
+        <altinn:runDefaultValidator>true</altinn:runDefaultValidator>
         </altinn:signatureConfig>
     </altinn:taskExtension>
     </bpmn:extensionElements>

@@ -8,7 +8,8 @@ App/config/authorization/policy.xml
 {{< /code-title >}}
 
 ```xml
-<xacml:Rule RuleId="urn:altinn:org:ttd:signering-brukerstyrt:ruleid:8" Effect="Permit">
+<!-- Give the rule a RuleId that no other rule in policy.xml has. -->
+<xacml:Rule RuleId="urn:altinn:example:ruleid:signature-access" Effect="Permit">
   <xacml:Description>
     A rule defining read, write and signature-access actions for service owners (Bearer tokens with urn:altinn:org claims).
   </xacml:Description>

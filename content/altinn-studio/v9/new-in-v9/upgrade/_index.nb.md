@@ -267,8 +267,9 @@ Utskriften fra oppgraderingen viser hvilke oppgaver og datatyper den har endret.
 Dette må du sjekke selv:
 
 - Oppgraderingen endrer ikke en signeringsoppgave som mangler handlingen `sign`, der `runDefaultValidator` står som `false`, eller der `minCount` på signaturdatatypen også ville gjelde i en annen oppgave. Da får du en TODO. Har appen en egen validator som krever signaturene, kan du la oppgaven være. Ellers setter du `runDefaultValidator` til `true` og `minCount` til minst 1.
-- Klarer ikke oppgraderingen å lese `policy.xml`, eller har policyen regler med `Deny`, setter den handlingene på datatypene, men gir deg en TODO om å gi dem til tjenesteeieren. Signeringen virker ikke før du har gitt tjenesteeieren handlingene, og bare tjenesteeieren.
-- Appen leser og skriver signaturene og signeringsstatusene som tjenesteeier, så den trenger [Maskinporten]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten" >}}). Har appen egen kode som leser eller skriver disse dataene, må koden også gjøre det som tjenesteeier.
+- Klarer ikke oppgraderingen å lese `policy.xml`, har policyen regler med `Deny`, eller dekker ikke `<Target>` for hele policyen handlingen, setter oppgraderingen handlingene på datatypene, men gir deg en TODO om å gi dem til tjenesteeieren. Signeringen virker ikke før du har gitt tjenesteeieren handlingene, og bare tjenesteeieren.
+- Krevde en datatype en handling fra før, beholder oppgraderingen den. Sjekk at `policy.xml` gir den handlingen til tjenesteeieren, og bare til tjenesteeieren.
+- Appen leser og skriver signaturene og signeringsstatusene som tjenesteeier, med [Maskinporten-klienten]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten" >}}) som alle v9-apper har. Har appen egen kode som leser eller skriver disse dataene, må koden også gjøre det som tjenesteeier.
 
 Se [referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}) for eksempler.
 

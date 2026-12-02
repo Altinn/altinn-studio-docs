@@ -170,7 +170,7 @@ The signature data type must require an action to read and to write. Set `action
 
 If the data type lacks either field, the build fails with the error [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}). The data type must also have `allowedContributors` set to `["app:owned"]`. Otherwise the build fails with the error [ALTINNAPP1016]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1016" >}}).
 
-The app reads and writes the signatures as the service owner. You therefore need to [set up Maskinporten in the app](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/) (documentation available in Norwegian only).
+The app reads and writes the signatures as the service owner, with the [Maskinporten client](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/) (documentation available in Norwegian only) that every v9 app has. You do not need to set it up yourself.
 
 ### Design layout for the signing step
 

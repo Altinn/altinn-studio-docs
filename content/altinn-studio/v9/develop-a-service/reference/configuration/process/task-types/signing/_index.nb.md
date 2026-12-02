@@ -167,7 +167,7 @@ Signaturdatatypen må kreve en handling for å lese og skrive. Sett `actionRequi
 
 Mangler datatypen et av feltene, stopper bygget med feilen [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}). Datatypen må også ha `allowedContributors` satt til `["app:owned"]`. Ellers stopper bygget med feilen [ALTINNAPP1016]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1016" >}}).
 
-Appen leser og skriver signaturene som tjenesteeier. Derfor må du [sette opp Maskinporten i appen](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/).
+Appen leser og skriver signaturene som tjenesteeier, med [Maskinporten-klienten](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/) som alle v9-apper har. Den trenger du ikke sette opp selv.
 
 ### Design layout for signeringssteget
 

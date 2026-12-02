@@ -12,7 +12,7 @@ og hva datatypen mangler.
 
 Når datatypen krever en handling for å lese og skrive, og bare tjenesteeieren har den
 handlingen, holder appen signaturene og signeringsstatusene for seg selv. Appen leser og skriver
-dem da som tjenesteeier.
+dem da som tjenesteeier, med Maskinporten-klienten som alle v9-apper har.
 
 Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
 
@@ -22,11 +22,10 @@ Slik retter du feilen:
    eksempel `signature-access`.
 2. Gi handlingen til tjenesteeieren, og bare til tjenesteeieren, i
    `App/config/authorization/policy.xml`.
-3. Sett opp [Maskinporten i appen]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten" >}}),
-   slik at appen kan lese og skrive dataene som tjenesteeier.
 
-Når du legger til en signeringsoppgave i Altinn Studio Designer, setter Designer opp de to første
-punktene for deg.
+Bruker appen versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.16, med rettelsen fra altinn-studio#22200]] eller nyere, setter Altinn Studio Designer opp
+begge punktene for deg når du legger til en signeringsoppgave, så sant Designer får lagret regelen i
+`policy.xml`.
 
 Datatypen for signaturene:
 

@@ -1,6 +1,6 @@
 ---
 title: "ALTINNAPP1031: signeringsoppgaven krever ingen signatur"
-description: "En signeringsoppgave krever ingen signatur, fordi verken runDefaultValidator eller minCount på signaturdatatypen gjelder i oppgaven"
+description: "En signeringsoppgave krever ingen signatur, fordi ingen minCount over 0 på signaturdatatypen gjelder i oppgaven, eller fordi oppgaven deler signaturdatatype med en tidligere signeringsoppgave"
 weight: 131
 ---
 
@@ -8,9 +8,14 @@ Denne diagnostikken melder fra når en signeringsoppgave i `config/process/proce
 krever noen signatur. Meldingen navngir oppgaven, sier hva som mangler, og hvordan du retter det.
 Regelen sjekker bare signeringsoppgaver en instans kan nå.
 
-En signeringsoppgave krever signatur når standardvalidatoren kjører og har noe å kreve.
-Standardvalidatoren kontrollerer at alle som skal signere, har signert, og at antallet signaturer
-er minst `minCount` på signaturdatatypen.
+En signeringsoppgave krever signatur når `minCount` på signaturdatatypen er minst 1, og denne
+`minCount` gjelder i oppgaven. Den gjelder i oppgaven når
+
+- `<altinn:runDefaultValidator>` er `true` i `<altinn:signatureConfig>`, eller
+- `taskIds` på signaturdatatypen inneholder oppgaven
+
+Regelen melder også fra når en signeringsoppgave bruker samme signaturdatatype som en tidligere
+signeringsoppgave.
 
 Kategori `Process`, alvorlighetsgrad **advarsel**. Det er en advarsel fordi appen kan ha en egen
 validator som krever signaturene.
@@ -19,11 +24,23 @@ Du retter det slik:
 
 - Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`.
 - Sett `minCount` på signaturdatatypen til antallet signaturer oppgaven trenger, minst 1, og `maxCount` til minst like mange.
+- Gi oppgaven en egen signaturdatatype hvis den deler signaturdatatype med en tidligere signeringsoppgave.
 
-Krever en egen validator i appen signaturene, kan du undertrykke advarselen.
+Når du legger til en signeringsoppgave i Altinn Studio Designer, setter Designer
+`runDefaultValidator` og `minCount` for deg, og gir oppgaven en egen signaturdatatype.
 
-Når du legger til en signeringsoppgave i Altinn Studio Designer, setter Designer opp begge
-deler for deg.
+Krever en egen validator i appen signaturene, kan du undertrykke advarselen. Legg da til
+`ALTINNAPP1031` i `NoWarn` i prosjektfilen:
+
+{{< code-title >}}
+App/App.csproj
+{{< /code-title >}}
+
+```xml
+<PropertyGroup>
+  <NoWarn>$(NoWarn);ALTINNAPP1031</NoWarn>
+</PropertyGroup>
+```
 
 Riktig:
 

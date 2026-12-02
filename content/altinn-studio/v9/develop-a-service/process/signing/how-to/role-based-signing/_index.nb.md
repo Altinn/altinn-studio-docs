@@ -13,7 +13,7 @@ tags: [rollebasert, signering, missingDesignerDocs]
 ## Avhengigheter
 
 ### Maskinporten
-Du trenger Maskinporten, fordi appen leser og skriver signaturobjektene som tjenesteeier. [Meldingstjenesten](#meldingstjenesten-i-altinn) trenger også Maskinporten.
+Appen leser og skriver signaturobjektene som tjenesteeier, med Maskinporten-klienten som alle v9-apper har. Den trenger du ikke sette opp selv for signeringen. Vil du bruke [meldingstjenesten](#meldingstjenesten-i-altinn), trenger du Maskinporten også for den.
 
 Hvis du trenger hjelp med å sette opp Maskinporten i appen din, finner du det du trenger i [denne veiledningen](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/).
 

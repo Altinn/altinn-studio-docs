@@ -13,7 +13,7 @@ type and what the data type lacks.
 
 When the data type requires an action to read and to write, and only the service owner has that
 action, the app keeps the signatures and signee states to itself. The app then reads and writes
-them as the service owner.
+them as the service owner, with the Maskinporten client that every v9 app has.
 
 Category `Process`, severity **error**. The rule therefore fails the build.
 
@@ -23,12 +23,9 @@ To fix it:
    `signature-access`.
 2. Grant the action to the service owner, and only to the service owner, in
    `App/config/authorization/policy.xml`.
-3. Set up [Maskinporten in the app](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/)
-   (documentation available in Norwegian only), so the app can read and write the data as the
-   service owner.
 
-When you add a signing task in Altinn Studio Designer, Designer sets up the first two steps for
-you.
+If the app uses version [[FIX BEFORE MERGE: first version of Altinn.App after 9.0.0-preview.16, with the fix from altinn-studio#22200]] or later, Altinn Studio Designer sets up both
+steps for you when you add a signing task, provided Designer can save the rule in `policy.xml`.
 
 The data type for the signatures:
 

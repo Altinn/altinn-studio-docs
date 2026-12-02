@@ -10,7 +10,7 @@ tags: [signering]
 Denne guiden tar utgangspunkt i at du har opprettet en tom app.
 
 ## Avhengigheter
-Appen leser og skriver signaturene som tjenesteeier. Derfor må du [sette opp Maskinporten i appen](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/).
+Appen leser og skriver signaturene som tjenesteeier, med [Maskinporten-klienten](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/) som alle v9-apper har. Den trenger du ikke sette opp selv.
 
 Hvis appen skal sende signeringskvittering til innboksen til den som signerer, må meldingstjenesten i Altinn være satt opp.
 
@@ -21,7 +21,7 @@ Du har nå en tom prosess med kun start- og slutthendelse.
 ## 2. Legg til signeringsoppgave
 Dra inn en signeringsoppgave i prosessen. Gi oppgaven et navn, f.eks. `utfylling-signering`.
 
-Altinn Studio lager da datatypen for signaturene og en regel som gir tjenesteeieren tilgang til dem. Oppgaven krever minst én signatur.
+Altinn Studio lager da datatypen for signaturene, og oppgaven krever minst én signatur. Bruker appen versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.16, med rettelsen fra altinn-studio#22200]] eller nyere, lager Studio også en regel som gir tjenesteeieren tilgang til signaturene, og setter `signature-access` på datatypen når regelen er lagret. Ellers setter du opp dette selv, som vist under [Manuelt oppsett](#manuelt-oppsett-valgfritt).
 
 ## 3. Velg datatype som skal signeres
 Velg datamodellen som medfølger appen, `model`, eller lag din egen datamodell og kom tilbake til dette steget.
