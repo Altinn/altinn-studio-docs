@@ -42,12 +42,12 @@ Forklaring:
 - `group`: Den repeterende strukturen i datamodellen som du baserer kodelisten på.
 - `label`: En referanse til en tekstnøkkel du bruker som ledetekst for hvert svaralternativ. Se mer under.
 - `value`: En referanse til feltet i den repeterende strukturen du bruker som verdi, og som systemet lagrer når brukeren gjør et valg. Legg merke til at vi har fylt inn `[{0}]`, som systemet erstatter med indeksen til det repeterende elementet.
-- `dataType` (valgfri): Datamodellen der den repeterende strukturen ligger. Bruk den hvis strukturen ligger i en annen datamodell enn den sidene bruker som standard.
+- `dataType` (valgfri): Datamodellen der den repeterende strukturen ligger. Bruk den hvis strukturen ligger i en annen datamodell enn den sidene bruker som standard. Da må variablene i ledeteksten også hente fra den datamodellen (se under).
 
 
 Verdien hentet ut fra `value` må være unik for hvert repeterende element. Hvis du ikke har et felt som er unikt per rad, anbefaler vi at du legger på et ekstra felt i datamodellen som kan brukes som identifikator. For eksempel en GUID eller liknende. Hvis verdien ikke er unik, filtrerer systemet den bort fra alle kodelister, og antallet svaralternativer tilgjengelige for brukeren kan da være noen færre enn forventet ut fra det som ligger i datamodellen.
 
-For `label`-feltet må vi definere en tekstressurs som systemet kan bruke som ledetekst for hvert svaralternativ. I eksempelet under bruker vi andre verdier fra den repeterende strukturen i ledeteksten via [variabler i tekst]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/variabler" >}}):
+For `label`-feltet må vi definere en tekstressurs som systemet kan bruke som ledetekst for hvert svaralternativ. I eksempelet under bruker vi andre verdier fra den repeterende strukturen i ledeteksten via [variabler i tekst]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/variabler" >}}). Eksempelet forutsetter at du ikke har satt `dataType`. Har du satt `dataType`, bytter du ut `dataModel.default` med `dataModel.<navn på datamodellen>`, med samme datamodell som i `dataType`:
 
 {{< code-title >}}
 App/config/texts/resource.nb.json
