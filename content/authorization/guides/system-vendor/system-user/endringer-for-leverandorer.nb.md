@@ -13,7 +13,7 @@ build:
 
 ## Hva endrer seg for systemleverandører og virksomheter?
 
-Oppdatert 1. desember 2026
+Oppdatert 2. desember 2026
 
 **Det du har laget i dag, virker som før.** Endringene gir nye muligheter som du kan ta i bruk når du vil.
 
@@ -51,8 +51,9 @@ Det du har laget i dag, virker som før. Du tar i bruk det nye når du er klar.
 | Forespørsel om systembruker for eget system med `rights` og `accessPackages` | Virker som før i versjon 1. De nye feltene finnes bare i versjon 2. |
 | Forespørsel om systembruker for klientsystem (`/request/vendor/agent`) | Virker som før. |
 | Endringsforespørsel (`/changerequest/vendor`) | Virker som før når leverandøren bestemmer. Den virker ikke på fullmaktssett. Når virksomheten bestemmer, gir den 400. |
-| Klientdelegerings-API-et | Virker som før for systembrukere uten fullmaktssett. For en systembruker med sett gir det 400 og viser til det nye API-et (se «Forbedring 8»). |
-| Systembrukere kundene dine allerede har godkjent | Beholder fullmaktene og oppførselen sin, og får `vendorLocked: true`. Ingen systembruker går over til «Virksomheten bestemmer» av seg selv. |
+| Klientdelegerings-API-et i Authentication (`/authentication/api/v1/enduser/systemuser/clients`) | Virker som før for systembrukere med ett fullmaktssett, også dem kundene dine allerede har godkjent. For en systembruker med flere sett gir det 400 og viser til det nye API-et (se «Forbedring 8»). |
+| Klientdelegerings-API-et i Access Management (`/accessmanagement/api/v2/enduser/clientdelegations`) | Lesing virker som før. Når leverandøren bestemmer, gir kall som gir eller fjerner fullmakter 400 og viser til det nye API-et. Det gjelder også systembrukerne kundene dine allerede har godkjent. |
+| Systembrukere kundene dine allerede har godkjent | Beholder fullmaktene og oppførselen sin, og får `vendorLocked: true`. Ingen systembruker går over til «Virksomheten bestemmer» av seg selv. Pakkelisten på en klientsystembruker blir et fullmaktssett med id-en `standard` og navnet «Standard». Klientene som har gitt alle pakkene, står som komplette, og ingen fullmakter endres. |
 | Klienter som er knyttet til systembrukerne dine | Blir der de er. Altinn flytter dem ikke automatisk. |
 | Brukerstyrt opprettelse fra systemer i systemregisteret | Virker som før, med rettighetene som er registrert på systemet. |
 
@@ -100,7 +101,7 @@ Et **fullmaktssett** er tilgangspakker og enkeltrettigheter som hører sammen. D
 **Det betyr for deg som bruker API-et:**
 
 - Du sender fullmaktssettene i `clientAccessSets` i forespørselen. Hvert sett har en id du velger selv, og id-en er nøkkelen til settet.
-- Rekkefølgen på settene bestemmer rekkefølgen på radene under systembrukeren i Klientadministrasjon. Du oppgir ikke noe tall.
+- Rekkefølgen på settene betyr ingenting. Klientadministrasjon bestemmer selv rekkefølgen på radene.
 - Du kan legge til, endre og slette sett etter at kunden har godkjent forespørselen. Fullmaktene klientene har gitt, blir stående (se «Forbedring 6»).
 - Altinn lagrer ikke hvilket sett en klient er knyttet til. Altinn ser på fullmaktene systembrukeren har fra klienten, og regner ut hvilke sett som er komplette.
 - Du henter token på samme måte for alle klienter.
@@ -119,13 +120,15 @@ Et **fullmaktssett** er tilgangspakker og enkeltrettigheter som hører sammen. D
 
 **I dag** må du velge type når du ber om systembruker. Et regnskapssystem som både leverer for regnskapsbyrået selv og for kundene deres, trenger to systembrukere.
 
-**Etter endringen** kan én forespørsel til versjon 2 inneholde begge deler:
+**Etter endringen** finnes det ingen typer systembrukere, bare om leverandøren eller virksomheten bestemmer fullmaktene. Alle systembrukere kan få fullmakter fra klienter.
+
+Én forespørsel til versjon 2 kan inneholde begge deler:
 
 | Felt | Gjelder | Status |
 |---|---|---|
 | `accessPackages` | Tilgangspakker for egen virksomhet | Finnes i dag |
 | `rights` | Enkeltrettigheter for egen virksomhet | Finnes i dag |
-| `clientAccessSets` | Fullmaktssett for klienter, med id som nøkkel. Rekkefølgen bestemmer rekkefølgen på radene | Nytt, foreløpig navn |
+| `clientAccessSets` | Fullmaktssett for klienter, med id som nøkkel. Rekkefølgen betyr ingenting | Nytt, foreløpig navn |
 | `vendorLocked` | Hvem som bestemmer fullmaktene etter godkjenning | Nytt, påkrevd |
 | `name` i hvert fullmaktssett | Navnet virksomheten ser, på bokmål, nynorsk og engelsk. Alle tre er påkrevd | Nytt, påkrevd |
 
@@ -174,14 +177,20 @@ Altinn kontrollerer fortsatt at rettighetene finnes, at det går an å delegere 
 POST /authentication/api/v2/systemuser/vendor/{systemUserId}/clientaccesssets
 ```
 
-Endepunktene for å endre og slette et sett er ikke bestemt ennå.
+Foreløpig forslag til adresser for å endre og slette et sett:
+
+```http
+PUT /authentication/api/v2/systemuser/vendor/{systemUserId}/clientaccesssets/{setId}
+DELETE /authentication/api/v2/systemuser/vendor/{systemUserId}/clientaccesssets/{setId}
+```
 
 - **Legger du til en fullmakt i et sett, mangler klientene den.** Altinn gir ingen fullmakt av seg selv. Klientene står som ufullstendige i raden til byrået legger dem til i settet på nytt.
 - **Fjerner du en fullmakt fra et sett, eller sletter settet, blir fullmaktene stående.** Byrået ser dem i raden **Alle fullmakter** under systembrukeren i Klientadministrasjon. Det som ikke lenger er i noe sett, kan byrået slette der (se «Scenario: fullmakter som ikke er i noe alternativ»).
 - **Du kan endre navnet på et sett.** Send samme id med de samme tilgangene og det nye navnet. Altinn endrer navnet og svarer 200.
+- **Hvert sett har et versjonsnummer.** Det øker hver gang du endrer navnet eller innholdet. Du kan sende versjonen i headeren `If-Match` på `PUT` og `DELETE`. Er settet endret siden du leste det, svarer Altinn 412 og endrer ingenting. `If-Match` er valgfri.
 - **Du kan trygt sende samme kall på nytt.** Sender du en id som finnes fra før, med likt innhold, svarer Altinn 200 og endrer ingenting. Er tilgangene ulike, svarer Altinn 409.
 - **Et nytt sett kan ikke ha samme navn eller samme innhold som et sett du har fra før.** Da svarer Altinn 409. Det gjelder også når du endrer navnet.
-- **Det nye settet blir en ny rad under systembrukeren i Klientadministrasjon,** etter radene for settene du har fra før.
+- **Det nye settet blir en ny rad under systembrukeren i Klientadministrasjon.**
 - **Det er ingen grense for hvor mange sett du kan legge til.** Men hvert sett er en rad i Klientadministrasjon hos byrået, og mange rader gjør listen tung å bruke. Legg derfor bare til et nytt sett når du må.
 - **Kunden trenger ikke godkjenne det nye settet.** Settet gir ingen fullmakt før virksomheten knytter klienter til det.
 - **Vil du at byrået skal slutte å bruke et sett, sletter du det.** Klientene beholder fullmaktene, og byrået ser dem i raden **Alle fullmakter**, der de kan slettes.
@@ -237,6 +246,10 @@ Endepunktene for å endre og slette et sett er ikke bestemt ennå.
 - **Å legge en klient til på nytt gir bare det som mangler.**
 - **Fjerner du en klient fra et sett, fjerner Altinn alle fullmaktene i settet,** også dem som ligger i andre sett. Påvirker det andre sett, må du sende `confirm=true`. Uten det svarer Altinn hvilke sett det påvirker, og endrer ingenting.
 - **Fullmakter som ikke er i noe sett,** for eksempel etter at du har slettet et sett, kan byrået slette én og én. En fullmakt som er i et sett, kan ikke slettes på den måten. Ingen kan gi fullmakter utenfor settene.
+- **`GET /clients` viser alle klientene til byrået,** også dem som ikke har gitt det systembrukeren trenger. Svaret deler seg i sider. Følg lenken i `links.next` til den mangler.
+- **Du kan søke og filtrere.** `search` finner klienter på navn eller starten av organisasjonsnummeret, og `client` tar imot både id og organisasjonsnummer. Vil du filtrere på `status`, må du også oppgi settet i `clientAccessSet`. Klienter som er slettet i Enhetsregisteret, får du bare med `includeDeleted=true`.
+- **Du kan sende høyst 100 klienter i hvert kall.**
+- **Det gamle klientdelegerings-API-et i Access Management avviser endringer** når leverandøren bestemmer. Da gir og fjerner du fullmakter fra klienter med dette API-et.
 
 Et svar fra `GET /clients` for én klient, forkortet:
 
@@ -322,6 +335,7 @@ I versjon 2 avviser Altinn forespørselen hvis `vendorLocked` mangler. Altinn av
 - Hvordan grensesnittet viser om leverandøren eller virksomheten bestemmer fullmaktene.
 - Om systemet ditt kan lese hvilke fullmakter systembrukeren har fra hver klient uten å være klientadministrator hos byrået, og få varsel når det endrer seg. Forslaget i «Forbedring 8» krever klientadministrator.
 - Hva som skjer når klienten trekker tilbake bare en del av settet. Vi foreslår at klienten blir stående i raden, og at raden viser hva som mangler. Altinn flytter ikke klienten til et annet sett.
+- Om det blir en overgangsperiode der det gamle klientdelegerings-API-et i Access Management fortsatt kan endre fullmakter for systembrukerne kundene dine allerede har godkjent.
 - Når funksjonaliteten blir tilgjengelig i testmiljøet og i produksjon.
 
 Vi oppdaterer veiledningene for systemleverandører og virksomheter før funksjonaliteten blir tilgjengelig.
@@ -329,7 +343,11 @@ Vi oppdaterer veiledningene for systemleverandører og virksomheter før funksjo
 ---
 ## Slik går du over til én systembruker
 
-Har selskapet i dag én systembruker per kundetype, beholder de dem til de er klare. En klient kan være knyttet til mange systembrukere samtidig, siden selskapet får fullmakten fra klienten og gir den videre til så mange systembrukere det trenger. Selskapet kan derfor gå over gradvis.
+Har selskapet i dag én systembruker per kundetype, kan du gå over på to måter.
+
+**Bruk systembrukeren selskapet har.** En klientsystembruker selskapet allerede har godkjent, får et fullmaktssett med id-en `standard` og de pakkene den har i dag. Du kan gi settet et bedre navn, endre det og legge til flere sett (se «Forbedring 6»). Fullmakter for egen virksomhet ber du om med en endringsforespørsel, og kunden godkjenner. Da trenger selskapet ikke godkjenne en ny systembruker eller knytte klientene på nytt.
+
+**Be om en ny systembruker.** Selskapet beholder de gamle systembrukerne til de er klare. En klient kan være knyttet til mange systembrukere samtidig, siden selskapet får fullmakten fra klienten og gir den videre til så mange systembrukere det trenger. Selskapet kan derfor gå over gradvis.
 
 1. Du ber om en ny systembruker med `clientAccessSets` i versjon 2, og selskapet godkjenner.
 2. Selskapet knytter klientene til den nye systembrukeren. Altinn flytter dem ikke automatisk.
@@ -509,7 +527,7 @@ Eksempel fra scenario 1: Fjellvik Bygg AS har regnskapsførerrollen, og har ogs�
 
 **Virksomheten velger.** Legger byrået klienten til i begge radene, får systembrukeren både Regnskapsfører lønn og A-ordningen og Lønn. I hver rad ser byrået at systembrukeren også har fullmakter fra klienten gjennom det andre settet.
 
-**Rekkefølgen avgjør bare rekkefølgen på radene.** Den hindrer ikke at systemet får mer fullmakt enn det trenger. I dag dekker Regnskapsfører lønn 700 tjenester og A-ordningen 8. Vil du gi systemet minst mulig fullmakt, må du lage settene så smale du kan.
+**Altinn velger ikke for virksomheten.** Settene har ingen rekkefølge, og ingenting hindrer at systemet får mer fullmakt enn det trenger. I dag dekker Regnskapsfører lønn 700 tjenester og A-ordningen 8. Vil du gi systemet minst mulig fullmakt, må du lage settene så smale du kan.
 
 ---
 ## Slik lar du kunden styre fullmaktene selv
