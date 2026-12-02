@@ -15,7 +15,10 @@ En signeringsoppgave krever signatur når `minCount` på signaturdatatypen er mi
 - `taskIds` på signaturdatatypen inneholder oppgaven
 
 Regelen melder også fra når en signeringsoppgave bruker samme signaturdatatype som en tidligere
-signeringsoppgave, altså en signeringsoppgave som en instans kan fullføre og gå videre fra til denne.
+signeringsoppgave, altså en signeringsoppgave som en instans kan gå videre fra til denne uten å avslå
+den. En sekvensflyt som en gateway rett etter oppgaven bare tar ved `reject`
+(`["equals", ["gatewayAction"], "reject"]`), teller ikke. To alternative signeringsoppgaver
+som begge sender instansen tilbake til skjemaet ved `reject`, kan derfor dele signaturdatatype.
 
 Kategori `Process`, alvorlighetsgrad **advarsel**. Det er en advarsel fordi appen kan ha en egen
 validator som krever signaturene.

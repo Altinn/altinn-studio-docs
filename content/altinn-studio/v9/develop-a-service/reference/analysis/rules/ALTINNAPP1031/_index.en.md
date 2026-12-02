@@ -16,7 +16,10 @@ and that `minCount` applies in the task. It applies in the task when
 - `taskIds` on the signature data type lists the task
 
 The rule also reports a signing task that uses the same signature data type as an earlier
-signing task, meaning a signing task that an instance can complete and move on from to this one.
+signing task, meaning a signing task that an instance can move on from to this one without
+rejecting it. A sequence flow that a gateway right after the task takes only on `reject`
+(`["equals", ["gatewayAction"], "reject"]`) does not count. Two alternative signing tasks that
+both send the instance back to the form on `reject` can therefore share a signature data type.
 
 Category `Process`, severity **warning**. It is a warning because the app may have a validator of
 its own that requires the signatures.
