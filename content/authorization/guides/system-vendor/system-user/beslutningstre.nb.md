@@ -120,7 +120,7 @@ Eksisterende klientkoblinger flyttes ikke automatisk til nye systembrukere. Klie
 
 ## Vedtatt: Forespørsel om flere fullmakter for egen virksomhet
 
-Leverandøren kan be kunden om flere fullmakter for egen virksomhet med `/accessmanagement/api/v1/enduser/request`, det samme API-et som sluttbrukersystemer bruker i dag. Det gjelder både med `vendorLocked=true` og `vendorLocked=false`. Forespørsel om fullmakter for klienter er ikke planlagt i denne endringen. Vedtatt 9. november 2026.
+Leverandøren kan be kunden om flere fullmakter for egen virksomhet med `/accessmanagement/api/v1/enduser/request`, det samme API-et som sluttbrukersystemer bruker i dag. Det gjelder bare med `vendorLocked=false`. For en systembruker med `vendorLocked=true` avviser Altinn forespørselen, og leverandøren bruker endringsforespørselen (endret 3. desember 2026 etter diskusjon i teamet). Forespørsel om fullmakter for klienter er ikke planlagt i denne endringen. Vedtatt 9. november 2026.
 
 ## Vedtatt: Tilbakekalling følger rettighetsgrunnlaget
 

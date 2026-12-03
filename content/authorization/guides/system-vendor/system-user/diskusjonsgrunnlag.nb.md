@@ -123,7 +123,7 @@ Uansett hvilket sett virksomheten åpner, viser flaten på klienten fullmakter s
 /accessmanagement/api/v1/enduser/request
 ```
 
-Sluttbrukersystemer bruker det samme API-et i dag. Det gjelder både med `vendorLocked=true` og `vendorLocked=false`. Kunden godkjenner eller avviser forespørselen.
+Sluttbrukersystemer bruker det samme API-et i dag. Det gjelder bare med `vendorLocked=false`. For en systembruker med `vendorLocked=true` avviser Altinn forespørselen, og leverandøren bruker endringsforespørselen (endret 3. desember 2026 etter diskusjon i teamet). Kunden godkjenner eller avviser forespørselen.
 
 Forespørsel om fullmakter for klienter er ikke planlagt i denne endringen. Vedtatt 9. november 2026.
 

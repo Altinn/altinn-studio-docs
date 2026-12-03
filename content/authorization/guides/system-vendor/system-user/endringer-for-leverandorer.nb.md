@@ -74,7 +74,7 @@ Når virksomheten bestemmer, blir systembrukeren likere vanlige brukere. Virksom
 | Hvem endrer fullmaktene etterpå | Du, med endringsforespørsel eller endepunktet for fullmaktssett | Kunden selv, i Tilgangsstyring |
 | Kan kunden fjerne én fullmakt | Nei, bare slette hele systembrukeren | Ja |
 | Kan kunden legge til fullmakter | Nei | Ja, men bare det de selv har lov til å gi |
-| Kan du be om flere fullmakter for egen virksomhet | Ja, med en forespørsel om fullmakt | Ja, med en forespørsel om fullmakt |
+| Kan du be om flere fullmakter for egen virksomhet | Ja, med en endringsforespørsel | Ja, med en forespørsel om fullmakt |
 
 Du kan fjerne låsen etter at systembrukeren er opprettet, altså gå fra `vendorLocked: true` til `false`. Virksomheten trenger ikke godkjenne det. Bare du som leverandør kan fjerne låsen. Virksomheten kan ikke fjerne den selv, med mindre den selv er leverandør av systemet. Altinn sletter da fullmaktssettene, men klientene beholder det de har gitt systembrukeren, og virksomheten kan endre det fritt. Du fjerner låsen med et eget endepunkt. Altinn logger at du har gjort det, og tilgangsstyreren hos virksomheten får et varsel. Du kan ikke låse en systembruker som har vært åpen. En endringsforespørsel som venter når du fjerner låsen, blir ugyldig, og kunden kan ikke godkjenne den. Låsen hører til hver systembruker, så samme system kan ha systembrukere med `vendorLocked: true` og systembrukere med `vendorLocked: false`. Flagget gjelder bare forespørsler du sender selv. Forespørsler til versjon 1 får alltid `true`.
 
@@ -207,16 +207,15 @@ DELETE /authentication/api/v2/systemuser/vendor/{systemUserId}/clientaccesssets/
 
 **I dag** kan du bare be om nye fullmakter til en systembruker med en endringsforespørsel.
 
-**Etter endringen** kan du også be kunden om flere fullmakter for egen virksomhet med API-et for forespørsler om fullmakt. Sluttbrukersystemer bruker det samme API-et i dag. Det er systembrukeren selv som sender forespørselen: systemet ditt logger på med Maskinporten og bruker tokenet til systembrukeren.
+**Etter endringen** kan du be kunden om flere fullmakter for egen virksomhet med API-et for forespørsler om fullmakt når virksomheten bestemmer. Sluttbrukersystemer bruker det samme API-et i dag. Det er systembrukeren selv som sender forespørselen: systemet ditt logger på med Maskinporten og bruker tokenet til systembrukeren.
 
 ```http
 /accessmanagement/api/v1/enduser/request
 ```
 
 - Du kan be om tilgangspakker og enkeltrettigheter.
-- Det gjelder både når leverandøren bestemmer og når virksomheten bestemmer.
+- Det gjelder bare når virksomheten bestemmer (`vendorLocked: false`). Når leverandøren bestemmer, avviser Altinn forespørselen, og du bruker endringsforespørselen som i dag (endret 3. desember 2026).
 - Når virksomheten bestemmer, er dette den eneste måten å be om flere fullmakter på. En endringsforespørsel gir da 400.
-- En fullmakt kunden godkjenner på denne måten, får merket «Lagt til av virksomheten».
 - Kunden godkjenner eller avviser forespørselen i Altinn.
 - Du kan ikke be om fullmakter for klienter på denne måten. Det er ikke planlagt i denne endringen.
 
