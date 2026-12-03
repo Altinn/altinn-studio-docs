@@ -112,9 +112,6 @@ Dette er innstillingene du har tilgjengelig:
 | excludeFromPdf        | Array   | Se [PDF](/nb/altinn-studio/v8/reference/ux/pdf/#automatisk-konfigurasjon)                                                       |
 | expandedWidth         | Boolean | Se [Utvidet skjemabredde](#utvidet-skjemabredde)                                                                               |
 
-{{<content-version-selector classes="border-box">}}
-{{<content-version-container version-label="v4 (App Frontend)">}}
-
 ## Utvidet skjemabredde
 
 Du kan sette standardverdien for sidebredden til utvidet ved å legge til `expandedWidth`-egenskapen i `data`-egenskapen til en layout. Da fyller siden hele bredden av nettleservinduet når den åpnes. Setter du `expandedWidth` på flere nivåer, overskriver den mest spesifikke verdien de mer generelle.
@@ -170,8 +167,5 @@ App/ui/{taskId}/layouts/{page}.json
   }
 }
 ```
-
-{{</content-version-container>}}
-{{</content-version-selector>}}
 
 {{<children />}}
