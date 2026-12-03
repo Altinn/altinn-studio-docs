@@ -18,8 +18,6 @@ Skjermbildet viser tre av størrelsene du kan velge med egenskapen `size`:
 | `h3` | Mellomstor overskrift |
 | `h4` | Liten overskrift |
 
-Verdiene `L`, `M` og `S` gir samme resultat som `h2`, `h3` og `h4`.
-
 ## Egenskaper
 
 {{< component-props "Heading" >}}
