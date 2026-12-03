@@ -52,7 +52,6 @@ Forhåndsvalg med denne egenskapen kan føre til situasjoner som brukeren opplev
 
 - Hvis brukeren fjerner forhåndsvalget og senere åpner skjemaet på nytt, setter systemet forhåndsvalget igjen. Det skjer selv om komponenten står på en side som brukeren var innom lenge før og ikke kommer tilbake til.
 - Egenskapen virker bare når skjemaet er åpent i nettleseren. Når noen sender inn skjemaet via API-et, har den ingen effekt.
-- Hvis systemet ikke kan skrive til datamodellen, for eksempel når det lager PDF-en, kan forhåndsvalget føre til feilmeldinger og at innsendingen mislykkes. Det gjelder når datamodellen ikke allerede har en verdi i feltet.
 
 Bruk derfor egenskapen med forsiktighet, og vurder om en av de andre måtene over passer bedre.
 {{% /notice %}}
