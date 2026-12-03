@@ -6,7 +6,6 @@ tags: [dynamics, needsReview]
 toc: true
 ---
 
-
 ## Funksjoner
 
 Disse funksjonene er tilgjengelige for bruk i uttrykk:
@@ -50,8 +49,8 @@ Disse funksjonene er tilgjengelige for bruk i uttrykk:
 | [`stringIndexOf`](#func-stringIndexOf)    | Streng, Streng                   | Tall       | {{< ds-icon yes >}}       | {{< ds-icon yes >}}      |
 | [`stringSlice`](#func-stringSlice)        | Streng, Tall, valgfritt Tall     | Streng     | {{< ds-icon yes >}}       | {{< ds-icon yes >}}      |
 | [`stringReplace`](#func-stringReplace)    | Streng, Streng, Streng           | Streng     | {{< ds-icon yes >}}       | {{< ds-icon yes >}}      |
-| [`text`](#func-text)                      | Streng                           | Streng     | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
-| [`language`](#func-language)              | Ingenting                        | Streng     | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
+| [`text`](#func-text)                      | Streng                           | Streng     | {{< ds-icon yes >}}       | {{< ds-icon yes >}}      |
+| [`language`](#func-language)              | Ingenting                        | Streng     | {{< ds-icon yes >}}       | {{< ds-icon yes >}}      |
 | [`displayValue`](#func-displayValue)      | Streng                           | Streng     | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
 | [`round`](#func-round)                    | Tall, valgfritt Tall             | Streng     | {{< ds-icon yes >}}       | {{< ds-icon yes >}}      |
 | [`formatNumber`](#func-formatNumber)      | Tall, valgfritt Objekt           | Streng     | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
@@ -96,11 +95,6 @@ Disse funksjonene er tilgjengelige for bruk i uttrykk:
 Detaljerte beskrivelser og eksempler
 
 {{% expandlarge id="func-compare" header="compare" %}}
-{{% notice info %}}
-Denne funksjonen er kun tilgjengelig på backend med [nuget-pakker](/nb/altinn-studio/v9/manage-a-service/maintainance/dependencies)
-versjon 8.6.0-preview.3 eller nyere. I frontend er denne funksjonen tilgjengelig i versjon 4.17.0 og nyere, inkludert den siste
-rullerende versjonen av v4.
-{{% /notice %}}
 
 Funksjonen `compare` er en generisk sammenligningsfunksjon som kan brukes til å sammenligne to verdier. Funksjonen tar
 tre eller fire argumenter. Den første og siste argumentene er alltid verdiene som skal sammenlignes. Argumentene i
@@ -294,8 +288,6 @@ App/ui/{taskId}/layouts/{page}.json
 
 Funksjonen returnerer språket appen har valgt blant språkene den støtter. Se [hvordan appen velger språk](/nb/altinn-studio/v9/develop-a-service/look-and-feel/tekster/oversettelse/#hvordan-appen-velger-språk).
 
-**Merk:** Denne funksjonen er ikke tilgjengelig i backend-kode ennå, og gir derfor en feilmelding hvis den blir brukt noen steder hvor uttrykk kjøres på backend, og hvis du har slått på funksjonaliteten for å automatisk slette skjulte data `RemoveHiddenDataPreview`.
-
 {{% /expandlarge %}}
 
 {{% expandlarge id="func-starts-ends-with" header="startsWith/endsWith" %}}
@@ -340,11 +332,6 @@ Hvis strengen er `null`, returnerer `stringLength` `0`.
 {{% /expandlarge %}}
 
 {{% expandlarge id="func-stringIndexOf" header="stringIndexOf" %}}
-{{% notice info %}}
-Denne funksjonen er kun tilgjengelig på backend med [nuget-pakker](/nb/altinn-studio/v9/manage-a-service/maintainance/dependencies)
-versjon 8.6.0-preview.3 eller nyere. I frontend er denne funksjonen tilgjengelig i versjon 4.17.0 og nyere, inkludert den siste
-rullerende versjonen av v4.
-{{% /notice %}}
 
 Funksjonen `stringIndexOf` tar imot to argumenter: en streng og en delstreng. Den returnerer indeksen til første forekomst av delstrengen i strengen. Hvis delstrengen ikke finnes i strengen, returnerer funksjonen `null`.
 
@@ -359,11 +346,6 @@ Dette eksempelet returnerer indeksen til det første mellomrommet i fullt navn. 
 {{% /expandlarge %}}
 
 {{% expandlarge id="func-stringSlice" header="stringSlice" %}}
-{{% notice info %}}
-Denne funksjonen er kun tilgjengelig på backend med [nuget-pakker](/nb/altinn-studio/v9/manage-a-service/maintainance/dependencies)
-versjon 8.6.0-preview.3 eller nyere. I frontend er denne funksjonen tilgjengelig i versjon 4.17.0 og nyere, inkludert den siste
-rullerende versjonen av v4.
-{{% /notice %}}
 
 Funksjonen `stringSlice` tar imot en streng som første argument (den originale strengen) og ett eller to tall som andre og tredje argument (startindeksen og valgfri sluttindeks). Den returnerer en delstreng av den originale strengen som starter på startindeksen. Hvis en sluttindeks er gitt, stopper delstrengen før tegnet på den indeksen. Tegnet på startindeksen er altså med, mens tegnet på sluttindeksen ikke er det. Indeksene starter på 0, og en negativ indeks telles fra slutten av strengen. Merk at tredje argument er en sluttindeks, ikke en lengde.
 
@@ -378,11 +360,6 @@ Dette eksempelet returnerer en delstreng av det fulle navnet, fra og med indeks 
 {{% /expandlarge %}}
 
 {{% expandlarge id="func-stringReplace" header="stringReplace" %}}
-{{% notice info %}}
-Denne funksjonen er kun tilgjengelig på backend med [nuget-pakker](/nb/altinn-studio/v9/manage-a-service/maintainance/dependencies)
-versjon 8.6.0-preview.3 eller nyere. I frontend er denne funksjonen tilgjengelig i versjon 4.17.0 og nyere, inkludert den siste
-rullerende versjonen av v4.
-{{% /notice %}}
 
 Funksjonen `stringReplace` tar imot tre argumenter: en streng, en delstreng som skal erstattes, og en erstatningsstreng.
 Den returnerer en ny streng hvor alle forekomster av delstrengen i strengen er erstattet med erstatningsstrengen.
@@ -466,11 +443,6 @@ Disse funksjonene gir deg en enkel måte å konvertere mellom små og store boks
 {{% /expandlarge %}}
 
 {{% expandlarge id="func-lcFirst-ucFirst" header="lowerCaseFirst/upperCaseFirst" %}}
-{{% notice info %}}
-Disse funksjonene er kun tilgjengelige på backend med [nuget-pakker](/nb/altinn-studio/v9/manage-a-service/maintainance/dependencies)
-versjon 8.6.0-preview.3 eller nyere. I frontend er disse funksjonene tilgjengelig i versjon 4.17.0 og nyere, inkludert den siste
-rullerende versjonen av v4.
-{{% /notice %}}
 
 Funksjonene `lowerCaseFirst` og `upperCaseFirst` tar en streng som input og returnerer en ny streng der den første bokstaven er konvertert til henholdsvis liten eller stor bokstav.
 
@@ -510,8 +482,6 @@ Eksempel:
 ```
 
 **Merk:** Husk å teste manuelt med tekstnøkler som inneholder variabler. Det er ikke sikkert disse fungerer som forventet.
-
-**Merk:** Denne funksjonen er ikke tilgjengelig i backend-kode ennå, og gir derfor en feilmelding hvis den blir brukt noen steder hvor uttrykk kjøres på backend, og hvis du har slått på funksjonaliteten for å automatisk slette skjulte data `RemoveHiddenDataPreview`.
 
 {{% /expandlarge %}}
 
@@ -554,11 +524,6 @@ i detalj der](/nb/altinn-studio/v9/develop-a-service/look-and-feel/options/funct
 {{% /expandlarge %}}
 
 {{% expandlarge id="func-countDataElements" header="countDataElements (oppslag)" %}}
-{{% notice info %}}
-Denne funksjonen er kun tilgjengelig på backend med [nuget-pakker](/nb/altinn-studio/v9/manage-a-service/maintainance/dependencies)
-versjon 8.6.0-preview.3 eller nyere. I frontend er denne funksjonen tilgjengelig i versjon 4.17.0 og nyere, inkludert den siste
-rullerende versjonen av v4.
-{{% /notice %}}
 
 Denne funksjonen gjør det mulig å telle antall elementer av en gitt datatype i gjeldende instans. Første argument må være en streng som er definert som en datatype i `applicationmetadata.json`. Funksjonen returnerer antallet elementer av den gitte datatypen i gjeldende instans.
 
@@ -686,12 +651,6 @@ Verdiene du sender til `object`, kan være uttrykk. Dette eksemplet henter både
 {{% /expandlarge %}}
 
 {{% expandlarge id="func-formatDate" header="formatDate" %}}
-
-{{% notice info %}}
-Denne funksjonen er kun tilgjengelig på backend med [nuget-pakker](/nb/altinn-studio/v9/manage-a-service/maintainance/dependencies)
-versjon 8.6.0-preview.3 eller nyere. I frontend er denne funksjonen tilgjengelig i versjon 4.0.0 og nyere, inkludert den siste
-rullerende versjonen av v4.
-{{% /notice %}}
 
 Funksjonen `formatDate` tar imot en ```dato``` som første argument, og et format som andre argument.
 Formatargumentet er en valgfri streng som støtter _noen_ tokens i
@@ -919,7 +878,6 @@ Her er noen flere eksempler som viser gyldige kombinasjoner av parametre:
 | `["multiply", null, 3]`        | `0`      |
 | `["multiply", 3, null]`        | `0`      |
 | `["multiply", "22", "10"]`     | `220`    |
-
 
 {{% /expandlarge %}}
 
