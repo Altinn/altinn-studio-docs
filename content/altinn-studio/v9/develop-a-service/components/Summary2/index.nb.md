@@ -1,6 +1,6 @@
 ---
 title: Summary2
-description: '`Summary2` lar deg vise en oppsummering av enten en komponent, side eller layoutSet, enten i nåværende eller tidligere oppgaver. Den kan tilpasses for å dekke dine behov, og brukes også for å generere PDF.'
+description: '`Summary2` viser en oppsummering av en komponent, en side eller hele skjemaet i en oppgave, enten den oppgaven brukeren er i nå eller en tidligere oppgave. Du kan tilpasse den, og systemet bruker den også når det lager PDF.'
 componentName: "Oppsummering"
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: FileUpload
-description: '`FileUpload` lar brukeren laste opp vedlegg. Du kan styre hvilke filtyper som kan lastes opp, og legge til svaralternativer hvis brukeren skal merke hvert vedlegg med en forhåndsdefinert etikett.'
+description: '`FileUpload` lar brukeren laste opp vedlegg. Du kan styre hvilke filtyper brukeren kan laste opp, og la brukeren merke hvert vedlegg med en etikett du har satt opp på forhånd.'
 componentName: "Vedlegg"
 ---
 

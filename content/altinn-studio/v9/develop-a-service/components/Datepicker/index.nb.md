@@ -1,6 +1,6 @@
 ---
 title: Datepicker
-description: '`Date`-komponenten lar brukeren legge til strukturert formatert dato.'
+description: '`Datepicker` lar brukeren skrive inn en dato eller velge den i en kalender.'
 componentName: "Datovelger"
 ---
 
