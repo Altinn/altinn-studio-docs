@@ -4,11 +4,15 @@ description: "En datatype for signaturer eller signeringsstatus mangler actionRe
 weight: 132
 ---
 
-Denne diagnostikken melder fra når en signeringsoppgave i `config/process/process.bpmn` lagrer
-signaturer eller signeringsstatus i en datatype som mangler `actionRequiredToRead`,
-`actionRequiredToWrite` eller begge. Det gjelder datatypene i `signatureDataType` og
-`signeeStatesDataTypeId` i `<altinn:signatureConfig>`. Meldingen navngir oppgaven, datatypen
-og hva datatypen mangler.
+Denne diagnostikken melder fra når en oppgave i `config/process/process.bpmn` har en datatype
+for signaturer eller signeringsstatus som mangler `actionRequiredToRead`,
+`actionRequiredToWrite` eller begge. Det gjelder datatypene i
+
+- `signatureDataType` i `<altinn:signatureConfig>`, både i signeringsoppgaver og i andre
+  oppgaver som har `<altinn:signatureConfig>`
+- `signeeStatesDataTypeId` i `<altinn:signatureConfig>` i signeringsoppgaver
+
+Meldingen navngir oppgaven, datatypen og hva datatypen mangler.
 
 Når datatypen krever en handling for å lese og skrive, og bare tjenesteeieren har den
 handlingen, holder appen signaturene og signeringsstatusene for seg selv. Appen leser og skriver

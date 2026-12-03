@@ -5,11 +5,15 @@ description: "A data type for signatures or signee states lacks actionRequiredTo
 weight: 132
 ---
 
-This diagnostic is reported when a signing task in `config/process/process.bpmn` keeps
-signatures or signee states in a data type that lacks `actionRequiredToRead`,
-`actionRequiredToWrite` or both. That applies to the data types in `signatureDataType` and
-`signeeStatesDataTypeId` in `<altinn:signatureConfig>`. The message names the task, the data
-type and what the data type lacks.
+This diagnostic is reported when a task in `config/process/process.bpmn` has a data type for
+signatures or signee states that lacks `actionRequiredToRead`, `actionRequiredToWrite` or both.
+That applies to the data types in
+
+- `signatureDataType` in `<altinn:signatureConfig>`, both in signing tasks and in other tasks
+  that have `<altinn:signatureConfig>`
+- `signeeStatesDataTypeId` in `<altinn:signatureConfig>` in signing tasks
+
+The message names the task, the data type and what the data type lacks.
 
 When the data type requires an action to read and to write, and only the service owner has that
 action, the app keeps the signatures and signee states to itself. The app then reads and writes
