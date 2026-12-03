@@ -211,7 +211,7 @@ Denne veiledningen er ment som et Altinn Studio-app-spesifikt eksempel på det s
 #### 1. Tjenesteeier lager app
 
 Utvikler hos Brønnøysundregisteret lager en app i Altinn Studio og kaller den `aarsregnskap`.
-For å støtte systembruker-basert integrasjon med SBS trenger appen ingen spesiell støtte utover at den bruker `Altinn.App.Api` og `Altinn.App.Core` `v8.6.0` eller nyere. Du utvikler den ellers som normalt,
+Appen trenger ingen spesiell støtte for at et sluttbrukersystem kan bruke den med systembruker. Du utvikler den som normalt,
 blant annet med en XACML-policy som lar DAGL fylle inn skjema og signere.
 
 #### 2. Fiken lager Maskinporten-klient

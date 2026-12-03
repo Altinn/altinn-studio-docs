@@ -11,13 +11,14 @@ Denne veiledningen er for deg som er tjenesteeier og lager en tjeneste for priva
 - setter opp tjenesten i ressursregisteret
 - kobler deg til Altinn med Maskinporten
 - gir og ber om fullmakt på vegne av brukeren med tjenesteeier-API-et
+- lar en saksbehandler gi digital tilgang på grunnlag av en fullmakt på papir
 - lar brukeren velge hvem de skal representere, og sjekker at brukeren har tilgang
 
 Vi forutsetter at du allerede har innlogging med ID-porten i tjenesten din. Alle eksemplene bruker testmiljøet TT02 (`platform.tt02.altinn.no`). I produksjon bruker du `platform.altinn.no`.
 
 ## Generell informasjon
 
-En privatperson kan få rett til å handle på vegne av en annen person på tre måter. Tjenesten din bestemmer i tilgangsreglene (policyen) hvilke av disse som gir tilgang.
+En privatperson kan bruke tjenesten for seg selv, med en fullmakt eller som verge. Tjenesten din bestemmer i tilgangsreglene (policyen) hvilke av disse som gir tilgang.
 
 ### Privatperson (egen tilgang)
 
@@ -33,9 +34,15 @@ Tilgangspakkene for privatpersoner har URN-er som begynner med `urn:altinn:acces
 
 Du kan også la privatpersonen gi fullmakt til én enkelt tjeneste (enkelttjeneste) i stedet for en hel pakke.
 
+Fullmakten kan gis av privatpersonen selv i Altinn, eller av tjenesten din med [tjenesteeier-API-et](#gi-og-be-om-fullmakt-med-tjenesteeier-api-et).
+
+### Fullmakt på papir (saksbehandler)
+
+Mange tjenesteeiere tar i dag imot fullmakter på papir, for eksempel fremtidsfullmakter. En saksbehandler hos dere kan vurdere en slik fullmakt og så gi representanten digital tilgang, uten at personen som gir fullmakten, må gjøre noe i Altinn. Se [Gi tilgang på grunnlag av en fullmakt på papir](#gi-tilgang-på-grunnlag-av-en-fullmakt-på-papir).
+
 ### Vergemål
 
-Statsforvalteren oppretter vergemål og bestemmer hva vergen kan gjøre for personen som har verge (vergehaveren). Altinn henter vergemålene fra Vergemålsregisteret og gjør dem om til tilgangspakker med URN-er som begynner med `urn:altinn:accesspackage:vergemal-`, for eksempel `urn:altinn:accesspackage:vergemal-husbanken-bostotte`.
+Statsforvalteren vedtar vergemål og oppdaterer Folkeregisteret med dem. Sivilrettsforvaltningen forvalter vergefullmaktene, det vil si hva en verge kan gjøre for personen som har verge (vergehaveren). Altinn henter vergemålene fra Folkeregisteret og gjør dem om til tilgangspakker med URN-er som begynner med `urn:altinn:accesspackage:vergemal-`, for eksempel `urn:altinn:accesspackage:vergemal-husbanken-bostotte`.
 
 Verken vergehaveren, vergen eller tjenesteeieren kan gi eller trekke tilbake vergemålsfullmakter i Altinn. Det gjør bare Statsforvalteren. Tjenesten din må derfor bare knytte seg til de riktige vergemålspakkene, og så får vergene tilgang automatisk.
 
@@ -47,7 +54,9 @@ Før Altinn kan gi tilgang til tjenesten din, må du registrere den som en ressu
 
 ### Gjøre ressursen delegerbar
 
-Hvis brukerne eller du som tjenesteeier skal kunne gi fullmakt til tjenesten, må ressursen være delegerbar (`delegable: true`).
+Ressursen må være delegerbar (`delegable: true`) hvis noen skal kunne gi eller be om fullmakt til akkurat denne tjenesten (enkelttjeneste), enten brukeren gjør det i Altinn, eller du gjør det med tjenesteeier-API-et.
+
+Tilgang som rollen `priv`, tilgangspakker for privatpersoner og vergemålspakker gir, avhenger ikke av at ressursen er delegerbar.
 
 ### Gi tilgang til rollen privatperson
 
@@ -88,10 +97,12 @@ Når du ber Maskinporten om et token, signerer du en JWT med den private nøkkel
 | --------------------------------------------------------- | ---------------------------------------------------------------------- |
 | `altinn:accessmanagement/authorizedparties.resourceowner` | Hente hvem en bruker kan representere (aktørvalg)                      |
 | `altinn:authorization/authorize`                          | Sjekke om en bruker har tilgang (autorisasjonsoppslag, PDP)            |
-| `altinn:serviceowner/delegations:accesspackage.write`     | Gi fullmakt til en tilgangspakke                                       |
-| `altinn:serviceowner/delegations:resource.write`          | Gi fullmakt til en enkelttjeneste, og hente rettighetene til tjenesten |
+| `altinn:serviceowner/delegations:accesspackage.write`     | Gi og trekke tilbake fullmakt til en tilgangspakke                     |
+| `altinn:serviceowner/delegations:resource.write`          | Gi og trekke tilbake fullmakt til en enkelttjeneste, og hente rettighetene til tjenesten |
 | `altinn:serviceowner/delegationrequests.write`            | Be om fullmakt og trekke tilbake en forespørsel                        |
 | `altinn:serviceowner/delegationrequests.read`             | Hente status for en forespørsel                                        |
+
+Du trenger bare scopene for det tjenesten din skal gjøre. Skal den bare vise aktørvalg og sjekke tilgang, holder det med de to første.
 
 ### Når du må veksle tokenet
 
@@ -110,21 +121,25 @@ Med tjenesteeier-API-et kan tjenesten din hjelpe brukeren med å gi fullmakt til
 
 - brukeren vil gi en annen person tilgang til tjenesten din rett fra tjenesten
 - en person vil be en annen om fullmakt, og du vil sende forespørselen videre til Altinn
+- en saksbehandler hos dere skal gi digital tilgang på grunnlag av en fullmakt på papir
 
 API-et har to deler:
 
 - **Gi fullmakt** oppretter fullmakten med en gang. Tjenesten din er ansvarlig for at brukeren faktisk ønsker å gi fullmakten, så du må vise hva som blir gitt, og be brukeren bekrefte.
 - **Be om fullmakt** oppretter et utkast til en forespørsel. Brukeren som ber om fullmakt, må fullføre forespørselen i Altinn. Deretter må den som skal gi fullmakten, godkjenne den i Altinn.
 
-Du kan bare gi og be om fullmakt til tilgangspakker og ressurser som organisasjonen din eier.
+Hva du kan gi fullmakt til:
+
+- **Enkelttjenester:** bare ressurser som organisasjonen din eier.
+- **Tilgangspakker:** bare pakker som organisasjonen din er hvitelistet for. Hvitelistingen gjelder hver enkelt pakke. Ta kontakt med servicedesk@altinn.no for å bli hvitelistet. Uten hvitelisting avviser API-et kallet.
 
 Grunnadressen for alle kallene er `https://platform.tt02.altinn.no/accessmanagement/api/v1`. Du finner den fullstendige API-beskrivelsen i [Access Management Service Owner API]({{< relref "/api/accessmanagement/serviceownerOpenAPI" >}}).
 
-Personer oppgir du som URN: `urn:altinn:person:identifier-no:{fødselsnummer}`. API-et godtar også `urn:altinn:organization:identifier-no:{orgnr}` og `urn:altinn:party:uuid:{partyUuid}`.
+Personer oppgir du som URN: `urn:altinn:person:identifier-no:{fødselsnummer}`. Virksomheter oppgir du som `urn:altinn:organization:identifier-no:{orgnr}`. Når du gir eller trekker tilbake fullmakt, godtar API-et også `urn:altinn:party:uuid:{partyUuid}`. Når du ber om fullmakt, godtar det bare fødselsnummer og organisasjonsnummer.
 
 ### Gi fullmakt til en tilgangspakke
 
-`POST /serviceowner/connections/accesspackages`, med scope `altinn:serviceowner/delegations:accesspackage.write`.
+`POST /serviceowner/connections/accesspackages`, med scope `altinn:serviceowner/delegations:accesspackage.write`. Organisasjonen din må være hvitelistet for pakken.
 
 ```http
 POST https://platform.tt02.altinn.no/accessmanagement/api/v1/serviceowner/connections/accesspackages
@@ -139,8 +154,6 @@ Content-Type: application/json
 ```
 
 `from` er personen som gir fullmakten, og `to` er personen som får den. Begge må være URN-er. Hvis du bare sender fødselsnummeret, avviser API-et kallet. Svaret er `200 OK` med den nye tildelingen.
-
-Du trekker tilbake fullmakten med samme body til `POST /serviceowner/connections/accesspackages/revoke`.
 
 ### Gi fullmakt til en enkelttjeneste
 
@@ -202,7 +215,51 @@ Merk at `rightKeys` er et objekt med listen `directRightKeys`, ikke en liste.
 Hvis du sender handlingsnavn som `read` i `directRightKeys`, svarer API-et med feilen «Policy does not contain all rightkeys in delegation request». Bruk alltid nøklene fra steg 1.
 {{% /notice %}}
 
-Du trekker tilbake fullmakten med samme body til `POST /serviceowner/connections/resources/revoke`.
+### Trekke tilbake en fullmakt
+
+Du trekker tilbake en fullmakt med `POST` til `/revoke`-varianten av kallet du brukte da du ga den:
+
+| Kall                                                   | Scope                                                 |
+| ------------------------------------------------------ | ----------------------------------------------------- |
+| `POST /serviceowner/connections/accesspackages/revoke` | `altinn:serviceowner/delegations:accesspackage.write` |
+| `POST /serviceowner/connections/resources/revoke`      | `altinn:serviceowner/delegations:resource.write`      |
+
+Bodyen er den samme som da du ga fullmakten:
+
+```http
+POST https://platform.tt02.altinn.no/accessmanagement/api/v1/serviceowner/connections/accesspackages/revoke
+Authorization: Bearer {maskinporten-token}
+Content-Type: application/json
+
+{
+  "from": "urn:altinn:person:identifier-no:02013299997",
+  "to": "urn:altinn:person:identifier-no:16816199852",
+  "packageUrn": "urn:altinn:accesspackage:innbygger-stotte-tilskudd"
+}
+```
+
+- Svaret er `204 No Content`. Du får samme svar hvis det ikke fantes noen fullmakt å trekke tilbake.
+- Du kan bare trekke tilbake fullmakter som organisasjonen din har gitt. Fullmakter som privatpersonen har gitt selv i Altinn, avviser API-et.
+- For tilgangspakker må organisasjonen din fortsatt være hvitelistet for pakken.
+- For en enkelttjeneste trekker du tilbake hele fullmakten til tjenesten, med alle handlinger. Du trenger ikke sende med `rightKeys`.
+
+### Gi tilgang på grunnlag av en fullmakt på papir
+
+Saksbehandler-API-et er ikke et eget API. Det er de samme kallene som over, for å [gi fullmakt til en tilgangspakke](#gi-fullmakt-til-en-tilgangspakke) eller [til en enkelttjeneste](#gi-fullmakt-til-en-enkelttjeneste), og for å [trekke den tilbake](#trekke-tilbake-en-fullmakt). Forskjellen er hvem som fyller ut `from` og `to`:
+
+- Når brukeren gir fullmakt i tjenesten din, er `from` den innloggede brukeren.
+- Når en saksbehandler gir tilgang, legger saksbehandleren inn både `from` (personen som har gitt fullmakten) og `to` (representanten) i deres eget fagsystem.
+
+Slik kan prosessen se ut:
+
+1. Representanten legger frem en fullmakt, for eksempel en fremtidsfullmakt.
+2. Saksbehandleren vurderer om fullmakten er gyldig, og hva den omfatter.
+3. Saksbehandleren registrerer fødselsnummeret til begge personene og velger tilgangspakken eller tjenesten fullmakten gjelder. Fagsystemet ditt kaller tjenesteeier-API-et.
+4. Representanten logger inn med sin egen elektroniske ID og bruker tjenesten på vegne av den andre personen.
+
+{{% notice warning %}}
+Organisasjonen din er ansvarlig for at det finnes et gyldig grunnlag for tilgangen. Ta vare på dokumentasjonen av fullmakten, og trekk tilbake tilgangen når fullmakten opphører eller blir kalt tilbake.
+{{% /notice %}}
 
 ### Be om fullmakt til en tilgangspakke
 
@@ -269,14 +326,13 @@ Content-Type: application/json
 {
   "from": "urn:altinn:person:identifier-no:02013299997",
   "to": "urn:altinn:person:identifier-no:16816199852",
-  "resource": "digdir-altinn-autorisasjon-demo-tilgangsressurs",
-  "rightKeys": ["read"]
+  "resource": "digdir-altinn-autorisasjon-demo-tilgangsressurs"
 }
 ```
 
-<!-- TODO: Bekreft om rightKeys her skal være handlingsnavn eller nøkler fra /connections/resources/rights. -->
+Forespørselen gjelder hele tjenesten, med alle handlingene i tilgangsreglene. Det er foreløpig ikke mulig å be om bare noen av handlingene. API-et har et felt `rightKeys`, men det blir ikke brukt ennå. Den som godkjenner forespørselen i Altinn, kan selv velge å gi færre handlinger.
 
-Her er `rightKeys` en vanlig liste, ikke et objekt som når du gir fullmakt. Svaret har samme form som for tilgangspakker.
+Svaret har samme form som for tilgangspakker.
 
 ### Slik fullfører brukeren forespørselen
 
@@ -309,9 +365,11 @@ Mulige statuser:
 | ----------- | ---------------------------------------------------------------- |
 | `Draft`     | Utkast. Brukeren har ikke bekreftet forespørselen i Altinn ennå. |
 | `Pending`   | Forespørselen venter på svar fra den som skal gi fullmakten.     |
-| `Approved`  | Fullmakten er gitt.                                              |
+| `Approved`  | Fullmakten er gitt, helt eller delvis. Se merknaden under.       |
 | `Rejected`  | Forespørselen er avvist.                                         |
 | `Withdrawn` | Forespørselen er trukket tilbake.                                |
+
+Når den som godkjenner en forespørsel om en enkelttjeneste, gir færre handlinger enn det som ble bedt om, er statusen likevel `Approved`. Statuskallet sier ikke hvilke handlinger som ble gitt. Bruk [autorisasjonsoppslaget](#sjekke-om-brukeren-har-tilgang-pdp) for å finne ut om brukeren har tilgang til en bestemt handling.
 
 Tjenesteeier-API-et har ingen kall som lister ut forespørsler. Ta vare på `id` fra svaret når du oppretter forespørselen, hvis du vil vise status senere.
 
@@ -425,6 +483,47 @@ Content-Type: application/json
 
 Du må pakke inn forespørselen i et `Request`-objekt. Uten det svarer API-et med en feil.
 
-Svaret inneholder `Decision`, som er `Permit` hvis brukeren har tilgang. Andre mulige verdier er `Deny`, `NotApplicable` og `Indeterminate`. Gi bare tilgang ved `Permit`.
+Svaret er en liste med ett resultat per forespørsel:
+
+```json
+{
+  "Response": [
+    {
+      "Decision": "Permit",
+      "Status": {
+        "StatusCode": {
+          "Value": "urn:oasis:names:tc:xacml:1.0:status:ok"
+        }
+      },
+      "Obligations": [
+        {
+          "id": "urn:altinn:obligation:authenticationLevel1",
+          "attributeAssignment": [
+            {
+              "attributeId": "urn:altinn:obligation-assignment:1",
+              "value": "3",
+              "category": "urn:altinn:minimum-authenticationlevel",
+              "dataType": "http://www.w3.org/2001/XMLSchema#integer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+`Decision` kan ha disse verdiene:
+
+| Verdi           | Betyr                                                                                   |
+| --------------- | --------------------------------------------------------------------------------------- |
+| `Permit`        | Brukeren har tilgang.                                                                   |
+| `Deny`          | Brukeren har ikke tilgang.                                                              |
+| `NotApplicable` | Ingen regel i tilgangsreglene passer forespørselen, for eksempel fordi handlingen ikke finnes. |
+| `Indeterminate` | Altinn kunne ikke ta en avgjørelse, for eksempel fordi forespørselen har feil format. Se `Status` for detaljer. |
+
+Gi bare tilgang ved `Permit`. Behandle alle andre verdier som avslag.
+
+`Obligations` kan inneholde krav du må følge opp selv, for eksempel hvilket sikkerhetsnivå brukeren minst må ha logget inn med (`urn:altinn:minimum-authenticationlevel`). Sjekk dette mot sikkerhetsnivået i ID-porten-innloggingen.
 
 Se [Authorization API]({{< relref "/api/authorization/spec" >}}) for den fullstendige API-beskrivelsen, og [XACML-referansen]({{< relref "/authorization/reference/xacml" >}}) for mer om formatet.

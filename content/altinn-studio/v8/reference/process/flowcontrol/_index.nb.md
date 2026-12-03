@@ -85,7 +85,7 @@ Hvis en applikasjonsprosess har et bekreftelsessteg der det er mulig å avvise d
 </bpmn:task>
 <bpmn:exclusiveGateway id="Gateway_1">
     <bpmn:incoming>Flow_t2_g1</bpmn:incoming>
-    <bpmn:incoming>Flow_g1_t1</bpmn:incoming>
+    <bpmn:outgoing>Flow_g1_t1</bpmn:outgoing>
     <bpmn:outgoing>Flow_g1_end</bpmn:outgoing>
 </bpmn:exclusiveGateway>
 <bpmn:sequenceFlow id="Flow_g1_t1" sourceRef="Gateway_1" targetRef="Task_1" />

@@ -1,14 +1,14 @@
 ---
-title: Kodelister fra repeterede strukturer
+title: Kodelister fra repeterende strukturer
 linktitle: Fra datamodellen
 description: Kodelister hentet fra en repeterende struktur i datamodellen
 weight: 150
-tags: [needsReview]
+tags: [Reviewed]
 aliases:
   - /nb/altinn-studio/guides/development/options/repeating-group-codelists
 ---
 
-Når alternativene i en kodeliste endrer seg ofte basert på data i datamodellen, har du to hovedalternativer:
+Når alternativene i en kodeliste endrer seg ofte ut fra data i datamodellen, har du to hovedalternativer:
 
 - **Dynamiske kodelister med spørringsparametre** (beskrevet under [Dynamiske kodelister](../dynamic/)): Du skriver kode på backend for å generere kodelisten og sender verdier fra datamodellen til backend via [spørringsparametre](../dynamic/#spørringsparametre). Ulempen er at denne fremgangsmåten skalerer dårlig når kodelisten endrer alternativene ofte.
 
@@ -16,9 +16,9 @@ Når alternativene i en kodeliste endrer seg ofte basert på data i datamodellen
 
 Du trenger ikke en `RepeatingGroup`-komponent for å bruke denne funksjonaliteten, men datamodellen må inneholde en repeterende struktur.
 
-### Konfigurasjon
+## Konfigurasjon
 
-For å sette opp kodelister som hentes ut fra datamodellen, bruker du egenskapen `source`. I dette objektet definerer du feltene `group`, `label` og `value`. Eksempel:
+For å sette opp kodelister som appen henter fra datamodellen, bruker du egenskapen `source`. I dette objektet definerer du feltene `group`, `label` og `value`. Eksempel:
 
 {{< code-title >}}
 App/ui/{taskId}/layouts/{page}.json
@@ -39,14 +39,15 @@ App/ui/{taskId}/layouts/{page}.json
 
 Forklaring:
 
-- `group` - den repeterende strukturen i datamodellen som du baserer kodelisten på.
-- `label` - en referanse til en tekstnøkkel du bruker som ledetekst for hvert svaralternativ. Se mer under.
-- `value` - en referanse til feltet i den repeterende strukturen du bruker som verdi, og som systemet lagrer når brukeren gjør et valg. Legg merke til at vi har fylt inn `[{0}]`, som systemet erstatter med indeksen til det repeterende elementet.
+- `group`: Den repeterende strukturen i datamodellen som du baserer kodelisten på.
+- `label`: En referanse til en tekstnøkkel du bruker som ledetekst for hvert svaralternativ. Se mer under.
+- `value`: En referanse til feltet i den repeterende strukturen du bruker som verdi, og som systemet lagrer når brukeren gjør et valg. Legg merke til at vi har fylt inn `[{0}]`, som systemet erstatter med indeksen til det repeterende elementet.
+- `dataType` (valgfri): Datamodellen der den repeterende strukturen ligger. Bruk den hvis strukturen ligger i en annen datamodell enn den sidene bruker som standard. Da må variablene i ledeteksten også hente fra den datamodellen (se under).
 
 
 Verdien hentet ut fra `value` må være unik for hvert repeterende element. Hvis du ikke har et felt som er unikt per rad, anbefaler vi at du legger på et ekstra felt i datamodellen som kan brukes som identifikator. For eksempel en GUID eller liknende. Hvis verdien ikke er unik, filtrerer systemet den bort fra alle kodelister, og antallet svaralternativer tilgjengelige for brukeren kan da være noen færre enn forventet ut fra det som ligger i datamodellen.
 
-For `label`-feltet må vi definere en tekstressurs som systemet kan bruke som ledetekst for hvert svaralternativ. I eksempelet under, brukes andre verdier fra den repeterende strukturen i ledeteksten via [variabler i tekst]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/variabler" >}}):
+For `label`-feltet må vi definere en tekstressurs som systemet kan bruke som ledetekst for hvert svaralternativ. I eksempelet under bruker vi andre verdier fra den repeterende strukturen i ledeteksten via [variabler i tekst]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/variabler" >}}). Eksempelet forutsetter at du ikke har satt `dataType`. Har du satt `dataType`, bytter du ut `dataModel.default` med `dataModel.<navn på datamodellen>`, med samme datamodell som i `dataType`:
 
 {{< code-title >}}
 App/config/texts/resource.nb.json
@@ -74,7 +75,7 @@ App/config/texts/resource.nb.json
 }
 ```
 
-### Støtte for uttrykk
+## Støtte for uttrykk
 
 Egenskapene `label`, `description` og `helpText` støtter også [dynamiske uttrykk]({{< relref "../../../dynamics" >}}) i denne modusen.
 
@@ -99,6 +100,7 @@ App/ui/{taskId}/layouts/{page}.json
     ],
     "value": "some.group[{0}].someField"
   }
+}
 ```
 
 I eksempelet over er `helpText` satt opp til å vise forskjellige hjelpetekster basert på verdien av `someField` i hver rad i gruppen. Uttrykket finner selv riktig rad, så du trenger ikke å oppgi indeksen.
