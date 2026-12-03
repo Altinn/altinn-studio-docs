@@ -34,6 +34,8 @@ Du finner siden under menypunktet **Publiserte apper** øverst i Altinn Studio, 
 
 Fanen **Instanser med problemer** finnes bare for apper som bruker arbeidsflytmotoren, altså apper på v9. Med **Type feil** kan du vise bare hovedflyter eller bare sideflyter som har feilet.
 
+En instans som stod i en systemoppgave da appen ble oppgradert fra v8, har ingen arbeidsflyt og vises ikke her. Se [Instanser som stod i en systemoppgave i v8, kjører oppgaven på nytt]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}#instanser-som-stod-i-en-systemoppgave-i-v8-kjører-oppgaven-på-nytt).
+
 ## Starte arbeidsflyten på nytt
 
 Rett først årsaken til feilen hvis den ligger i appen eller oppsettet, for eksempel en tilgang som mangler i `policy.xml`. Deretter gjør du slik:

@@ -35,6 +35,8 @@ You find the page under **Publiserte apper** in the top menu of Altinn Studio, o
 
 The tab **Instanser med problemer** exists only for apps that use the workflow engine, that is, apps on v9. With **Type feil** you can show only main workflows or only auxiliary workflows that have failed.
 
+An instance that was in a service task when the app was upgraded from v8 has no workflow and is not listed here. See [Instanser som stod i en systemoppgave i v8, kjører oppgaven på nytt](/nb/altinn-studio/v9/new-in-v9/upgrade/#instanser-som-stod-i-en-systemoppgave-i-v8-kjører-oppgaven-på-nytt) (documentation available in Norwegian only).
+
 ## Restart the workflow
 
 First correct the cause of the failure if it lies in the app or its setup, for example an action missing in `policy.xml`. Then do this:

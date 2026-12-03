@@ -78,13 +78,13 @@ Appen kjenner igjen disse instansene og behandler dem som en systemoppgave som h
 
 - Brukeren ser siden «Noe gikk galt» med knappen **Prøv igjen**.
 - **Prøv igjen** starter oppgaven på nytt. Det samme gjør et system som kaller `process/next` eller `process/resume`. Når oppgaven er ferdig, går prosessen videre som vanlig.
-- Instansen går ikke videre av seg selv. Den blir stående til brukeren klikker på **Prøv igjen**, eller til et system kaller ett av de to endepunktene.
+- Instansen går ikke videre av seg selv. Den blir stående til brukeren klikker på **Prøv igjen**, eller til et system kaller ett av de to endepunktene. Instansen har ingen arbeidsflyt, så den vises ikke under **Instanser med problemer** i Altinn Studio, og du kan ikke starte oppgaven på nytt derfra.
 
 Oppgaven starter som et nytt besøk i oppgaven. Det betyr dette:
 
 - Har oppgaven en `IOnTaskStartingHandler`, kjører den, selv om oppgaven allerede startet én gang i v8.
 - Appen registrerer at oppgaven har startet en gang til. Sender appen hendelser, kommer `app.instance.process.movedTo.{taskId}` også en gang til.
-- Appen fjerner det som et tidligere forsøk laget i oppgaven, for eksempel en PDF, før oppgaven lager det på nytt.
+- Appen fjerner dataelementene som er merket som laget av oppgaven, for eksempel PDF-en fra PDF-oppgaven, før oppgaven lager dem på nytt. Det en egendefinert systemoppgave har lagret uten en slik merking, blir liggende.
 - Lager oppgaven en PDF etter at brukeren har klikket på **Prøv igjen**, får PDF-en språket fra brukerprofilen, ikke språket brukeren har valgt i appen.
 
 Dette må du passe på:
