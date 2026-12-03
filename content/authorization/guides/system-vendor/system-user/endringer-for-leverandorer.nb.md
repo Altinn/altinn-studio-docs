@@ -192,7 +192,7 @@ DELETE /authentication/api/v2/systemuser/vendor/{systemUserId}/clientaccesssets/
 - **Et nytt sett kan ikke ha samme navn eller samme innhold som et sett du har fra før.** Da svarer Altinn 409. Det gjelder også når du endrer navnet.
 - **Det nye settet blir en ny rad under systembrukeren i Klientadministrasjon.**
 - **Det er ingen grense for hvor mange sett du kan legge til.** Men hvert sett er en rad i Klientadministrasjon hos byrået, og mange rader gjør listen tung å bruke. Legg derfor bare til et nytt sett når du må.
-- **Kunden trenger ikke godkjenne det nye settet.** Settet gir ingen fullmakt før virksomheten knytter klienter til det.
+- **Kunden trenger ikke godkjenne et nytt, endret eller slettet sett.** Et sett gir ingen fullmakt før virksomheten knytter klienter til det, og en endring gir eller fjerner ingen fullmakt (vedtatt 24. november og 3. desember 2026).
 - **Vil du at byrået skal slutte å bruke et sett, sletter du det.** Klientene beholder fullmaktene, og byrået ser dem i raden **Alle fullmakter**, der de kan slettes.
 - **Du kan ikke si at et nytt sett erstatter et gammelt.** Altinn har ingen kobling mellom settene, så bare navnene kan vise byrået hvilket sett som er det nye.
 - **Altinn knytter ingen klienter til det nye settet.** Virksomheten åpner raden og legger klientene til, én og én eller med **Legg til alle**.
