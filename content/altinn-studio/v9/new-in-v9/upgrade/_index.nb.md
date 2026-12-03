@@ -62,13 +62,38 @@ Fyll ut skjemaet, gå gjennom hele prosessen og se at PDF-en og kvitteringen bli
 
 ## 5. Publiser den første v9-versjonen
 
-Når du publiserer den første v9-versjonen, tar den over instansene som brukerne startet i v8. Tenk på to ting når du velger tidspunkt.
+Når du publiserer den første v9-versjonen, tar den over instansene som brukerne startet i v8. Tenk på tre ting før du publiserer.
 
 ### Instanser som venter på en kvittering, blir stående
 
 I v8 flyttet appen en instans videre fra et tilbakemeldingssteg (en `feedback`-oppgave) når kvitteringen fra eFormidling eller Fiks Arkiv kom. Det gjør ikke v9. En instans som venter på en slik kvittering i et tilbakemeldingssteg når du publiserer, blir stående der.
 
 Publiser derfor når ingen instanser venter i tilbakemeldingssteget, for eksempel om natten. Kvitteringene kommer som regel i løpet av noen minutter, så steget tømmer seg raskt når det er lite trafikk. [Søk etter instansene til appen i Storage]({{< relref "/altinn-studio/v9/develop-a-service/reference/api/instance" >}}) med `process.currentTask` satt til ID-en til steget, så ser du hvilke som venter. Oppgraderingen lister opp alle tilbakemeldingsstegene i appen.
+
+### Instanser som stod i en systemoppgave i v8, kjører oppgaven på nytt
+
+Hadde appen systemoppgaver i v8, for eksempel en PDF-oppgave, kan det finnes instanser som står i en slik oppgave når du publiserer v9-versjonen. I v8 ble instansen stående i systemoppgaven når oppgaven feilet, og appen kjørte oppgaven på nytt ved neste kall til `process/next`. I v9 kjører arbeidsflytmotoren systemoppgavene, og den har ingen arbeidsflyt for en oppgave som startet i v8.
+
+Appen kjenner igjen disse instansene og behandler dem som en systemoppgave som har feilet:
+
+- Brukeren ser siden «Noe gikk galt» med knappen **Prøv igjen**.
+- **Prøv igjen** starter oppgaven på nytt. Det samme gjør et system som kaller `process/next` eller `process/resume`. Når oppgaven er ferdig, går prosessen videre som vanlig.
+- Instansen går ikke videre av seg selv. Den blir stående til brukeren klikker på **Prøv igjen**, eller til et system kaller ett av de to endepunktene. Instansen har ingen arbeidsflyt, så den vises ikke under **Instanser med problemer** i Altinn Studio, og du kan ikke starte oppgaven på nytt derfra.
+
+Oppgaven starter som et nytt besøk i oppgaven. Det betyr dette:
+
+- Har oppgaven en `IOnTaskStartingHandler`, kjører den, selv om oppgaven allerede startet én gang i v8.
+- Appen registrerer at oppgaven har startet en gang til. Sender appen hendelser, kommer `app.instance.process.movedTo.{taskId}` også en gang til.
+- Appen fjerner dataelementene som er merket som laget av oppgaven, for eksempel PDF-en fra PDF-oppgaven, før oppgaven lager dem på nytt. Det en egendefinert systemoppgave har lagret uten en slik merking, blir liggende.
+- Lager oppgaven en PDF etter at brukeren har klikket på **Prøv igjen**, får PDF-en språket fra brukerprofilen, ikke språket brukeren har valgt i appen.
+
+Dette må du passe på:
+
+- **Behold systemoppgaven i `process.bpmn`.** Fjerner du oppgaven eller gjør den om til noe annet enn en systemoppgave, svarer appen `409 Conflict` og kjører den ikke. Da blir instansen stående.
+- **Kontroller at koden tåler å kjøre en gang til.** Spør utviklerne om start-hooken og systemoppgaven tåler å kjøre på nytt for en instans som feilet i v8, uten å sende den samme meldingen eller opprette den samme saken to ganger.
+- **Kontroller systemer som sender handlinger med `process/next`.** Tillater prosessen `reject` fra oppgaven, avbryter `reject` oppgaven uten å kjøre den, som i v8. Alle andre handlinger enn `write` og navnet på oppgavetypen avviser appen med `409 Conflict`.
+
+Se [Hva brukeren ser mens en systemoppgave kjører]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/visning" >}}) for hvem som kan bruke **Prøv igjen**.
 
 ### v8 kan ikke gjøre ferdig det v9 har begynt på
 
