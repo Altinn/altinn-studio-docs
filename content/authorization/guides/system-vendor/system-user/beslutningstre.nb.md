@@ -179,7 +179,7 @@ Vedtatt 23. november 2026.
 | Fjerne låsen | Vedtatt 26. oktober, 10. november og 24. november 2026: bare leverandøren kan fjerne låsen, bare fra `vendorLocked=true` til `false`, og en åpen systembruker kan ikke låses igjen. Vedtatt 25. november 2026: leverandøren fjerner låsen med et eget endepunkt. Altinn logger det som en handling fra leverandøren, og tilgangsstyreren hos virksomheten får et varsel |
 | Eksisterende Agent-brukere | Intern representasjon: videreføre med kompatibilitet eller overføre til utvidet modell. Klientene flyttes ikke automatisk |
 | Navn og merker i grensesnittet | Om grensesnittet skal si «systembruker» i stedet for «systemtilgang», og hvordan det viser om leverandøren eller virksomheten bestemmer. Kom fra UX 24. november 2026 |
-| Delvis tilbakekalling | Forslag 24. november 2026, som RUNLAR støtter: klienten blir stående knyttet til settet, og raden viser hva som mangler. Altinn flytter ikke klienten til et annet sett av seg selv. Forslaget skal drøftes med resten av teamet før det blir vedtatt. Alternativene var å fjerne hele klienttilknytningen, beholde resten eller bytte til et annet sett |
+| Delvis tilbakekalling | Vedtatt 3. desember 2026, etter diskusjon i teamet og tilbakemelding fra en leverandør: systembrukeren beholder resten, og klienten står i raden med det som mangler. Altinn fjerner ikke resten og flytter ikke klienten til et annet sett. Alternativene var å fjerne hele klienttilknytningen, beholde resten eller bytte til et annet sett |
 | Bytte Maskinporten-klient | Tillate bytte eller kreve ny bruker |
 
 Presentasjonen har ett åpent valg per lysbilde. Ingen av disse alternativene er markert som vedtatt.
