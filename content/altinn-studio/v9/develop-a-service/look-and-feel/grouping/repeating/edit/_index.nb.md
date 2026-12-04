@@ -4,7 +4,7 @@ linktitle: Redigering
 description: Slik bestemmer du hvordan brukeren redigerer en rad i en repeterende gruppe, og hvilke knapper brukeren ser
 weight: 1
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Med egenskapen `edit` bestemmer du hvordan brukeren fyller ut og endrer en rad i en repeterende gruppe. Du kan for eksempel velge om tabellen skal være synlig mens brukeren redigerer, og hvilke knapper brukeren skal se.
@@ -115,7 +115,7 @@ Med `deleteButton` bestemmer du om brukeren skal se **Slett**-knappen. Standard 
 
 Med `alertOnDelete` ber appen brukeren bekrefte før den sletter en rad. Det er lurt hvis en rad inneholder mye data, slik at brukeren ikke mister dataene ved en feil. Standard er at appen sletter raden uten å spørre.
 
-Bekreftelsen gjelder **Slett**-knappen i tabellen. Med `"mode": "showAll"` sletter knappen raden uten å spørre, også når `alertOnDelete` er `true`.
+Bekreftelsen gjelder **Slett**-knappen i tabellen. Med `"mode": "showAll"` finnes det ingen tabell. Da står **Slett**-knappen i raden, og den sletter raden uten å spørre, også når `alertOnDelete` er `true`.
 
 {{< code-title >}}
 App/ui/{taskId}/layouts/{page}.json
@@ -131,7 +131,7 @@ App/ui/{taskId}/layouts/{page}.json
 
 ## compactButtons
 
-Med `"compactButtons": true` viser knappene **Rediger** og **Slett** i tabellen bare et ikon, uten tekst. Det sparer plass i tabeller med mange kolonner. Når brukeren åpner en rad, viser knappene teksten som vanlig.
+Med `"compactButtons": true` viser knappene **Rediger** og **Slett** i tabellen bare et ikon, uten tekst. Det sparer plass i tabeller med mange kolonner. Når brukeren åpner en rad, viser knappene teksten som vanlig. På mobil viser knappene bare et ikon uansett.
 
 {{< code-title >}}
 App/ui/{taskId}/layouts/{page}.json
@@ -196,4 +196,4 @@ App/ui/{taskId}/layouts/{page}.json
 
 ## multiPage
 
-Med `"multiPage": true` kan brukeren fylle ut en rad over flere sider inne i gruppen. Det krever mer oppsett, se [Fylle ut en rad over flere sider]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/grouping/repeating/multipage" >}}).
+Med `"multiPage": true` kan brukeren fylle ut en rad over flere sider inne i gruppen. Det krever mer oppsett. Se [Fylle ut en rad over flere sider]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/grouping/repeating/multipage" >}}).
