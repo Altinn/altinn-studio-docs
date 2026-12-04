@@ -8,7 +8,7 @@
     <a aria-hidden="true" class="dropdown-item" href="{{ .RelPermalink }}">
       <img src="/images/{{ .Language }}.svg" class="a-iconLeft a-flag" alt="" />
       <p>
-        <span class="a-h3">{{ .Language.LanguageName }}{{- if eq .Language.Lang $currentPage.Language.Lang }} ✓{{- end -}}</span><br>
+        <span class="a-h3">{{ .Language.Label }}{{- if eq .Language.Lang $currentPage.Language.Lang }} ✓{{- end -}}</span><br>
         {{- if eq .Language.Lang "en" -}}
 
         {{- else if eq .Language.Lang "nb" -}}

@@ -41,5 +41,5 @@
     {{- end -}}
 
 {{- else -}}
-    {{- warnf "Page not found %q (language %q)" $page .Site.LanguageCode -}}
+    {{- warnf "Page not found %q (language %q)" $page .Site.Language.Locale -}}
 {{- end -}}
