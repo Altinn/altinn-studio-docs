@@ -52,7 +52,7 @@ I eksempelet ovenfor bruker gatewayen skjemadata fra datatypen _Schema_ i uttryk
 Når gatewayen er koblet til en datatype, kan du bruke uttrykksspråket til å avgjøre hvilke flyter ut av gatewayen som er tilgjengelige.
 
 {{% notice warning %}}
-Nøyaktig én flyt må være gyldig når uttrykkene er regnet ut. Hvis ingen eller flere flyter er gyldige, går ikke prosessen videre, og brukeren får en feil. Systemet regner alltid en flyt uten uttrykk som gyldig.
+Prosessen følger flyten der uttrykket er sant. Hvis ingen uttrykk er sanne, følger den [standardflyten](#slik-gir-du-gatewayen-en-standardflyt). Brukeren får en feil hvis flere uttrykk er sanne, eller hvis ingen er sanne og det ikke finnes noen standardflyt.
 {{% /notice %}}
 
 Nå må du skrive uttrykkene i de utgående flytene fra gatewayen. Eksempelet har to utgående flyter: _Flow_g1_t2_ og _Flow_g1_end_.
@@ -133,9 +133,33 @@ Uttrykksfunksjonen _gatewayAction_ gir deg handlingen som ble utført i oppgaven
 
 Du kan kombinere _gatewayAction_ med alle de andre funksjonene i [uttrykksspråket]({{< relref "/altinn-studio/v9/develop-a-service/expressions" >}}).
 
+### Slik gir du gatewayen en standardflyt
+
+Standardflyten er flyten prosessen følger når ingen av uttrykkene på de andre flytene er sanne. Du angir den med attributtet `default` på gatewayen.
+
+{{< code-title >}}
+App/config/process/process.bpmn
+{{< /code-title >}}
+
+```xml {hl_lines=[1,9]}
+<bpmn:exclusiveGateway id="Gateway_1" default="Flow_g1_end">
+    <bpmn:incoming>Flow_t2_g1</bpmn:incoming>
+    <bpmn:outgoing>Flow_g1_t1</bpmn:outgoing>
+    <bpmn:outgoing>Flow_g1_end</bpmn:outgoing>
+</bpmn:exclusiveGateway>
+<bpmn:sequenceFlow id="Flow_g1_t1" sourceRef="Gateway_1" targetRef="Task_1">
+    <bpmn:conditionExpression>["equals", ["gatewayAction"], "reject"]</bpmn:conditionExpression>
+</bpmn:sequenceFlow>
+<bpmn:sequenceFlow id="Flow_g1_end" sourceRef="Gateway_1" targetRef="EndEvent" />
+```
+
+I eksempelet går prosessen tilbake til _Task_1_ når brukeren avviser dataene, og ellers til _EndEvent_.
+
+Du får en byggfeil hvis standardflyten har et uttrykk, eller hvis noen, men ikke alle, av de andre flytene har et uttrykk.
+
 ## Komplekse gateways som krever tilpasset kode
 
-Hvis uttrykk ikke er nok til å styre gatewayen din, kan du skrive tilpasset kode som tar valget om hvilken flyt prosessen skal følge.
+Hvis uttrykk ikke er nok til å styre gatewayen din, kan du skrive tilpasset kode som tar valget om hvilken flyt prosessen skal følge. Appen bruker koden din bare når ingen av flytene ut av gatewayen har et uttrykk.
 
 ### Forutsetninger
 
@@ -216,6 +240,42 @@ I eksempelet setter du `GatewayId` til `Gateway_1` for den første gatewayen, fo
 
 I metoden `Filter` skriver du den tilpassede logikken som filtrerer sekvensflytene ut av gatewayen, basert på instansdataene.
 
+{{< code-title >}}
+App/logic/GatewayOne.cs
+{{< /code-title >}}
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Internal.Process.Elements;
+using Altinn.App.Core.Models.Process;
+using Altinn.Platform.Storage.Interface.Models;
+
+namespace Altinn.App.Logic;
+
+public class GatewayOne : IProcessExclusiveGateway
+{
+    public string GatewayId => "Gateway_1";
+
+    public Task<List<SequenceFlow>> Filter(
+        List<SequenceFlow> outgoingFlows,
+        Instance instance,
+        IInstanceDataAccessor dataAccessor,
+        ProcessGatewayInformation processGatewayInformation
+    )
+    {
+        string flowId = instance.InstanceOwner.OrganisationNumber is null ? "Flow_g1_t2" : "Flow_g1_g2";
+        return Task.FromResult(outgoingFlows.Where(flow => flow.Id == flowId).ToList());
+    }
+}
+```
+
+I eksempelet går prosessen rett til _Gateway_2_ når instanseieren er en organisasjon, og hopper over bekreftelsen i _Task_2_. Ellers går den til _Task_2_.
+
+`outgoingFlows` inneholder alle flytene ut av gatewayen, også standardflyten. Hvis `Filter` ikke returnerer noen flyt, følger prosessen standardflyten. Har gatewayen ingen standardflyt, får brukeren en feil. Det samme skjer hvis `Filter` returnerer flere flyter.
+
 Du finner mer om grensesnittet i XML-dokumentasjonen:
 
 https://github.com/Altinn/altinn-studio/blob/main/src/App/backend/src/Altinn.App.Core/Features/IProcessExclusiveGateway.cs
@@ -229,6 +289,9 @@ App/Program.cs
 {{< /code-title >}}
 
 ```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Logic;
+
 void RegisterCustomAppServices(
     IServiceCollection services, 
     IConfiguration config, 
