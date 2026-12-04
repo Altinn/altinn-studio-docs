@@ -16,7 +16,7 @@ aliases:
 ## Avhengigheter
 
 ### Maskinporten
-Maskinporten er kreves hvis du ønsker å bruke [meldingstjenesten](#meldingstjenesten) og/eller legge [tilgangs­begrensninger](/nb/altinn-studio/v8/guides/development/restricted-data/) på signaturobjektene.
+Du trenger Maskinporten hvis du vil bruke [meldingstjenesten](#meldingstjenesten) eller legge [tilgangs­begrensninger](/nb/altinn-studio/v8/guides/development/restricted-data/) på signaturobjektene.
 
 Hvis du trenger hjelp med oppsett av Maskinporten i din app, finner du all informasjonen du trenger i [denne guiden](/nb/altinn-studio/v8/guides/integration/maskinporten/).
 

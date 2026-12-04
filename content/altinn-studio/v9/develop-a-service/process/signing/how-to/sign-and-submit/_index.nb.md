@@ -10,6 +10,8 @@ tags: [signering]
 Denne guiden tar utgangspunkt i at du har opprettet en tom app.
 
 ## Avhengigheter
+Appen leser og skriver signaturene som tjenesteeier, med [Maskinporten-klienten](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/) som alle v9-apper har. Den trenger du ikke sette opp selv.
+
 Hvis appen skal sende signeringskvittering til innboksen til den som signerer, må meldingstjenesten i Altinn være satt opp.
 
 ## 1. Slett eksisterende dataoppgave
@@ -18,6 +20,8 @@ Du har nå en tom prosess med kun start- og slutthendelse.
 
 ## 2. Legg til signeringsoppgave
 Dra inn en signeringsoppgave i prosessen. Gi oppgaven et navn, f.eks. `utfylling-signering`.
+
+Altinn Studio lager da datatypen for signaturene, og oppgaven krever minst én signatur. Bruker appen versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.16, med rettelsen fra altinn-studio#22200]] eller nyere, setter Studio også `signature-access` på datatypen, så sant `policy.xml` gir tjenesteeieren den handlingen. Gir ingen regel det fra før, legger Studio til en regel som gjør det. Ellers setter du opp dette selv, som vist under [Manuelt oppsett](#manuelt-oppsett-valgfritt). Sjekk også at bare tjenesteeieren har handlingen.
 
 ## 3. Velg datatype som skal signeres
 Velg datamodellen som medfølger appen, `model`, eller lag din egen datamodell og kom tilbake til dette steget.
@@ -58,6 +62,7 @@ Steget fungerer fortsatt som et vanlig datasteg, men brukeren kan i tillegg sign
 2. Legg til `sign`-action som en mulig handling.
 3. Angi hvilke data som skal signeres i `<altinn:dataTypesToSign>`, for eksempel skjemadataene i datamodellen.
 4. Oppgi en datatype i `<altinn:signatureDataType>`. Se under hvordan den bør se ut.
+5. Gi tjenesteeieren handlingen `signature-access` i `policy.xml`. Se [Tilgangsstyring](#tilgangsstyring).
 
 Ferdig konvertert eksempel i `process.bpmn`:
 
@@ -103,12 +108,16 @@ App/config/applicationmetadata.json
   "id": "signatures",
   "allowedContentTypes": ["application/json"],
   "allowedContributors": ["app:owned"],
+  "actionRequiredToRead": "signature-access",
+  "actionRequiredToWrite": "signature-access",
   "maxCount": 1,
   "minCount": 1
 }
 ```
 
 Det er viktig å sette `allowedContributors` til `"app:owned"`. Det gjør at disse dataene ikke kan redigeres via appens API, men bare av appen selv. Før versjon 8.6 var denne konfigurasjonen feilstavet `allowedContributers`.
+
+Sett også `actionRequiredToRead` og `actionRequiredToWrite` til `signature-access`, og gi handlingen til tjenesteeieren som vist under [Tilgangsstyring](#tilgangsstyring). Da holder appen signaturene for seg selv. Mangler en av disse innstillingene, bygger ikke appen. Se [ALTINNAPP1016]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1016" >}}) og [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}).
 
 ### Tilgangsstyring
 Sørg for at den som fyller ut skjemaet har rettighet til å utføre action `sign`.
@@ -142,3 +151,7 @@ App/config/authorization/policy.xml
   </xacml:AllOf>
 </xacml:AnyOf>
 ```
+
+Gi tjenesteeieren handlingen `signature-access` i en egen regel. Det er handlingen signaturdatatypen krever for å lese og skrive.
+
+{{% insert "content/altinn-studio/v9/develop-a-service/process/signing/how-to/runtime-delegated-signing/backend-manual/add-process-task-code-04.en.md" %}}
