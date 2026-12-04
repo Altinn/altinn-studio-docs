@@ -4,7 +4,7 @@ linktitle: Repeterende
 description: Slik lar du brukeren fylle ut de samme feltene flere ganger i skjemaet
 weight: 1
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 En repeterende gruppe lar brukeren fylle ut de samme feltene flere ganger i skjemaet. Brukeren kan for eksempel legge til ett familiemedlem om gangen, med navn og adresse for hver person. Hver gang brukeren legger til noe nytt, lager appen en ny rad i gruppen.
@@ -28,7 +28,7 @@ I JSON er listen en liste med objekter, der hvert objekt er én rad. I XML er li
 
 Skjemaet under har en repeterende gruppe som
 
-- har to komponenter: en avkrysningsboks og en adresse
+- har to komponenter: en avmerkingsboks og en adresse
 - lar brukeren legge til opptil tre rader
 - er knyttet til listen `GruppeListe` i datamodellen
 
@@ -231,7 +231,7 @@ Dette skjer når du deler radene inn i sider:
 - Når brukeren bytter side, lukker appen raden som er åpen.
 - Sideknappene markerer sider med synlige feil, også feil som gjelder en hel rad.
 
-Du kan endre tekstene på knappene med `paginationNextButton` og `paginationBackButton`, se [Tekster](#tekster).
+Du kan endre tekstene på knappene med `paginationNextButton` og `paginationBackButton`. Se [Tekster](#tekster).
 
 ## Meldinger i rader
 
