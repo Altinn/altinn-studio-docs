@@ -32,6 +32,18 @@ To generate PDFs of subforms, there is a separate service task. See [PDF generat
 Images in this guide show Norwegian GUI elements, as Altinn Studio Designer is only available in Norwegian.
 {{% /notice %}}
 
+## The app creates the PDF as the service owner
+
+The app creates the PDF with the service owner's rights, not with those of the user who submitted. The PDF shows what the service owner can see, and everyone who can read the instance's PDFs sees the same. This holds also when the PDF task runs right after the user submits.
+
+For most forms, the PDF matches what the user saw. Three things can still change its content:
+
+- **Data that needs its own action to read.** When a data type has `actionRequiredToRead`, only those with that action see the data in the form. When the PDF shows such data, everyone who can read the PDF sees it. Give `ref-data-as-pdf` the same `actionRequiredToRead` in `applicationmetadata.json`, or leave the data out of the PDF.
+- **`authContext` in expressions.** In a PDF, `["authContext", ...]` answers for the service owner, not for the user. Base the content on the form data or the process instead.
+- **Code that requires a logged-in user.** The app runs `ProcessDataRead` and options providers also when it creates the PDF. Code that requires a user, such as `UserHelper.GetUserContext`, then fails, and the PDF task fails with it. Check the caller first.
+
+The build warns about each of these: [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), [ALTINNAPP0803]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0803" >}}) and [ALTINNAPP0804]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0804" >}}).
+
 ## Setup
 
 You can use the **Prosess** tab in Altinn Studio to add a PDF service task.

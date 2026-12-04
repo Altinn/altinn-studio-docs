@@ -27,6 +27,18 @@ Appen sjekker de to feilene også når den starter, og starter ikke med en slik 
 
 Skal du generere PDF av underskjema, finnes det en egen systemoppgave for det. Se [PDF-generering for underskjema]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/subform/subform-pdf" >}}).
 
+## Appen lager PDF-en som tjenesteeier
+
+Appen lager PDF-en med rettighetene til tjenesteeieren, ikke til brukeren som sendte inn. PDF-en viser altså det tjenesteeieren kan se, og alle som kan lese PDF-ene på instansen, ser det samme. Det gjelder også når PDF-oppgaven kjører rett etter at brukeren har sendt inn.
+
+For de fleste skjemaer blir PDF-en lik det brukeren så. Tre ting kan likevel gi et annet innhold:
+
+- **Data som krever en egen handling for å leses.** Har en datatype `actionRequiredToRead`, ser bare de som har den handlingen dataene i skjemaet. Viser PDF-en slike data, ser alle som kan lese PDF-en dem. Gi `ref-data-as-pdf` den samme `actionRequiredToRead` i `applicationmetadata.json`, eller hold dataene utenfor PDF-en.
+- **`authContext` i uttrykk.** I en PDF svarer `["authContext", ...]` for tjenesteeieren, ikke for brukeren. Styr innholdet med data fra skjemaet eller prosessen i stedet.
+- **Kode som krever en innlogget bruker.** Appen kjører `ProcessDataRead` og options-providere også når den lager PDF-en. Kode som krever en bruker, for eksempel `UserHelper.GetUserContext`, feiler da, og PDF-oppgaven feiler med den. Sjekk kalleren først.
+
+Bygget gir en advarsel for hver av disse: [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), [ALTINNAPP0803]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0803" >}}) og [ALTINNAPP0804]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0804" >}}).
+
 ## Oppsett
 
 Du kan bruke prosess-fanen i Altinn Studio for å legge til en PDF-systemoppgave.

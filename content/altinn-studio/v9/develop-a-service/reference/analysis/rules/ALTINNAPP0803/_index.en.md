@@ -1,0 +1,24 @@
+---
+draft: true
+title: "ALTINNAPP0803: the PDF uses authContext"
+description: "An authContext expression is on a page or in a component that the PDF shows"
+weight: 83
+---
+
+The build reports this warning when an `authContext` expression is on a page or in a component that a PDF shows,
+or in `hideAppNameInPdf` in the PDF task's `Settings.json` or in `ui/Settings.json`.
+
+`["authContext", "<action>"]` answers whether the person viewing the form may perform the action. The app creates
+PDFs as the service owner, so in a PDF the expression answers for the service owner, not for the user who moved the
+process on. A component that only the user should see can be missing from the PDF, and a component for the service
+owner can be included.
+
+The rule looks at the same pages and components as
+[ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}).
+
+Category `Authorization`, severity **warning**.
+
+Base the content on the form data or the process instead, or leave the component out of the PDF with
+`excludeFromPdf`.
+
+See [The app creates the PDF as the service owner]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#the-app-creates-the-pdf-as-the-service-owner).
