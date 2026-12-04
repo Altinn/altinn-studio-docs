@@ -328,13 +328,16 @@ I versjon 2 avviser Altinn forespørselen hvis `vendorLocked` mangler. Altinn av
 
 **Kan vi be alle klientene om nye fullmakter gjennom API-et?** Nei. Det er ikke planlagt i denne endringen. Du kan be om flere fullmakter for egen virksomhet.
 
+**Hvordan ser systemet hvilke fullmakter systembrukeren har?** Systembrukeren kaller `GET /accessmanagement/api/v1/enduser/authorizedparties?includeAccessPackages=true&includeResources=true` med sitt eget token og scopet `altinn:accessmanagement/authorizedparties`. Svaret viser egen virksomhet og klientene systembrukeren har fullmakt fra, med tilgangspakker og enkelttjenester. Systembrukeren trenger ikke være klientadministrator. Vil du se fullmaktssettene og status for hver klient, må systembrukeren være klientadministrator hos byrået (se «Forbedring 8»).
+
+**Får vi varsel når fullmaktene endrer seg?** Ikke i første versjon. Systemet må lese fullmaktene selv.
+
 ---
 ## Dette er ikke avklart ennå
 
 - Endelig navn på `clientAccessSets`.
 - Om grensesnittet skal bruke navnet «systembruker» i stedet for «systemtilgang», nå som systembrukeren står i brukerlisten. Det kan påvirke tekstene i dine egne flyter.
 - Hvordan grensesnittet viser om leverandøren eller virksomheten bestemmer fullmaktene.
-- Om systemet ditt kan lese hvilke fullmakter systembrukeren har fra hver klient uten å være klientadministrator hos byrået, og få varsel når det endrer seg. Forslaget i «Forbedring 8» krever klientadministrator.
 - Når de gamle rutene i Authentication for å knytte klienter (`/authentication/api/v1/enduser/systemuser/clients`) slutter å virke for endringer. Etter overgangen virker de videre for systembrukere med ett fullmaktssett, og alle systembrukerne kundene dine har godkjent for klienter i dag, får ett sett. Har systembrukeren flere sett, må du bruke API-et i «Forbedring 8». Det gamle klientdelegerings-API-et i Access Management avviser endringer for systembrukere der leverandøren bestemmer (vedtatt 1. og 3. desember 2026). Vi varsler før de gamle rutene stenges, og ikke før du kan gjøre det samme med det nye API-et.
 - Når funksjonaliteten blir tilgjengelig i testmiljøet og i produksjon.
 
