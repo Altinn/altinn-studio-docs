@@ -44,6 +44,12 @@ title = true
 [markup.goldmark.renderer]
 unsafe = true
 
+# Fra og med Hugo 0.171 er den innebygde lenke-hooken på som standard ("fallback").
+# Den skriver om ankerlenker i innsatt innhold (insert-kortkoden) til forsiden
+# og gjør enkelte URL-er om til "#ZgotmplZ". "never" gir samme lenker som før.
+[markup.goldmark.renderHooks.link]
+useEmbedded = "never"
+
 [markup.highlight]
 style = "dracula"
 
