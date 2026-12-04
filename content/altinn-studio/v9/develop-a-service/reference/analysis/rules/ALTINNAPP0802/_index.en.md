@@ -1,0 +1,30 @@
+---
+draft: true
+title: "ALTINNAPP0802: the PDF shows data that needs an action to read"
+description: "A PDF shows data from a data type with actionRequiredToRead, but the PDF data type does not require the same action"
+weight: 82
+---
+
+The build reports this warning when a PDF shows data from a data type with `actionRequiredToRead`, and the PDF data
+type `ref-data-as-pdf` does not require the same action.
+
+The app creates PDFs as the service owner and stores them as `ref-data-as-pdf`. Everyone who can read that data type
+sees the whole PDF. When a data type needs its own action to read, such as `sensitiveDataRead`, only those with that
+action see the data in the form. In the PDF, everyone who can read the instance's PDFs sees the same data.
+
+The rule looks at what the PDF shows:
+
+- the pages of the tasks in `autoPdfTaskIds`, without the pages and components in `excludeFromPdf`, or the page that
+  `pdfLayoutName` names
+- what the `Summary2`, `Summary` and `Subform` components on those pages show
+- data model bindings, `dataModel` expressions, upload components and `AttachmentList`
+
+A component that an expression hides counts, since the expression may show it.
+
+Category `Authorization`, severity **warning**.
+
+Give `ref-data-as-pdf` the same `actionRequiredToRead` in `config/applicationmetadata.json`, or leave the data out of
+the PDF, for example with `excludeFromPdf`. When the PDF shows data from data types that need different actions, leave
+some of it out, since `ref-data-as-pdf` can require only one action.
+
+See [The app creates the PDF as the service owner]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#the-app-creates-the-pdf-as-the-service-owner).
