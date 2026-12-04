@@ -17,7 +17,8 @@ The rule looks at what the PDF shows:
 - the pages of the tasks in `autoPdfTaskIds`, without the pages and components in `excludeFromPdf`, or the page that
   `pdfLayoutName` names
 - what the `Summary2`, `Summary` and `Subform` components on those pages show
-- data model bindings, `dataModel` expressions, upload components and `AttachmentList`
+- data model bindings, `dataModel` expressions, upload components and `AttachmentList`. An `AttachmentList`
+  without `dataTypeIds` or with `include-all` shows attachments of every attachment data type.
 
 A component that an expression hides counts, since the expression may show it.
 

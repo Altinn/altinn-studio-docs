@@ -16,7 +16,8 @@ Regelen ser på det PDF-en viser:
 - sidene til oppgavene i `autoPdfTaskIds`, uten sidene og komponentene i `excludeFromPdf`, eller siden som
   `pdfLayoutName` peker på
 - det komponentene `Summary2`, `Summary` og `Subform` på de sidene viser
-- databindinger, `dataModel`-uttrykk, opplastingskomponenter og `AttachmentList`
+- databindinger, `dataModel`-uttrykk, opplastingskomponenter og `AttachmentList`. En `AttachmentList` uten
+  `dataTypeIds` eller med `include-all` viser vedlegg av alle datatypene for vedlegg.
 
 En komponent som et uttrykk skjuler, teller med, fordi uttrykket kan vise den.
 

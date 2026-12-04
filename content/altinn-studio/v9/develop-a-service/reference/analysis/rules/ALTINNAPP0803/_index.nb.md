@@ -4,7 +4,8 @@ description: "Et authContext-uttrykk står på en side eller i en komponent som 
 weight: 83
 ---
 
-Bygget gir denne advarselen når et `authContext`-uttrykk står på en side eller i en komponent som en PDF viser.
+Bygget gir denne advarselen når et `authContext`-uttrykk står på en side eller i en komponent som en PDF viser,
+eller i `hideAppNameInPdf` i `Settings.json` for PDF-oppgaven.
 
 `["authContext", "<handling>"]` svarer på om den som ser skjemaet, har lov til å utføre handlingen. Appen lager
 PDF-er som tjenesteeier. I en PDF svarer uttrykket derfor for tjenesteeieren, ikke for brukeren som flyttet prosessen

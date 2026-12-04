@@ -5,7 +5,8 @@ description: "An authContext expression is on a page or in a component that the 
 weight: 83
 ---
 
-The build reports this warning when an `authContext` expression is on a page or in a component that a PDF shows.
+The build reports this warning when an `authContext` expression is on a page or in a component that a PDF shows,
+or in `hideAppNameInPdf` in the PDF task's `Settings.json`.
 
 `["authContext", "<action>"]` answers whether the person viewing the form may perform the action. The app creates
 PDFs as the service owner, so in a PDF the expression answers for the service owner, not for the user who moved the
