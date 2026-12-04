@@ -58,7 +58,7 @@ Autentiseringskoden ligger nå under `src/apps/Altinn.Authentication` i `altinn-
 |---|---|
 | `rights` | Enkeltrettigheter for egen virksomhet |
 | `accessPackages` | Tilgangspakker for egen virksomhet |
-| `clientAccessSets`* | Fullmaktssett for klienter, med id som nøkkel. Rekkefølgen bestemmer rekkefølgen på radene |
+| `clientAccessSets`* | Fullmaktssett for klienter, med id som nøkkel. Rekkefølgen betyr ingenting |
 
 Leverandøren angir kravene i forespørselen, uavhengig av rettighetskravene på systemet i systemregisteret. Fullmaktssettene setter rammen for senere klientdelegering.
 
@@ -71,16 +71,10 @@ Leverandøren angir kravene i forespørselen, uavhengig av rettighetskravene på
 
 - Klienten må oppfylle alt innenfor ett sett. Det holder å oppfylle ett av settene.
 - `clientAccessSets` er et objekt der nøkkelen er id-en til settet. Leverandøren velger id-en, og den må være unik på systembrukeren. Når virksomheten knytter en klient til systembrukeren, viser vi til settet med id-en (vedtatt 18. november 2026).
-- Id-en ligger fast. Det påkrevde feltet `name` er teksten virksomheten ser, og navnet kan endres (vedtatt 25. november 2026). Leverandøren kan ikke endre tilgangene i et sett eller slette det, bare legge til nye med ny id (vedtatt 23. november 2026).
-- Rekkefølgen i objektet bestemmer rekkefølgen på radene under systembrukeren i Klientadministrasjon, uten indeksfelt (vedtatt 23. november 2026, endret 25. november 2026). Nye sett kommer etter dem som finnes. Klienten står i en gruppe for hvert sett den oppfyller, og virksomheten knytter den til ett sett om gangen. En klient kan være knyttet til flere sett.
+- Id-en ligger fast. Det påkrevde feltet `name` er teksten virksomheten ser, og navnet kan endres (vedtatt 25. november 2026). Leverandøren kan legge til, endre og slette sett (endret 30. november 2026, erstatter vedtaket 23. november).
+- Settene har ingen rekkefølge (endret 1. desember 2026, erstatter vedtakene 23. og 25. november). Klientadministrasjon sorterer radene alfabetisk etter navnet på brukerens språk (vedtatt 4. desember 2026). Klienten står i en gruppe for hvert sett den oppfyller, og virksomheten knytter den til ett sett om gangen. En klient kan være knyttet til flere sett.
 - Vi lagrer settene på systembrukeren etter opprettelsen.
 - Fullmaktssett er bare lov med `vendorLocked=true`. Med `false` gir de valideringsfeil, og når leverandøren fjerner låsen, sletter Altinn settene uten å fjerne fullmakter (vedtatt 23. november 2026).
-
-**Konsekvens av at rekkefølgen i objektet betyr noe:**
-
-- PostgreSQL-typen `jsonb` tar ikke vare på rekkefølgen av nøklene. Vi må lagre rekkefølgen på en annen måte, for eksempel som en liste med id internt eller som `json`.
-- JavaScript legger nøkler som bare er sifre, først. Id-en bør derfor ikke bare bestå av sifre.
-- Klienten og serveren må lese JSON-objektet slik at de beholder rekkefølgen. Det må stå tydelig i API-dokumentasjonen.
 - Fullmaktssett støtter ikke `action` i første versjon, og `action` i et sett gir 400 (vedtatt 24. november 2026). Behov for finere styring dekker vi med tilgangspakker.
 
 Fordelen er at ett selskap kan bruke én systembruker for alle kundetyper: registrert regnskapsfører (rollen REGN), registrert revisor (rollen REVI) og uregistrert kunde (direkte delegering). Leverandøren trenger ikke vite kundeforholdet for å hente token, så lenge alle settene dekker de samme tjenestene.

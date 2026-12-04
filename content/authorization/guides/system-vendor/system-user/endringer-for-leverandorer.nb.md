@@ -101,7 +101,7 @@ Et **fullmaktssett** er tilgangspakker og enkeltrettigheter som hører sammen. D
 **Det betyr for deg som bruker API-et:**
 
 - Du sender fullmaktssettene i `clientAccessSets` i forespørselen. Hvert sett har en id du velger selv, og id-en er nøkkelen til settet.
-- Rekkefølgen på settene betyr ingenting. Klientadministrasjon bestemmer selv rekkefølgen på radene.
+- Rekkefølgen på settene betyr ingenting. Klientadministrasjon sorterer radene alfabetisk etter navnet på brukerens språk, og **Alle fullmakter** står alltid sist.
 - Du kan legge til, endre og slette sett etter at kunden har godkjent forespørselen. Fullmaktene klientene har gitt, blir stående (se «Forbedring 6»).
 - Altinn lagrer ikke hvilket sett en klient er knyttet til. Altinn ser på fullmaktene systembrukeren har fra klienten, og regner ut hvilke sett som er komplette.
 - Du henter token på samme måte for alle klienter.
@@ -669,15 +669,13 @@ Fjellvik Bygg AS oppfyller begge alternativene, så byrået kan legge klienten t
 
 - En fullmakt som ikke er i noe alternativ, har knappen **Slett fullmakt**. Byrået sletter én tilgangspakke eller enkelttjeneste om gangen.
 - En fullmakt som er i et alternativ, har teksten «I bruk i et alternativ» i stedet for knappen. Den fjerner byrået ved å fjerne klienten fra alternativet.
-- Teksten kan stå til høyre, der knappen står, eller som undertittel i stedet for antall tjenester. Vi har ikke valgt, så skissene viser begge.
+- Teksten står til høyre, der knappen ellers står (vedtatt 4. desember 2026).
 - Byrået kan ikke gi nye fullmakter her. Siden ligner siden for en systembruker der virksomheten bestemmer, men uten **Gi fullmakt**.
 - Vi har ikke bestemt hva raden skal hete.
 
 **Når det skjer:** Fullmakter havner utenfor alternativene når leverandøren sletter et alternativ eller tar en fullmakt ut av et. Det gjelder bare fullmakter som ikke finnes i et annet alternativ. Legger leverandøren noe til i et alternativ, mangler klientene det i stedet.
 
 <div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-klientadm-alle-fullmakter.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klientadm-alle-fullmakter.png" alt="Klientadministrasjon, fanen Brukere: Personalportalen åpen med radene Registrert regnskapsfører, Uten regnskapsførerrolle og Alle fullmakter, der den siste har linjen Alle fullmaktene Personalportalen har fra klientene · 2 klienter"></a><a href="/images/authorization/systemuser/2026-11-09/ux-alle-fullmakter.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-alle-fullmakter.png" alt="Personalportalen – Alle fullmakter: Eksempelklient AS åpen med fire fullmakter med heltrukken kant. Regnskapsfører lønn og de to pakkene med særlig kategori har teksten I bruk i et alternativ til høyre, og Merverdiavgift har knappen Slett fullmakt. Fjellvik Bygg AS står lukket under"></a></div>
-
-<div style="display:flex;gap:16px;align-items:flex-start;margin-top:16px"><a href="/images/authorization/systemuser/2026-11-09/ux-alle-fullmakter-undertittel.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-alle-fullmakter-undertittel.png" alt="Samme side, men I bruk i et alternativ står som undertittel på de tre pakkene, i stedet for antall tjenester. Merverdiavgift har knappen Slett fullmakt"></a><div style="flex:1 1 0"></div></div>
 
 *Konseptskisser, ikke designforslag. Klikk på et bilde for full størrelse.*
 
