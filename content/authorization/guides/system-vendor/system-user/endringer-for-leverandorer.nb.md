@@ -247,7 +247,8 @@ DELETE /authentication/api/v2/systemuser/vendor/{systemUserId}/clientaccesssets/
 - **Fullmakter som ikke er i noe sett,** for eksempel etter at du har slettet et sett, kan byrået slette én og én. En fullmakt som er i et sett, kan ikke slettes på den måten. Ingen kan gi fullmakter utenfor settene.
 - **`GET /clients` viser alle klientene til byrået,** også dem som ikke har gitt det systembrukeren trenger. Svaret deler seg i sider. Følg lenken i `links.next` til den mangler.
 - **Du kan søke og filtrere.** `search` finner klienter på navn eller starten av organisasjonsnummeret, og `client` tar imot både id og organisasjonsnummer. Vil du filtrere på `status`, må du også oppgi settet i `clientAccessSet`. Klienter som er slettet i Enhetsregisteret, får du bare med `includeDeleted=true`.
-- **Du kan sende høyst 100 klienter i hvert kall.**
+- **Du kan sende høyst 100 klienter i hvert kall.** API-et har ingen «Legg til alle». Hent klientene med `GET /clients?clientAccessSet={setId}&status=available`, side for side, og send dem i flere kall.
+- **Altinn svarer `200 OK` med et resultat for hver klient,** også når noen eller alle blir avvist: `completed`, `alreadyComplete` eller `rejected` med grunnen i `reason`. Feil i selve kallet, for eksempel et ukjent sett eller for mange klienter, gir 400, 403 eller 404, og Altinn endrer ingenting.
 - **Det gamle klientdelegerings-API-et i Access Management avviser endringer** når leverandøren bestemmer. Da gir og fjerner du fullmakter fra klienter med dette API-et.
 
 Et svar fra `GET /clients` for én klient, forkortet:
