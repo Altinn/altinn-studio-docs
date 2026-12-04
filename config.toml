@@ -44,9 +44,10 @@ title = true
 [markup.goldmark.renderer]
 unsafe = true
 
-# Fra og med Hugo 0.171 er den innebygde lenke-hooken på som standard ("fallback").
-# Den skriver om ankerlenker i innsatt innhold (insert-kortkoden) til forsiden
-# og gjør enkelte URL-er om til "#ZgotmplZ". "never" gir samme lenker som før.
+# From Hugo 0.171 the embedded link render hook is used by default ("fallback").
+# It rewrites fragment-only links in inserted content (the insert shortcode) to
+# point at the front page, and turns some URLs into "#ZgotmplZ". "never" gives
+# the same links as before.
 [markup.goldmark.renderHooks.link]
 useEmbedded = "never"
 
