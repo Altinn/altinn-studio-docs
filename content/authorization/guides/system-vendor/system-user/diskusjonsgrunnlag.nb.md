@@ -12,7 +12,7 @@ build:
 
 ## Vedtak og videre avklaringer
 
-Oppdatert 25. november 2026. Vedtakene fra møtet 16. oktober er supplert med senere avklaringer.
+Oppdatert 2. desember 2026. Vedtakene fra møtet 16. oktober er supplert med senere avklaringer.
 
 Én forespørsel for egen virksomhet og klienter. Tilgangsstyring på de vanlige bruker- og klientflatene.
 
@@ -58,7 +58,7 @@ Autentiseringskoden ligger nå under `src/apps/Altinn.Authentication` i `altinn-
 |---|---|
 | `rights` | Enkeltrettigheter for egen virksomhet |
 | `accessPackages` | Tilgangspakker for egen virksomhet |
-| `clientAccessSets`* | Fullmaktssett for klienter, med id som nøkkel. Rekkefølgen bestemmer rekkefølgen på radene |
+| `clientAccessSets`* | Fullmaktssett for klienter, med id som nøkkel. Rekkefølgen betyr ingenting |
 
 Leverandøren angir kravene i forespørselen, uavhengig av rettighetskravene på systemet i systemregisteret. Fullmaktssettene setter rammen for senere klientdelegering.
 
@@ -71,16 +71,10 @@ Leverandøren angir kravene i forespørselen, uavhengig av rettighetskravene på
 
 - Klienten må oppfylle alt innenfor ett sett. Det holder å oppfylle ett av settene.
 - `clientAccessSets` er et objekt der nøkkelen er id-en til settet. Leverandøren velger id-en, og den må være unik på systembrukeren. Når virksomheten knytter en klient til systembrukeren, viser vi til settet med id-en (vedtatt 18. november 2026).
-- Id-en ligger fast. Det påkrevde feltet `name` er teksten virksomheten ser, og navnet kan endres (vedtatt 25. november 2026). Leverandøren kan ikke endre tilgangene i et sett eller slette det, bare legge til nye med ny id (vedtatt 23. november 2026).
-- Rekkefølgen i objektet bestemmer rekkefølgen på radene under systembrukeren i Klientadministrasjon, uten indeksfelt (vedtatt 23. november 2026, endret 25. november 2026). Nye sett kommer etter dem som finnes. Klienten står i en gruppe for hvert sett den oppfyller, og virksomheten knytter den til ett sett om gangen. En klient kan være knyttet til flere sett.
+- Id-en ligger fast. Det påkrevde feltet `name` er teksten virksomheten ser, og navnet kan endres (vedtatt 25. november 2026). Leverandøren kan legge til, endre og slette sett (endret 30. november 2026, erstatter vedtaket 23. november).
+- Settene har ingen rekkefølge (endret 1. desember 2026, erstatter vedtakene 23. og 25. november). Klientadministrasjon sorterer radene alfabetisk etter navnet på brukerens språk (vedtatt 4. desember 2026). Klienten står i en gruppe for hvert sett den oppfyller, og virksomheten knytter den til ett sett om gangen. En klient kan være knyttet til flere sett.
 - Vi lagrer settene på systembrukeren etter opprettelsen.
 - Fullmaktssett er bare lov med `vendorLocked=true`. Med `false` gir de valideringsfeil, og når leverandøren fjerner låsen, sletter Altinn settene uten å fjerne fullmakter (vedtatt 23. november 2026).
-
-**Konsekvens av at rekkefølgen i objektet betyr noe:**
-
-- PostgreSQL-typen `jsonb` tar ikke vare på rekkefølgen av nøklene. Vi må lagre rekkefølgen på en annen måte, for eksempel som en liste med id internt eller som `json`.
-- JavaScript legger nøkler som bare er sifre, først. Id-en bør derfor ikke bare bestå av sifre.
-- Klienten og serveren må lese JSON-objektet slik at de beholder rekkefølgen. Det må stå tydelig i API-dokumentasjonen.
 - Fullmaktssett støtter ikke `action` i første versjon, og `action` i et sett gir 400 (vedtatt 24. november 2026). Behov for finere styring dekker vi med tilgangspakker.
 
 Fordelen er at ett selskap kan bruke én systembruker for alle kundetyper: registrert regnskapsfører (rollen REGN), registrert revisor (rollen REVI) og uregistrert kunde (direkte delegering). Leverandøren trenger ikke vite kundeforholdet for å hente token, så lenge alle settene dekker de samme tjenestene.
@@ -104,11 +98,11 @@ Id-en kan ha små bokstaver, tall og bindestrek, og høyst 50 tegn. Utelatt `cli
 
 **Leverandøren får et eget endepunkt for å legge til nye fullmaktssett på en systembruker, for eksempel når det kommer nye tilgangspakker.**
 
-Leverandøren kan ikke endre eller slette et sett, bare legge til nye (vedtatt 23. november 2026). Et nytt sett blir en ny rad under systembrukeren i Klientadministrasjon, og virksomheten legger klientene til selv. Det som er delegert, endrer seg ikke. Altinn vurderer «komplett» per sett. Endepunktet gir valideringsfeil når `vendorLocked=false` (vedtatt 23. november 2026).
+Leverandøren kan legge til, endre og slette sett (endret 30. november 2026, erstatter vedtaket 23. november om at sett ikke kan endres eller slettes). Et nytt sett blir en ny rad under systembrukeren i Klientadministrasjon, og virksomheten legger klientene til selv. Det som er delegert, endrer seg ikke. Altinn vurderer «komplett» per sett. Endepunktet gir valideringsfeil når `vendorLocked=false` (vedtatt 23. november 2026).
 
 Altinn sammenligner tilgangspakkene i settet med pakkene klienten har gitt byrået, ikke tjenestene pakkene gir tilgang til. En annen pakke som gir tilgang til de samme tjenestene, teller ikke. Enkelttjenester i settet må klienten ha gitt som enkelttjenester. Grunnen er at Altinn gir klientfullmakter videre per pakke, og at innholdet i pakkene kan endre seg over tid (vedtatt 24. november 2026).
 
-Kunden trenger ikke godkjenne et nytt sett, og et sett kan ikke stoppes for bruk. Alle settene står i Klientadministrasjon så lenge systembrukeren finnes. Modellen har ingen måte å si at et nytt sett erstatter et gammelt, så bare navnene kan vise det. En id som finnes på systembrukeren fra før, gir 200 uten endring når innholdet er likt, og 409 når innholdet er ulikt. Det er ingen grense for hvor mange sett en systembruker kan ha, men mange rader gjør listen i Klientadministrasjon tung, og det må UX ta høyde for (vedtatt 24. november 2026).
+Kunden trenger ikke godkjenne et nytt, endret eller slettet sett (vedtatt 24. november og 3. desember 2026), og et sett kan ikke stoppes for bruk. Alle settene står i Klientadministrasjon så lenge systembrukeren finnes. Modellen har ingen måte å si at et nytt sett erstatter et gammelt, så bare navnene kan vise det. En id som finnes på systembrukeren fra før, gir 200 uten endring når innholdet er likt, og 409 når innholdet er ulikt. Det er ingen grense for hvor mange sett en systembruker kan ha, men mange rader gjør listen i Klientadministrasjon tung, og det må UX ta høyde for (vedtatt 24. november 2026).
 
 Uansett hvilket sett virksomheten åpner, viser flaten på klienten fullmakter systembrukeren har fra klienten gjennom andre sett.
 
@@ -123,7 +117,7 @@ Uansett hvilket sett virksomheten åpner, viser flaten på klienten fullmakter s
 /accessmanagement/api/v1/enduser/request
 ```
 
-Sluttbrukersystemer bruker det samme API-et i dag. Det gjelder både med `vendorLocked=true` og `vendorLocked=false`. Kunden godkjenner eller avviser forespørselen.
+Sluttbrukersystemer bruker det samme API-et i dag. Det gjelder bare med `vendorLocked=false`. For en systembruker med `vendorLocked=true` avviser Altinn forespørselen, og leverandøren bruker endringsforespørselen (endret 3. desember 2026 etter diskusjon i teamet). Kunden godkjenner eller avviser forespørselen.
 
 Forespørsel om fullmakter for klienter er ikke planlagt i denne endringen. Vedtatt 9. november 2026.
 
@@ -134,7 +128,7 @@ Forespørsel om fullmakter for klienter er ikke planlagt i denne endringen. Vedt
 
 Fullmaktssettene tildeler ingen klienttilgang på dette tidspunktet. De definerer hvilke fullmakter som kan delegeres senere.
 
-Aksept krever alltid at den som godkjenner er tilgangsstyrer, uansett flagg. Fullmakter for egen virksomhet krever i tillegg myndighet til hver fullmakt. Er listene for egen virksomhet tomme, er tilgangsstyrer det eneste Altinn kontrollerer ved aksept. Med `vendorLocked=false` kan virksomheten gi fullmaktene senere i GUI.
+Aksept krever alltid at den som godkjenner er tilgangsstyrer, uansett flagg. Fullmakter for egen virksomhet krever i tillegg myndighet til hver fullmakt. Er listene for egen virksomhet tomme, er tilgangsstyrer det eneste Altinn kontrollerer ved aksept. Med `vendorLocked=false` kan virksomheten gi fullmaktene senere i GUI. Ved aksept knytter Altinn systembrukeren til eieren med rollene Rightholder og Agent, så den står på **Brukere** og i Klientadministrasjon før noe er delegert (vedtatt 2. desember 2026).
 
 ---
 ## Vedtatt: Fullmakter når klienten knyttes til
@@ -152,7 +146,7 @@ Hvis klientens delegering til eiervirksomheten slettes, skal tilhørende videred
 { "vendorLocked": false }
 ```
 
-Med `false` styrer eiervirksomheten fullmaktene etter aksept og kan legge til og fjerne pakker og enkeltrettigheter. Listene for egen virksomhet er da leverandørens initiale forslag. Forespørselen kan ikke ha fullmaktssett for klienter (vedtatt 23. november 2026).
+Med `false` styrer eiervirksomheten fullmaktene etter aksept og kan legge til og fjerne pakker og enkeltrettigheter. Forespørselen kan verken ha lister for egen virksomhet eller fullmaktssett for klienter, og systembrukeren starter uten fullmakter (fullmaktssett vedtatt 23. november 2026, lister endret 2. desember 2026).
 
 **Ett flagg gjelder både egen virksomhet og klienter.** Virksomhetens delegeringsmyndighet og fullmakter gjelder fortsatt.
 
@@ -160,7 +154,7 @@ Flagget heter `vendorLocked` (tidligere forslag: `ownerControlledAccess` og `wit
 
 I grensesnittet heter de to måtene «Leverandøren bestemmer» (`vendorLocked=true`) og «Virksomheten bestemmer» (`vendorLocked=false`). Vedtatt 27. oktober 2026.
 
-Oppdatert 26. oktober 2026: flagget kan kombineres med lister, aksepten er alltid alt eller ingenting på listene, og flagget kan endres i etterkant.
+Oppdatert 26. oktober 2026: flagget kan kombineres med lister (endret 2. desember 2026: bare med `vendorLocked=true`), aksepten er alltid alt eller ingenting på listene, og flagget kan endres i etterkant.
 
 ---
 ## Vedtatt: Validering av flagg og krav
@@ -172,7 +166,7 @@ Krav betyr fullmakter i `rights` eller `accessPackages`, eller minst ett fullmak
 | `true` | Minst ett | Gyldig kombinasjon |
 | `true` | Ingen | Valideringsfeil |
 | `false` | Ingen | Gyldig kombinasjon |
-| `false` | Minst ett i `rights` eller `accessPackages`, ingen fullmaktssett | Gyldig kombinasjon, listene er initialt forslag |
+| `false` | Minst ett i `rights` eller `accessPackages` | Valideringsfeil (endret 2. desember 2026) |
 | `false` | Minst ett fullmaktssett | Valideringsfeil (vedtatt 23. november 2026) |
 | Ikke satt | Uansett | Valideringsfeil i versjon 2 |
 
