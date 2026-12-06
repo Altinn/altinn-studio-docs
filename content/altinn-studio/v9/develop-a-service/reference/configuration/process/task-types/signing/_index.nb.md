@@ -165,6 +165,10 @@ Krever ikke oppgaven noen signatur, melder bygget fra med advarselen [ALTINNAPP1
 
 Signaturdatatypen må kreve en handling for å lese og skrive. Sett `actionRequiredToRead` og `actionRequiredToWrite` til `signature-access`, som i eksempelet over, og [gi handlingen til tjenesteeieren](#gi-tjenesteeieren-tilgang-til-signaturene) i `App/config/authorization/policy.xml`. Da holder appen signaturene for seg selv. Det samme gjelder datatypen i `<altinn:signeeStatesDataTypeId>`, hvis oppgaven har en.
 
+Brukerne ser likevel hvem som har signert. Komponentene [SigneeList]({{< relref "/altinn-studio/v9/develop-a-service/components/SigneeList" >}}), [SigningActions]({{< relref "/altinn-studio/v9/develop-a-service/components/SigningActions" >}}) og [SigningDocumentList]({{< relref "/altinn-studio/v9/develop-a-service/components/SigningDocumentList" >}}) får dataene fra appen, som leser dem som tjenesteeier.
+
+De lagrede dataene inneholder fødselsnumre. Skal brukere lese selve dataene, for eksempel laste dem ned fra en [AttachmentList]({{< relref "/altinn-studio/v9/develop-a-service/components/AttachmentList" >}}) eller gjennom egen kode, setter du `actionRequiredToRead` til en annen handling. Gi den handlingen til disse brukerne og til tjenesteeieren. `actionRequiredToWrite` skal fortsatt være en handling bare tjenesteeieren har.
+
 Mangler datatypen et av feltene, stopper bygget med feilen [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}). Datatypen må også ha `allowedContributors` satt til `["app:owned"]`. Ellers stopper bygget med feilen [ALTINNAPP1016]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1016" >}}).
 
 Appen leser og skriver signaturene som tjenesteeier, med [Maskinporten-klienten](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/) som alle v9-apper har. Den trenger du ikke sette opp selv.

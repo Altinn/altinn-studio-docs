@@ -294,7 +294,7 @@ Har appen en egen validator som krever signaturene, kan du la oppgaven være. El
 Du får også en TODO i disse tilfellene:
 
 - Oppgraderingen finner ikke `policy.xml`, klarer ikke å lese den, eller policyen har regler med `Deny`. Da setter oppgraderingen handlingene på datatypene, men du må selv gi dem til tjenesteeieren. Signeringen virker ikke før du har gjort det.
-- En regel i `policy.xml` kan gi handlingen til andre enn tjenesteeieren. Det gjelder også en handling som en datatype krevde fra før. Sørg for at bare tjenesteeieren har handlingen.
+- En regel i `policy.xml` kan gi handlingen til andre enn tjenesteeieren. Det gjelder også en handling som en datatype krevde fra før. Sørg for at bare tjenesteeieren har handlingen datatypen krever for å skrive. Skal brukere lese de lagrede dataene, må datatypen kreve en annen handling for å lese, som du gir til dem og tjenesteeieren. Se [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}).
 - En signeringsoppgave oppgir en datatype som ikke finnes i `applicationmetadata.json`.
 - Oppgraderingen klarer ikke å lese eller skrive `applicationmetadata.json` eller `process.bpmn`. Da lar den begge filene være som de var, og du kan kjøre oppgraderingen på nytt.
 

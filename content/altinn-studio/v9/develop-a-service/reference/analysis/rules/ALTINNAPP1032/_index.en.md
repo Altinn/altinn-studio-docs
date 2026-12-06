@@ -28,6 +28,16 @@ To fix it:
 2. Grant the action to the service owner, and only to the service owner, in
    `App/config/authorization/policy.xml`.
 
+Users still see who has signed. The [SigneeList]({{< relref "/altinn-studio/v9/develop-a-service/components/SigneeList" >}}), [SigningActions]({{< relref "/altinn-studio/v9/develop-a-service/components/SigningActions" >}})
+and [SigningDocumentList]({{< relref "/altinn-studio/v9/develop-a-service/components/SigningDocumentList" >}})
+components get their data from the app, which reads it as the service owner.
+
+The stored data holds national identity numbers. If users are to read the data itself, for
+example to download it from an [AttachmentList]({{< relref "/altinn-studio/v9/develop-a-service/components/AttachmentList" >}})
+or through your own code, set `actionRequiredToRead` to another action. Grant that action to
+those users and to the service owner. `actionRequiredToWrite` stays an action only the service
+owner has.
+
 If the app uses version [[FIX BEFORE MERGE: first version of Altinn.App after 9.0.0-preview.16, with the fix from altinn-studio#22200]] or later, Altinn Studio Designer sets the
 action on the data types when you add a signing task, provided `policy.xml` grants the service
 owner the action for the task. If no rule grants it already, Designer adds a rule that does.

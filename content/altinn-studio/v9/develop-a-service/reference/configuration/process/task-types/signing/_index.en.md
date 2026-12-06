@@ -168,6 +168,10 @@ If the task requires no signature, the build reports the warning [ALTINNAPP1031]
 
 The signature data type must require an action to read and to write. Set `actionRequiredToRead` and `actionRequiredToWrite` to `signature-access`, as in the example above, and [grant the action to the service owner](#give-the-service-owner-access-to-the-signatures) in `App/config/authorization/policy.xml`. The app then keeps the signatures to itself. The same applies to the data type in `<altinn:signeeStatesDataTypeId>`, if the task has one.
 
+Users still see who has signed. The [SigneeList]({{< relref "/altinn-studio/v9/develop-a-service/components/SigneeList" >}}), [SigningActions]({{< relref "/altinn-studio/v9/develop-a-service/components/SigningActions" >}}) and [SigningDocumentList]({{< relref "/altinn-studio/v9/develop-a-service/components/SigningDocumentList" >}}) components get their data from the app, which reads it as the service owner.
+
+The stored data holds national identity numbers. If users are to read the data itself, for example to download it from an [AttachmentList]({{< relref "/altinn-studio/v9/develop-a-service/components/AttachmentList" >}}) or through your own code, set `actionRequiredToRead` to another action. Grant that action to those users and to the service owner. `actionRequiredToWrite` stays an action only the service owner has.
+
 If the data type lacks either field, the build fails with the error [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}). The data type must also have `allowedContributors` set to `["app:owned"]`. Otherwise the build fails with the error [ALTINNAPP1016]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1016" >}}).
 
 The app reads and writes the signatures as the service owner, with the [Maskinporten client](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/) (documentation available in Norwegian only) that every v9 app has. You do not need to set it up yourself.

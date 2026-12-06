@@ -27,6 +27,16 @@ Slik retter du feilen:
 2. Gi handlingen til tjenesteeieren, og bare til tjenesteeieren, i
    `App/config/authorization/policy.xml`.
 
+Brukerne ser likevel hvem som har signert. Komponentene [SigneeList]({{< relref "/altinn-studio/v9/develop-a-service/components/SigneeList" >}}), [SigningActions]({{< relref "/altinn-studio/v9/develop-a-service/components/SigningActions" >}})
+og [SigningDocumentList]({{< relref "/altinn-studio/v9/develop-a-service/components/SigningDocumentList" >}})
+får dataene fra appen, som leser dem som tjenesteeier.
+
+De lagrede dataene inneholder fødselsnumre. Skal brukere lese selve dataene, for eksempel laste
+dem ned fra en [AttachmentList]({{< relref "/altinn-studio/v9/develop-a-service/components/AttachmentList" >}})
+eller gjennom egen kode, setter du `actionRequiredToRead` til en annen handling. Gi den
+handlingen til disse brukerne og til tjenesteeieren. `actionRequiredToWrite` skal fortsatt være
+en handling bare tjenesteeieren har.
+
 Bruker appen versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.16, med rettelsen fra altinn-studio#22200]] eller nyere, setter Altinn Studio Designer
 handlingen på datatypene når du legger til en signeringsoppgave, så sant `policy.xml` gir
 tjenesteeieren handlingen for oppgaven. Gir ingen regel det fra før, legger Designer til en regel
