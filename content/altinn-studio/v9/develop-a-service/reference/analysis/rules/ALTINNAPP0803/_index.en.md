@@ -13,12 +13,16 @@ PDFs as the service owner, so in a PDF the expression answers for the service ow
 process on. A component that only the user should see can be missing from the PDF, and a component for the service
 owner can be included.
 
+The PDF preview in the form is created for the user who opens it. There the expression answers for that user, so
+the preview can differ from the PDF the app stores.
+
 The rule looks at the same pages and components as
-[ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}).
+[ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), the
+top-level subforms that the automatic PDF shows despite `excludeFromPdf` included.
 
 Category `Authorization`, severity **warning**.
 
 Base the content on the form data or the process instead, or leave the component out of the PDF with
-`excludeFromPdf`.
+`components.excludeFromPdf` in its UI folder.
 
 See [The app creates the PDF as the service owner]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#the-app-creates-the-pdf-as-the-service-owner).

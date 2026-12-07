@@ -38,9 +38,9 @@ The app creates the PDF with the service owner's rights, not with those of the u
 
 For most forms, the PDF matches what the user saw. Three things can still change its content:
 
-- **Data that needs its own action to read.** When a data type has `actionRequiredToRead`, only those with that action see the data in the form. When the PDF shows such data, everyone who can read the PDF sees it. Give `ref-data-as-pdf` the same `actionRequiredToRead` in `applicationmetadata.json`, or leave the data out of the PDF.
-- **`authContext` in expressions.** In a PDF, `["authContext", ...]` answers for the service owner, not for the user. Base the content on the form data or the process instead.
-- **Code that requires a logged-in user.** The app runs `ProcessDataRead` and options providers also when it creates the PDF. Code that requires a user, such as `UserHelper.GetUserContext`, then fails, and the PDF task fails with it. Check the caller first.
+- **Data that needs its own action to read.** When a data type has `actionRequiredToRead`, only those with that action see the data in the form. When the PDF shows such data, everyone who can read the PDF sees it. Give `ref-data-as-pdf` the same `actionRequiredToRead` in `applicationmetadata.json`, or leave the data out of the PDF. When the PDF shows data from data types that need different actions, leave some of it out, since `ref-data-as-pdf` can require only one action.
+- **`authContext` in expressions.** In a PDF, `["authContext", ...]` answers for the service owner, not for the user. Base the content on the form data or the process instead. The PDF preview in the form is created for the user who opens it, so it can differ from the PDF the app stores.
+- **Code that requires a logged-in user.** The app runs `ProcessDataRead` and options providers also when it creates the PDF. Code that requires a user, such as `UserHelper.GetUserContext`, then fails, and the PDF task fails with it. Check the caller first, also in the methods this code calls. The build warning looks only at the method itself.
 
 The build warns about each of these: [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), [ALTINNAPP0803]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0803" >}}) and [ALTINNAPP0804]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0804" >}}).
 

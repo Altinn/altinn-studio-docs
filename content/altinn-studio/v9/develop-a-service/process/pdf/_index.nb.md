@@ -33,9 +33,9 @@ Appen lager PDF-en med rettighetene til tjenesteeieren, ikke til brukeren som se
 
 For de fleste skjemaer blir PDF-en lik det brukeren så. Tre ting kan likevel gi et annet innhold:
 
-- **Data som krever en egen handling for å leses.** Har en datatype `actionRequiredToRead`, ser bare de som har den handlingen dataene i skjemaet. Viser PDF-en slike data, ser alle som kan lese PDF-en dem. Gi `ref-data-as-pdf` den samme `actionRequiredToRead` i `applicationmetadata.json`, eller hold dataene utenfor PDF-en.
-- **`authContext` i uttrykk.** I en PDF svarer `["authContext", ...]` for tjenesteeieren, ikke for brukeren. Styr innholdet med data fra skjemaet eller prosessen i stedet.
-- **Kode som krever en innlogget bruker.** Appen kjører `ProcessDataRead` og options-providere også når den lager PDF-en. Kode som krever en bruker, for eksempel `UserHelper.GetUserContext`, feiler da, og PDF-oppgaven feiler med den. Sjekk kalleren først.
+- **Data som krever en egen handling for å leses.** Har en datatype `actionRequiredToRead`, ser bare de som har den handlingen dataene i skjemaet. Viser PDF-en slike data, ser alle som kan lese PDF-en dem. Gi `ref-data-as-pdf` den samme `actionRequiredToRead` i `applicationmetadata.json`, eller hold dataene utenfor PDF-en. Viser PDF-en data fra flere datatyper som krever ulike handlinger, må du holde noe av det utenfor PDF-en, fordi `ref-data-as-pdf` bare kan kreve én handling.
+- **`authContext` i uttrykk.** I en PDF svarer `["authContext", ...]` for tjenesteeieren, ikke for brukeren. Styr innholdet med data fra skjemaet eller prosessen i stedet. Forhåndsvisningen av PDF-en i skjemaet lages for brukeren som åpner den, så den kan avvike fra PDF-en appen lagrer.
+- **Kode som krever en innlogget bruker.** Appen kjører `ProcessDataRead` og options-providere også når den lager PDF-en. Kode som krever en bruker, for eksempel `UserHelper.GetUserContext`, feiler da, og PDF-oppgaven feiler med den. Sjekk kalleren først, også i metodene koden kaller. Advarselen fra bygget ser bare på selve metoden.
 
 Bygget gir en advarsel for hver av disse: [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), [ALTINNAPP0803]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0803" >}}) og [ALTINNAPP0804]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0804" >}}).
 

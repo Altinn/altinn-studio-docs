@@ -14,23 +14,24 @@ action see the data in the form. In the PDF, everyone who can read the instance'
 
 The rule looks at what the PDF shows:
 
-- the pages of the tasks in `autoPdfTaskIds`, or the page that `pdfLayoutName` names. `excludeFromPdf` leaves out
-  pages and top-level components, but not components inside a group.
-- every top-level subform in the tasks' UI folders, also when its page or the component is in `excludeFromPdf`, or
-  it is hidden
+- the pages of the tasks in `autoPdfTaskIds`, or the page that `pdfLayoutName` names. `pages.excludeFromPdf` leaves
+  pages out of the automatic PDF. `components.excludeFromPdf` in a UI folder leaves its components out, with everything
+  inside them, wherever the PDF shows them, summaries included.
+- in the automatic PDF, every top-level subform in the tasks' UI folders, also when its page or the component is in
+  `excludeFromPdf`, or it is hidden
 - what the `Summary2`, `Summary` and `Subform` components on those pages show, without what a `Summary2` hides with
   `overrides`. A subform on the `pdfLayoutName` page, or with `display: table` in a `Summary2`, shows only its table
   columns.
 - data model bindings, `dataModel` expressions, texts with `dataModel` variables, upload components and
-  `AttachmentList`. An `AttachmentList` without `dataTypeIds` or with `include-all` shows attachments of every
-  attachment data type.
+  `AttachmentList`. An `AttachmentList` without `dataTypeIds` shows attachments of every attachment data type except
+  PDFs, and with `include-all` the PDFs too.
 
 A component that an expression hides counts, since the expression may show it.
 
 Category `Authorization`, severity **warning**.
 
 Give `ref-data-as-pdf` the same `actionRequiredToRead` in `config/applicationmetadata.json`, or leave the data out of
-the PDF, for example with `excludeFromPdf`. When the PDF shows data from data types that need different actions, leave
-some of it out, since `ref-data-as-pdf` can require only one action.
+the PDF, for example with `components.excludeFromPdf` in the UI folder that has the component. When the PDF shows data
+from data types that need different actions, leave some of it out, since `ref-data-as-pdf` can require only one action.
 
 See [The app creates the PDF as the service owner]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#the-app-creates-the-pdf-as-the-service-owner).
