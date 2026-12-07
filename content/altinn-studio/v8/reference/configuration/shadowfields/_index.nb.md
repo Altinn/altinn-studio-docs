@@ -17,6 +17,10 @@ For å kunne ta i bruk hjelpefelter-funksjonalitet må appen bruke version 7.9.0
 og Altinn.App.Core.
 {{% /notice %}}
 
+{{% notice warning %}}
+Hjelpefelter er vanlige felt i skjemadataene frem til oppgaven er ferdig. Ikke legg opplysninger brukeren ikke skal se i hjelpefelter, og kontroller verdiene i koden før appen bruker dem.
+{{% /notice %}}
+
 ## Konfigurasjon
 
 ### I datamodellen
