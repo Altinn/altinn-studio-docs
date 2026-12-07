@@ -2,12 +2,12 @@
 title: Filtrering
 description: Slik fjerner du noen alternativer fra listen
 weight: 200
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Filtrering gjør det mulig å fjerne noen av svaralternativene fra listen. Dette kan være nyttig hvis du vil begrense hvilke alternativer brukeren kan velge mellom.
 
-Legg merke til at det allerede finnes flere måter å gjøre svaralternativene dynamiske på:
+Det finnes også andre måter å gjøre svaralternativene dynamiske på:
 
 - Ved å bruke [dynamikk]({{< relref "../../../dynamics" >}}) for å skjule og vise helt forskjellige komponenter basert på en betingelse. Disse komponentene kan være bundet til samme sted i datamodellen, men ha forskjellige svaralternativer. Merk at [automatisk opprydding](../automatic-cleanup/) kan fjerne verdier fra datamodellen når du bruker denne metoden.
 - Ved å bruke [dynamiske alternativer](../../sources/dynamic/) og sende spørringsparametre til backenden, kan du skrive kode for å generere et annet sett med alternativer basert på disse spørringsparametrene. Dette kan være nyttig, men kan føre til mye nettverkstrafikk hvis alternativene og spørringsparametrene endres ofte.
@@ -15,7 +15,7 @@ Legg merke til at det allerede finnes flere måter å gjøre svaralternativene d
 
 Filtrering av svaralternativer via `optionFilter`-egenskapen fungerer med alle de nevnte metodene, inkludert [statiske svaralternativer](../../sources/static/). Dette gjør det mulig å bruke et [dynamisk uttrykk]({{< relref "../../../dynamics" >}}) for å filtrere ut svaralternativer basert på den nåværende tilstanden i skjemaet.
 
-### Konfigurasjon
+### Sette opp filtreringen
 
 I eksempelet under er `optionFilter`-egenskapen satt til et dynamisk uttrykk som filtrerer ut alternativet `should-be-removed`. Merk at `optionFilter`-egenskapen bruker et uttrykk for å bestemme hvilke alternativer som skal beholdes. Hvis du vil fjerne alternativer, må du snu om logikken. Du kan for eksempel pakke inn hele uttrykket i en `not`-funksjon.
 
@@ -45,10 +45,10 @@ Resultatet av konfigurasjonen over vil være en nedtrekksliste med to alternativ
 
 I eksempelet over bruker du `value`-funksjonen til å få tilgang til verdien av det nåværende alternativet. Du kan bruke denne funksjonen med argumenter for å få tilgang til andre verdier i svaralternativet også.
 
-- `["value"]` og `["value", "value"]` er like, og vil returnere verdien av det nåværende alternativet.
-- `["value", "label"]` vil returnere ledeteksten til det nåværende alternativet. Denne teksten er teksten som er gitt i `label`-egenskapen til alternativet, før noen teksteressurser slås opp.
-- `["value", "description"]` vil returnere [beskrivelsen av det nåværende alternativet](../texts/), hvis satt.
-- `["value", "helpText"]` vil returnere [hjelpeteksten til det nåværende alternativet](../texts/), hvis satt.
+- `["value"]` og `["value", "value"]` er like og returnerer verdien av det nåværende alternativet.
+- `["value", "label"]` returnerer ledeteksten til det nåværende alternativet, slik den står i `label`-egenskapen, før appen slår opp tekstressurser.
+- `["value", "description"]` returnerer [beskrivelsen av det nåværende alternativet](../texts/), hvis satt.
+- `["value", "helpText"]` returnerer [hjelpeteksten til det nåværende alternativet](../texts/), hvis satt.
 
 ### Sammen med kodelister fra repeterende strukturer
 
@@ -126,5 +126,5 @@ Noen ting å merke seg om konfigurasjonen:
 - Hvis vi bare sjekket `UsedTypes`-feltet mot `value`-verdien til den nåværende `Dropdown`-komponenten, ville systemet fjerne alternativet fra listen med en gang en ingrediens ble valgt, og systemet ville da [rydde opp verdien i datamodellen automatisk](../automatic-cleanup/). Av denne grunn sjekker vi også at `value` ikke er lik verdien til den nåværende `Dropdown`-komponenten.
 
 {{% notice warning %}}
-Eksempelet ovenfor er avhengig av å lagre skjemadata til backenden og kjøre dataprosessering for å oppdatere `UsedTypes`-feltet. Av denne grunn er det fortsatt fullt mulig å velge den samme ingrediensen i flere rader i den repeterende gruppen hvis du er rask nok. Når du bruker en metode som dette bør du også [sette opp validering]({{< relref "/altinn-studio/v9/develop-a-service/data/validation" >}}) for å fange opp eventuelle duplikate verdier.
+Eksempelet ovenfor er avhengig av å lagre skjemadata til backenden og kjøre dataprosessering for å oppdatere `UsedTypes`-feltet. Av denne grunn er det fortsatt fullt mulig å velge den samme ingrediensen i flere rader i den repeterende gruppen hvis du er rask nok. Når du bruker en slik metode, bør du også [sette opp validering]({{< relref "/altinn-studio/v9/develop-a-service/data/validation" >}}) for å fange opp eventuelle duplikate verdier.
 {{% /notice %}}
