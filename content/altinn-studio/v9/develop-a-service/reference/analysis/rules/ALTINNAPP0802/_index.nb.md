@@ -18,7 +18,8 @@ Regelen ser på det PDF-en viser:
 - alle underskjemaene på toppnivå i UI-mappene til oppgavene, også når de står på en side eller er en komponent i
   `excludeFromPdf`, eller er skjult
 - det komponentene `Summary2`, `Summary` og `Subform` på de sidene viser, uten det en `Summary2` skjuler med
-  `overrides`
+  `overrides`. Et underskjema på siden `pdfLayoutName` peker på, eller med `display: table` i en `Summary2`, viser
+  bare kolonnene i tabellen.
 - databindinger, `dataModel`-uttrykk, tekster med `dataModel`-variabler, opplastingskomponenter og `AttachmentList`.
   En `AttachmentList` uten `dataTypeIds` eller med `include-all` viser vedlegg av alle datatypene for vedlegg.
 
