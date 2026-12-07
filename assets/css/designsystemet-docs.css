@@ -30,6 +30,10 @@
 :where(.docs-layout) :where(h1, h2, h3, h4, h5, h6, p, a, li, td, th, dt, dd, strong, b, em, figcaption, label, summary, button) {
   font-family: inherit;
 }
+/* Temaet lager fet skrift med en egen skrifttype (DIN-bold) og vekt 400. Uten den skrifttypen må fet tekst få vekten tilbake. */
+:where(.docs-layout) :where(strong, b) {
+  font-weight: var(--ds-font-weight-semibold);
+}
 /* Temaet gir lenker en strek under med border-bottom. Lenkene i rammen og komponentene har egen understreking. */
 :where(.docs-sidebar, .docs-menu-dialog, .docs-breadcrumbs, .docs-toc, .docs-page-footer, .docs-overview, .docs-content .ds-card) a {
   border-bottom: 0;
