@@ -87,6 +87,13 @@
 :where(.docs-content) :where(ol):where(:not([role='list'], .ds-list--unstyled)) > li {
   margin-block: var(--ds-size-6);
 }
+/*
+  Temaet legger sirkelen med tallet 1 px utenfor venstre kant av innholdet, og innholdet har overflow: auto (.highlightable i theme.css).
+  Da blir venstre kant av sirkelen kuttet. Regelen flytter sirkelen 1 px inn og gjør luften til teksten 1 px mindre, så teksten står der den sto.
+*/
+:where(.docs-content) :where(ol):where(:not([role='list'], .ds-list--unstyled)) > li::before {
+  margin-inline: -45px 14px;
+}
 /* Kode i et steg står under teksten i steget, med litt luft. */
 :where(.docs-content) :where(li) > :where(.highlight, pre) {
   margin-block: var(--ds-size-3);
