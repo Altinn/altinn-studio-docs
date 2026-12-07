@@ -5,7 +5,7 @@ linktitle: Hendelser
 description: Slik slår du på hendelsene appen sender selv, og slik sender du dine egne hendelser til Altinn Events
 weight: 70
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Appen kan sende hendelser til [Altinn Events]({{< relref "/events" >}}) når noe skjer med en instans, for eksempel når brukeren sender inn skjemaet. Andre systemer, for eksempel fagsystemet deres, kan abonnere på hendelsene og hente dataene når de er klare.
@@ -68,8 +68,6 @@ App/logic/SendFerdigEvent.cs
 {{< /code-title >}}
 
 ```csharp
-using System.Security.Cryptography;
-using System.Text;
 using Altinn.App.Core.Features;
 using Altinn.App.Core.Features.Process;
 using Altinn.App.Core.Internal.Events;
@@ -82,13 +80,12 @@ public sealed class SendFerdigEvent(IEventsClient eventsClient) : IOnProcessEnde
     public async Task<HandlerResult> Execute(OnProcessEndedContext context)
     {
         Instance instance = context.InstanceDataMutator.Instance;
-        Guid idempotencyKey = new(MD5.HashData(Encoding.UTF8.GetBytes($"{EventType}/{instance.Id}")));
 
         await eventsClient.AddEvent(
             EventType,
             instance,
             StorageAuthenticationMethod.ServiceOwner(),
-            idempotencyKey,
+            context.StepId,
             context.CancellationToken
         );
 
@@ -114,7 +111,7 @@ void RegisterCustomAppServices(
 }
 {{< / highlight >}}
 
-Appen kan bare ha én `IOnProcessEndedHandler`. Prosess-hooken kan kjøre flere ganger hvis noe feiler. Derfor lager eksempelet nøkkelen ut fra navnet på hendelsen og ID-en til instansen. Da får hendelsen samme nøkkel hver gang hooken kjører for samme instans, og Altinn Events registrerer den bare én gang. Se [Prosess-hooks]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}) for mer om hookene.
+Appen kan bare ha én `IOnProcessEndedHandler`. Registrerer du flere, starter ikke appen. Prosess-hooken kan kjøre flere ganger hvis noe feiler. Derfor bruker eksempelet `context.StepId` som nøkkel. Den er den samme hver gang hooken prøver på nytt, så Altinn Events registrerer hendelsen bare én gang. Sender hooken flere hendelser, må hver av dem ha sin egen nøkkel, for eksempel laget av `StepId` og navnet på hendelsen. Se [Prosess-hooks]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}) for mer om hookene.
 
 Hendelsen inneholder ikke skjemadataene. Den sier hvilken instans det gjelder, og hvem som eier den. Den som abonnerer, henter dataene fra instansen.
 
