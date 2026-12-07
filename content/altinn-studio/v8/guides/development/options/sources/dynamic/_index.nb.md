@@ -12,6 +12,10 @@ I en Altinn 3 app har man også mulighet til å ha dynamiske kodelister som blir
 
 For åpne kodelister implementerer man `IAppOptionsProvider` interfacet, mens for sikrede kodelister implementerer man `IInstanceAppOptionsProvider`. Fremgangsmåten er den samme for begge og modellen som returneres er lik. Implementeringen holdes adskilt for ikke å eksponere kodelister som skulle vært sikret.
 
+{{% notice warning %}}
+Alle kan hente åpne kodelister fra `IAppOptionsProvider`, også uten å logge inn. Ikke bruk en åpen kodeliste til oppslag med appens egne tilganger til andre systemer, eller til opplysninger om personer eller virksomheter. Bruk `IInstanceAppOptionsProvider` for slike kodelister.
+{{% /notice %}}
+
 ## Åpne kodelister
 
 Under finner du et eksempel på hvordan dette kan settes opp for en åpen kodeliste.
@@ -153,6 +157,8 @@ Resultatet av denne implementasjonen vil bli tilgjengeleg på endepunktet `{org}
 ## Spørringsparametre
 
 Kodeliste-endepunktet du lager støtter spørringsparametre. Parameteren `language` sendes med automatisk, og andre parametre kan sendes med fra komponentkonfigurasjonen. Disse kan du lese ut fra `keyValuePairs`-parameteren i implementasjonen. Dette kan være nyttig for å filtrere kodelisten basert på data i datamodellen, eller på andre måter variere kodelisten basert på kontekst.
+
+Den som kaller endepunktet, kan sende andre parametre og verdier enn dem skjemaet bruker. Det gjelder både åpne og sikrede kodelister. Kontroller parameterne i koden før du bruker dem.
 
 Som et eksempel kan vi se for oss et skjema med to `Dropdown`-komponenter som er knyttet sammen. Den første lar brukeren velge et fylke, og den andre lar brukeren velge en kommune. Kommunene som vises i den andre komponenten skal være filtrert basert på fylket som er valgt i den første komponenten. Dette kan løses ved å sende med fylket som et spørringsparameter til kodelisten for kommuner.
 
