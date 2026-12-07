@@ -11,6 +11,8 @@ Bygget gir denne advarselen når en av disse metodene kaller `UserHelper.GetUser
 - `GetAppOptions` i en `IAppOptionsProvider`
 - `GetInstanceAppOptions` i en `IInstanceAppOptionsProvider`
 
+Det gjelder også når metoden overstyrer en av disse i en base-klasse i appen.
+
 Appen kjører disse metodene for alle som leser skjemaet, også for tjenesteeieren. Appen lager PDF-er som
 tjenesteeier. `GetUserContext` kaster et unntak når kalleren ikke er en bruker, og castingen feiler på samme måte. Da
 får ikke appen laget PDF-en, og PDF-oppgaven feiler hver gang den prøver på nytt.

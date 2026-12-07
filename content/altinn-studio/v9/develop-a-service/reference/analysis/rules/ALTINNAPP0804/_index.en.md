@@ -12,6 +12,8 @@ The build reports this warning when one of these methods calls `UserHelper.GetUs
 - `GetAppOptions` in an `IAppOptionsProvider`
 - `GetInstanceAppOptions` in an `IInstanceAppOptionsProvider`
 
+This includes a method that overrides one of these in a base class in the app.
+
 The app runs these methods for everyone who reads the form, the service owner included, and it creates PDFs as the
 service owner. `GetUserContext` throws when the caller is not a user, and the cast fails the same way. The app then
 cannot create the PDF, and the PDF task fails every time it retries.

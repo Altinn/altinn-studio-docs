@@ -14,11 +14,15 @@ action see the data in the form. In the PDF, everyone who can read the instance'
 
 The rule looks at what the PDF shows:
 
-- the pages of the tasks in `autoPdfTaskIds`, without the pages and components in `excludeFromPdf`, or the page that
-  `pdfLayoutName` names
-- what the `Summary2`, `Summary` and `Subform` components on those pages show
-- data model bindings, `dataModel` expressions, upload components and `AttachmentList`. An `AttachmentList`
-  without `dataTypeIds` or with `include-all` shows attachments of every attachment data type.
+- the pages of the tasks in `autoPdfTaskIds`, or the page that `pdfLayoutName` names. `excludeFromPdf` leaves out
+  pages and top-level components, but not components inside a group.
+- every top-level subform in the tasks' UI folders, also when its page or the component is in `excludeFromPdf`, or
+  it is hidden
+- what the `Summary2`, `Summary` and `Subform` components on those pages show, without what a `Summary2` hides with
+  `overrides`
+- data model bindings, `dataModel` expressions, texts with `dataModel` variables, upload components and
+  `AttachmentList`. An `AttachmentList` without `dataTypeIds` or with `include-all` shows attachments of every
+  attachment data type.
 
 A component that an expression hides counts, since the expression may show it.
 

@@ -13,11 +13,14 @@ handlingen dataene i skjemaet. I PDF-en ser alle som kan lese instansens PDF-er,
 
 Regelen ser på det PDF-en viser:
 
-- sidene til oppgavene i `autoPdfTaskIds`, uten sidene og komponentene i `excludeFromPdf`, eller siden som
-  `pdfLayoutName` peker på
-- det komponentene `Summary2`, `Summary` og `Subform` på de sidene viser
-- databindinger, `dataModel`-uttrykk, opplastingskomponenter og `AttachmentList`. En `AttachmentList` uten
-  `dataTypeIds` eller med `include-all` viser vedlegg av alle datatypene for vedlegg.
+- sidene til oppgavene i `autoPdfTaskIds`, eller siden som `pdfLayoutName` peker på. `excludeFromPdf` holder
+  sider og komponenter på toppnivå utenfor, men ikke komponenter inne i en gruppe.
+- alle underskjemaene på toppnivå i UI-mappene til oppgavene, også når de står på en side eller er en komponent i
+  `excludeFromPdf`, eller er skjult
+- det komponentene `Summary2`, `Summary` og `Subform` på de sidene viser, uten det en `Summary2` skjuler med
+  `overrides`
+- databindinger, `dataModel`-uttrykk, tekster med `dataModel`-variabler, opplastingskomponenter og `AttachmentList`.
+  En `AttachmentList` uten `dataTypeIds` eller med `include-all` viser vedlegg av alle datatypene for vedlegg.
 
 En komponent som et uttrykk skjuler, teller med, fordi uttrykket kan vise den.
 
