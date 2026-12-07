@@ -111,7 +111,7 @@ void RegisterCustomAppServices(
 }
 {{< / highlight >}}
 
-Appen kan bare ha én `IOnProcessEndedHandler`. Registrerer du flere, starter ikke appen. Prosess-hooken kan kjøre flere ganger hvis noe feiler. Derfor bruker eksempelet `context.StepId` som nøkkel. Den er den samme hver gang hooken prøver på nytt, så Altinn Events registrerer hendelsen bare én gang. Sender hooken flere hendelser, må hver av dem ha sin egen nøkkel, for eksempel laget av `StepId` og navnet på hendelsen. Se [Prosess-hooks]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}) for mer om hookene.
+Appen kan bare ha én `IOnProcessEndedHandler`. Registrerer du flere, starter ikke appen. Prosess-hooken kan kjøre flere ganger hvis noe feiler. Derfor bruker eksempelet `context.StepId` som nøkkel. Den er den samme hver gang hooken prøver på nytt, så Altinn Events registrerer hendelsen bare én gang. Sender hooken flere hendelser, må hver av dem ha sin egen nøkkel. Lag nøkkelen av `StepId` og noe som skiller hendelsene fra hverandre og er det samme hver gang hooken prøver på nytt, for eksempel navnet på hendelsen. Sender hooken to hendelser med samme navn, er ikke navnet nok, for da får begge samme nøkkel, og Altinn Events registrerer bare den første. Se [Prosess-hooks]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}) for mer om hookene.
 
 Hendelsen inneholder ikke skjemadataene. Den sier hvilken instans det gjelder, og hvem som eier den. Den som abonnerer, henter dataene fra instansen.
 
