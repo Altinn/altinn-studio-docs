@@ -57,9 +57,10 @@ som skal lage sluttbrukersystem for tjenesteeierens app. Deretter må sluttbruke
 
 {{% notice info %}}
 Plattformtjenester i Altinn (for eksempel Storage) håndhever ikke de app-spesifikke scopene ennå.
+Hvis sluttbrukersystemet kaller plattformtjenestene direkte, må det fortsatt ha `altinn:instances.read` og `altinn:instances.write`.
 {{% /notice %}}
 
-Hvis du trenger mer kontroll enn konfigurasjonen gir, kan du i tillegg validere scopes selv med mellomvare i appen eller i XACML-policyen.
+Hvis du trenger mer kontroll enn konfigurasjonen gir, kan du i tillegg validere scopes selv med mellomvare i appen, eller la regler i XACML-policyen kreve et scope.
 
 #### Validering med ASP.NET Core-mellomvare
 
@@ -106,6 +107,10 @@ app.Use(
 #### Validering med XACML-policy
 
 Du kan også bruke scope fra token som attributt i XACML.
+
+En regel med `Effect="Permit"` gir tilgang. Den fjerner ikke tilgang som andre regler i policyen gir.
+Hvis du vil at et scope skal være et krav, må scope-betingelsen stå i hver regel som gir tilgang, sammen med de andre betingelsene (for eksempel rollen).
+Eksempelet under gir tilgang til å opprette instanser til klienter med scopet `test:app.a`.
 
 {{% notice warning %}}
 Matcheren `urn:oasis:names:tc:xacml:1.0:function:string-is-in` gjør eksakt medlemskapssjekking. 
@@ -431,7 +436,8 @@ App/config/authorization/policy.xml
 
 Nå kan Fiken autentisere systembrukeren med Maskinporten.
 Dette gjør du ved å legge til `authorization_details`-claimet i signaturen (assertion) i `/token`-forespørselen til Maskinporten.
-Her bruker du bare scopene `altinn:instances.read` og `altinn:instances.write`, som lar deg sende inn i en Altinn-app.
+Her bruker du scopene `altinn:instances.read` og `altinn:instances.write`, som lar deg sende inn i en Altinn-app.
+Hvis appen har [app-spesifikke scopes](#bedre-scope-validering), må du be om dem også. Ellers avviser appen tokenet.
 
 {{% notice info %}}
 Hvis du bruker `externalRef` ved forespørsel om systembruker, så må denne også være med i assertion for token.
