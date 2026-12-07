@@ -49,7 +49,7 @@ Det du har laget i dag, virker som før. Du tar i bruk det nye når du er klar.
 | Det du bruker i dag | Etter endringen |
 |---|---|
 | Forespørsel om systembruker for eget system med `rights` og `accessPackages` | Virker som før i versjon 1. De nye feltene finnes bare i versjon 2. |
-| Forespørsel om systembruker for klientsystem (`/request/vendor/agent`) | Virker som før. |
+| Forespørsel om systembruker for klientsystem (`/request/vendor/agent`) | Virker som før. Systembrukeren får `vendorLocked: true` og ett fullmaktssett med id-en `standard` og navnet «Standard», med pakkene i `accessPackages`. Vi varsler før ruten stenges, og ikke før du kan gjøre det samme med `clientAccessSets` i versjon 2. |
 | Endringsforespørsel (`/changerequest/vendor`) | Virker som før når leverandøren bestemmer. Den virker ikke på fullmaktssett. Når virksomheten bestemmer, gir den 400. |
 | Klientdelegerings-API-et i Authentication (`/authentication/api/v1/enduser/systemuser/clients`) | Virker som før for systembrukere med ett fullmaktssett, også dem kundene dine allerede har godkjent. For en systembruker med flere sett gir det 400 og viser til det nye API-et (se «Forbedring 8»). |
 | Klientdelegerings-API-et i Access Management (`/accessmanagement/api/v2/enduser/clientdelegations`) | Lesing virker som før. Når leverandøren bestemmer, gir kall som gir eller fjerner fullmakter 400 og viser til det nye API-et. Det gjelder også systembrukerne kundene dine allerede har godkjent. |
@@ -362,7 +362,7 @@ Kombinasjonen av `systemId`, organisasjonsnummer og `externalRef` må være unik
 ---
 ## Slik ber du om klientsystem i dag
 
-Denne forespørselen virker som før, og du trenger ikke endre den. Systembrukeren får `vendorLocked: true`.
+Denne forespørselen virker som før, og du trenger ikke endre den. Systembrukeren får `vendorLocked: true` og ett fullmaktssett med id-en `standard` og navnet «Standard», med pakkene i `accessPackages`. Den blir lik systembrukerne kundene dine allerede har godkjent.
 
 ```json
 POST /authentication/api/v1/systemuser/request/vendor/agent
