@@ -1,13 +1,17 @@
 ---
 title: Logo
-description: Slik legger du til og konfigurerer logoen i appen
+description: Slik legger du til og setter opp logoen i appen
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
+
+Appen viser Altinn-logoen øverst på siden som standard. Når du legger til `logo` i `applicationmetadata.json`, viser appen logoen til tjenesteeieren i stedet, både på siden og i PDF-en.
+
+Du kan ikke sette opp logoen i Altinn Studio Designer. Du gjør det i filene til appen.
 
 ## Bruke logoen til tjenesteeieren
 
-For å bruke logoen du har angitt for organisasjonen i `altinn-orgs.json`, skriver du følgende i `applicationmetadata.json`:
+For å bruke logoen som er registrert for organisasjonen din i [`altinn-orgs.json`](https://altinncdn.no/orgs/altinn-orgs.json), skriver du følgende i `applicationmetadata.json`:
 
 {{< code-title >}}
 App/config/applicationmetadata.json
@@ -22,7 +26,7 @@ App/config/applicationmetadata.json
 }
 ```
 
-Hvis du vil bruke en annen logo for appen, angir du dette i `resource.json` med verdien
+Hvis du vil bruke en annen logo, setter du `source` til `"resource"` og legger inn adressen til logoen i tekstressursen `appLogo.url`:
 
 {{< code-title >}}
 App/config/texts/resource.nb.json
@@ -35,7 +39,7 @@ App/config/texts/resource.nb.json
 }
 ```
 
-Hvis logoen din allerede viser navnet på tjenesteeieren, trenger du kanskje ikke at appen også skal vise det i overskriften. Du kan slå dette av ved å sette `displayAppOwnerNameInHeader` til `false`.
+Hvis logoen din allerede viser navnet på tjenesteeieren, trenger du kanskje ikke at appen også skal vise det i toppfeltet. Du kan slå dette av ved å sette `displayAppOwnerNameInHeader` til `false`.
 
 {{< code-title >}}
 App/config/applicationmetadata.json
@@ -50,7 +54,7 @@ App/config/applicationmetadata.json
 }
 ```
 
-Hvis du vil overstyre navnet på tjenesteeieren, gjør du dette i `resource.json` med verdien
+Hvis du vil overstyre navnet på tjenesteeieren, legger du inn tekstressursen `appOwner`:
 
 {{< code-title >}}
 App/config/texts/resource.nb.json
@@ -76,14 +80,14 @@ App/config/texts/resource.nb.json
 }
 ```
 
-## Bruke egendefinert logo
+## Bruke en egen logo
 
-For å bruke din egen logo, må du først laste den opp.
+Hvis du vil bruke en egen logo, må du først laste den opp.
 
 1. Lag en mappe med navnet `wwwroot` under App-mappen: `App/wwwroot`.
 2. Last opp logoen til denne mappen. Følg [designretningslinjene](#designretningslinjer-for-logoen-til-tjenesteeieren) under.
 
-Husk at du må oppdatere hver tekstressursfil (`resource.[språk].json`) for at appen skal vise endringene på alle språk.
+Du må oppdatere hver tekstressursfil (`resource.[språk].json`) for at appen skal vise endringene på alle språk.
 
 {{<content-version-selector classes="border-box">}}
 {{<content-version-container version-label="Syntaks">}}
@@ -136,30 +140,32 @@ App/config/applicationmetadata.json
 
 ### source
 
-Angir hvor appen skal hente logoen fra. Har to gyldige verdier:
+Angir hvor appen skal hente logoen fra. Egenskapen har to gyldige verdier:
 
 - `"org"`: Appen henter logoen fra `altinn-orgs.json`.
 - `"resource"`: Appen henter logoen fra tekstressursfilene, med verdien til `id`-en `"appLogo.url"`.
 
+Hvis du ikke angir `source`, bruker appen `"org"`. Hvis organisasjonen ikke har en logo i `altinn-orgs.json`, bruker appen `appLogo.url` i stedet.
+
 ### displayAppOwnerNameInHeader
 
-Angir om appen skal vise navnet på tjenesteeieren ved siden av logoen. Appen henter navnet direkte fra `altinn-orgs.json`, med mindre du har definert `appOwner` i tekstressursfilene.
+Angir om appen skal vise navnet på tjenesteeieren ved siden av logoen. Appen henter navnet direkte fra `altinn-orgs.json`, med mindre du har definert `appOwner` i tekstressursfilene. Standardverdien er `false`.
 
 ### size
 
 Standardstørrelsen på logoen passer ikke alltid like godt. Du kan angi størrelsen med `size`-egenskapen, som har tre gyldige verdier:
 
-- `"small"`
-- `"medium"`
-- `"large"`
+- `"small"`: 32 px høy.
+- `"medium"`: 56 px høy.
+- `"large"`: 72 px høy, 120 px på skjermer som er bredere enn 576 px.
 
-Størrelsen er `"small"` som standard, hvis du ikke angir noe.
+Hvis du ikke angir noe, er størrelsen `"small"`.
 
 ## Designretningslinjer for logoen til tjenesteeieren
 
 ### Størrelse og skala
 
-Logoen bør ha en passende størrelse og nok luft rundt seg, slik at den ikke skaper visuell uorden. En god huskeregel er å holde bredden på logoen til maksimalt 32 px.
+Logoen bør ha en passende størrelse og nok luft rundt seg, slik at den ikke skaper visuell uorden. Appen bestemmer høyden på logoen ut fra `size`, og bredden følger høyden. Velg en logo som er lett å lese i den høyden, og som ikke blir for bred.
 
 ### Justering
 
@@ -171,9 +177,9 @@ Logoen bør ha nok kontrast mot bakgrunnen, slik at den er lett å lese. Hvis lo
 
 ### Logovarianter
 
-Hvis logoen din finnes i flere varianter (for eksempel i farger, svart-hvitt eller monokrom), velger du varianten som passer best til skjemaets design og bakgrunnsfarge.
+Hvis logoen finnes i flere varianter, for eksempel i farger, svart-hvitt eller monokrom, velger du varianten som passer best til skjemaets design og bakgrunnsfarge.
 
-### Testing og gjentatte forbedringer
+### Teste og forbedre logoen
 
 Test plasseringen av logoen på ulike enheter og skjermstørrelser, slik at den ser ut og fungerer som tiltenkt. Test den også på mobilskjermer og nettbrett. Vurder å samle tilbakemeldinger fra brukere eller kolleger, og forbedre designet ved behov.
 
