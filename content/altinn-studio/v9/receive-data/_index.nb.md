@@ -19,7 +19,7 @@ En instans er ikke ferdig for Altinn når prosessen er slutt. Den er ferdig når
 Bekreftelsen gjør to ting:
 
 - **Den skiller nytt fra gammelt når du poller.** Spør du Storage med `excludeConfirmedBy={org}`, får du bare instanser du ikke har bekreftet ennå. Uten bekreftelsen må du selv holde rede på hva du har hentet.
-- **Den lar Altinn fjerne en slettet instans.** Når brukeren sletter en arkivert instans permanent fra innboksen, eller appen sletter den med `autoDeleteOnProcessEnd`, forsvinner den for brukeren med en gang. Du har fortsatt tilgang til den. En jobb som kjører hver natt, fjerner instansen og dataene for godt når det har gått minst sju dager både siden slettingen og siden du bekreftet mottak. Bekrefter du aldri, blir instansen liggende. Se [Slette instanser og data automatisk]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/auto-delete" >}}).
+- **Den lar Altinn fjerne dataene for godt etter at instansen er slettet.** Bekrefter du aldri, blir dataene liggende. Se [Hva skjer når en instans slettes](#sletting).
 
 ### Bekrefte selv
 
@@ -30,6 +30,8 @@ POST https://{org}.apps.{host}/api/v1/instances/{instanceOwnerPartyId}/{instance
 ```
 
 Endepunktet er beskrevet i [appens OpenAPI-spesifikasjon]({{< relref "/altinn-studio/v9/develop-a-service/reference/api" >}}). Du kaller det med et Maskinporten-token for organisasjonen din.
+
+Abonnerer du på hendelser, er ikke et `200`-svar på hendelsen en bekreftelse. Du må fortsatt kalle `complete` når du har hentet dataene.
 
 Endepunktet svarer `409 Conflict` mens arbeidsflytmotoren jobber med instansen, for eksempel mens en systemoppgave kjører. Da prøver du igjen senere. Det svarer `403 Forbidden` hvis organisasjonen din mangler handlingen `complete` i `App/config/authorization/policy.xml`. App-malen gir organisasjonen denne handlingen, så det skjer bare hvis noen har fjernet den.
 
@@ -42,5 +44,12 @@ eFormidling-oppgaven bekrefter når integrasjonspunktet melder at meldingen er l
 - [CompleteConfirmation i instansmodellen]({{< relref "/api/models/instance" >}}#completeconfirmation)
 - [Complete instance i app-API-et]({{< relref "/api/apps/instances" >}}#complete-instance)
 - [Spørringsparametre i Storage]({{< relref "/api/storage/instances" >}})
+
+## Hva skjer når en instans slettes {#sletting}
+
+Sletting skjer i to steg:
+
+1. **Instansen markeres som slettet** når brukeren sletter den permanent fra meldingsboksen, eller med en gang prosessen avsluttes hvis appen har `autoDeleteOnProcessEnd`. Brukeren ser ikke lenger instansen eller kvitteringen i meldingsboksen, men du som tjenesteeier kan fortsatt hente dataene.
+2. **Altinn fjerner instansen og dataene for godt.** En oppryddingsjobb som kjører jevnlig, fjerner instansen tidligst sju dager etter at den ble markert som slettet, og tidligst sju dager etter at du bekreftet mottak. Etter dette kan du ikke hente dataene på nytt.
 
 {{<children />}}
