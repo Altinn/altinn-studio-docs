@@ -3,7 +3,7 @@ title: Oppsett og konfigurasjon
 description: Slik setter du opp og konfigurerer app og infrastruktur for sluttbrukersystemintegrasjon
 weight: 10
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Sluttbrukersystemer (SBS) er systemer utviklet av leverandører som forenkler innsending til Altinn for sine kunder.
@@ -27,7 +27,7 @@ leverandørens system og appen. Det er i hovedsak to måter å lage denne integr
 
 {{% notice info %}}
 Du kan ikke bruke Maskinporten-token fra systembruker direkte mot Altinn-apper eller plattformtjenester som krever Altinn-token.
-Du må først veksle tokenet inn til et Altinn-token via Altinn Authentication.
+Du må først veksle tokenet inn til et Altinn-token via Altinn Autentisering.
 Bruk Altinn-tokenet i `Authorization`-headeren mot app- og plattform-API-er.
 {{% /notice %}}
 
@@ -36,7 +36,7 @@ Bruk Altinn-tokenet i `Authorization`-headeren mot app- og plattform-API-er.
 Ved integrasjon fra sluttbrukersystem basert på ID-porten-klient har du alltid direkte kontakt med sluttbruker.
 Når sluttbruker logger inn i sluttbrukersystem via ID-porten vil sluttbruker måtte godta at systemet gjør
 `altinn:instances.read` og `altinn:instances.write` på vegne av brukeren (gitt at disse scopene er registrert i ID-porten-klienten).
-Du må deretter [veksle tokenet i Altinn Autorisasjon](/nb/api/authentication/spec/).
+Du må deretter [veksle tokenet inn til et Altinn-token](/nb/api/authentication/spec/) via Altinn Autentisering.
 Du kan deretter bruke dette Altinn-tokenet til å sende inn skjema i en Altinn-app på vegne av brukeren.
 
 {{% notice info %}}
@@ -48,16 +48,19 @@ Når brukeren godkjenner, gir brukeren systemet lov til å sende inn i alle Alti
 
 Gitt at `altinn:instances.read` og `altinn:instances.write` gir tilgang til alle apper i Altinn (der brukeren har tilgang),
 er det ofte behov for større grad av isolasjon, slik at appen krever et mer spesifikt scope laget spesielt for appen.
-Det er foreløpig ikke noe innebygd støtte for dette, men det er mulig å få til på egenhånd ved å utvikle en mellomvare i appen.
 
-Tjenesteeier må lage et scope hos ID-porten via samarbeidsportalen som er app-spesifikt, og delegere dette til organisasjoner
-som har tenkt til å lage sluttbrukersystem for tjenesteeiers app. Deretter må sluttbrukersystemet legge til dette scopet på sin ID-porten-klient
-_i tillegg_ til `altinn:instances.read` og `altinn:instances.write` (Altinn-plattformen krever fortsatt disse).
+Du kan konfigurere app-spesifikke scopes i `applicationmetadata.json`. Da krever appen disse scopene i stedet for `altinn:instances.read` og `altinn:instances.write`
+for instansrelaterte API-er. Dette gjelder både brukere og systembrukere. Se [API Scopes](/nb/altinn-studio/v9/develop-a-service/reference/configuration/authorization/api-scopes/) for hvordan du gjør det.
+
+Tjenesteeier må lage det app-spesifikke scopet hos ID-porten via Samarbeidsportalen, og delegere det til organisasjoner
+som skal lage sluttbrukersystem for tjenesteeierens app. Deretter må sluttbrukersystemet legge til scopet på ID-porten-klienten sin.
 
 {{% notice info %}}
-På sikt ønsker vi å gjøre det mulig å konfigurere en app med et egendefinert scope som erstatter `altinn:instances.read` og `altinn:instances.write`,
-som også vil gjelde plattformtjenester i Altinn (for eksempel Storage), men det er ikke bestemt hvordan eller når dette skal løses.
+Plattformtjenester i Altinn (for eksempel Storage) håndhever ikke de app-spesifikke scopene ennå.
+Hvis sluttbrukersystemet kaller plattformtjenestene direkte, må det fortsatt ha `altinn:instances.read` og `altinn:instances.write`.
 {{% /notice %}}
+
+Hvis du trenger mer kontroll enn konfigurasjonen gir, kan du i tillegg validere scopes selv med mellomvare i appen, eller la regler i XACML-policyen kreve et scope.
 
 #### Validering med ASP.NET Core-mellomvare
 
@@ -104,6 +107,10 @@ app.Use(
 #### Validering med XACML-policy
 
 Du kan også bruke scope fra token som attributt i XACML.
+
+En regel med `Effect="Permit"` gir tilgang. Den fjerner ikke tilgang som andre regler i policyen gir.
+Hvis du vil at et scope skal være et krav, må scope-betingelsen stå i hver regel som gir tilgang, sammen med de andre betingelsene (for eksempel rollen).
+Eksempelet under gir tilgang til å opprette instanser til klienter med scopet `test:app.a`.
 
 {{% notice warning %}}
 Matcheren `urn:oasis:names:tc:xacml:1.0:function:string-is-in` gjør eksakt medlemskapssjekking. 
@@ -350,7 +357,7 @@ Content-Type: application/json; charset=utf-8
       "resource": [
         {
           "id": "urn:altinn:resource",
-          "value": "app_brg_aarsregnskap",
+          "value": "app_brg_aarsregnskap"
         }
       ]
     }
@@ -367,8 +374,9 @@ Person hos kunden, for eksempel daglig leder, godkjenner forespørsel om systemb
 Hvis testing foregår i tt02, kan du for eksempel finne DAGL for organisasjonen til systembrukeren.
 Kunden i dette tilfellet, med fødselsnummer `00000000001` (syntetisk testnummer), har rollen DAGL (daglig leder), så du kan bruke denne ved innlogging med TestID.
 Personen som godkjenner systembrukeren (systemtilgangen) må selv ha rettighetene systembrukeren skal få.
-I dette tilfellet, hvor DAGL skal godkjenne, må appen ha en regel som gir DAGL `instantiate` og `read`.
-Siden systembrukeren får delegert de samme rettighetene som godkjenneren har (i dette tilfelle DAGL), vil systembrukeren få `instantiate` og `read` i dette tilfellet.
+I dette tilfellet, hvor DAGL skal godkjenne, må appen ha en regel som gir DAGL `instantiate`, `read` og `write`.
+Systembrukeren får delegert de samme rettighetene som godkjenneren har (her DAGL), altså `instantiate`, `read` og `write`.
+Systemet trenger `write` for å fylle ut skjemaet og sende prosessen videre, slik det er vist i [API-integrasjon](/nb/altinn-studio/v9/develop-a-service/integration/sbs/apis/).
 
 Eksempel:
 
@@ -378,7 +386,7 @@ App/config/authorization/policy.xml
 
 ```xml
 <xacml:Rule RuleId="urn:altinn:example:ruleid:1" Effect="Permit">
-  <xacml:Description>Gives DAGL instantiate and read for the app</xacml:Description>
+  <xacml:Description>Gives DAGL instantiate, read and write for the app</xacml:Description>
   <xacml:Target>
     <xacml:AnyOf>
       <xacml:AllOf>
@@ -413,6 +421,12 @@ App/config/authorization/policy.xml
           <xacml:AttributeDesignator AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id" Category="urn:oasis:names:tc:xacml:3.0:attribute-category:action" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="false" />
         </xacml:Match>
       </xacml:AllOf>
+      <xacml:AllOf>
+        <xacml:Match MatchId="urn:oasis:names:tc:xacml:3.0:function:string-equal-ignore-case">
+          <xacml:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">write</xacml:AttributeValue>
+          <xacml:AttributeDesignator AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id" Category="urn:oasis:names:tc:xacml:3.0:attribute-category:action" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="false" />
+        </xacml:Match>
+      </xacml:AllOf>
     </xacml:AnyOf>
   </xacml:Target>
 </xacml:Rule>
@@ -422,7 +436,8 @@ App/config/authorization/policy.xml
 
 Nå kan Fiken autentisere systembrukeren med Maskinporten.
 Dette gjør du ved å legge til `authorization_details`-claimet i signaturen (assertion) i `/token`-forespørselen til Maskinporten.
-Her bruker du bare scopene `altinn:instances.read` og `altinn:instances.write`, som lar deg sende inn i en Altinn-app.
+Her bruker du scopene `altinn:instances.read` og `altinn:instances.write`, som lar deg sende inn i en Altinn-app.
+Hvis appen har [app-spesifikke scopes](#bedre-scope-validering), må du be om dem også. Ellers avviser appen tokenet.
 
 {{% notice info %}}
 Hvis du bruker `externalRef` ved forespørsel om systembruker, så må denne også være med i assertion for token.
@@ -477,7 +492,7 @@ Content-Type: text/plain; charset=utf-8
 
 #### 7. Fiken kan instansiere i appen
 
-Du bruker `access_token` fra responsen i forrige steg, altså det innvekslede Altinn-tokenet, til å lage en tom instans i `aarsregnskap`-appen.
+Du bruker Altinn-tokenet fra innvekslingen i forrige steg til å lage en tom instans i `aarsregnskap`-appen.
 
 ```http
 POST https://brg.apps.tt02.altinn.no/brg/aarsregnskap/instances/create
@@ -493,13 +508,9 @@ Authorization: Bearer <access-token>
 
 #### 8. Tjenesteeier kan bruke informasjon om autentisert part om nødvendig
 
-Som eksemplifisert lenger opp, kan du bruke `IAuthenticationContext` til å gjøre egendefinert logikk basert på om det er systembruker som er innlogget i forespørselen:
+Som i eksempelet lenger opp kan du bruke `IAuthenticationContext` til å gjøre egendefinert logikk basert på om det er systembruker som er innlogget i forespørselen:
 
-{{% notice info %}}
-`IAuthenticationContext.Current` bruker informasjon om innlogget bruker fra ASP.NET Core sin authentication stack.
-Det betyr at ASP.NET Core-mellomvaren for autentisering må ha kjørt før du kan få riktig informasjon.
-Du legger til mellomvare for autentisering i `UseAltinnAppCommonConfiguration`. Hvis du trenger å få tilgang til `IAuthenticationContext.Current` i en mellomvare, må du legge den til **etter** at `UseAltinnAppCommonConfiguration` er kalt.
-{{% /notice %}}
+Husk å legge mellomvaren til **etter** at `UseAltinnAppCommonConfiguration` er kalt, som beskrevet i [Validering med ASP.NET Core-mellomvare](#validering-med-aspnet-core-mellomvare).
 
 {{< code-title >}}
 App/Program.cs
