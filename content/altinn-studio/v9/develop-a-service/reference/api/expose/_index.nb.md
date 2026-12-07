@@ -16,14 +16,16 @@ For å eksponere et nytt API i en applikasjon, må du legge til én eller flere 
 Nedenfor ser du et eksempel fra en API-kontroller som er lagt til i en gitt app.
 Her setter du opp hvilken sti API-et skal lytte på, og logikken knyttet til dette.
 
-```C# {linenos=false,hl_lines=[8,11]}
+```C# {linenos=false,hl_lines=[10,13]}
 using System;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Altinn.App.Api.Controllers
 {
     [ApiController]
+    [Authorize]
     [Route("{org}/{app}/CustomApi")]
     public class CustomApiController : ControllerBase
     {

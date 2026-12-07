@@ -19,14 +19,16 @@ Nedenfor vises et eksempel fra en API-kontroller som er lagt til i en gitt app.
 Her settes det opp hvilken path API skal lytte på, og logikken knyttet til dette.
 
 
-```C# {linenos=false,hl_lines=[8,11]}
+```C# {linenos=false,hl_lines=[10,13]}
 using System;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Altinn.App.Api.Controllers
 {
     [ApiController]
+    [Authorize]
     [Route("{org}/{app}/CustomApi")]
     public class CustomApiController : ControllerBase
     {
