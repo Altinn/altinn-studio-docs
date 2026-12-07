@@ -290,13 +290,14 @@ Har appen en egen validator som krever signaturene, kan du la oppgaven være. El
 
 - Mangler oppgaven `sign` og er den til for signering, legger du til `sign` og sørger for at oppgaven krever en signatur. Signerer ingen i oppgaven, passer en annen oppgavetype enn signering bedre.
 - Bruker oppgaven samme signaturdatatype som en annen signeringsoppgave, gir du den en egen signaturdatatype med oppgaven i `taskIds` og `minCount` på minst 1.
+- Ville `minCount` eller `taskIds` på signaturdatatypen også gjelde i andre signeringsoppgaver, oppgir TODO-en hvilke. Er samme `minCount` riktig i dem også, fører du dem og oppgaven opp i `taskIds` på datatypen. Ellers gir du oppgaven en egen signaturdatatype med oppgaven i `taskIds` og `minCount` på minst 1.
 
 Du får også en TODO i disse tilfellene:
 
 - Oppgraderingen finner ikke `policy.xml`, klarer ikke å lese den, eller policyen har regler med `Deny`. Da setter oppgraderingen handlingene på datatypene, men du må selv gi dem til tjenesteeieren. Signeringen virker ikke før du har gjort det.
 - En regel i `policy.xml` kan gi handlingen til andre enn tjenesteeieren. Det gjelder også en handling som en datatype krevde fra før. Sørg for at bare tjenesteeieren har handlingen datatypen krever for å skrive. Skal brukere lese de lagrede dataene, må datatypen kreve en annen handling for å lese, som du gir til dem og tjenesteeieren. Se [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}).
 - En signeringsoppgave oppgir en datatype som ikke finnes i `applicationmetadata.json`.
-- Oppgraderingen klarer ikke å lese eller skrive `applicationmetadata.json` eller `process.bpmn`. Da lar den begge filene være som de var, og du kan kjøre oppgraderingen på nytt.
+- Oppgraderingen klarer ikke å lese eller skrive `applicationmetadata.json` eller `process.bpmn`. Da lar den som regel begge filene være som de var, og du kan kjøre oppgraderingen på nytt. Klarer den ikke å sette `applicationmetadata.json` tilbake, oppgir TODO-en hvilke endringer i `process.bpmn` du må gjøre selv. Kjører du oppgraderingen på nytt, gjør den ikke disse endringene.
 
 Har appen egen kode som leser eller skriver signaturene eller signeringsstatusene, må koden gjøre det som tjenesteeier.
 
