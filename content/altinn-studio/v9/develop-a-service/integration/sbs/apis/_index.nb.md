@@ -209,6 +209,8 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
+Appen kan også svare på andre måter, for eksempel med `202 Accepted` når prosessen står i en systemoppgave som venter på et annet system. Se [Flytte prosessen videre fra et system]({{< relref "/altinn-studio/v9/develop-a-service/process/process-api" >}}) for alle svarene og hvordan systemet følger med til prosessen er ferdig.
+
 ### 4. Hente kvittering
 
 Når instansen er ferdig innsendt, kan du eventuelt hente ut kvitteringen
