@@ -33,25 +33,9 @@ Endepunktet er beskrevet i [appens OpenAPI-spesifikasjon]({{< relref "/altinn-st
 
 Endepunktet svarer `409 Conflict` mens arbeidsflytmotoren jobber med instansen, for eksempel mens en systemoppgave kjører. Da prøver du igjen senere. Det svarer `403 Forbidden` hvis organisasjonen din mangler handlingen `complete` i `App/config/authorization/policy.xml`. App-malen gir organisasjonen denne handlingen, så det skjer bare hvis noen har fjernet den.
 
-### La appen bekrefte når prosessen er ferdig {#bekrefte-ved-prosessslutt}
+### La appen bekrefte når prosessen er ferdig
 
-Leverer appen dataene til deg, for eksempel med eFormidling eller Fiks Arkiv, kan appen bekrefte for deg. Slå på `confirm` under `onProcessEnd`:
-
-{{< code-title >}}
-App/config/applicationmetadata.json
-{{< /code-title >}}
-
-```json
-{
-  "onProcessEnd": {
-    "confirm": true
-  }
-}
-```
-
-Appen bekrefter da hver instans når prosessen er ferdig. Det skjer etter `IOnProcessEndedHandler` og etter at datatypene med `autoDeleteOnProcessEnd` er slettet. Prosess-hooker og systemoppgaver kan ikke bekrefte selv.
-
-Organisasjonen din trenger handlingen `complete` i `policy.xml` også her. Storage sjekker den etter at prosessen er ferdig, så en regel som bare gir `complete` i en bestemt oppgave, gjelder ikke. Avgrenser regelen handlingen til en sluttilstand, må det være den prosessen ender i. Mangler handlingen, stopper bygget med [ALTINNAPP0800]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0800" >}}).
+Leverer appen dataene til deg, for eksempel med eFormidling eller Fiks Arkiv, kan appen bekrefte for deg når prosessen er ferdig. Du slår det på med `"onProcessEnd": { "confirm": true }` i `applicationmetadata.json`. Systemoppgavene bekrefter ikke selv. Se [Bekrefte mottak når prosessen er avsluttet]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/confirm-on-process-end" >}}).
 
 ### Referanse
 
