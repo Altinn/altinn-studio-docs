@@ -20,8 +20,8 @@ The rule looks at what the PDF shows:
 - in the automatic PDF, every top-level subform in the tasks' UI folders, also when its page or the component is in
   `excludeFromPdf`, or it is hidden
 - what the `Summary2`, `Summary` and `Subform` components on those pages show, without what a `Summary2` hides with
-  `overrides`. A subform on the `pdfLayoutName` page, or with `display: table` in a `Summary2`, shows only its table
-  columns.
+  `overrides`, also in the subform entries it shows. A subform on the `pdfLayoutName` page, in a `Summary`, or with
+  `display: table` in a `Summary2`, shows only its table columns.
 - data model bindings, `dataModel` expressions, texts with `dataModel` variables, upload components and
   `AttachmentList`. An `AttachmentList` without `dataTypeIds` shows attachments of every attachment data type except
   PDFs, and with `include-all` the PDFs too.
