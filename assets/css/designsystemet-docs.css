@@ -58,6 +58,10 @@
   margin-block-start: var(--ds-size-15);
   font-size: var(--ds-heading-sm-font-size);
 }
+/* Starter innholdet med en overskrift, står den like tett under streken i sidehodet som et avsnitt ville gjort. */
+:where(.docs-content) > :first-child {
+  margin-block-start: 0;
+}
 :where(.docs-content) h3:where(:not(.ds-heading)) {
   font-size: var(--ds-heading-xs-font-size);
 }
