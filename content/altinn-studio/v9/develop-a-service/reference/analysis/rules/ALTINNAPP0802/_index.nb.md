@@ -34,4 +34,8 @@ utenfor PDF-en, for eksempel med `components.excludeFromPdf` i UI-mappen som har
 flere datatyper som krever ulike handlinger, må du holde noe av det utenfor PDF-en, fordi `ref-data-as-pdf` bare kan
 kreve én handling.
 
+I den automatiske PDF-en virker ikke dette på en `Subform`-komponent på toppnivå: PDF-en viser oppføringene
+likevel. Hold i stedet komponentene utenfor i UI-mappen til underskjemaet, endre `entryDisplayName`, eller lag
+PDF-en fra en side med `pdfLayoutName`.
+
 Se [Appen lager PDF-en som tjenesteeier]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#appen-lager-pdf-en-som-tjenesteeier).

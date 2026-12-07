@@ -34,4 +34,8 @@ Give `ref-data-as-pdf` the same `actionRequiredToRead` in `config/applicationmet
 the PDF, for example with `components.excludeFromPdf` in the UI folder that has the component. When the PDF shows data
 from data types that need different actions, leave some of it out, since `ref-data-as-pdf` can require only one action.
 
+In the automatic PDF, this does not work on a top-level `Subform` component: the PDF shows its entries anyway.
+Leave out the components in the subform's own UI folder instead, change `entryDisplayName`, or create the PDF
+from a page with `pdfLayoutName`.
+
 See [The app creates the PDF as the service owner]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#the-app-creates-the-pdf-as-the-service-owner).
