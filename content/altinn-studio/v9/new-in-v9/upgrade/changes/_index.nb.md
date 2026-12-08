@@ -6,39 +6,45 @@ toc: true
 tags: [Reviewed]
 ---
 
-Oppgraderingen tar seg av de fleste endringene på denne siden. Noen av dem endrer hvordan appen ser ut eller oppfører seg, så les gjennom dem før du publiserer. Noen må du gjøre selv.
+Oppgraderingen gjør de fleste endringene på denne siden for deg. Noen av dem endrer hvordan appen ser ut eller oppfører seg, så les gjennom dem før du publiserer. Utskriften fra oppgraderingen lister opp alt du må gjøre selv i appen din.
 
-## Dette må du gjøre selv
+## Dette må du gjøre
 
-Utskriften fra oppgraderingen lister opp alt du må gjøre selv i appen din. Det gjelder særlig dette:
+Du må selv skrive om
 
-- Skriv om [egendefinerte systemoppgaver](#egendefinerte-systemoppgaver-trenger-ny-form-og-nye-svarverdier), [oppgave-hookene](#oppgave-hookene-har-fått-nye-grensesnitt) og [koden som kjører når prosessen er ferdig](#iprocessend-er-erstattet-av-ionprocessendedhandler).
-- Gå gjennom oppgavene oppgraderingen gir deg for [PDF-oppgaver](#pdf-en-har-fått-sitt-eget-steg-i-prosessen), [sider i systemoppgaver](#systemoppgaver-viser-sidene-i-ui-mappen-mens-de-kjører) og [eFormidling](#eformidling-har-fått-sitt-eget-steg-i-prosessen).
-- Test [navigeringen](#navigasjonskomponenter-bruker-egne-valideringsinnstillinger) og [dynamikken](#regelfilene-forsvinner) i skjemaene, og se over PDF-en.
-- Oppdater [systemer som bruker API-et til appen](#systemer-som-bruker-api-et-til-appen-får-nye-svar).
+- [egendefinerte systemoppgaver](#egendefinerte-systemoppgaver-trenger-ny-form-og-nye-svarverdier)
+- [oppgave-hookene](#oppgave-hookene-har-fått-nye-grensesnitt)
+- [koden som kjører når prosessen er ferdig](#iprocessend-er-erstattet-av-ionprocessendedhandler)
+- [systemer som bruker API-et til appen](#systemer-som-bruker-api-et-til-appen-får-nye-svar)
 
-## Prosessen og systemoppgavene
+Se over og test
+
+- [PDF-oppgavene og hvordan PDF-en ser ut](#pdf-en-har-fått-sitt-eget-steg-i-prosessen)
+- [sidene i systemoppgavene](#systemoppgaver-viser-sidene-i-ui-mappen-mens-de-kjører)
+- [eFormidling-oppgaven](#eformidling-har-fått-sitt-eget-steg-i-prosessen)
+- [dynamikken oppgraderingen har laget av regelfilene](#regelfilene-forsvinner)
+- valideringen på [navigasjonskomponentene](#navigasjonskomponenter-bruker-egne-valideringsinnstillinger) og [returknappene](#returknapper-følger-valideringen-for-neste)
+- [tilbake-knappen](#mindre-endringer-i-komponentene-og-tekstene), som `NavigationButtons` nå viser som standard
+
+Resten ordner oppgraderingen for deg, for eksempel [URL-ene](#url-er-bruker-ikke-lenger-hash-ruting), [UI-mappene](#ui-mappen-følger-nå-prosessen), [data i skjulte felt](#appen-beholder-data-i-skjulte-felt-som-i-v8), [mottaksbekreftelsen](#appen-bekrefter-mottak-når-prosessen-er-ferdig) og [navnene på komponenter og tekster](#mindre-endringer-i-komponentene-og-tekstene).
+
+## Prosessen
 
 ### PDF-en har fått sitt eget steg i prosessen
 
-Tidligere laget appen PDF-kvitteringen samtidig som brukeren gikk ut av et utfyllingssteg. PDF-en var altså en del av det steget. Feilet PDF-en, kunne hele innsendingen feile, og det var ikke lett å starte prosessen på nytt fra punktet som gikk galt.
+Tidligere laget appen PDF-kvitteringen samtidig som brukeren gikk ut av et utfyllingssteg. PDF-en var altså en del av det steget. Feilet PDF-en, kunne hele innsendingen feile, og det var ikke lett å starte prosessen på nytt fra punktet som gikk galt. I v9 er PDF-en en egen oppgave i prosessen. Det gjør både feilhåndtering og ny kjøring enklere.
 
-Oppgraderingen legger til en egen PDF-oppgave i prosessen der v8 laget en PDF. Det gjør både feilhåndtering og ny kjøring enklere. Vanligvis kommer PDF-oppgaven rett etter steget, men ikke alltid:
+Oppgraderingen gjør dette for deg:
 
-- Lager ingenting i appen datatypen som PDF-en hørte til, laget heller ikke v8 noen PDF. Da legger ikke oppgraderingen til en PDF-oppgave. Det gjelder for eksempel en datatype med `autoCreate: false` som verken koden, et underskjema, et betalingssteg eller hjelpefelter (`shadowFields`) lager.
-- Kan det hende at bare koden i appen lager datatypen, legger oppgraderingen til PDF-oppgaven og gir deg en oppgave du må gjøre selv. Fjern PDF-oppgaven hvis ingenting lager datatypen.
+- Den legger til en PDF-oppgave der v8 laget en PDF, vanligvis rett etter steget.
+- Den legger ikke til en PDF-oppgave når ingenting i appen lager datatypen som PDF-en hørte til. Da laget heller ikke v8 noen PDF. Det gjelder for eksempel en datatype med `autoCreate: false` som verken koden, et underskjema, et betalingssteg eller hjelpefelter (`shadowFields`) lager.
 - Kommer det en gateway rett etter et signeringssteg, og velger den vei ut fra `gatewayAction` med én flyt for `sign` og én for `reject`, legger oppgraderingen PDF-oppgaven på `sign`-flyten. Som i v8 lager signering en PDF, men avvisning gjør det ikke.
-- Kommer det rett etter steget en annen gateway som velger vei ut fra `gatewayAction`, legger ikke oppgraderingen til en PDF-oppgave. Du får en advarsel og må selv legge PDF-oppgaven på flyten som skal lage PDF-en.
-- Legger oppgraderingen til en eFormidling-oppgave etter det samme steget, kommer den etter PDF-oppgaven, også på `sign`-flyten.
+- Legger den også til en eFormidling-oppgave etter det samme steget, kommer eFormidling-oppgaven etter PDF-oppgaven, også på `sign`-flyten.
 
-Byggefeilen [ALTINNAPP1030]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1030" >}}) stopper en gateway som velger vei ut fra `gatewayAction` rett etter en `pdf`-, `subformPdf`- eller `eFormidling`-oppgave. Disse oppgavene sender ingen handling videre, så gatewayen kan for eksempel ikke se `reject`. Flytter du en PDF-oppgave, må den ikke stå rett foran en slik gateway.
+Dette må du se på selv:
 
-Du har også flere valg:
-
-- Du kan fjerne PDF-oppgaven hvis du ikke vil ha en PDF.
-- Du kan flytte PDF-oppgaven helt bakerst i større prosesser, når PDF-en skal inneholde data fra flere steg.
-
-Standardoppsettet lager en PDF som oppsummerer skjemautfyllingen, ut fra skjemaoppsettet ditt. Du kan overstyre dette og bestemme selv hvordan appen lager PDF-en. Se [veiledningen for å sette opp PDF-generering som systemoppgave]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}).
+- **Datatyper som bare koden lager.** Kan det hende at bare koden i appen lager datatypen, legger oppgraderingen til PDF-oppgaven og gir deg en oppgave du må gjøre selv. Fjern PDF-oppgaven hvis ingenting lager datatypen.
+- **Andre gatewayer rett etter steget.** Kommer det rett etter steget en annen gateway som velger vei ut fra `gatewayAction`, legger ikke oppgraderingen til en PDF-oppgave. Du får en advarsel og må selv legge PDF-oppgaven på flyten som skal lage PDF-en.
 
 {{% notice warning %}}
 **PDF-en kan se annerledes ut etter oppgraderingen.** Tidligere kunne du sette funksjonsflagget `BetaPDFenabled` for å la `Summary2`-komponenten lage PDF-en automatisk. Dette er nå standardinnstillingen, og flagget forsvinner. Har du ikke tilpasset utseendet på PDF-en selv, kan den derfor se annerledes ut.
@@ -46,13 +52,27 @@ Standardoppsettet lager en PDF som oppsummerer skjemautfyllingen, ut fra skjemao
 V9 støtter i tillegg egenskapen `pageBreak` på `Summary2`-komponenter. Det gjorde ikke app-frontend v4. Se etter om PDF-en har fått flere sideskift enn du ønsker.
 {{% /notice %}}
 
+Du kan også fjerne PDF-oppgaven hvis du ikke vil ha en PDF, eller flytte den helt bakerst i større prosesser, når PDF-en skal inneholde data fra flere steg. Flytter du en PDF-oppgave, må den ikke stå rett foran en gateway som velger vei ut fra `gatewayAction`. Byggefeilen [ALTINNAPP1030]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1030" >}}) stopper en slik gateway rett etter en `pdf`-, `subformPdf`- eller `eFormidling`-oppgave. Disse oppgavene sender ingen handling videre, så gatewayen kan for eksempel ikke se `reject`.
+
+Standardoppsettet lager en PDF som oppsummerer skjemautfyllingen, ut fra skjemaoppsettet ditt. Du kan overstyre dette og bestemme selv hvordan appen lager PDF-en. Se [veiledningen for å sette opp PDF-generering som systemoppgave]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}).
+
 ### PDF av underskjema bruker UI-mappen til underskjemaet
 
-En `subformPdf`-oppgave peker nå på UI-mappen til underskjemaet med `subformUiFolder`, i stedet for `subformComponentId` og `subformDataTypeId`. V9 støtter ikke de gamle innstillingene, og bygget stopper med [ALTINNAPP0602]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0602" >}}) til de er borte. Oppgaven trenger ingen UI-mappe selv. Oppgraderingen skriver om oppgaven og fjerner den skjulte kopien av komponenten **Tabell for underskjema** fra UI-mappen til oppgaven. Resten av mappen rydder den slik den gjør for alle systemoppgaver. Se [Systemoppgaver viser sidene i UI-mappen mens de kjører](#systemoppgaver-viser-sidene-i-ui-mappen-mens-de-kjører).
+En `subformPdf`-oppgave peker nå på UI-mappen til underskjemaet med `subformUiFolder`, i stedet for `subformComponentId` og `subformDataTypeId`. V9 støtter ikke de gamle innstillingene, og bygget stopper med [ALTINNAPP0602]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0602" >}}) til de er borte. Oppgaven trenger ingen UI-mappe selv.
 
-Oppgraderingen legger også til `"type": "subform"` og en manglende `defaultDataType` i `Settings.json` for underskjemaet. Står det en annen `defaultDataType` enn `subformDataTypeId` der, får du en oppgave du må gjøre selv. Mangler kopien, finnes den flere ganger, eller peker den ikke på en UI-mappe, lar oppgraderingen oppgaven stå uendret og lister den som en oppgave du må gjøre selv. Da bytter du ut innstillingene med `subformUiFolder` for hånd, og fjerner komponentkopien. Sjekk også at `Settings.json` for underskjemaet har `"type": "subform"`, og at `defaultDataType` er datatypen til oppføringene i underskjemaet. Oppgaven lager én PDF for hver oppføring av denne datatypen.
+Oppgraderingen gjør dette for deg:
 
-PDF-ene har metadatafeltet `subformUiFolder` i stedet for `subformComponentId`. Leser et system det gamle feltet, må det lese `subformUiFolder` i stedet. Se [PDF-generering for underskjema]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/subform/subform-pdf" >}}).
+- Den skriver om oppgaven til `subformUiFolder`.
+- Den fjerner den skjulte kopien av komponenten **Tabell for underskjema** fra UI-mappen til oppgaven. Resten av mappen rydder den slik den gjør for [alle systemoppgaver](#systemoppgaver-viser-sidene-i-ui-mappen-mens-de-kjører).
+- Den legger til `"type": "subform"` og en manglende `defaultDataType` i `Settings.json` for underskjemaet.
+
+Dette må du se på selv:
+
+- **En annen `defaultDataType`.** Står det en annen `defaultDataType` enn `subformDataTypeId` i `Settings.json` for underskjemaet, får du en oppgave du må gjøre selv. `defaultDataType` skal være datatypen til oppføringene i underskjemaet. Oppgaven lager én PDF for hver oppføring av denne datatypen.
+- **Oppgaver oppgraderingen ikke kan skrive om.** Mangler kopien, finnes den flere ganger, eller peker den ikke på en UI-mappe, lar oppgraderingen oppgaven stå uendret og lister den som en oppgave du må gjøre selv. Da bytter du ut innstillingene med `subformUiFolder` for hånd og fjerner komponentkopien. Sjekk også at `Settings.json` for underskjemaet har `"type": "subform"` og riktig `defaultDataType`.
+- **Systemer som leser metadata på PDF-ene.** PDF-ene har metadatafeltet `subformUiFolder` i stedet for `subformComponentId`. Leser et system det gamle feltet, må det lese `subformUiFolder` i stedet.
+
+Se [PDF-generering for underskjema]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/subform/subform-pdf" >}}).
 
 ### Systemoppgaver viser sidene i UI-mappen mens de kjører
 
@@ -63,15 +83,13 @@ Oppgraderingen gjør dette for deg, i UI-mappen til alle systemoppgaver:
 - Den fjerner siden «Noe gikk galt», som Altinn Studio laget for PDF-oppgaver i v8, med knapper for å prøve igjen og gå tilbake. Den tar siden ut av `pages.order` og sletter layoutfilen, men bare når siden er nøyaktig slik Altinn Studio laget den. `pdfLayoutName` beholder den.
 - Den fjerner sider uten komponenter på samme måte. En slik side ville vist brukeren en tom side, for eksempel når den bare hadde den skjulte kopien av **Tabell for underskjema**.
 - Står mappen igjen med bare `Settings.json`, uten sider og uten `pdfLayoutName`, sletter den hele mappen. Appen bruker ingenting i en slik mappe.
-
-PDF-oppgavene oppgraderingen legger til, får en tom `pages.order` og ingen venteside. Det gjelder også når oppgraderingen kopierer hele UI-mappen fra dataoppgaven for å beholde PDF-en.
+- PDF-oppgavene den legger til, får en tom `pages.order` og ingen venteside. Det gjelder også når den kopierer hele UI-mappen fra dataoppgaven for å beholde PDF-en.
 
 Dette må du se på selv:
 
 - **Andre sider i en PDF-oppgave.** Har du endret siden Altinn Studio laget, eller lister mappen andre sider, lar oppgraderingen dem stå, og du får en oppgave du må gjøre selv. Sidene blir aldri en del av PDF-en. Fjern dem fra `pages.order` hvis de ikke er ment for brukere som venter på PDF-en, og behold `pdfLayoutName`.
 - **Sider i andre systemoppgaver.** Lister UI-mappen til en annen systemoppgave andre sider i `pages.order`, for eksempel en eFormidling-, Fiks Arkiv-, underskjema-PDF- eller egendefinert oppgave, får du en oppgave du må gjøre selv. Oppgraderingen lar sidene stå. Behold dem bare hvis de er ment for brukere som venter på oppgaven. Ellers tømmer du `pages.order`.
-
-Ventesiden som forhåndsversjonene av v9 laget, regner oppgraderingen som en side du har laget selv. Den gir altså også en oppgave du må gjøre selv.
+- **Ventesider fra forhåndsversjonene av v9.** Ventesiden som forhåndsversjonene laget, regner oppgraderingen som en side du har laget selv. Den gir altså også en oppgave du må gjøre selv.
 
 Se [Hva brukeren ser mens en systemoppgave kjører]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/visning" >}}).
 
@@ -89,12 +107,13 @@ Oppgraderingen gjør dette for deg:
 
 Dette må du se på selv:
 
+- **Oppgaven kan mangle.** Mangler `sendAfterTaskId`, eller klarer ikke oppgraderingen å sette inn oppgaven, lar den `applicationmetadata.json` stå urørt og ber deg legge til oppgaven selv.
 - **Sendingen kan være slått av.** Var `EnableEFormidling` ikke slått på i noe miljø, sendte appen aldri noe. Den nye oppgaven er da slått av med `<altinn:disabled>`. Fjern elementet når du vil begynne å sende.
 - **`serviceId` forsvinner.** Den har ingen erstatning i v9. eFormidling henter tjenesten fra kapabilitetene til mottakeren.
 - **Kode som bruker de gamle grensesnittene.** Oppgraderingen lister opp kall til `SendEFormidlingShipment(instance)` og kode som leser `EnableEFormidling`, men skriver dem ikke om.
 - **Et tilbakemeldingssteg etter systemoppgaven.** I v8 la noen apper til en `feedback`-oppgave etter eFormidling for å vente på kvitteringen. I v9 venter eFormidling-oppgaven selv på kvitteringen, og ingenting flytter instansen videre fra tilbakemeldingssteget. Oppgraderingen ber deg fjerne slike `feedback`-oppgaver, også etter en Fiks Arkiv-oppgave, men fjerner dem ikke selv. Behold oppgaven bare hvis den er et eget steg som systemet deres avslutter med `process/next`, for eksempel når dere behandler innsendingen. Se også [når du bør publisere den første v9-versjonen]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}#5-publiser-den-første-v9-versjonen).
 
-Mangler `sendAfterTaskId`, eller klarer ikke oppgraderingen å sette inn oppgaven, lar den `applicationmetadata.json` stå urørt og ber deg legge til oppgaven selv. Se [veiledningen for eFormidling]({{< relref "/altinn-studio/v9/receive-data/eFormidling" >}}) for hele oppsettet.
+Se [veiledningen for eFormidling]({{< relref "/altinn-studio/v9/receive-data/eFormidling" >}}) for hele oppsettet.
 
 ### Appen bekrefter mottak når prosessen er ferdig
 
@@ -107,15 +126,17 @@ Oppgraderingen gjør dette for deg:
 
 Går prosessen videre til flere oppgaver etter eFormidling eller Fiks Arkiv, kommer bekreftelsen nå først når prosessen er ferdig. Se [Bekrefte mottak når prosessen er avsluttet]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/confirm-on-process-end" >}}).
 
+## Koden i appen
+
+Disse endringene må du gjøre selv i C#-koden, og appen kompilerer ikke før du har gjort dem.
+
 ### Egendefinerte systemoppgaver trenger ny form og nye svarverdier
 
-Har appen din en egen systemoppgave, altså en C#-klasse som implementerer `IServiceTask`, ordner oppgraderingen én del av jobben og lar deg gjøre resten selv.
+Har appen din en egen systemoppgave, altså en C#-klasse som implementerer `IServiceTask`, må du skrive den om. Oppgraderingen bytter bare navnerommet, fra `Altinn.App.Core.Internal.Process.ProcessTasks.ServiceTasks` til `Altinn.App.Core.Features.Process`.
 
-Oppgraderingen bytter navnerommet for deg, fra `Altinn.App.Core.Internal.Process.ProcessTasks.ServiceTasks` til `Altinn.App.Core.Features.Process`.
+**Behold verdien i `Type`.** Instansene lagrer oppgavetypen, så en instans som er i gang, kan ikke gjøre ferdig oppgaven hvis typen har fått nytt navn. Oppgraderingen lister opp de egendefinerte oppgavetypene i prosessen.
 
-Behold verdien i `Type` når du skriver om oppgaven. Instansene lagrer oppgavetypen, så en instans som er i gang, kan ikke gjøre ferdig oppgaven hvis typen har fått nytt navn. Oppgraderingen lister opp de egendefinerte oppgavetypene i prosessen.
-
-Grensesnittet har også fått en ny form, og den må du skrive om selv. I v8 hadde `IServiceTask` metoden `Execute(ServiceTaskContext context)`. I v9 har det `DefineExecute(PipelineBuilder.ServiceTask pipeline)`, der du setter sammen arbeidet oppgaven gjør. En oppgave som gjør én ting, beholder `Execute` som en egen metode, bytter typen på parameteren til `StageContext` og setter sammen `pipeline.Stage(Execute)` i `DefineExecute`:
+**Skriv om `Execute`.** I v8 hadde `IServiceTask` metoden `Execute(ServiceTaskContext context)`. I v9 har det `DefineExecute(PipelineBuilder.ServiceTask pipeline)`, der du setter sammen arbeidet oppgaven gjør. En oppgave som gjør én ting, beholder `Execute` som en egen metode, bytter typen på parameteren til `StageContext` og setter sammen `pipeline.Stage(Execute)` i `DefineExecute`:
 
 ```csharp
 // Før (v8)
@@ -136,7 +157,7 @@ public async Task<ServiceTaskResult> Execute(StageContext context)
 
 Svaret som betyr at oppgaven er ferdig, heter `Completed()` i v9, der det het `Success()` i v8.
 
-Svarverdiene må du skrive om selv. `ServiceTaskErrorHandling` og `ServiceTaskErrorStrategy` forsvinner, sammen med `Failed(...)`, `FailedAbortProcessNext()` og `FailedContinueProcessNext(...)`. Oppgraderingen lister opp stedene i koden den fant, men du må velge erstatningen selv. Hva en feil skal føre til, er et faglig spørsmål og ikke en mekanisk erstatning:
+**Velg nye svarverdier for feil.** `ServiceTaskErrorHandling` og `ServiceTaskErrorStrategy` forsvinner, sammen med `Failed(...)`, `FailedAbortProcessNext()` og `FailedContinueProcessNext(...)`. Oppgraderingen lister opp stedene i koden den fant, men du må velge erstatningen selv. Hva en feil skal føre til, er et faglig spørsmål og ikke en mekanisk erstatning:
 
 | Slik svarte oppgaven i v8 | Slik svarer den i v9 |
 | --- | --- |
@@ -144,7 +165,7 @@ Svarverdiene må du skrive om selv. `ServiceTaskErrorHandling` og `ServiceTaskEr
 | `FailedContinueProcessNext("reject")` | `EndTask("reject")`. Oppgaven er ferdig, og prosessen går videre med handlingen du oppgir. |
 | `Failed(new ServiceTaskErrorHandling(...))` | Velg blant svarene over, ut fra hva strategien din faktisk skulle oppnå. |
 
-I tillegg kjører systemoppgavene på en ny måte i v9. I v8 kjørte oppgaven én gang, som en del av `process/next`. Nå kjører prosessmotoren oppgaven som egne steg. Prosessmotoren prøver på nytt når et steg feiler, og kan holde prosessen i oppgaven mens oppgaven venter på svar. Oppgaven må derfor tåle å kjøre flere ganger uten å sende den samme meldingen eller opprette den samme saken to ganger. `context.StepId` er den samme i alle forsøkene, og systemet du kaller, kan bruke den til å kjenne igjen et kall det allerede har fått.
+**Sørg for at oppgaven tåler å kjøre flere ganger.** I v8 kjørte oppgaven én gang, som en del av `process/next`. Nå kjører prosessmotoren oppgaven som egne steg. Prosessmotoren prøver på nytt når et steg feiler, og kan holde prosessen i oppgaven mens oppgaven venter på svar. Oppgaven må derfor tåle å kjøre flere ganger uten å sende den samme meldingen eller opprette den samme saken to ganger. `context.StepId` er den samme i alle forsøkene, og systemet du kaller, kan bruke den til å kjenne igjen et kall det allerede har fått.
 
 Se [Lage en egendefinert systemoppgave]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/custom" >}}) for hele oppsettet, og [Systemoppgaver med flere steg]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/flere-steg" >}}) hvis oppgaven sender noe og venter på svar.
 
@@ -160,13 +181,16 @@ Bruk de nye grensesnittene i `Altinn.App.Core.Features.Process` i stedet:
 | `IProcessTaskEnd` | `IOnTaskEndingHandler` |
 | `IProcessTaskAbandon` | `IOnTaskAbandoningHandler` |
 
-Utover navnet er det tre forskjeller du må ta hensyn til:
+Utover navnet er det fire forskjeller du må ta hensyn til:
 
 - **Hooken bestemmer selv hvilken oppgave den gjelder for.** Før kjørte hver registrerte handler for *alle* oppgaver i prosessen, og koden måtte selv sjekke `taskId`. Nå implementerer hooken `ShouldRunForTask(string taskId)`, og bare handleren som svarer `true` for oppgaven, kjører.
 - **Hooken kjører som et steg i prosessmotoren**, akkurat som systemoppgavene. Den kan derfor kjøre mer enn én gang, og koden må tåle det. `context.StepId` er den samme i alle forsøkene, og systemer hooken kaller, kan bruke den til å kjenne igjen et kall de allerede har fått. I stedet for å kaste unntak returnerer hooken et `HandlerResult`: `HandlerResult.Success()`, `HandlerResult.FailedRetryable("melding")` for en feil som kan gå over av seg selv, eller `HandlerResult.FailedPermanent("melding")` for en feil som noen må rette.
 - **Hooken leser og endrer instansdata gjennom `IInstanceDataMutator`** i stedet for et `Instance`-objekt. Kontekstobjektet hooken får, for eksempel `OnTaskStartingContext`, gir deg oppgave-ID-en og mutatoren. Instansen finner du i `context.InstanceDataMutator.Instance`. Endringer du gjør gjennom mutatoren, lagrer appen når hooken er ferdig uten feil.
+- **Start-hooken får ikke lenger `prefill`.** Har du brukt prefill-data i `IProcessTaskStart.Start`, flytter du den koden til `IInstantiationProcessor.DataCreation`, som fortsatt får prefill-dataene.
 
-Start-hooken får heller ikke lenger `prefill`. Har du brukt prefill-data i `IProcessTaskStart.Start`, flytter du den koden til `IInstantiationProcessor.DataCreation`, som fortsatt får prefill-dataene.
+{{% notice warning %}}
+Bare én handler av hver type kan kjøre for en oppgave. Svarer to registrerte handlere av samme type, for eksempel to `IOnTaskStartingHandler`, `true` for den samme oppgaven i `process.bpmn`, starter ikke appen. Hadde du flere handlere for ulike oppgaver, må du passe på at `ShouldRunForTask` i dem ikke overlapper. Virket to av de gamle handlerne på samme oppgave, slår du dem sammen til én.
+{{% /notice %}}
 
 ```csharp
 // Før (v8)
@@ -203,10 +227,6 @@ public class MyTaskStartHandler : IOnTaskStartingHandler
 
 Med egenskapen `StepOptions` kan hooken også overstyre hvor lenge steget kan kjøre før prosessmotoren avbryter det, og hvordan prosessmotoren prøver på nytt. Det er nytt i v9, så du trenger ikke sette det for å oppgradere.
 
-{{% notice warning %}}
-Bare én handler av hver type kan kjøre for en oppgave. Svarer to registrerte handlere av samme type, for eksempel to `IOnTaskStartingHandler`, `true` for den samme oppgaven i `process.bpmn`, starter ikke appen. Hadde du flere handlere for ulike oppgaver, må du passe på at `ShouldRunForTask` i dem ikke overlapper. Virket to av de gamle handlerne på samme oppgave, slår du dem sammen til én.
-{{% /notice %}}
-
 ### `IProcessEnd` er erstattet av `IOnProcessEndedHandler`
 
 Hvis appen din har en klasse som implementerer `IProcessEnd`, må du flytte koden til en av disse hookene i `Altinn.App.Core.Features.Process`:
@@ -216,9 +236,15 @@ Hvis appen din har en klasse som implementerer `IProcessEnd`, må du flytte kode
 | etter at prosessen er avsluttet og lagret | `IOnProcessEndedHandler` |
 | før prosessen slutter, slik at en feil kan stoppe avslutningen | `IOnTaskEndingHandler` for den siste oppgaven |
 
-`studioctl app upgrade v9` viser hvilke klasser og registreringer du må flytte, men gjør ikke om koden for deg.
+Oppgraderingen lister opp klassene og registreringene du må flytte, men gjør ikke om koden for deg.
 
-`IOnProcessEndedHandler` har samme `Execute` og `HandlerResult` som oppgave-hookene over, men kjører én gang for hele instansen. Den har ingen `ShouldRunForTask`, og konteksten har ingen oppgave-ID. `Execute` får et kontekstobjekt i stedet for `Instance` og listen med hendelser, og du leser og endrer data gjennom `context.InstanceDataMutator` i stedet for `IDataClient` eller `IInstanceClient`. Koden kjører i prosessmotoren, ikke i forespørselen fra brukeren, så `HttpContext` gir deg ikke brukerens språk eller pålogging. Du kan bare registrere én `IOnProcessEndedHandler`. Med flere starter ikke appen.
+`IOnProcessEndedHandler` har samme `Execute` og `HandlerResult` som oppgave-hookene over, men kjører én gang for hele instansen. Den har ingen `ShouldRunForTask`, og konteksten har ingen oppgave-ID.
+
+Når du flytter koden fra `IProcessEnd`, må du ta hensyn til dette:
+
+- `Execute` får et kontekstobjekt i stedet for `Instance` og listen med hendelser. Du leser og endrer data gjennom `context.InstanceDataMutator` i stedet for `IDataClient` eller `IInstanceClient`.
+- Koden kjører i prosessmotoren, ikke i forespørselen fra brukeren, så `HttpContext` gir deg ikke brukerens språk eller pålogging.
+- Du kan bare registrere én `IOnProcessEndedHandler`. Med flere starter ikke appen.
 
 Se [Prosess-hooks]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}) for detaljene.
 
@@ -292,15 +318,19 @@ Se [validering ved retur]({{< relref "/altinn-studio/v9/develop-a-service/look-a
 
 ### Mindre endringer i komponentene og tekstene
 
-Oppgraderingen gjør de fleste av disse endringene for deg:
+Oppgraderingen gjør disse endringene for deg:
 
-- Komponenten `NavigationButtons` viser nå tilbake-knappen som standard. Tidligere måtte du slå den på selv. Oppgraderingen legger ikke til `"showBackButton": false` for deg, så vil du skjule knappen, må du sette det selv.
 - Komponenten `OrganisationLookup` heter nå `OrganizationLookup`.
 - Komponenten `Header` heter nå `Heading`.
 - Knappetekstene i `RepeatingGroup` har fått nye navn i camelCase under `textResourceBindings`, for eksempel `addButton` i stedet for `add_button`. Det gjelder `addButton`, `addButtonFull`, `saveButton`, `saveAndNextButton`, `editButtonOpen`, `editButtonClose`, `paginationNextButton`, `paginationBackButton`, `multipageNextButton` og `multipageBackButton`.
-- Appen merker nå alle felt som enten påkrevde eller valgfrie (se [Skjemaene er lettere å lese og fylle ut]({{< relref "/altinn-studio/v9/new-in-v9#skjemaene-er-lettere-å-lese-og-fylle-ut" >}})). Appen viser **Valgfritt** som standard, så oppgraderingen fjerner `"optionalIndicator": true` fra `labelSettings` i layoutfilene.
-- Oppgraderingen fjerner teksten `form_filler.required_description` fra tekstfilene, fordi appen ikke lenger viser banneret om påkrevde felt. Den fjerner også `form_filler.required_label` hvis verdien er `*`. Har dere skrevet en annen tekst der, beholder oppgraderingen den og gir en advarsel, slik at dere kan vurdere ordlyden.
 - Datamodellkoblingene i `PersonLookup` og `OrganizationLookup` har fått nye navn i camelCase, uten prefiksene `person_lookup_`, `organization_lookup_` og `organisation_lookup_`. I `PersonLookup` heter de nå `ssn`, `fullName`, `firstName`, `middleName` og `lastName`. Legg merke til at `person_lookup_name` har blitt til `fullName`. I `OrganizationLookup` heter de `orgnr` og `name`.
+- Appen merker nå alle felt som enten påkrevde eller valgfrie (se [Skjemaene er lettere å lese og fylle ut]({{< relref "/altinn-studio/v9/new-in-v9#skjemaene-er-lettere-å-lese-og-fylle-ut" >}})). Appen viser **Valgfritt** som standard, så oppgraderingen fjerner `"optionalIndicator": true` fra `labelSettings` i layoutfilene.
+- Appen viser ikke lenger banneret om påkrevde felt, så oppgraderingen fjerner teksten `form_filler.required_description` fra tekstfilene. Den fjerner også `form_filler.required_label` hvis verdien er `*`.
+
+Dette må du se på selv:
+
+- **Tilbake-knappen.** `NavigationButtons` viser nå tilbake-knappen som standard. Tidligere måtte du slå den på selv. Oppgraderingen legger ikke til `"showBackButton": false` for deg, så vil du skjule knappen, må du sette det selv.
+- **Egen tekst for påkrevde felt.** Har du skrevet en annen tekst enn `*` i `form_filler.required_label`, beholder oppgraderingen den og gir en advarsel, slik at du kan vurdere ordlyden.
 
 ## Lenker og API-et til appen
 
