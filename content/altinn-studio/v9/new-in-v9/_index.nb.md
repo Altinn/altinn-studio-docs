@@ -30,9 +30,7 @@ Feiler et steg fordi noe er midlertidig nede, prøver prosessmotoren på nytt. S
 
 Systemoppgavene kan også gjøre mer enn før. En systemoppgave kan gjøre arbeidet i flere steg og vente på svar fra et annet system, for eksempel en kvittering fra eFormidling. [Slik lager du en systemoppgave med flere steg]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/flere-steg" >}}).
 
-Brukeren som sender inn, venter fortsatt til prosessen har gått videre. Mens prosessmotoren flytter prosessen videre, er instansen låst, og ingen kan endre dataene i den.
-
-Fordi prosessmotoren [prøver på nytt]({{< relref "/altinn-studio/v9/develop-a-service/process" >}}#prosessmotoren-prøver-på-nytt), kan et steg kjøre mer enn én gang. Har appen egen kode i prosessen, må koden tåle det. Systemer som flytter prosessen med API-et til appen, kan også få [nye svar fra appen]({{< relref "/altinn-studio/v9/develop-a-service/process/process-api" >}}).
+Mens prosessmotoren flytter prosessen videre, er instansen låst, og ingen kan endre dataene i den. Fordi prosessmotoren [prøver på nytt]({{< relref "/altinn-studio/v9/develop-a-service/process" >}}#prosessmotoren-prøver-på-nytt), kan et steg kjøre mer enn én gang. Har appen egen kode i prosessen, må koden tåle det. Systemer som flytter prosessen med API-et til appen, kan også få [nye svar fra appen]({{< relref "/altinn-studio/v9/develop-a-service/process/process-api" >}}).
 
 Siden om [prosessen]({{< relref "/altinn-studio/v9/develop-a-service/process" >}}) forklarer hvordan prosessmotoren virker.
 
