@@ -3,7 +3,7 @@ title: Input
 description: '`Input` gir brukere muligheten til å skrive fritekst eller tall.'
 componentName: "Lite tekstfelt"
 toc: true
-tags: [Reviewed, missingContent]
+tags: [Reviewed]
 ---
 
 Med komponenten **Lite tekstfelt** (`Input`) kan brukerne skrive en kort tekst eller et tall på én linje. Appen lagrer verdien i feltet i datamodellen som komponenten er koblet til. Skal brukerne skrive lengre tekster, bruker du [TextArea]({{< relref "/altinn-studio/v9/develop-a-service/components/TextArea" >}}) i stedet.
