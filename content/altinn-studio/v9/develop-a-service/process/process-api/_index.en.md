@@ -49,7 +49,7 @@ If the system sends the same call twice at the same time, for example after a do
 
 ### `completeProcess` no longer exists
 
-In v8 a system could call `PUT .../process/completeProcess` to run the process through all the remaining tasks, right to the end. That endpoint [does not exist in v9](/nb/altinn-studio/v9/new-in-v9/upgrade/changes/#vi-har-fjernet-processcompleteprocess) (documentation available in Norwegian only). Use `process/next` instead.
+In v8 a system could call `PUT .../process/completeProcess` to run the process through all the remaining tasks, right to the end. That endpoint [does not exist in v9](/nb/altinn-studio/v9/new-in-v9/changes/#vi-har-fjernet-processcompleteprocess) (documentation available in Norwegian only). Use `process/next` instead.
 
 After a service task, the process moves on by itself. If only service tasks remain, one call to `process/next` is therefore enough to take the process to the end. If several tasks remain that wait for a user or a system, the system calls `process/next` once for each of them.
 

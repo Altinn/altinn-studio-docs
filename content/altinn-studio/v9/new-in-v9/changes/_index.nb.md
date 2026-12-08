@@ -1,6 +1,7 @@
 ---
 title: Dette endrer oppgraderingen i appen din
-linktitle: Endringer fra v8
+linktitle: Hva oppgraderingen endrer
+weight: 20
 description: Hva oppgraderingen fra v8 til v9 endrer i appen og hva du må gjøre selv.
 toc: true
 tags: [Reviewed]

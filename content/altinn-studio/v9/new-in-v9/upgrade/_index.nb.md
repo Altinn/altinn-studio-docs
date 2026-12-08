@@ -7,14 +7,14 @@ toc: true
 tags: [Reviewed]
 ---
 
-Vi anbefaler at du oppgraderer appen med kommandolinjeverktøyet `studioctl`, som gjør mesteparten av jobben for deg. Hva verktøyet endrer og hva du må gjøre selv, står i [Dette endrer oppgraderingen i appen din]({{< relref "/altinn-studio/v9/new-in-v9/upgrade/changes" >}}).
+Vi anbefaler at du oppgraderer appen med kommandolinjeverktøyet `studioctl`, som gjør mesteparten av jobben for deg. Hva verktøyet endrer og hva du må gjøre selv, står i [Dette endrer oppgraderingen i appen din]({{< relref "/altinn-studio/v9/new-in-v9/changes" >}}).
 
 ## Dette gjør du som tjenesteeier
 
 Det er som regel utvikleren eller leverandøren din som kjører oppgraderingen. Som tjenesteeier bør du gjøre dette:
 
 - Avtal med dem når dere skal oppgradere appen.
-- Les [Dette endrer oppgraderingen i appen din]({{< relref "/altinn-studio/v9/new-in-v9/upgrade/changes" >}}), og vurder hva endringene betyr for brukerne.
+- Les [Dette endrer oppgraderingen i appen din]({{< relref "/altinn-studio/v9/new-in-v9/changes" >}}), og vurder hva endringene betyr for brukerne.
 - Test appen grundig i testmiljøet før dere publiserer den i produksjon.
 - Avtal når dere skal [publisere den første v9-versjonen](#5-publiser-den-første-v9-versjonen).
 
@@ -45,7 +45,7 @@ Gå til rotmappen til appen og kjør:
 studioctl app upgrade v9
 ```
 
-Verktøyet går gjennom appen steg for steg og skriver ut hva det endrer. Klarer det ikke en endring selv, sier det fra om hva du må ordne. Les gjennom utskriften. [Dette endrer oppgraderingen i appen din]({{< relref "/altinn-studio/v9/new-in-v9/upgrade/changes" >}}) forklarer endringene og hva du må gjøre selv.
+Verktøyet går gjennom appen steg for steg og skriver ut hva det endrer. Klarer det ikke en endring selv, sier det fra om hva du må ordne. Les gjennom utskriften. [Dette endrer oppgraderingen i appen din]({{< relref "/altinn-studio/v9/new-in-v9/changes" >}}) forklarer endringene og hva du må gjøre selv.
 
 ## 4. Kontroller at appen fungerer
 
@@ -58,7 +58,7 @@ studioctl app run
 
 Fyll ut skjemaet, gå gjennom hele prosessen og se at PDF-en og kvitteringen blir slik du forventer. Se [veiledningen for å jobbe med tjenesten lokalt på egen maskin]({{< relref "/altinn-studio/v9/getting-started/development/localtest" >}}) hvis du trenger hjelp til det lokale oppsettet.
 
-Bruker et system API-et til appen, for eksempel et sluttbrukersystem eller et fagsystem hos dere, tester dere det også. Appen kan [svare systemet på nye måter]({{< relref "/altinn-studio/v9/new-in-v9/upgrade/changes" >}}#systemer-som-bruker-api-et-til-appen-får-nye-svar) i v9.
+Bruker et system API-et til appen, for eksempel et sluttbrukersystem eller et fagsystem hos dere, tester dere det også. Appen kan [svare systemet på nye måter]({{< relref "/altinn-studio/v9/new-in-v9/changes" >}}#systemer-som-bruker-api-et-til-appen-får-nye-svar) i v9.
 
 ## 5. Publiser den første v9-versjonen
 
@@ -116,4 +116,3 @@ studioctl app upgrade v9
 
 Oppgraderingen flytter appen til den nyeste versjonen av v9. Har noe endret seg siden versjonen appen bruker, skriver oppgraderingen om koden for deg eller sier fra om hva du må gjøre selv. Den nye versjonen har også med seg rettelsene i frontenden. Brukerne får dem når dere publiserer appen.
 
-{{<children />}}
