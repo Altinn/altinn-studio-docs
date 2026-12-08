@@ -5,14 +5,20 @@
   Bredder er i px, fordi temaet setter rem til 10 px (se designsystemet-site.css). Brytepunktene er i em, som i media queries alltid er 16 px.
 */
 
+/*
+  Rammen vokser til 1920 px. Fra 1440 px vokser alle kolonnene jevnt med vinduet:
+  sidemenyen fra 272 til 300 px (10 %), innholdet fra 757 til 1024 px og «På denne siden» fra 256 til 384 px (50 %).
+  Alt innholdet stopper på samme bredde, så kode og tabeller står kant i kant med teksten.
+*/
 .docs-layout {
-  --docs-sidebar-width: 272px;
-  --docs-toc-width: 256px;
+  --docs-sidebar-width: clamp(272px, 5.833vw + 188px, 300px);
+  --docs-toc-width: clamp(256px, 26.667vw - 128px, 384px);
+  --docs-content-max-width: 1024px;
 
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ds-size-8);
-  max-width: 1440px;
+  max-width: 1920px;
   margin-inline: auto;
   padding: var(--ds-size-6) var(--ds-size-4) var(--ds-size-15);
   box-sizing: border-box;
@@ -47,6 +53,14 @@
 .docs-content {
   font-size: var(--ds-body-md-font-size);
   line-height: var(--ds-body-long-md-line-height);
+}
+/* Brødsmulene, sidehodet, innholdet og bunnen av siden blir ikke bredere enn --docs-content-max-width. */
+:where(.docs-main) > * {
+  max-width: var(--docs-content-max-width);
+}
+/* Temaet gjør tabeller 98 % brede (#body-inner table i custom.css). Her er de like brede som resten av innholdet, og ruller fortsatt sidelengs når de er for brede. */
+:where(.docs-content) > table {
+  width: 100%;
 }
 :where(.docs-content) :where(p, ul, ol, li, dl, dd, dt, td, th, blockquote):where(:not([class*='ds-'])) {
   font-size: inherit;
@@ -497,6 +511,7 @@
 */
 .docs-layout.docs-layout--landing {
   gap: 0;
+  max-width: 1440px;
   padding: 0;
 }
 .docs-layout--landing .docs-mobile-nav {
