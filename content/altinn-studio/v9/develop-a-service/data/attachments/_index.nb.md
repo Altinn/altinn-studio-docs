@@ -2,7 +2,7 @@
 title: Vedlegg og virusskanning
 linktitle: Vedlegg
 description: Oversikt over hvordan appen tar imot vedlegg fra brukere og systemer, og hvordan virusskanning fungerer.
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Et vedlegg er en fil som en bruker eller et system laster opp til en instans, for eksempel en attest, et bilde eller en PDF. Du kan ta imot vedlegg på to måter:
