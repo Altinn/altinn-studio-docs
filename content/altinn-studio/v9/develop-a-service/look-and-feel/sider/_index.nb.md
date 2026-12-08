@@ -118,7 +118,7 @@ Dette er innstillingene du har tilgjengelig:
 | navigationTitle       | String eller uttrykk | Se [Innstillinger for sider og oppgaver]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings" >}}#visning-og-navigasjon) |
 | taskNavigation        | Array   | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#vise-prosess-og-oppgaver-i-navigasjonsmenyen) |
 | validationOnNavigation | Object | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#angi-validering-ved-sidebytte) |
-| validateOnBackToSummary | Object | Bare i `App/ui/Settings.json`. Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#angi-validering-ved-sidebytte) |
+| validateOnBackToSummary | Object | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#validering-ved-retur-til-oppsummering-eller-en-annen-side) |
 | hideAppNameInPdf      | Boolean eller uttrykk | Om appen skal skjule navnet på appen øverst i PDF-en. |
 
 ## Utvidet skjemabredde
