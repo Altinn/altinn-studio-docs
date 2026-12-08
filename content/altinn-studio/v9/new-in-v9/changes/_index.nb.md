@@ -27,7 +27,7 @@ Andre endringer gjør oppgraderingen for deg, men du bør se over og teste dem:
 - Test valideringen på [navigasjonskomponentene](#navigasjonskomponenter-bruker-egne-valideringsinnstillinger) og [returknappene](#returknapper-følger-valideringen-for-neste).
 - Bestem om [tilbakeknappen](#mindre-endringer-i-komponentene-og-tekstene) skal vises. `NavigationButtons` viser den nå som standard.
 
-Resten ordner oppgraderingen for deg, for eksempel [URL-ene](#url-er-bruker-ikke-lenger-hash-ruting), [UI-mappene](#ui-mappen-følger-nå-prosessen), [data i skjulte felt](#appen-beholder-data-i-skjulte-felt-som-i-v8), [mottaksbekreftelsen](#appen-bekrefter-mottak-når-prosessen-er-ferdig) og [navnene på komponenter og tekster](#mindre-endringer-i-komponentene-og-tekstene).
+Resten ordner oppgraderingen for deg, for eksempel [URL-ene](#url-er-bruker-ikke-lenger-hash-ruting), [UI-mappene](#ui-mappen-følger-nå-prosessen), [data i skjulte felt](#v9-sletter-data-i-skjulte-felt-som-standard), [mottaksbekreftelsen](#appen-bekrefter-mottak-når-prosessen-er-ferdig) og [navnene på komponenter og tekster](#mindre-endringer-i-komponentene-og-tekstene).
 
 ## Prosessen
 
@@ -293,7 +293,7 @@ Oppgraderingen skriver reglene om til dynamiske uttrykk eller C#-kode og sletter
 Gå gjennom uttrykkene oppgraderingen har laget, og test at dynamikken i skjemaet virker som den skal.
 {{% /notice %}}
 
-### Appen beholder data i skjulte felt som i v8
+### V9 sletter data i skjulte felt som standard
 
 I v9 sletter appen som standard data som bare skjulte komponenter viser, når den avslutter et steg. Det gjelder også skjulte rader i repeterende grupper, og rader brukeren ikke har krysset av for i avkrysningsbokser og flervalgslister med datamodellkoblingen `checked`. I v8 ble dataene liggende.
 
