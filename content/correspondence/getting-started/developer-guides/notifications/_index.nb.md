@@ -134,8 +134,11 @@ I tilfeller der det oppstår en feil under publisering av en melding, vil varsli
 ## Feil ved bestilling av varsling
 
 Hvis det ikke finnes kontaktinformasjon for en mottaker, vil meldingen fortsatt bli sendt som planlagt.
+Varselet blir da ikke bestilt, og Altinn sender hendelsen `correspondencenotificationcreationfailed`.
+
+Hvis varselet feiler, for eksempel fordi e-posten kommer i retur (bounce), sender Altinn hendelsen `correspondencenotificationfailed` eller `correspondencenotificationallfailed`.
 Informasjon om varslingen kan sees ved å hente detaljer om den spesifikke meldingen.
-Det er planlagt forbedringer for å gi tilbakemelding omkring dette under opprettelsen av en melding.
+Se [hendelser](/nb/correspondence/getting-started/developer-guides/events/) for hva hendelsene betyr.
 
 ## Valgfri mottakere for varsling
 
