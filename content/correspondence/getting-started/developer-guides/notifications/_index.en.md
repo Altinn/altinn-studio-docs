@@ -135,10 +135,10 @@ In situations where an error occurs during the publication of a message, the not
 ## Errors in Notification Ordering
 
 If no contact information is available for a recipient, the message will still be sent as planned.
-Information about the notification can be viewed by retrieving the details about the specific correspondence.
-Improvements are planned to provide feedback on this during the creation of a message.
+The notification is then not ordered, and Altinn publishes the event `correspondencenotificationcreationfailed`.
 
 If the notification fails, for example because the email bounces, Altinn publishes the event `correspondencenotificationfailed` or `correspondencenotificationallfailed`.
+Information about the notification can be viewed by retrieving the details about the specific correspondence.
 See [events](/en/correspondence/getting-started/developer-guides/events/) for what the events mean.
 
 ## Custom recipients for Notifications
