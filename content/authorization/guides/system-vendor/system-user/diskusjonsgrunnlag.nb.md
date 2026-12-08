@@ -314,6 +314,8 @@ Samlet sletting på brukersiden med `vendorLocked=true` er vedtatt.
 
 Én ekstern betegnelse «systembruker» avgjør ikke alene intern enum, lagringsformat eller utfasing av Agent-endepunktet.
 
+**Avklart 8. desember 2026:** Internt får `SystemUserType` verdiene `SystemUserLocked` og `SystemUser`, som Authentication setter ut fra `vendorLocked`. Overgangen gjør alle eksisterende systembrukere, også agent-systembrukerne, om til `SystemUserLocked`. Register og Access Management får de samme typene, og varianten i Access Management erstatter kopien av `vendorLocked`. Leverandøren sender fortsatt `vendorLocked`.
+
 **Avklart 5. november 2026:** Eksisterende klientkoblinger flyttes ikke automatisk. Klientene må knyttes til de nye systembrukerne som opprettes med fullmaktssett. En klient kan være knyttet til mange systembrukere samtidig, så selskapene kan gå over gradvis.
 
 ---

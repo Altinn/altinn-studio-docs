@@ -120,7 +120,7 @@ Et **fullmaktssett** er tilgangspakker og enkeltrettigheter som hører sammen. D
 
 **I dag** må du velge type når du ber om systembruker. Et regnskapssystem som både leverer for regnskapsbyrået selv og for kundene deres, trenger to systembrukere.
 
-**Etter endringen** finnes det ingen typer systembrukere, bare om leverandøren eller virksomheten bestemmer fullmaktene. Alle systembrukere kan få fullmakter fra klienter.
+**Etter endringen** skiller Altinn ikke lenger mellom systembrukere for egen virksomhet og for klienter, bare mellom systembrukere der leverandøren eller virksomheten bestemmer fullmaktene. Alle systembrukere kan få fullmakter fra klienter.
 
 Én forespørsel til versjon 2 kan inneholde begge deler:
 
