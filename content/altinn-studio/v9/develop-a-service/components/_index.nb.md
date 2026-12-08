@@ -3,7 +3,7 @@ title: Komponenter
 weight: 25
 description: Oversikt over komponentene du kan bruke i appen.
 toc: false
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Her ser du komponentene du kan bruke i appen. Klikk på en komponent for å se innstillingene den har.
