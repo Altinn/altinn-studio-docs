@@ -289,7 +289,6 @@
 }
 .docs-lead {
   color: var(--ds-color-neutral-text-subtle);
-  max-width: 70ch;
 }
 .docs-page-meta {
   display: flex;
