@@ -72,13 +72,13 @@ Publiser derfor når ingen instanser venter i tilbakemeldingssteget, for eksempe
 
 ### Instanser som stod i en systemoppgave i v8, kjører oppgaven på nytt
 
-Hadde appen systemoppgaver i v8, for eksempel en PDF-oppgave, kan det finnes instanser som står i en slik oppgave når du publiserer v9-versjonen. I v8 ble instansen stående i systemoppgaven når oppgaven feilet, og appen kjørte oppgaven på nytt ved neste kall til `process/next`. I v9 kjører prosessmotoren systemoppgavene, og den har ingen arbeidsflyt for en oppgave som startet i v8.
+I v8 ble en instans stående i en systemoppgave hvis oppgaven feilet, for eksempel når en PDF-oppgave ikke fikk laget PDF-en. Appen prøvde igjen neste gang noen kalte `process/next`. Står en instans fortsatt fast i oppgaven når du publiserer v9-versjonen, kan ikke prosessmotoren ta over fordi den ikke startet oppgaven.
 
 Appen kjenner igjen disse instansene og behandler dem som en systemoppgave som har feilet:
 
 - Brukeren ser siden **Noe gikk galt** med knappen **Prøv igjen**.
 - **Prøv igjen** starter oppgaven på nytt. Det samme gjør et system som kaller `process/next` eller `process/resume`. Når oppgaven er ferdig, går prosessen videre som vanlig.
-- Instansen blir stående til brukeren klikker på **Prøv igjen** eller et system kaller ett av de to endepunktene. Instansen har ingen arbeidsflyt, så Altinn Studio viser den ikke under **Instanser med problemer**, og du kan ikke starte oppgaven på nytt derfra.
+- Instansen blir stående til brukeren klikker på **Prøv igjen** eller et system kaller ett av de to endepunktene. Fordi prosessmotoren ikke startet oppgaven, viser ikke Altinn Studio instansen under **Instanser med problemer**, og du kan ikke starte oppgaven på nytt derfra.
 
 Appen starter oppgaven på nytt som om instansen nettopp kom dit:
 
