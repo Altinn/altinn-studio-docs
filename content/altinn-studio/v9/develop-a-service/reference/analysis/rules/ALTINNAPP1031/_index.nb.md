@@ -21,7 +21,8 @@ oppgave. En tidligere oppgave er
 - en oppgave av en annen type med `<altinn:signatureConfig>` som en instans kan gå videre fra til
   denne
 
-En sekvensflyt som en gateway rett etter en signeringsoppgave bare tar ved `reject`
+En tidligere oppgave teller ikke når `taskIds` på signaturdatatypen inneholder andre oppgaver,
+men ikke den. En sekvensflyt som en gateway rett etter en signeringsoppgave bare tar ved `reject`
 (`["equals", ["gatewayAction"], "reject"]`), teller ikke. To alternative signeringsoppgaver
 som begge sender instansen tilbake til skjemaet ved `reject`, kan derfor dele signaturdatatype.
 

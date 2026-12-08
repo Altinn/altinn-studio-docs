@@ -22,7 +22,8 @@ An earlier task is
 - a task of another type with an `<altinn:signatureConfig>` that an instance can move on from to
   this one
 
-A sequence flow that a gateway right after a signing task takes only on `reject`
+An earlier task does not count when `taskIds` on the signature data type lists other tasks but
+not that one. A sequence flow that a gateway right after a signing task takes only on `reject`
 (`["equals", ["gatewayAction"], "reject"]`) does not count. Two alternative signing tasks that
 both send the instance back to the form on `reject` can therefore share a signature data type.
 
