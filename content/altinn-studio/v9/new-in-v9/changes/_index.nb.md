@@ -17,6 +17,8 @@ Noen endringer må du gjøre selv:
 - Skriv om [oppgave-hookene](#oppgave-hookene-har-fått-nye-grensesnitt).
 - Flytt [koden som kjører når prosessen er ferdig](#iprocessend-er-erstattet-av-ionprocessendedhandler).
 - Oppdater [systemer som bruker API-et til appen](#systemer-som-bruker-api-et-til-appen-får-nye-svar).
+- Følg opp [TODO-ene for signeringsoppgavene](#dette-må-du-sjekke-selv).
+- Sett `allowedContributors` på [datatypen for betalingen](#datatypen-for-betalingen-må-være-eid-av-appen) hvis den ikke er `["app:owned"]`.
 
 Andre endringer gjør oppgraderingen for deg, men du bør se over og teste dem:
 
@@ -129,7 +131,7 @@ Går prosessen videre til flere oppgaver etter eFormidling eller Fiks Arkiv, kom
 
 ### Signeringsoppgaver krever signatur og holder signaturene i appen
 
-Har appen en signeringsoppgave, sjekker bygget i v9 at oppgaven krever en signatur, og at appen holder signaturene og signeringsstatusene for seg selv. Oppgraderingen setter opp det meste av dette for deg.
+Har appen en signeringsoppgave, sjekker bygget i v9 at oppgaven krever en signatur, og at appen holder signaturene og signeringsstatusene for seg selv. Bygget sjekker også datatypen for signaturene i andre oppgaver som har `<altinn:signatureConfig>`. Oppgraderingen setter opp det meste av dette for deg.
 
 #### Dette setter oppgraderingen opp
 
@@ -137,6 +139,8 @@ Datatypene i `signatureDataType` og `signeeStatesDataTypeId` får
 
 - `allowedContributors` satt til `["app:owned"]`, slik at bare appen skriver dataene (se [ALTINNAPP1016]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1016" >}}))
 - `actionRequiredToRead` og `actionRequiredToWrite` satt til `signature-access`, hvis de ikke krever en handling fra før (se [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}))
+
+Har en oppgave av en annen type `<altinn:signatureConfig>`, setter oppgraderingen opp datatypen i `signatureDataType` på samme måte, og sier fra om oppgaven i utskriften.
 
 Oppgraderingen legger også til en regel i `App/config/authorization/policy.xml` som gir tjenesteeieren handlingene i alle steg i prosessen. Da holder appen signaturene og signeringsstatusene for seg selv. Appen leser og skriver dem som tjenesteeier, med [Maskinporten-klienten]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten" >}}) som alle v9-apper har.
 
@@ -170,12 +174,16 @@ Du får også en TODO i disse tilfellene:
 
 - Oppgraderingen finner ikke `policy.xml`, klarer ikke å lese den, eller policyen har regler med `Deny`. Da setter oppgraderingen handlingene på datatypene, men du må selv gi dem til tjenesteeieren. Signeringen virker ikke før du har gjort det.
 - En regel i `policy.xml` kan gi handlingen til andre enn tjenesteeieren. Det gjelder også en handling som en datatype krevde fra før. Sørg for at bare tjenesteeieren har handlingen datatypen krever for å skrive. Skal brukere lese de lagrede dataene, må datatypen kreve en annen handling for å lese, som du gir til dem og tjenesteeieren. Se [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}).
-- En signeringsoppgave oppgir en datatype som ikke finnes i `applicationmetadata.json`.
+- En signeringsoppgave, eller en annen oppgave med `<altinn:signatureConfig>`, oppgir en datatype som ikke finnes i `applicationmetadata.json`.
 - Oppgraderingen klarer ikke å lese eller skrive `applicationmetadata.json` eller `process.bpmn`. Da lar den som regel begge filene være som de var, og du kan kjøre oppgraderingen på nytt. Klarer den ikke å sette `applicationmetadata.json` tilbake, oppgir TODO-en hvilke endringer i `process.bpmn` du må gjøre selv. Kjører du oppgraderingen på nytt, gjør den ikke disse endringene.
 
 Har appen egen kode som leser eller skriver signaturene eller signeringsstatusene, må koden gjøre det som tjenesteeier.
 
 Se [referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}) for eksempler.
+
+### Datatypen for betalingen må være eid av appen
+
+I v9 stopper bygget med feilen [ALTINNAPP1016]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1016" >}}) hvis datatypen i `paymentDataType` i en betalingsoppgave ikke har `allowedContributors` satt til `["app:owned"]`. Oppgraderingen endrer ikke denne datatypen, så du setter `allowedContributors` selv.
 
 ## Koden i appen
 
