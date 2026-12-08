@@ -9,7 +9,7 @@ build:
   list: never
   render: always
 ---
-Dette beslutningstreet er oppdatert 2. desember 2026. [Åpne presentasjonen med UI-illustrasjoner](../diskusjonsgrunnlag/).
+Dette beslutningstreet er oppdatert 8. desember 2026. [Åpne presentasjonen med UI-illustrasjoner](../diskusjonsgrunnlag/).
 
 Trærne under «Vedtatt» viser regler, ikke åpne alternativer. Punktene under «Fortsatt åpent» er ikke besluttet. Tidligere valg om implisitt deteksjon er erstattet av et eksplisitt flagg.
 
@@ -34,7 +34,7 @@ Synlig system i opprettelsesvalget er et annet begrep enn synlighet for opprette
 
 Vi lager `POST /authentication/api/v2/systemuser/request/vendor` med den utvidede forespørselen og kaller brukeren systembruker. Versjon 1 virker som før og får ingen nye felt. Vi varsler minst seks måneder før vi slutter å støtte versjon 1 (vedtatt 25. november 2026). Leverandørene får god dokumentasjon, men ikke annen hjelp til overgangen. Systembrukere fra versjon 1 får `vendorLocked=true`. Autentisering ligger nå i `altinn-auth`.
 
-Forespørselen har to lister for egen virksomhet, pakker og enkeltrettigheter, og fullmaktssett for klienter. Fullmaktssettene er et objekt der nøkkelen er en id leverandøren velger, og rekkefølgen i objektet bestemmer rekkefølgen på radene under systembrukeren i Klientadministrasjon. Når virksomheten knytter en klient til systembrukeren, viser vi til settet med id-en (vedtatt 18. november 2026). Navnet på det nye klientfeltet er ikke endelig fastsatt.
+Forespørselen har to lister for egen virksomhet, pakker og enkeltrettigheter, og fullmaktssett for klienter. Fullmaktssettene er et objekt der nøkkelen er en id leverandøren velger. Settene har ingen rekkefølge, og Klientadministrasjon sorterer radene alfabetisk etter navnet på brukerens språk (endret 1. og 4. desember 2026). Når virksomheten knytter en klient til systembrukeren, viser vi til settet med id-en (vedtatt 18. november 2026). Navnet på det nye klientfeltet er ikke endelig fastsatt.
 
 Systembruker for eget system uten systemregisteret skal være uten forhåndsdefinerte rettigheter, og kunne brukes for både egen virksomhet og klienter. Den skal dermed ha `vendorLocked=false`, typisk uten krav i forespørselen. Direkte Maskinporten-tilknytning er fortsatt et eget teknisk arbeidspunkt.
 
@@ -69,7 +69,7 @@ Behandling av `null` og utelatte lister for egen virksomhet må beskrives i kont
 {{< mermaid >}}
 graph TD
   APPROVE["Forespørselen aksepteres"] --> CREATE["Systembrukeren opprettes"]
-  CREATE --> LINKED["Systembrukeren knyttes til eieren med rollene Rightholder og Agent, så den vises på Brukere og i Klientadministrasjon"]
+  CREATE --> LINKED["Systembrukeren knyttes til eieren med Rightholder, Agent eller begge, etter flagget og kravene i forespørselen"]
   CREATE --> OWN["Forespurte fullmakter for egen virksomhet delegeres"]
   CREATE --> CLIENTCONFIG["Fullmaktssettene lagres på systembrukeren som ramme for senere delegering"]
   CLIENTCONFIG --> LINK["En klient knyttes til systembrukeren"]
@@ -79,7 +79,16 @@ graph TD
 
 Ved `vendorLocked=false` har forespørselen verken lister eller fullmaktssett, og aksepten oppretter systembrukeren uten fullmakter (endret 2. desember 2026). Klienttilgangene delegerer virksomheten først når den knytter en klient til systembrukeren og velger dem. Aksept er alt eller ingenting på listene. Den som godkjenner, må alltid være tilgangsstyrer, uansett flagg. Er listene for egen virksomhet tomme, er det eneste Altinn kontrollerer ved aksept. Pakker og enkeltrettigheter kan deretter legges til og fjernes i GUI. Flagget gjelder både egen virksomhet og klienter.
 
-Ved aksept lager Altinn assignment fra eieren til systembrukeren med rollen Rightholder og med rollen Agent, for alle systembrukere og uansett `vendorLocked`. Da står systembrukeren på **Brukere** og i Klientadministrasjon før noe er delegert (vedtatt 2. desember 2026). Agent for systembrukere som ikke er agent-systembrukere i dag, krever at sikkerhetsvurderingen av klientfullmakter er godkjent.
+Ved aksept lager Altinn assignment fra eieren til systembrukeren etter flagget og kravene (vedtatt 8. desember 2026, erstatter vedtaket 2. desember om Rightholder og Agent for alle):
+
+- Med `vendorLocked=false` får systembrukeren alltid både Rightholder og Agent.
+- Med `vendorLocked=true` gir lister for egen virksomhet Rightholder, også med bare enkeltrettigheter, og fullmaktssett gir Agent.
+- Senere gir det første settet Agent, og den første fullmakten fra en endringsforespørsel gir Rightholder. Fjerner leverandøren låsen, får systembrukeren den som mangler.
+- Rightholder eller Agent gir **Brukere**, og Agent gir Klientadministrasjon.
+- Ingen kan fjerne Rightholder eller Agent fra en systembruker. De forsvinner bare når systembrukeren slettes.
+- Siden ingen kan legge til en systembruker, kan en underenhet ikke få andre fullmakter enn hovedenheten gjennom systembrukeren til hovedenheten. Fullmakter gitt på hovedenheten gjelder alle underenhetene. Trenger en underenhet egne fullmakter, må leverandøren sende en egen forespørsel for underenheten, så den får sin egen systembruker.
+
+Agent for systembrukere som ikke er agent-systembrukere i dag, krever at sikkerhetsvurderingen av klientfullmakter er godkjent.
 
 ## Vedtatt: Vanlige bruker- og klientflater
 
@@ -143,7 +152,7 @@ Vedtatt 23. november 2026. Klientlisten har én gruppe per fullmaktssett, og en 
 
 ## Vedtatt: Én rad for systembrukeren, og en rad per sett i Klientadministrasjon
 
-Vedtatt 23. november 2026, endret 25. november 2026. På **Brukere** er en systembruker én rad med systemnavnet, hos byrået og hos klienten. Siden for systembrukeren viser fullmaktene for egen virksomhet, fullmaktssettene med antall klienter og **Slett systembruker**. I **Klientadministrasjon** står hvert fullmaktssett som en rad under systembrukeren. En systembruker uten sett, for eksempel med `vendorLocked=false`, er én rad også der. Klienten ser alle fullmaktene systembrukeren har fra klienten, uten sett.
+Vedtatt 23. november 2026, endret 25. november 2026. På **Brukere** er en systembruker én rad med systemnavnet, hos byrået og hos klienten. Siden for systembrukeren viser fullmaktene for egen virksomhet, merket **Har klienttilgang** når systembrukeren har klienter, og **Slett bruker**, men ikke settene (endret 1. desember 2026). I **Klientadministrasjon** står hvert fullmaktssett som en rad under systembrukeren. En systembruker uten sett, for eksempel med `vendorLocked=false`, er én rad også der. Klienten ser alle fullmaktene systembrukeren har fra klienten, uten sett.
 
 {{< mermaid >}}
 graph TD

@@ -136,6 +136,7 @@ Aksept krever alltid at den som godkjenner er tilgangsstyrer, uansett flagg. Ful
 - Ingen kan fjerne Rightholder eller Agent fra en systembruker. De forsvinner bare når systembrukeren slettes, og blir stående når den siste fullmakten, klienten eller det siste settet er borte. UX ønsker ingen funksjon for å legge til systembrukere i GUI, så Altinn avviser kall som fjerner dem.
 - Rightholder eller Agent gir **Brukere**, og Agent gir Klientadministrasjon.
 - Overgangen gir Rightholder til systembrukere med bare enkeltrettigheter, og Agent til agent-systembrukere uten klienter.
+- Siden ingen kan legge til en systembruker, kan en underenhet ikke få andre fullmakter enn hovedenheten gjennom systembrukeren til hovedenheten. Fullmakter gitt på hovedenheten gjelder alle underenhetene. Trenger en underenhet egne fullmakter, må leverandøren sende en egen forespørsel for underenheten, så den får sin egen systembruker.
 
 ---
 ## Vedtatt: Fullmakter når klienten knyttes til
