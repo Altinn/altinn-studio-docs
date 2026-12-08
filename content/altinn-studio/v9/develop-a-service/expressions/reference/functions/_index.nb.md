@@ -286,7 +286,7 @@ App/ui/{taskId}/layouts/{page}.json
 }
 ```
 
-Funksjonen returnerer språket appen har valgt blant språkene den støtter. Se [hvordan appen velger språk](/nb/altinn-studio/v9/develop-a-service/look-and-feel/tekster/oversettelse/#hvordan-appen-velger-språk).
+Funksjonen returnerer språket appen har valgt blant språkene den støtter. Se [slik velger appen språk](/nb/altinn-studio/v9/develop-a-service/look-and-feel/tekster/oversettelse/#slik-velger-appen-språk).
 
 {{% /expandlarge %}}
 
