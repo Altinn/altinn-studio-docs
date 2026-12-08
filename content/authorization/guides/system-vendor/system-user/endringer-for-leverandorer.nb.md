@@ -13,7 +13,7 @@ build:
 
 ## Hva endrer seg for systemleverandører og virksomheter?
 
-Oppdatert 2. desember 2026
+Oppdatert 8. desember 2026
 
 **Det du har laget i dag, virker som før.** Endringene gir nye muligheter som du kan ta i bruk når du vil.
 
@@ -277,7 +277,8 @@ Kunden godkjenner forespørselen på samme måte som i dag, med lenken fra `conf
 - **Alt eller ingenting.** Kunden godkjenner hele forespørselen eller avviser den. Kunden kan ikke fjerne enkelte rettigheter mens de godkjenner.
 - **Den som godkjenner, må være tilgangsstyrer for virksomheten.** Det gjelder alle forespørsler, som i dag, og uansett flagg.
 - **Fullmakter for egen virksomhet krever myndighet til hver fullmakt.** Mangler kunden myndighet til én av dem, kan de ikke godkjenne.
-- **Systembrukeren vises med en gang.** Altinn knytter systembrukeren til kunden både som bruker for egen virksomhet og som mulig mottaker av klientfullmakter. Den står derfor på **Brukere** og i Klientadministrasjon rett etter godkjenningen, også før den har fått noen fullmakter (vedtatt 2. desember 2026).
+- **Systembrukeren vises med en gang.** Den står på **Brukere** rett etter godkjenningen, også før den har fått noen fullmakter. I Klientadministrasjon står den hvis virksomheten bestemmer fullmaktene, eller hvis du har bedt om fullmaktssett. Legger du til det første fullmaktssettet senere, eller fjerner du låsen, kommer systembrukeren inn i Klientadministrasjon da (vedtatt 8. desember 2026, erstatter vedtaket fra 2. desember).
+- **Systembrukeren blir stående til den slettes.** Kunden kan ikke fjerne den fra **Brukere** eller Klientadministrasjon, bare slette hele systembrukeren. Den blir også stående når den siste fullmakten, klienten eller det siste fullmaktssettet er borte.
 
 Eventuelle endringer gjør kunden etterpå, og bare når virksomheten bestemmer fullmaktene.
 
@@ -600,8 +601,9 @@ Systembrukerne står i den samme listen som personer og virksomheter på den van
 
 - På **Brukere** er en systembruker én rad med systemnavnet, for eksempel «Personalportalen». Raden går til siden for systembrukeren.
 - I Klientadministrasjon står hvert fullmaktssett som en rad under systembrukeren, for eksempel «Registrert regnskapsfører» og «Uten regnskapsførerrolle» under «Personalportalen». En systembruker uten sett, som Rapportrobot, er én rad.
-- Systembrukerne står alltid i listen, også når **Vis brukere med klienttilgang** er slått av.
-- **Slett bruker** på siden for systembrukeren sletter hele systembrukeren, med alle settene og klientkoblingene. Bekreftelsen sier det.
+- Systembrukerne står alltid på **Brukere**, også når **Vis brukere med klienttilgang** er slått av.
+- I Klientadministrasjon står systembrukere der virksomheten bestemmer, og systembrukere med fullmaktssett. Sletter leverandøren det siste settet, blir systembrukeren stående med raden **Alle fullmakter**.
+- **Slett bruker** på siden for systembrukeren sletter hele systembrukeren, med alle settene og klientkoblingene. Bekreftelsen sier det. Siden har ingen handling som bare fjerner systembrukeren fra listen, fordi den ikke kan legges til igjen.
 
 <div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-brukere.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-brukere.png" alt="Brukere for Tallmakerne AS: én liste der personer og systembrukere står sammen. Hver systembruker er én rad med systemnavnet: Egen integrasjon, Personalportalen, Rapportrobot og SmartRegnskap"></a><a href="/images/authorization/systemuser/2026-11-09/ux-klientadm-brukere.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-klientadm-brukere.png" alt="Klientadministrasjon, fanen Brukere: Kari Nordmann og Ada Eksempel, Personalportalen åpen med radene Registrert regnskapsfører og Uten regnskapsførerrolle under, og Rapportrobot som én rad. Fullmakter for egen virksomhet står ikke her"></a><a href="/images/authorization/systemuser/2026-11-09/ux-slett-systembruker.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-slett-systembruker.png" alt="Bekreftelsen Slette systembrukeren Personalportalen? Alle radene for Personalportalen forsvinner, og Personalportalen mister alle fullmaktene for 2 klienter"></a></div>
 
@@ -617,6 +619,8 @@ Siden for systembrukeren er bygget som dagens side for en bruker, med fanene **T
 <div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-lb-systembruker.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-lb-systembruker.png" alt="SmartRegnskap (systemtilgang) for Tallmakerne AS: informasjonsvarselet om at Eksempel Programvare AS bestemmer fullmaktene, og fanen Tilgangspakker med området Skatt, avgift, regnskap og toll åpent. Skattegrunnlag står uten knapp, og øverst til høyre står Slett bruker"></a><a href="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor-begge.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor-begge.png" alt="Personalportalen (systemtilgang): merket Har klienttilgang under navnet, informasjonsvarselet om at Eksempel Programvare AS bestemmer fullmaktene, og Skattegrunnlag i området Skatt, avgift, regnskap og toll. Siden viser ingen fullmaktssett"></a></div>
 
 <div style="display:flex;gap:16px;align-items:flex-start;margin-top:16px"><a href="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-systembruker-mor.png" alt="Personalportalen uten fullmakter for egen virksomhet: merket Har klienttilgang, informasjonsvarselet og teksten Denne brukeren har ingen tilgangspakker"></a><a href="/images/authorization/systemuser/2026-11-09/ux-systembruker-klienttilgang.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-systembruker-klienttilgang.png" alt="Dialogen Har klienttilgang med dagens tekst: brukeren har tilgang til en eller flere av virksomhetens klienter, med lenke til klientadministrasjon og en lukkeknapp"></a></div>
+
+<div style="max-width:720px;margin-top:16px"><a href="/images/authorization/systemuser/2026-11-09/ux-slett-bruker.png" title="Åpne skissen i full størrelse" style="display:block"><img src="/images/authorization/systemuser/2026-11-09/ux-slett-bruker.png" alt="Bekreftelsen etter Slett bruker på siden for Personalportalen: Slette systembrukeren Personalportalen? Personalportalen mister alle fullmaktene for Tallmakerne AS og alle fullmaktene for 2 klienter. Du kan ikke angre. For å bruke systemet igjen må leverandøren sende en ny forespørsel. Knappene Slett systembruker og Avbryt"></a></div>
 
 *Konseptskisser, ikke designforslag. Antall tjenester per tilgangspakke er eksempler. Klikk på et bilde for full størrelse.*
 
@@ -888,7 +892,7 @@ Klienten ser systembrukere hos byrået på samme måte som byråets ansatte, uan
 | Regel | Hva den betyr |
 |---|---|
 | R1 | **Brukere** viser alle systembrukere virksomheten eier, i samme liste som personer og virksomheter. Systembrukerne står der alltid, også når **Vis brukere med klienttilgang** er slått av. |
-| R2 | **Klientadministrasjon** og klientens side viser også systembrukere med klienttilganger eller klientkrav. |
+| R2 | **Klientadministrasjon** og klientens side viser også systembrukere som kan få klienter: alle der virksomheten bestemmer, og dem med fullmaktssett (R26). |
 | R3 | Det går fram at raden er en systembruker, og hvilket system og hvilken leverandør den tilhører. |
 | R3a | På **Brukere** er en systembruker én rad med systemnavnet, også hos klienten. Siden for systembrukeren ligner siden for en ansatt: den viser fullmaktene for egen virksomhet og merket **Har klienttilgang**, men ikke settene. I Klientadministrasjon står hvert fullmaktssett som en rad under systembrukeren, og siden for raden heter system + navnet på settet. En systembruker uten sett er én rad også der. Klienten ser alle fullmaktene systembrukeren har fra klienten, uten sett. |
 | R4 | Virksomheten oppretter ikke systembrukere med **Ny bruker**. De kommer fra en forespørsel fra leverandøren, eller fra siden **Systembrukere** når virksomheten velger et system selv. |
@@ -899,10 +903,10 @@ Klienten ser systembrukere hos byrået på samme måte som byråets ansatte, uan
 | Regel | Hva den betyr |
 |---|---|
 | R5 | Siden viser tilgangspakker og enkelttjenester uten knapper for å fjerne eller legge til enkelte fullmakter. |
-| R6 | Virksomheten kan bare slette hele systembrukeren, med alle fullmakter og klientdelegeringer. Knappen heter **Slett bruker** på siden for systembrukeren, som for andre brukere, og **Slett systembruker** på siden for hvert sett. Bekreftelsen sier at alle settene og klientkoblingene forsvinner. |
+| R6 | Virksomheten kan bare slette hele systembrukeren, med alle fullmakter og klientdelegeringer. Knappen heter **Slett bruker** på siden for systembrukeren, som for andre brukere, og **Slett systembruker** på siden for hvert sett. Bekreftelsen sier hva systembrukeren mister for virksomheten selv og for klientene, at alle settene og klientkoblingene forsvinner, og at leverandøren må sende en ny forespørsel. Ingen side har en handling som bare fjerner systembrukeren fra **Brukere** eller Klientadministrasjon (R26). |
 | R7 | Siden forklarer at leverandøren bestemmer fullmaktene, og at endringer kommer som en endringsforespørsel. |
 | R8 | Siden for en rad viser bare det fullmaktssettet. Virksomheten knytter klienten til settet og gir hele settet. En klient kan være knyttet til flere sett, altså flere rader. |
-| R8a | Leverandøren kan legge til, endre og slette fullmaktssett. Et nytt sett blir en ny rad etter de andre radene for systembrukeren, uten klienter. Når leverandøren endrer eller sletter et sett, blir fullmaktene klientene har gitt, stående. Når leverandøren fjerner låsen, sletter Altinn alle settene (R25). |
+| R8a | Leverandøren kan legge til, endre og slette fullmaktssett. Et nytt sett blir en ny rad etter de andre radene for systembrukeren, uten klienter. Når leverandøren endrer eller sletter et sett, blir fullmaktene klientene har gitt, stående. Sletter leverandøren det siste settet, blir systembrukeren stående i Klientadministrasjon med raden **Alle fullmakter**. Når leverandøren fjerner låsen, sletter Altinn alle settene (R25). |
 | R8b | Etter settene står alltid en rad, **Alle fullmakter**. Navnet er ikke bestemt. Raden viser alle fullmaktene systembrukeren har fra hver klient. Fullmakter som ikke er i noe sett, kan virksomheten slette én og én. Fullmakter som er i et sett, har teksten «I bruk i et alternativ» i stedet for knappen, men raden sier ikke hvilket sett de er i. Vi har ikke bestemt om teksten står til høyre eller som undertittel. Virksomheten kan ikke gi fullmakter her. Alle fullmaktene er blå, som i R9a, fordi systembrukeren har dem. |
 | R9 | Virksomheten kan ikke knytte en klient til et sett klienten ikke oppfyller. Siden for raden viser klienten likevel. Når byrået åpner klienten, ser de hva klienten har gitt, og hva som mangler til settet. Altinn vurderer hvert sett for seg. |
 | R9a | Når byrået åpner en klient i en rad, har hver fullmakt i alternativet én av tre farger. Blå: systembrukeren har den fra klienten, også gjennom et annet alternativ. Grå: byrået har den fra klienten, men har ikke gitt den til systembrukeren. Rød med merket **Mangler**: klienten har ikke gitt den til byrået. Tekstene under forklarer fargene, så de kan leses uten farge. |
@@ -922,7 +926,7 @@ Klienten ser systembrukere hos byrået på samme måte som byråets ansatte, uan
 | R14 | Virksomheten kan gi nye fullmakter, men bare det de selv har lov til å gi. Siden viser resten med en forklaring. |
 | R15 | Det finnes ikke noe forslag fra leverandøren (endret 2. desember 2026). Alle fullmakter for egen virksomhet er gitt av virksomheten, direkte eller etter en forespørsel om fullmakt, og virksomheten kan fjerne dem. |
 | R16 | En systembruker uten fullmakter forklarer at systemet ikke kan gjøre noe ennå, og har en tydelig inngang til å gi fullmakter. |
-| R17 | Virksomheten kan slette hele systembrukeren. |
+| R17 | Virksomheten kan slette hele systembrukeren, som i R6. |
 | R18 | For klientene er systembrukeren lik en vanlig ansatt med klienttilganger. For hver klient velger virksomheten tilgangspakker og enkelttjenester én og én, blant fullmaktene klienten har gitt. |
 | R19 | Virksomheten kan bare gi en enkelttjeneste videre hvis klienten har gitt den som enkelttjeneste. Handlingene, for eksempel lese og skrive, følger det klienten har gitt. |
 | R20 | Systembrukeren har ingen fullmaktssett, så den har ingen fullmakter fra en ny klient før virksomheten gir dem, med **Gi fullmakt** eller **Gi alle** for klienten. Siden har ikke **Legg til alle klienter** når virksomheten bestemmer. |
@@ -937,3 +941,4 @@ Klienten ser systembrukere hos byrået på samme måte som byråets ansatte, uan
 | R23 | Lenker fra siden **Systembrukere** leder til de nye sidene, ikke til den gamle klientsiden. |
 | R24 | Systembrukerens side viser hvem som bestemmer fullmaktene. Hvordan, har vi ikke bestemt. |
 | R25 | Leverandøren kan fjerne låsen uten at virksomheten må godkjenne det. Da bestemmer virksomheten fullmaktene, og Altinn sletter fullmaktssettene uten å fjerne fullmakter. En systembruker som har vært åpen, kan ikke bli låst igjen. Bare leverandøren kan fjerne låsen. Virksomheten kan ikke fjerne den selv, med mindre den selv er leverandør av systemet. |
+| R26 | Forespørselen bestemmer hvor systembrukeren står. Med `vendorLocked: false` står den på **Brukere** og i Klientadministrasjon fra godkjenningen. Med `vendorLocked: true` står den på **Brukere**, og i Klientadministrasjon hvis forespørselen har fullmaktssett. Legger leverandøren til det første settet eller fjerner låsen, kommer systembrukeren inn i Klientadministrasjon. Ingen kan fjerne systembrukeren fra en av listene. Den forsvinner bare når den slettes, og blir stående når den siste fullmakten, klienten eller det siste settet er borte (vedtatt 8. desember 2026). |

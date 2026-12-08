@@ -12,7 +12,7 @@ build:
 
 ## Vedtak og videre avklaringer
 
-Oppdatert 2. desember 2026. Vedtakene fra møtet 16. oktober er supplert med senere avklaringer.
+Oppdatert 8. desember 2026. Vedtakene fra møtet 16. oktober er supplert med senere avklaringer.
 
 Én forespørsel for egen virksomhet og klienter. Tilgangsstyring på de vanlige bruker- og klientflatene.
 
@@ -128,7 +128,14 @@ Forespørsel om fullmakter for klienter er ikke planlagt i denne endringen. Vedt
 
 Fullmaktssettene tildeler ingen klienttilgang på dette tidspunktet. De definerer hvilke fullmakter som kan delegeres senere.
 
-Aksept krever alltid at den som godkjenner er tilgangsstyrer, uansett flagg. Fullmakter for egen virksomhet krever i tillegg myndighet til hver fullmakt. Er listene for egen virksomhet tomme, er tilgangsstyrer det eneste Altinn kontrollerer ved aksept. Med `vendorLocked=false` kan virksomheten gi fullmaktene senere i GUI. Ved aksept knytter Altinn systembrukeren til eieren med rollene Rightholder og Agent, så den står på **Brukere** og i Klientadministrasjon før noe er delegert (vedtatt 2. desember 2026).
+Aksept krever alltid at den som godkjenner er tilgangsstyrer, uansett flagg. Fullmakter for egen virksomhet krever i tillegg myndighet til hver fullmakt. Er listene for egen virksomhet tomme, er tilgangsstyrer det eneste Altinn kontrollerer ved aksept. Med `vendorLocked=false` kan virksomheten gi fullmaktene senere i GUI. Ved aksept knytter Altinn systembrukeren til eieren med rollene Rightholder og Agent etter forespørselen (vedtatt 8. desember 2026, erstatter vedtaket 2. desember):
+
+- Med `vendorLocked=false` får systembrukeren alltid begge.
+- Med `vendorLocked=true` gir lister for egen virksomhet Rightholder, også med bare enkeltrettigheter, og fullmaktssett gir Agent.
+- Senere gir det første settet Agent, og den første fullmakten fra en endringsforespørsel gir Rightholder. Fjerner leverandøren låsen, får systembrukeren den som mangler.
+- Ingen kan fjerne Rightholder eller Agent fra en systembruker. De forsvinner bare når systembrukeren slettes, og blir stående når den siste fullmakten, klienten eller det siste settet er borte. UX ønsker ingen funksjon for å legge til systembrukere i GUI, så Altinn avviser kall som fjerner dem.
+- Rightholder eller Agent gir **Brukere**, og Agent gir Klientadministrasjon.
+- Overgangen gir Rightholder til systembrukere med bare enkeltrettigheter, og Agent til agent-systembrukere uten klienter.
 
 ---
 ## Vedtatt: Fullmakter når klienten knyttes til
@@ -181,7 +188,7 @@ Alle systembrukere skal vises i den vanlige brukeroversikten og i den relevante 
 
 Flagget styrer handlingsrommet for delegering. Det er ikke et filter for hvilke systembrukere brukeren får se.
 
-På **Brukere** står systembrukere i samme liste som personer og virksomheter, og alltid, også når **Vis brukere med klienttilgang** er slått av. Fanen **Brukere** i Klientadministrasjon er én liste over brukere med klienttilgang, som i dag (vedtatt 23. november 2026).
+På **Brukere** står systembrukere i samme liste som personer og virksomheter, og alltid, også når **Vis brukere med klienttilgang** er slått av. Fanen **Brukere** i Klientadministrasjon er én liste over brukere med klienttilgang, som i dag (vedtatt 23. november 2026). Klientadministrasjon viser systembrukere med Agent, altså alle der virksomheten bestemmer og dem med fullmaktssett (vedtatt 8. desember 2026, se «Fullmakter ved aksept»).
 
 ---
 ## Vedtatt: Én rad for systembrukeren, og en rad per sett i Klientadministrasjon
@@ -246,7 +253,7 @@ Man kan ikke fjerne en enkelt tilgangspakke eller enkeltrettighet separat på de
 ---
 ## Illustrasjon: Samlet sletting fra brukersiden
 
-<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-lb-systembruker.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-lb-systembruker.png" alt="SmartRegnskap: Eksempel Programvare AS bestemmer fullmaktene. Skattegrunnlag og Innsending av MVA-melding står uten knapper, og siden har Slett systembruker"></a><a href="/images/authorization/systemuser/2026-11-09/ux-slett-systembruker.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-slett-systembruker.png" alt="Bekreftelsen Slette systembrukeren Personalportalen? Begge radene for Personalportalen forsvinner, og Personalportalen mister alle fullmaktene for 2 klienter"></a></div>
+<div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-lb-systembruker.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-lb-systembruker.png" alt="SmartRegnskap: Eksempel Programvare AS bestemmer fullmaktene. Skattegrunnlag og Innsending av MVA-melding står uten knapper, og siden har Slett bruker"></a><a href="/images/authorization/systemuser/2026-11-09/ux-slett-bruker.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-slett-bruker.png" alt="Bekreftelsen etter Slett bruker: Slette systembrukeren Personalportalen? Personalportalen mister alle fullmaktene for Tallmakerne AS og alle fullmaktene for 2 klienter. Du kan ikke angre. Knappene Slett systembruker og Avbryt"></a><a href="/images/authorization/systemuser/2026-11-09/ux-slett-systembruker.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-slett-systembruker.png" alt="Bekreftelsen Slette systembrukeren Personalportalen? Begge radene for Personalportalen forsvinner, og Personalportalen mister alle fullmaktene for 2 klienter"></a></div>
 
 *Konseptskisser, ikke designforslag. Klikk på et bilde for full størrelse.*
 
