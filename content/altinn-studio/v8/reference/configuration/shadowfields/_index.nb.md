@@ -18,7 +18,7 @@ og Altinn.App.Core.
 {{% /notice %}}
 
 {{% notice warning %}}
-Hjelpefelter er vanlige felt i skjemadataene frem til oppgaven er ferdig. Ikke legg opplysninger brukeren ikke skal se i hjelpefelter, og kontroller verdiene i koden før appen bruker dem.
+Hjelpefelter er vanlige felt i skjemadataene frem til oppgaven er ferdig. Opplysninger brukeren ikke skal se, legger du i en egen datatype i stedet. Se [beskyttede data](/nb/altinn-studio/v8/concepts/data-model/restricted-data/). Kontroller verdiene i hjelpefeltene i koden før appen bruker dem.
 {{% /notice %}}
 
 ## Konfigurasjon
