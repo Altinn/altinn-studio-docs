@@ -1,56 +1,70 @@
 ---
 title: Beskyttede data
-description: Slik setter du opp ekstra databeskyttelse for en app
-tags: [needsReview]
+description: Slik setter du opp ekstra tilgangskontroll for data i appen
+tags: [Reviewed]
 
 ---
 
 {{% insert "content/altinn-studio/v9/develop-a-service/data/restricted-data/shared/style.css.md" %}}
 
-Beskyttede data er informasjon som krever ekstra tilgangskontroll, for eksempel personopplysninger eller konfidensiell/klassifisert informasjon. Les mer om [konseptet beskyttede data](/nb/altinn-studio/v9/parkinglot/explanations/data-model/restricted-data/).
+Beskyttede data er opplysninger som krever ekstra tilgangskontroll, for eksempel personopplysninger om andre enn brukeren, eller konfidensiell eller gradert informasjon.
 
-## Sett opp Maskinporten
-Du må sette opp Maskinporten for at appen skal kunne utføre handlinger på vegne av tjenesteeier. Se [integrere en Altinn-app med Maskinporten](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/).
+Vanligvis trenger brukeren handlingene `read` og `write` i [autorisasjonspolicyen]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/authorization" >}}) for å lese og endre dataene i appen. For en datatype med beskyttede data krever du i tillegg egne handlinger, som du bare gir til dem som skal ha tilgang. Datatypen beskriver én type data i appen, for eksempel skjemadataene eller vedleggene.
 
-## Sett opp datatyper
-Filen `applicationmetadata.json` definerer alle [datatyper](/nb/api/models/app-metadata/#datatype) i en app. Her angir du hvilke [handlinger](/nb/altinn-studio/v9/develop-a-service/reference/configuration/authorization/#action-attributter) som kreves for den beskyttede datatypen.
+Du bør vurdere beskyttede data hvis appen
 
-I dette eksempelet setter du opp en ny datatype der du angir egenskapene `actionRequiredToRead` og `actionRequiredToWrite`, og deaktiverer `autoCreate`. Du bruker identifikatoren `restrictedDataModel`, men navnet i seg selv er ikke viktig.
+- har flere brukere som ikke skal se hverandres data
+- samler inn sensitiv eller gradert informasjon om andre enn brukeren
+- har data som brukeren skal kunne lese, men ikke endre
+
+I eksempelet på denne siden henter appen opplysninger om ektefellen til brukeren fra et annet system. Appen bruker opplysningene i en utregning, men brukeren skal ikke se dem.
+
+## Sette opp Maskinporten
+
+Appen må kunne hente og lagre data på vegne av tjenesteeieren. Da må du sette opp Maskinporten. Se [Integrere Altinn-app med Maskinporten]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten" >}}).
+
+## Sette opp datatypen
+
+Du legger til datatypen i filen `applicationmetadata.json`, som beskriver alle [datatypene]({{< relref "/api/models/app-metadata" >}}#datatype) i appen. Med egenskapene `actionRequiredToRead` og `actionRequiredToWrite` oppgir du hvilke [handlinger]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/authorization" >}}#action-attributter) som kreves for å lese og endre dataene.
+
+I eksempelet heter datatypen `restrictedDataModel`, men du kan velge et annet navn. `autoCreate` er `false`, fordi appen skal lage dataelementet selv når steget starter, og fylle det med opplysninger fra et annet system.
 
 {{% insert "content/altinn-studio/v9/develop-a-service/data/restricted-data/shared/Applicationmetadata.json.md" %}}
 
-{{% notice warning %}}
-Du deaktiverer auto-create fordi den [oppdaterte autorisasjonspolicyen](#sett-opp-autorisasjonspolicy) ikke gir lese- eller skrivetilgang til brukere. Hvis du prøver å opprette et dataelement av typen `restrictedDataModel` med en brukers autorisasjonstoken, får du en 403-Forbidden-feil.
-{{% /notice %}}
+## Sette opp autorisasjonspolicyen
 
-## Sett opp autorisasjonspolicy
-Ta utgangspunkt i [standard policy.xml-fil](/nb/altinn-studio/v9/develop-a-service/reference/configuration/authorization/), og endre regel #2 for å gi tjenesteeieren tilgang til de nye handlingene.
+Ta utgangspunkt i [standardfilen `policy.xml`]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/authorization" >}}), og legg til de nye handlingene i regel 2. Det er regelen for tjenesteeieren. Brukerne får ikke de nye handlingene, og kan derfor verken lese eller endre de beskyttede dataene.
 
 {{% insert "content/altinn-studio/v9/develop-a-service/data/restricted-data/shared/Policy.xml.md" %}}
 
-## Interaksjon med beskyttede data
-Siden `restrictedDataModel` ikke opprettes automatisk eller er knyttet til brukerens normale dataflyt, må du skrive all relevant logikk manuelt.
+## Lese og skrive beskyttede data
 
-I denne delen oppretter du en tjeneste som hjelper deg å samhandle med beskyttede data, før du ser hvordan du kan opprette, endre og lese beskyttede dataelementer i en vanlig prosessflyt.
+Appen henter og lagrer vanligvis data med tilgangen til brukeren. Brukeren har ikke tilgang til de beskyttede dataene, så du må skrive kode som henter og lagrer dem med tilgangen til tjenesteeieren.
 
-### Lag en hjelpetjeneste
-For å forenkle autorisasjon og samhandling med den beskyttede datamodellen, kan du opprette en hjelpetjeneste som håndterer denne kompleksiteten.
+Først lager du en hjelpetjeneste. Deretter ser du hvordan appen lager, endrer og leser beskyttede data i en vanlig prosess.
+
+### Lage en hjelpetjeneste
+
+Hjelpetjenesten henter, lager og oppdaterer dataelementer med tilgangen til tjenesteeieren (`StorageAuthenticationMethod.ServiceOwner()`).
 
 {{% insert "content/altinn-studio/v9/develop-a-service/data/restricted-data/shared/RestrictedDataHelper.cs.md" %}}
 
-Du kan registrere denne tjenesten i `Program.cs` og bruke den med [dependency injection](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection) der du trenger den.
+Du registrerer tjenesten i `Program.cs`. Da kan du bruke den i andre klasser ved å ta den inn i konstruktøren ([dependency injection](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection)).
 
 {{% insert "content/altinn-studio/v9/develop-a-service/data/restricted-data/shared/Program.cs.md" %}}
 
-### Skriv data
-Som nevnt tidligere, må du manuelt opprette dataelementet når appen går inn i prosessteget `Task_1`.
+### Skrive data
 
-Eksempelet under gjør dette i en [prosess-hook]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}) som implementerer `IOnTaskStartingHandler`. Den henter informasjon fra et fiktivt API og lagrer den i den beskyttede datamodellen. Hooken skriver gjennom `context.InstanceDataMutator`, som plattformen lagrer når hooken er ferdig, så du trenger ikke `RestrictedDataHelper` her. Informasjonen er ikke tilgjengelig for brukeren, men appen kan hente den senere.
+Appen lager dataelementet når prosessen går inn i steget `Task_1`.
+
+Eksempelet under gjør dette i en [prosess-hook]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}) som tar i bruk `IOnTaskStartingHandler`. Hooken henter opplysninger fra et tenkt API og lagrer dem i den beskyttede datamodellen. Hooken kjører med tilgangen til tjenesteeieren og skriver gjennom `context.InstanceDataMutator`. Appen lagrer endringene når hooken er ferdig, så du trenger ikke hjelpetjenesten her.
+
+Hooken kan kjøre flere ganger, for eksempel hvis appen prøver på nytt etter en feil. Derfor oppdaterer eksempelet dataelementet hvis det finnes fra før.
 
 {{% insert "content/altinn-studio/v9/develop-a-service/data/restricted-data/shared/ProcessTaskStartHandler.cs.md" %}}
 
-### Les data
-I koden under lager du en implementasjon av `IDataWriteProcessor`-grensesnittet, der du utfører en fiktiv skatteberegning. Denne beregningen krever informasjon du tidligere har lagret i den beskyttede datamodellen, så du bruker [RestrictedDataHelper.GetOrCreateData](#lag-en-hjelpetjeneste) for å hente den.
+### Lese data
+
+Eksempelet under tar i bruk `IDataWriteProcessor` og regner ut en tenkt skattesats når brukeren endrer inntekten sin. Utregningen trenger opplysningene som hooken lagret i den beskyttede datamodellen, så eksempelet henter dem med [`RestrictedDataHelper.GetOrCreateData`](#lage-en-hjelpetjeneste). Les mer om `IDataWriteProcessor` i [Endre skjemadata automatisk]({{< relref "/altinn-studio/v9/develop-a-service/data/dataprocessing" >}}).
 
 {{% insert "content/altinn-studio/v9/develop-a-service/data/restricted-data/shared/DataWriteHandler.cs.md" %}}
-  
