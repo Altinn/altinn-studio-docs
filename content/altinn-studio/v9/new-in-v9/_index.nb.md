@@ -1,7 +1,7 @@
 ---
 title: Hvorfor v9?
 linktitle: Nytt i v9
-description: Bakgrunnen for v9, og hva den nye versjonen betyr for deg som eier eller utvikler en Altinn-app.
+description: Bakgrunnen for v9 og hva den nye versjonen betyr for deg som eier eller utvikler en Altinn-app.
 weight: 2
 toc: true
 tags: [Reviewed]
@@ -24,26 +24,26 @@ Skal du oppgradere en app fra v8? Følg [veiledningen for å oppgradere appen fr
 
 ## En ny prosessmotor flytter prosessen videre
 
-I v9 er det prosessmotoren som flytter prosessen fra ett steg til det neste. Prosessmotoren er en egen tjeneste i Altinn-plattformen. Appen bestemmer hva som skal skje, og prosessmotoren kaller appen for å gjøre hvert steg. Etter hvert steg lagrer prosessmotoren hvor langt den har kommet.
+I v9 er det prosessmotoren som flytter prosessen fra ett steg til det neste. Den er en egen tjeneste i Altinn-plattformen. Appen bestemmer hva som skal skje, og prosessmotoren kaller appen for å gjøre hvert steg. Etter hvert steg lagrer prosessmotoren hvor langt den har kommet.
 
 Det gir disse fordelene:
 
 - Feiler et steg fordi noe er midlertidig nede, prøver prosessmotoren på nytt. Steg som allerede er fullført, kjører ikke en gang til.
-- Gir prosessmotoren opp, stopper instansen der feilen skjedde. Dere finner den under **Instanser med problemer** i Altinn Studio og kan starte arbeidsflyten på nytt derfra når feilen er rettet.
+- Gir prosessmotoren opp, stopper instansen der feilen skjedde. Du finner den under **Instanser med problemer** i Altinn Studio og kan prøve på nytt derfra når feilen er rettet.
 - En systemoppgave kan vente på svar fra et annet system, for eksempel en kvittering fra eFormidling. Brukeren trenger ikke vente imens.
 
 Det betyr dette for deg:
 
-- Når brukeren sender inn, venter appen fortsatt til prosessen har gått videre, som før.
-- Et steg kan kjøre mer enn én gang. Har appen egen kode i prosessen, må den tåle det. [Slik prøver prosessmotoren på nytt]({{< relref "/altinn-studio/v9/develop-a-service/process" >}}#prosessmotoren-prøver-på-nytt).
-- Mens prosessmotoren jobber med en overgang, er instansen låst, og ingen kan endre dataene i den.
+- Brukeren som sender inn, venter fortsatt til prosessen har gått videre.
+- Et steg kan kjøre mer enn én gang. Har appen egen kode i prosessen, må koden tåle det. [Slik prøver prosessmotoren på nytt]({{< relref "/altinn-studio/v9/develop-a-service/process" >}}#prosessmotoren-prøver-på-nytt).
+- Mens prosessmotoren flytter prosessen videre, er instansen låst, og ingen kan endre dataene i den.
 - Systemer som flytter prosessen med API-et til appen, kan få nye svar. [Slik svarer appen systemet]({{< relref "/altinn-studio/v9/develop-a-service/process/process-api" >}}).
 
 Siden om [prosessen]({{< relref "/altinn-studio/v9/develop-a-service/process" >}}) forklarer hvordan prosessmotoren virker.
 
 ## Frontenden følger med appen
 
-I v8 hentet appen frontenden fra Altinns CDN. Nye versjoner av frontenden kom dermed ut til alle appene uten at tjenesteeierne gjorde noe.
+I v8 hentet appene frontenden fra ett felles sted hos Altinn. Rettelser og forbedringer i frontenden kom dermed ut til alle appene uten at tjenesteeierne gjorde noe.
 
 I v9 er frontenden en del av pakkene appen bygger på, og appen leverer den selv. Det betyr dette for deg:
 
@@ -52,10 +52,16 @@ I v9 er frontenden en del av pakkene appen bygger på, og appen leverer den selv
 
 Appen bygger også HTML-siden selv, så de fleste apper har ikke lenger filen `Index.cshtml` etter oppgraderingen. Det gir to fordeler:
 
-- Appen kan forberede mer av informasjonen den trenger med en gang, og laster derfor raskere i nettleseren til brukeren.
-- Vi får større rom til å videreutvikle bibliotekene uten å be deg endre denne filen. Du kan fortsatt [legge til egne JavaScript- og CSS-filer]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/custom-css-js" >}}) hvis du vil overstyre noe.
+- Appen kan gjøre klar mer av informasjonen med en gang og laster derfor raskere i nettleseren til brukeren.
+- Vi kan videreutvikle bibliotekene uten å be deg endre denne filen. Du kan fortsatt [legge til egne JavaScript- og CSS-filer]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/custom-css-js" >}}) hvis du vil overstyre noe.
 
-Noen apper beholder `Index.cshtml`. Det gjelder apper som ikke tilbyr brukeropplevelsen fra app-frontenden vår, apper som har bygget sin egen versjon av den og apper med en helt egen frontend. Har appen din fortsatt filen etter oppgraderingen, går vi ut fra at du vil styre innholdet og frontenden selv.
+Noen apper beholder `Index.cshtml`. Det gjelder apper som
+
+- ikke tilbyr brukeropplevelsen fra app-frontenden vår
+- har bygget sin egen versjon av app-frontenden
+- har en helt egen frontend
+
+Har appen din fortsatt filen etter oppgraderingen, går vi ut fra at du vil styre innholdet og frontenden selv.
 
 ## Skjemaene er lettere å lese og fylle ut
 
@@ -66,14 +72,14 @@ Alle felt har også fått en etikett etter ledeteksten:
 - Påkrevde felt har **Må fylles ut** i stedet for `*`.
 - Andre felt har **Valgfritt**.
 
-Banneret «Påkrevde felter er markert med *» er borte. Du kan [skjule etiketten **Valgfritt** på enkeltfelt]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/felt-innstillinger" >}}) eller [i hele appen eller en oppgave]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings#skjule-etiketten-for-valgfrie-felt" >}}).
+Banneret «Påkrevde felter er markert med *» er borte. Du kan [skjule etiketten **Valgfritt** på enkeltfelt]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/felt-innstillinger" >}}) eller [i hele appen eller i en oppgave]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings#skjule-etiketten-for-valgfrie-felt" >}}).
 
 Både den nye skrifttypen og etikettene kan gjøre at tekst går over flere linjer enn før. Se gjennom skjemaene etter oppgraderingen, og sjekk at du er fornøyd med hvordan de ser ut.
 
 ## studioctl er kommandolinjeverktøyet
 
-Du bruker `studioctl` til å logge inn, klone appen, starte en lokal testplattform og kjøre appen på egen maskin. Det er også `studioctl` som oppgraderer appen din fra v8 til v9, og til nyere versjoner av v9.
+Du bruker `studioctl` til å logge inn, hente appen, starte en lokal testplattform og kjøre appen på egen maskin. Det er også `studioctl` som oppgraderer appen din fra v8 til v9 og til nyere versjoner av v9.
 
-Se [veiledningen for å jobbe med tjenesten lokalt på egen maskin]({{< relref "/altinn-studio/v9/getting-started/development/localtest" >}}) for hvordan du bruker verktøyet i det daglige.
+[Veiledningen for å jobbe med tjenesten lokalt på egen maskin]({{< relref "/altinn-studio/v9/getting-started/development/localtest" >}}) viser hvordan du bruker verktøyet i det daglige.
 
 {{<children />}}
