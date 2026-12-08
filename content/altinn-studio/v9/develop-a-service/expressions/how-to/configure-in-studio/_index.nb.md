@@ -4,7 +4,7 @@ linktitle: Bygge uttrykk med Altinn Studio
 weight: 8
 description: Slik bygger du uttrykk i Altinn Studio.
 hidden: false
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Denne dokumentasjonen beskriver _hvordan_ du kan bygge uttrykk knyttet til komponentfelt ved hjelp av dynamikkverktøyet i Altinn Studio. I Altinn Studio kalles konseptet for _logikk_, der et uttrykk omtales som en _logikkregel_.
@@ -21,7 +21,7 @@ Denne dokumentasjonen beskriver _hvordan_ du kan bygge uttrykk knyttet til kompo
 
 ## Slik bygger du uttrykk i Altinn Studio
 
-Når du bygger uttrykk i uttrykkspanelet i Studio, kan du legge til ett uttrykk for hver av de følgende tilstandene:
+Du bygger uttrykk under **Valg for dynamikk** i panelet til høyre når du har valgt en komponent i Utforming. Klikk på **Lag en ny logikkregel** for å starte. Du kan legge til ett uttrykk for hver av disse tilstandene:
 - `hidden`
 - `required`
 - `readOnly`
