@@ -4,6 +4,10 @@ description: Hvordan opprette egendefinerte e-postvarslinger for apper.
 weight: 400
 ---
 
+{{% notice warning %}}
+`IEmailNotificationClient` er foreldet. Den bruker et endepunkt i Altinn Notifications som blir fjernet. Bruk `INotificationOrderClient` i stedet. Den finnes fra versjon 8.11.0 av `Altinn.App.Core` og bestiller både e-post og SMS. [Dokumentasjonen for v9]({{< relref "/altinn-studio/v9/develop-a-service/integration/notifications/email" >}}) viser hvordan du bygger bestillingen. Grensesnittet og modellene i eksempelet finnes også i v8.
+{{% /notice %}}
+
 ## Aktiver generering av e-postvarslinger i applikasjonen din
 
 E-postklienten legges automatisk til i applikasjonen. For å bruke den, injiser `IEmailNotificationClient`-interface. 

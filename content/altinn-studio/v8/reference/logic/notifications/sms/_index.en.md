@@ -4,6 +4,10 @@ description: How to create custom SMS notifications for apps.
 weight: 400
 ---
 
+{{% notice warning %}}
+`ISmsNotificationClient` is obsolete. It uses an Altinn Notifications endpoint that is being removed. Use `INotificationOrderClient` instead. It is available from version 8.11.0 of `Altinn.App.Core` and orders both email and SMS. The [v9 documentation](/nb/altinn-studio/v9/develop-a-service/integration/notifications/sms/) (documentation available in Norwegian only) shows how to build the order. The interface and models in the example are also available in v8.
+{{% /notice %}}
+
 ## Activate generation of SMS notifications in your application
 
 The SMS client is automatically added to the application. To use it, inject the `IEmailNotificationClient`-interface. 

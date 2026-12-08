@@ -7,25 +7,30 @@ tags: [Reviewed]
 
 ## Aktivere e-postvarsling i appen din
 
-E-postklienten er allerede registrert i appen. Du bruker den ved å ta inn grensesnittet `IEmailNotificationClient` i konstruktøren til klassen din.
-Grensesnittet definerer en metode du bruker til å bestille en e-postvarsling fra [Altinn Varslinger-API-et]({{< relref "/notifications" >}}).
+Varslingsklienten er allerede registrert i appen. Du bruker den ved å ta inn grensesnittet `INotificationOrderClient` i konstruktøren til klassen din.
+Grensesnittet har metoden `Order`, som bestiller et varsel fra [Altinn Varslinger-API-et]({{< relref "/notifications" >}}). Den samme klienten sender både e-post og SMS. Mottakeren du oppgir i bestillingen, bestemmer kanalen.
+
+{{% notice warning %}}
+`IEmailNotificationClient` er foreldet. Den bruker et endepunkt i Altinn Varslinger som blir fjernet. Bruker appen din `IEmailNotificationClient`, bytter du til `INotificationOrderClient` slik eksempelet nedenfor viser.
+{{% /notice %}}
 
 ### Kodeeksempel
 
 Nedenfor ser du et eksempel der appen sender en e-postvarsling når brukeren har begynt å fylle ut skjemaet. Eksempelet bruker en [prosess-hook]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}) som implementerer `IOnTaskStartingHandler`.
 
-Prosessen kan kjøre hooken på nytt hvis den feiler. Bestill derfor e-posten som det siste hooken gjør, slik at et nytt forsøk ikke sender den samme e-posten to ganger.
+Prosessen kan kjøre hooken på nytt hvis den feiler. Bruk derfor `context.StepId` som `IdempotencyId`. Id-en er den samme ved hvert forsøk, så Altinn Varslinger oppretter bare én bestilling selv om hooken kjører flere ganger.
 
 ```csharp file=EmailOnStart.cs
+using System;
 using System.Threading.Tasks;
 using Altinn.App.Core.Features;
 using Altinn.App.Core.Features.Process;
-using Altinn.App.Core.Models.Notifications.Email;
+using Altinn.App.Core.Models.Notifications.Future;
 using Microsoft.Extensions.Logging;
 
 namespace Altinn.App;
 
-public class EmailOnStart(ILogger<EmailOnStart> logger, IEmailNotificationClient emailNotificationClient)
+public class EmailOnStart(ILogger<EmailOnStart> logger, INotificationOrderClient notificationOrderClient)
     : IOnTaskStartingHandler
 {
     // "Task_1" er id-en til skjemasteget i BPMN-prosessen
@@ -33,27 +38,39 @@ public class EmailOnStart(ILogger<EmailOnStart> logger, IEmailNotificationClient
 
     public async Task<HandlerResult> Execute(OnTaskStartingContext context)
     {
-        var order = new EmailNotification
+        var order = new NotificationOrderRequest
         {
-            Subject = "Skjema startet",
-            Body = "Du har begynt å fylle ut skjemaet",
+            // Samme id ved hvert forsøk, slik at et nytt forsøk ikke sender e-posten på nytt
+            IdempotencyId = context.StepId.ToString(),
             SendersReference = "<min-skjema-ref>",
-            Recipients = [new("navn.navnesen@epost.no")],
+            RequestedSendTime = DateTime.UtcNow,
+            Recipient = new NotificationRecipient
+            {
+                RecipientEmail = new RecipientEmail
+                {
+                    EmailAddress = "navn.navnesen@epost.no",
+                    Settings = new EmailSendingOptions
+                    {
+                        Subject = "Skjema startet",
+                        Body = "Du har begynt å fylle ut skjemaet",
+                    },
+                },
+            },
         };
 
         try
         {
-            var orderResult = await emailNotificationClient.Order(order, context.CancellationToken);
+            var orderResult = await notificationOrderClient.Order(order, context.CancellationToken);
             logger.LogInformation(
-                "Task started, email sent to {EmailAddress} - OrderId={OrderId}",
-                order.Recipients[0].EmailAddress,
-                orderResult.OrderId
+                "Task started, email ordered - OrderId={OrderId}, ShipmentId={ShipmentId}",
+                orderResult.OrderChainId,
+                orderResult.Notification.ShipmentId
             );
         }
-        catch (EmailNotificationException e)
+        catch (NotificationOrderException e)
         {
-            // Prosessen går videre selv om e-posten ikke ble sendt
-            logger.LogError(e, "Error sending email on task start");
+            // Prosessen går videre selv om e-posten ikke ble bestilt
+            logger.LogError(e, "Error ordering email on task start");
         }
 
         return HandlerResult.Success();
@@ -78,3 +95,29 @@ void RegisterCustomAppServices(IServiceCollection services, IConfiguration confi
     services.AddTransient<IOnTaskStartingHandler, EmailOnStart>();
 }
 ```
+
+## Sende til en person eller en virksomhet
+
+Du trenger ikke kjenne e-postadressen til mottakeren. Oppgir du et fødselsnummer i `RecipientPerson` eller et organisasjonsnummer i `RecipientOrganization`, henter Altinn Varslinger kontaktinformasjonen fra Kontakt- og reservasjonsregisteret eller Enhetsregisteret. Velg kanalen i `ChannelSchema`, og oppgi innholdet i `EmailSettings`.
+
+Dette eksempelet sender e-post til personen som eier instansen:
+
+```csharp
+var instanceOwner = context.InstanceDataMutator.Instance.InstanceOwner;
+
+var recipient = new NotificationRecipient
+{
+    RecipientPerson = new RecipientPerson
+    {
+        NationalIdentityNumber = instanceOwner.PersonNumber,
+        ChannelSchema = NotificationChannel.Email,
+        EmailSettings = new EmailSendingOptions
+        {
+            Subject = "Skjema startet",
+            Body = "Du har begynt å fylle ut skjemaet",
+        },
+    },
+};
+```
+
+Med `NotificationChannel.EmailPreferred` eller `NotificationChannel.EmailAndSms` kan varselet også gå som SMS. Da må du i tillegg oppgi `SmsSettings`. Se [SMS]({{< relref "/altinn-studio/v9/develop-a-service/integration/notifications/sms" >}}).

@@ -4,6 +4,10 @@ description: How to create custom email notifications for apps.
 weight: 400
 ---
 
+{{% notice warning %}}
+`IEmailNotificationClient` is obsolete. It uses an Altinn Notifications endpoint that is being removed. Use `INotificationOrderClient` instead. It is available from version 8.11.0 of `Altinn.App.Core` and orders both email and SMS. The [v9 documentation](/nb/altinn-studio/v9/develop-a-service/integration/notifications/email/) (documentation available in Norwegian only) shows how to build the order. The interface and models in the example are also available in v8.
+{{% /notice %}}
+
 ## Activate generation of email notifications in your application
 
 The email client is automatically added to the application. To use it, inject the `IEmailNotificationClient`-interface. 

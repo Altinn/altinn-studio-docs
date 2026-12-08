@@ -7,25 +7,30 @@ tags: [Reviewed]
 
 ## Aktivere SMS-varsling i appen din
 
-SMS-klienten er allerede registrert i appen. Du bruker den ved å ta inn grensesnittet `ISmsNotificationClient` i konstruktøren til klassen din.
-Grensesnittet definerer en metode du bruker til å bestille en SMS-varsling fra [Altinn Varslinger-API-et]({{< relref "/notifications" >}}).
+Varslingsklienten er allerede registrert i appen. Du bruker den ved å ta inn grensesnittet `INotificationOrderClient` i konstruktøren til klassen din.
+Grensesnittet har metoden `Order`, som bestiller et varsel fra [Altinn Varslinger-API-et]({{< relref "/notifications" >}}). Den samme klienten sender både e-post og SMS. Mottakeren du oppgir i bestillingen, bestemmer kanalen.
+
+{{% notice warning %}}
+`ISmsNotificationClient` er foreldet. Den bruker et endepunkt i Altinn Varslinger som blir fjernet. Bruker appen din `ISmsNotificationClient`, bytter du til `INotificationOrderClient` slik eksempelet nedenfor viser.
+{{% /notice %}}
 
 ### Kodeeksempel
 
 Nedenfor ser du et eksempel der appen sender en SMS-varsling når brukeren har begynt å fylle ut skjemaet. Eksempelet bruker en [prosess-hook]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}) som implementerer `IOnTaskStartingHandler`.
 
-Prosessen kan kjøre hooken på nytt hvis den feiler. Bestill derfor SMS-en som det siste hooken gjør, slik at et nytt forsøk ikke sender den samme SMS-en to ganger.
+Prosessen kan kjøre hooken på nytt hvis den feiler. Bruk derfor `context.StepId` som `IdempotencyId`. Id-en er den samme ved hvert forsøk, så Altinn Varslinger oppretter bare én bestilling selv om hooken kjører flere ganger.
 
 ```csharp file=SmsOnStart.cs
+using System;
 using System.Threading.Tasks;
 using Altinn.App.Core.Features;
 using Altinn.App.Core.Features.Process;
-using Altinn.App.Core.Models.Notifications.Sms;
+using Altinn.App.Core.Models.Notifications.Future;
 using Microsoft.Extensions.Logging;
 
 namespace Altinn.App;
 
-public class SmsOnStart(ILogger<SmsOnStart> logger, ISmsNotificationClient smsNotificationClient)
+public class SmsOnStart(ILogger<SmsOnStart> logger, INotificationOrderClient notificationOrderClient)
     : IOnTaskStartingHandler
 {
     // "Task_1" er id-en til skjemasteget i BPMN-prosessen
@@ -33,27 +38,39 @@ public class SmsOnStart(ILogger<SmsOnStart> logger, ISmsNotificationClient smsNo
 
     public async Task<HandlerResult> Execute(OnTaskStartingContext context)
     {
-        var order = new SmsNotification
+        var order = new NotificationOrderRequest
         {
-            SenderNumber = "<sender>",
-            Body = "Du har startet innfylling av skjema",
+            // Samme id ved hvert forsøk, slik at et nytt forsøk ikke sender SMS-en på nytt
+            IdempotencyId = context.StepId.ToString(),
             SendersReference = "<min-skjema-ref>",
-            Recipients = [new("0047XXXXXXXX")],
+            RequestedSendTime = DateTime.UtcNow,
+            Recipient = new NotificationRecipient
+            {
+                RecipientSms = new RecipientSms
+                {
+                    PhoneNumber = "+47XXXXXXXX",
+                    Settings = new SmsSendingOptions
+                    {
+                        Sender = "<avsender>",
+                        Body = "Du har begynt å fylle ut skjemaet",
+                    },
+                },
+            },
         };
 
         try
         {
-            var orderResult = await smsNotificationClient.Order(order, context.CancellationToken);
+            var orderResult = await notificationOrderClient.Order(order, context.CancellationToken);
             logger.LogInformation(
-                "Task started, SMS sent to {MobileNumber} - OrderId={OrderId}",
-                order.Recipients[0].MobileNumber,
-                orderResult.OrderId
+                "Task started, SMS ordered - OrderId={OrderId}, ShipmentId={ShipmentId}",
+                orderResult.OrderChainId,
+                orderResult.Notification.ShipmentId
             );
         }
-        catch (SmsNotificationException e)
+        catch (NotificationOrderException e)
         {
-            // Prosessen går videre selv om SMS-en ikke ble sendt
-            logger.LogError(e, "Error sending SMS on task start");
+            // Prosessen går videre selv om SMS-en ikke ble bestilt
+            logger.LogError(e, "Error ordering SMS on task start");
         }
 
         return HandlerResult.Success();
@@ -62,6 +79,8 @@ public class SmsOnStart(ILogger<SmsOnStart> logger, ISmsNotificationClient smsNo
 ```
 
 I eksempelet går prosessen videre selv om bestillingen feiler. Skal prosessen heller vente og prøve på nytt, returnerer du `HandlerResult.FailedRetryable("melding")` i `catch`-blokken. Da venter prosessen til bestillingen lykkes, og den stopper hvis alle forsøkene feiler.
+
+Altinn Varslinger sender SMS bare på dagtid, med mindre du setter `SendingTimePolicy = SendingTimePolicy.Anytime` i `SmsSendingOptions`. En SMS du bestiller utenfor dagtid, sender Altinn Varslinger når dagtiden begynner igjen.
 
 Deretter må du registrere klassen `SmsOnStart` som `IOnTaskStartingHandler` i `Program.cs`.
 
@@ -78,3 +97,29 @@ void RegisterCustomAppServices(IServiceCollection services, IConfiguration confi
     services.AddTransient<IOnTaskStartingHandler, SmsOnStart>();
 }
 ```
+
+## Sende til en person eller en virksomhet
+
+Du trenger ikke kjenne telefonnummeret til mottakeren. Oppgir du et fødselsnummer i `RecipientPerson` eller et organisasjonsnummer i `RecipientOrganization`, henter Altinn Varslinger kontaktinformasjonen fra Kontakt- og reservasjonsregisteret eller Enhetsregisteret. Velg kanalen i `ChannelSchema`, og oppgi innholdet i `SmsSettings`.
+
+Dette eksempelet sender SMS til personen som eier instansen:
+
+```csharp
+var instanceOwner = context.InstanceDataMutator.Instance.InstanceOwner;
+
+var recipient = new NotificationRecipient
+{
+    RecipientPerson = new RecipientPerson
+    {
+        NationalIdentityNumber = instanceOwner.PersonNumber,
+        ChannelSchema = NotificationChannel.Sms,
+        SmsSettings = new SmsSendingOptions
+        {
+            Sender = "<avsender>",
+            Body = "Du har begynt å fylle ut skjemaet",
+        },
+    },
+};
+```
+
+Med `NotificationChannel.SmsPreferred` eller `NotificationChannel.EmailAndSms` kan varselet også gå som e-post. Da må du i tillegg oppgi `EmailSettings`. Se [E-post]({{< relref "/altinn-studio/v9/develop-a-service/integration/notifications/email" >}}).
