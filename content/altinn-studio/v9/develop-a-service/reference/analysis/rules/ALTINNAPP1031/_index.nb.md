@@ -1,6 +1,6 @@
 ---
 title: "ALTINNAPP1031: signeringsoppgaven krever ingen signatur"
-description: "En signeringsoppgave krever ingen signatur, fordi ingen minCount over 0 på signaturdatatypen gjelder i oppgaven, eller fordi oppgaven deler signaturdatatype med en tidligere signeringsoppgave"
+description: "En signeringsoppgave krever ingen signatur, fordi ingen minCount over 0 på signaturdatatypen gjelder i oppgaven, eller fordi oppgaven deler signaturdatatype med en tidligere oppgave"
 weight: 131
 ---
 
@@ -15,8 +15,13 @@ En signeringsoppgave krever signatur når `minCount` på signaturdatatypen er mi
 - `taskIds` på signaturdatatypen inneholder oppgaven
 
 Regelen melder også fra når en signeringsoppgave bruker samme signaturdatatype som en tidligere
-signeringsoppgave, altså en signeringsoppgave som en instans kan gå videre fra til denne uten å avslå
-den. En sekvensflyt som en gateway rett etter oppgaven bare tar ved `reject`
+oppgave. En tidligere oppgave er
+
+- en signeringsoppgave som en instans kan gå videre fra til denne uten å avslå den, eller
+- en oppgave av en annen type med `<altinn:signatureConfig>` som en instans kan gå videre fra til
+  denne
+
+En sekvensflyt som en gateway rett etter en signeringsoppgave bare tar ved `reject`
 (`["equals", ["gatewayAction"], "reject"]`), teller ikke. To alternative signeringsoppgaver
 som begge sender instansen tilbake til skjemaet ved `reject`, kan derfor dele signaturdatatype.
 
@@ -33,7 +38,7 @@ Du retter det slik:
 
 - Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`.
 - Sett `minCount` på signaturdatatypen til det minste antallet signaturer oppgaven trenger, minst 1. `maxCount` må være 0, som betyr ingen øvre grense, eller minst like høy som `minCount`.
-- Gi oppgaven en egen signaturdatatype hvis den deler signaturdatatype med en tidligere signeringsoppgave.
+- Gi oppgaven en egen signaturdatatype hvis den deler signaturdatatype med en tidligere oppgave.
 
 Når du legger til en signeringsoppgave i Altinn Studio Designer, setter Designer
 `runDefaultValidator` og `minCount` for deg, og gir oppgaven en egen signaturdatatype.

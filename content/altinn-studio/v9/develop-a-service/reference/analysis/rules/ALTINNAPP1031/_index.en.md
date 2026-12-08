@@ -1,7 +1,7 @@
 ---
 draft: true
 title: "ALTINNAPP1031: signing task requires no signature"
-description: "A signing task requires no signature, because no minCount above 0 on the signature data type applies in the task, or because the task shares its signature data type with an earlier signing task"
+description: "A signing task requires no signature, because no minCount above 0 on the signature data type applies in the task, or because the task shares its signature data type with an earlier task"
 weight: 131
 ---
 
@@ -15,9 +15,14 @@ and that `minCount` applies in the task. It applies in the task when
 - `<altinn:runDefaultValidator>` is `true` in `<altinn:signatureConfig>`, or
 - `taskIds` on the signature data type lists the task
 
-The rule also reports a signing task that uses the same signature data type as an earlier
-signing task, meaning a signing task that an instance can move on from to this one without
-rejecting it. A sequence flow that a gateway right after the task takes only on `reject`
+The rule also reports a signing task that uses the same signature data type as an earlier task.
+An earlier task is
+
+- a signing task that an instance can move on from to this one without rejecting it, or
+- a task of another type with an `<altinn:signatureConfig>` that an instance can move on from to
+  this one
+
+A sequence flow that a gateway right after a signing task takes only on `reject`
 (`["equals", ["gatewayAction"], "reject"]`) does not count. Two alternative signing tasks that
 both send the instance back to the form on `reject` can therefore share a signature data type.
 
@@ -36,7 +41,7 @@ You fix it like this:
 
 - Set `<altinn:runDefaultValidator>` to `true` in `<altinn:signatureConfig>`.
 - Set `minCount` on the signature data type to the fewest signatures the task needs, at least 1. `maxCount` must be 0, which means no upper limit, or at least as high as `minCount`.
-- Give the task a signature data type of its own if it shares one with an earlier signing task.
+- Give the task a signature data type of its own if it shares one with an earlier task.
 
 When you add a signing task in Altinn Studio Designer, Designer sets `runDefaultValidator` and
 `minCount` for you, and gives the task a signature data type of its own.
