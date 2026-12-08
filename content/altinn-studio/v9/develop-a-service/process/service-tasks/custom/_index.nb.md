@@ -11,7 +11,7 @@ En egendefinert systemoppgave lar appen gjøre arbeid på serveren midt i proses
 - et nytt steg i prosessen (BPMN)
 
 {{% notice info %}}
-Grensesnittet endret seg mellom v8 og v9. Har du en egendefinert systemoppgave fra før, se avsnittet om systemoppgaver i [oppgraderingsveiledningen]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}). Du finner [den tilsvarende veiledningen for v8](/nb/altinn-studio/v8/guides/development/service-tasks/custom/) i dokumentasjonen for gjeldende versjon.
+Grensesnittet endret seg mellom v8 og v9. Har du en egendefinert systemoppgave fra før, se [hva oppgraderingen endrer for egendefinerte systemoppgaver]({{< relref "/altinn-studio/v9/new-in-v9/changes" >}}#egendefinerte-systemoppgaver-trenger-ny-form-og-nye-svarverdier). Du finner [den tilsvarende veiledningen for v8](/nb/altinn-studio/v8/guides/development/service-tasks/custom/) i dokumentasjonen for gjeldende versjon.
 {{% /notice %}}
 
 ## Skrive systemoppgaven i C\#

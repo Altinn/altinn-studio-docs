@@ -48,7 +48,7 @@ Sender systemet det samme kallet to ganger samtidig, for eksempel ved et dobbelt
 
 ### `completeProcess` finnes ikke lenger
 
-I v8 kunne et system kalle `PUT .../process/completeProcess` for å kjøre prosessen gjennom alle oppgavene som var igjen, helt til slutten. Det endepunktet [finnes ikke i v9]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}#vi-har-fjernet-processcompleteprocess). Bruk `process/next` i stedet.
+I v8 kunne et system kalle `PUT .../process/completeProcess` for å kjøre prosessen gjennom alle oppgavene som var igjen, helt til slutten. Det endepunktet [finnes ikke i v9]({{< relref "/altinn-studio/v9/new-in-v9/changes" >}}#vi-har-fjernet-processcompleteprocess). Bruk `process/next` i stedet.
 
 Etter en systemoppgave går prosessen videre av seg selv. Står det bare systemoppgaver igjen, holder det derfor med ett kall til `process/next` for å få prosessen helt til slutten. Står det flere oppgaver igjen som venter på en bruker eller et system, kaller systemet `process/next` én gang for hver av dem.
 
