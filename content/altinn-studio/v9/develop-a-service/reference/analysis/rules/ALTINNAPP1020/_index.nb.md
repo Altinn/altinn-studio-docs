@@ -34,4 +34,4 @@ Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
 
 Legg til eller rett innstillingen slik meldingen sier.
 
-Se [oppgavetypene og innstillingene deres]({{< relref "/altinn-studio/v9/develop-a-service/process/reference/task-types" >}}).
+Se [oppgavetypene og innstillingene deres]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types" >}}).

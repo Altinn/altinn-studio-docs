@@ -2,7 +2,7 @@
 title: Integrere Altinn-app med Maskinporten
 linktitle: Maskinporten
 description: Slik setter du opp en integrasjon mellom en Altinn-app og Maskinporten.
-tags: [needsReview]
+tags: [Reviewed]
 toc: true
 ---
 
@@ -10,7 +10,7 @@ En Altinn-app kan gjøre autoriserte kall på vegne av virksomheten som eier app
 
 ## Appen har én Maskinporten-identitet {#en-identitet}
 
-Appen har nøyaktig én identitet i Maskinporten, som opprettes og vedlikeholdes av Altinn Studio. Du bestemmer hvilke scopes klienten skal ha. Resten håndterer plattformen.
+Appen har nøyaktig én identitet i Maskinporten, som Altinn Studio oppretter og vedlikeholder. Du bestemmer hvilke scopes klienten skal ha. Resten håndterer plattformen.
 
 Slik henger det sammen:
 
@@ -121,26 +121,28 @@ void RegisterCustomAppServices(
 
 ## Trenger du et scope appen ikke har? {#nytt-scope}
 
-Legg scopet du trenger i Altinn Studio og publiser appen på nytt. Hvis du trenger hjelp kan du referere til veiledningen [Legge til Maskinporten-scopes]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten/add-scopes" >}}).
+Legg scopet du trenger i Altinn Studio og publiser appen på nytt. Se veiledningen [Legge til Maskinporten-scopes]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten/add-scopes" >}}).
 
 Finner du ikke scopet i Altinn Studio, har virksomheten din ennå ikke fått tilgang til det hos den som eier scopet. Den tilgangen avklarer du med den som eier scopet, ikke i Altinn Studio.
 
-## Kommunikasjon mellom lokal app og eksternt API {#lokal-kjoring}
+## Kjøre appen lokalt mot et eksternt API {#lokal-kjoring}
 
-Hvis du kjører en lokal app som har behov for å snakke med et eksternt API, enten i _testmiljø_ eller _produksjon_, må du inntil videre provisjonere en Maskinporten-klient manuelt.
+Hvis du kjører en lokal app som har behov for å snakke med et eksternt API, enten i _testmiljø_ eller _produksjon_, må du foreløpig sette opp en Maskinporten-klient selv.
 
-Eksempler på når dette behovet oppstår kan være ved testing av en integrasjon mot [Meldingstjenesten]({{< relref "/altinn-studio/v9/develop-a-service/integration/correspondence" >}}) eller [Varsling]({{< relref "/altinn-studio/v9/develop-a-service/integration/notifications" >}}).
+Det gjelder for eksempel når du tester en integrasjon mot [Meldingstjenesten]({{< relref "/altinn-studio/v9/develop-a-service/integration/correspondence" >}}) eller [Varsling]({{< relref "/altinn-studio/v9/develop-a-service/integration/notifications" >}}).
 
-Oppsettet av en lokal Maskinporten-klient styres via kommandolinjeverktøyet `studioctl app maskinporten`. Her kan du vise, opprette og slette lokale klienter. Informasjonen lagres utenfor repositoriet til appen din, sammen med resten av konfigurasjonen til `studioctl`.
+Du setter opp en lokal Maskinporten-klient med kommandolinjeverktøyet `studioctl app maskinporten`. Her kan du vise, opprette og slette lokale klienter. `studioctl` lagrer informasjonen utenfor repositoriet til appen din, sammen med resten av konfigurasjonen sin.
+
+Har du ikke lagret en lokal klient, starter appen likevel, men det første kallet som trenger et Maskinporten-token, feiler.
 
 
 {{% notice info %}}
-Alle kommandoene som omfatter `studioctl app` må kjøres fra repositoriet eller mappen der kildekoden til appen din ligger.
+Kjør alle `studioctl app`-kommandoene fra repositoriet eller mappen der kildekoden til appen din ligger.
 {{% /notice %}}
 
 ### Vise gjeldende klient
 
-Hvis du ønsker å vise hvilke Maskinporten-innstillinger som gjelder for appen din, kan du bruke følgende kommando:
+Hvis du vil se hvilke Maskinporten-innstillinger som gjelder for appen din, kjør:
 
 ```bash
 studioctl app maskinporten show
@@ -148,19 +150,27 @@ studioctl app maskinporten show
 
 ### Lagre ny klient {#lokal-klient}
 
-For å lagre en ny Maskinporten-klient som skal brukes av appen din, kan du bruke følgende kommando:
+Lagre en ny Maskinporten-klient for appen din med:
 
 ```bash
 studioctl app maskinporten set
 ```
 
-Du vil da bli tatt gjennom en veiledning der du kan skrive inn verdiene for _miljø_, _klient ID_ og _JWK-nøkkel_. Hvis du ønsker å heller lime inn en fil eller et JSON-objekt, kan du få vist alle alternativene slik:
+Du får da en veiviser der du skriver inn verdiene for _miljø_, _klient-ID_ og _JWK-nøkkel_. Vil du heller lime inn en fil eller et JSON-objekt, kan du se alle alternativene slik:
 
 ```bash
 studioctl app maskinporten set --help
 ```
 
-### Velg riktig Maskinporten-miljø
+### Slette lokal klient
+
+Hvis du vil fjerne den lokale Maskinporten-klienten fra appen din, kjør:
+
+```bash
+studioctl app maskinporten remove
+```
+
+### Velge riktig Maskinporten-miljø
 
 En klient virker bare i miljøet du registrerte den i. API-tilbydere i _testmiljø_ godtar for eksempel bare klienter fra `test.maskinporten.no`. Derfor merker `show` klienten med `test` eller `prod`, ut fra verten i `authority`, slik at du ser hvilket miljø den hører til.
 
@@ -190,4 +200,4 @@ Dette er uendret:
 
 ## Trenger du noe skreddersydd? {#skreddersydd}
 
-Den innebygde Maskinporten-klienten dekker et bredt behov og bør være tilstrekkelig for de fleste, men om du har krav til funksjonalitet som ikke støttes, kan du også fint benytte en tredjepartsløsning. For eksempel [Altinn.ApiClients.Maskinporten](https://github.com/Altinn/altinn-apiclient-maskinporten).
+Den innebygde Maskinporten-klienten dekker de fleste behov. Trenger du noe den ikke støtter, kan du bruke en tredjepartsløsning, for eksempel [Altinn.ApiClients.Maskinporten](https://github.com/Altinn/altinn-apiclient-maskinporten).

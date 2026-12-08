@@ -74,7 +74,7 @@ Etter at instansdokument og data er hentet ut må du bekrefte at dataene er mott
 Dette gjøres ved å kalle `complete`-endepunktet på appens API.
 
 ```
-POST https://{org}.apps.{host}/api/v1/instances/{instanceOwnerPartyId}/{instanceGuid}/complete
+POST https://{org}.apps.{host}/{org}/{app}/instances/{instanceOwnerPartyId}/{instanceGuid}/complete
 ```
 
 hvor `host` er enten `tt02.altinn.no` (test) eller `altinn.no` (produksjon). `body` brukes ikke til noe i dette 

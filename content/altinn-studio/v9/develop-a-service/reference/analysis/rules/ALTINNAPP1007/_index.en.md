@@ -19,5 +19,5 @@ Category `Process`, severity **error**. The rule therefore fails the build.
 Give the element one outgoing sequence flow to an exclusive gateway, and let the gateway choose
 between the ways on.
 
-See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/process/flowcontrol/)
+See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol/)
 (documentation available in Norwegian only).

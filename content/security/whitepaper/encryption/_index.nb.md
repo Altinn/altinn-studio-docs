@@ -18,7 +18,9 @@ For kryptering ved stillstand benyttes Azure Storage Encryption og Azure Disk En
 Krypteringsalgoritmen for disse mekanismene er AES-256.
 Krypteringsnøklene som benyttes er hovedsakelig forvaltet av Microsoft/Azure grunnet kompleksitet og risiko ved å administrere krypteringsnøkler selv.
 
-HTTP trafikk blir kryptert med TLS 1.2 (eller TLS 1.3 der dette er tilgjengelig).
+Trafikken krypteres med TLS 1.3, med hybrid postkvante-nøkkelutveksling for klienter som støtter det.
+TLS 1.2 er fortsatt tilgjengelig som reserveløsning for klienter som ikke støtter TLS 1.3, men kan bli fjernet i fremtiden.
+
 [Qualys SSL Labs](https://www.ssllabs.com/) er et verktøy som sjekker og graderer SSL/TLS oppsettet på nettsteder.
 Figur 4 og 5 viser resultatet av Altinn Studio og et Altinn Apps-kluster. 
 

@@ -4,13 +4,13 @@ linktitle: Felles
 description: Delte standard kodelister som kan brukes i flere applikasjoner
 toc: false
 weight: 200
-tags: [needsReview]
+tags: [Reviewed]
 aliases:
   - /nb/altinn-studio/guides/development/options/common-codelists
 ---
 
 ## Hva er felles standard kodelister?
-Felles standard kodelister er lister som land, fylker, kommuner, kjønn, sivilstatus etc som du kan bruke i applikasjonen din uten at du selv trenger å vedlikeholde disse kodelistene.
+Felles standard kodelister er lister som land, fylker, kommuner, kjønn og sivilstatus, som du kan bruke i applikasjonen din uten at du selv trenger å vedlikeholde disse kodelistene.
 
 Kodelistene er laget som en egen [nuget-pakke](https://www.nuget.org/packages/Altinn.Codelists) som du kan importere til applikasjonen din. Dette er gjort for å holde kjernen i en Altinn 3-applikasjon så liten som mulig, og for å kunne publisere nye utgaver og ta i bruk nye kodelister uten å være avhengig av å måtte oppgradere applikasjonen.
 
@@ -48,10 +48,10 @@ Følgende kodelister er tilgjengelige fra ulike kilder:
 Apper på v9 må bruke versjon 9 av Altinn.Codelists, som bygger på versjon 9 av Altinn-pakkene (`Altinn.App.Core`). Apper på v8 skal bruke versjon 8. Oppgraderingen til v9 oppdaterer ikke Altinn.Codelists, så du må oppdatere pakken selv.
 {{% /notice %}}
 
-Åpne kommandolinjen til repoet for applikasjonen din og naviger til App-mappen der App.csproj-filen ligger, og kjør følgende kommando:
+Åpne en terminal i App-mappen i app-repoet ditt (der App.csproj ligger), og kjør følgende kommando:
 
 ```shell
-dotnet add package Altinn.Codelists --version 9.0.0-preview.1
+dotnet add package Altinn.Codelists --version 9.0.0-preview.2
 ```
 
 Du må oppgi versjonen, fordi kommandoen ellers henter den nyeste stabile versjonen, som foreløpig er versjon 8. Se [Altinn.Codelists på NuGet](https://www.nuget.org/packages/Altinn.Codelists) for den nyeste versjonen av 9.
@@ -63,10 +63,10 @@ App/App.csproj
 {{< /code-title >}}
 
 ```xml
-<PackageReference Include="Altinn.Codelists" Version="9.0.0-preview.1" />
+<PackageReference Include="Altinn.Codelists" Version="9.0.0-preview.2" />
 ```
 
-### 2. Registrer kodelistene i appens DI-kontainer
+### 2. Registrer kodelistene i appens DI-container
 
 Legg til følgende i Program.cs-filen din:
 
@@ -83,7 +83,7 @@ Ved å kalle denne metoden vil du registrere alle kodelistene på tvers av alle 
 
 I stedet for å registrere alle tilgjengelige kodelister, kan du velge å registrere bare spesifikke kilder:
 
-**SSB (Statistisk sentralbyrå) kodelister:**
+**Kodelister fra SSB (Statistisk sentralbyrå):**
 
 {{< code-title >}}
 App/Program.cs
@@ -94,7 +94,7 @@ services.AddSSBClassifications();
 ```
 Dette registrerer alle SSB-baserte kodelister: fylker, kjønn, kommuner, land, næringsgruppering, sivilstand, yrker og grunnbeløpfolketrygden.
 
-**Kartverket kodelister:**
+**Kodelister fra Kartverket:**
 
 {{< code-title >}}
 App/Program.cs
@@ -105,7 +105,7 @@ services.AddKartverketAdministrativeUnits();
 ```
 Dette registrerer Kartverkets administrative enhetskodelister: fylker-kv og kommuner-kv.
 
-**Posten kodelister:**
+**Kodelister fra Posten:**
 
 {{< code-title >}}
 App/Program.cs
@@ -116,8 +116,9 @@ services.AddPosten();
 ```
 Dette registrerer Postens postnummerkodeliste: poststed.
 
-**Individuelle SSB kodelister:**
-Du kan også legge til individuelle SSB kodelister med tilpasset konfigurasjon:
+**Enkeltkodelister fra SSB:**
+
+Du kan også legge til enkeltkodelister fra SSB med tilpasset konfigurasjon:
 
 {{< code-title >}}
 App/Program.cs
@@ -127,7 +128,8 @@ App/Program.cs
 services.AddSSBClassificationCodelistProvider("næring", Classification.IndustryGrouping, new Dictionary<string, string> { { "level", "1" } });
 ```
 
-**RestCountries klient:**
+**RestCountries-klient:**
+
 For avansert landsinformasjon utover den grunnleggende SSB landskodelisten:
 
 {{< code-title >}}
@@ -146,12 +148,12 @@ Bruk en av kodeliste-ID-ene fra de tilgjengelige kodelistene ovenfor.
 Du kan gjøre dette enten via [Altinn Studio](https://altinn.studio) og konfigurere *Kodeliste-ID* for komponenten din i brukergrensesnittet, eller du kan konfigurere komponenten ved å redigere egenskapen `optionsId` på komponenten i layout-filen.
 
 ## Tilpasset konfigurasjon
-Mens konfigurasjonen nevnt ovenfor der du kaller `services.AddAltinnCodelists();` vil legge til alle tilgjengelige kodelister med standardverdier, kan det være tilfeller der du ønsker å tilpasse konfigurasjonen av en kodeliste. Eksemplene under vil variere noe avhengig av kilden til kodelisten siden de ulike kildene tilbyr ulike muligheter.
+`services.AddAltinnCodelists();` legger til alle tilgjengelige kodelister med standardverdier. Noen ganger vil du tilpasse oppsettet av en kodeliste. Eksemplene under varierer litt med kilden, fordi kildene har ulike muligheter.
 
 ### Legg til en kodeliste med egendefinert kodeliste-ID
 Hvis du ikke ønsker å bruke standard kodeliste-ID, eller bare ønsker å registrere kodelister som er relevante for appen din, kan du registrere hver kodeliste individuelt.
 
-Eksemplet benytter en kodeliste fra SSB og overstyrer kodeliste id'en:
+Eksempelet bruker en kodeliste fra SSB og overstyrer kodeliste-ID-en:
 
 {{< code-title >}}
 App/Program.cs
@@ -164,7 +166,7 @@ services.AddSSBClassificationCodelistProvider("næring", Classification.Industry
 ### Legg til en kodeliste med standardparametere
 Noen av kodelistene godtar parametere som styrer hva systemet returnerer.
 
-Eksemplet benytter en kodeliste fra SSB og spesifiserer et filter for å bare hente verdier fra første nivå (denne spesifikke kodelisten er hierarkisk).
+Eksempelet bruker en kodeliste fra SSB og angir et filter for å bare hente verdier fra første nivå (denne spesifikke kodelisten er hierarkisk).
 
 {{< code-title >}}
 App/Program.cs
@@ -189,7 +191,7 @@ services.AddSSBClassificationCodelistProvider("næring", Classification.Industry
     new ClassificationOptions() { MapNotesToDescription = true },
     new Dictionary<string, string>() { { "level", "1" } });
 ```
-Eksemplet aktiverer en forhåndsdefinert måte å legge til en beskrivelsestekst på. Hvis du vil tilpasse beskrivelsesteksten enda mer, kan du sende inn en funksjon. Eksemplet under sender inn en funksjon som systemet evaluerer når kodelisten fylles ut, og vil returnere en kombinasjon av klassifiseringskoden og notatfeltene, separert med kolon.
+Eksempelet slår på en forhåndsdefinert måte å legge til en beskrivelsestekst på. Hvis du vil tilpasse beskrivelsesteksten enda mer, kan du sende inn en funksjon. Eksempelet under sender inn en funksjon som systemet evaluerer når kodelisten fylles ut, og vil returnere en kombinasjon av klassifiseringskoden og notatfeltene, separert med kolon.
 
 {{< code-title >}}
 App/Program.cs
@@ -207,7 +209,7 @@ services.AddSSBClassificationCodelistProvider(
 ```
 
 ### Legg til en kodeliste fra SSB som ikke er tilgjengelig i `Classification`-enumen
-For øyeblikket er bare et lite utvalg av de tilgjengelige kodelistene fra SSB inkludert i `Classification`-enumen. Enumen er egentlig bare en mer lesbar versjon av den underliggende id'en som SSB bruker. Men i vårt tilfelle fungerer den også som en måte å fortelle hvilke kodelister vi har testet eksplisitt mot. Hvis du finner en kodeliste du vil bruke, kan du spesifisere id-en direkte i stedet for enumen.
+For øyeblikket er bare et lite utvalg av de tilgjengelige kodelistene fra SSB inkludert i `Classification`-enumen. Enumen er egentlig bare en mer lesbar versjon av den underliggende ID-en som SSB bruker. Men i vårt tilfelle fungerer den også som en måte å fortelle hvilke kodelister vi har testet eksplisitt mot. Hvis du finner en kodeliste du vil bruke, kan du angi ID-en direkte i stedet for enumen.
 
 {{< code-title >}}
 App/Program.cs
@@ -217,4 +219,4 @@ App/Program.cs
    services.AddSSBClassificationCodelistProvider("næring", 6);
 ```
 
-[Oversikt over tilgjengelige kodelister fra SSB](https://www.ssb.no/klass/) eller [her for JSON varianten](https://data.ssb.no/api/klass/v1/classifications).
+[Oversikt over tilgjengelige kodelister fra SSB](https://www.ssb.no/klass/) eller [JSON-varianten](https://data.ssb.no/api/klass/v1/classifications).

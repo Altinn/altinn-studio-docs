@@ -33,9 +33,9 @@ Unngå:
 - Feilkoder uten forklaring.
 - Vage meldinger som «noe gikk galt».
 
-❌ «Validering feilet for felt organisasjonsnummer»
+{{< ds-icon dont >}} «Validering feilet for felt organisasjonsnummer»
 
-✅ «Organisasjonsnummeret må være 9 siffer.»
+{{< ds-icon do >}} «Organisasjonsnummeret må være 9 siffer.»
 
 ## Trygg brukeren
 
@@ -43,9 +43,9 @@ Når noe går galt, kan brukeren bli usikker på om de har gjort noe feil, eller
 
 Unngå «du har gjort feil». Skriv heller hva brukeren må rette.
 
-❌ «Du har skrevet feil fødselsnummer.»
+{{< ds-icon dont >}} «Du har skrevet feil fødselsnummer.»
 
-✅ «Fødselsnummeret må være 11 siffer.»
+{{< ds-icon do >}} «Fødselsnummeret må være 11 siffer.»
 
 ## Foreslå en løsning
 
@@ -55,15 +55,15 @@ En god feilmelding forklarer ikke bare hva som er galt, men også hvordan bruker
 
 Forklar hva som er feil og hva som er riktig format.
 
-✅ «E-postadressen må inneholde @»
+{{< ds-icon do >}} «E-postadressen må inneholde @»
 
-✅ «Datoen må være i formatet DD.MM.ÅÅÅÅ»
+{{< ds-icon do >}} «Datoen må være i formatet DD.MM.ÅÅÅÅ»
 
 ### Når feilen skyldes systemet
 
 Forklar hva som har skjedd, trygg brukeren om at det ikke er deres feil, og si hva de kan gjøre.
 
-✅ «Vi kunne ikke lagre endringene dine på grunn av en teknisk feil. Prøv igjen. Hvis problemet fortsetter, ta kontakt med kundesenteret vårt.»
+{{< ds-icon do >}} «Vi kunne ikke lagre endringene dine på grunn av en teknisk feil. Prøv igjen. Hvis problemet fortsetter, ta kontakt med kundesenteret vårt.»
 
 Gi gjerne brukeren to valgmuligheter:
 - En mulighet til å fikse det selv (for eksempel «Prøv igjen»).

@@ -3,7 +3,7 @@ title: Vedlegg i repeterende grupper
 linktitle: Vedlegg
 description: Slik setter du opp vedlegg i en repeterende gruppe, slik at mottakeren ser hvilket vedlegg som hører til hvilken rad
 weight: 4
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Brukeren kan laste opp vedlegg i hver rad i en repeterende gruppe, for eksempel et bilde av hvert familiemedlem. Da må mottakeren kunne se hvilket vedlegg som hører til hvilken rad. Derfor må vedleggskomponenten i gruppen være knyttet til et felt i datamodellen. Appen fyller inn den unike ID-en til vedlegget i feltet og sender den med resten av dataene.

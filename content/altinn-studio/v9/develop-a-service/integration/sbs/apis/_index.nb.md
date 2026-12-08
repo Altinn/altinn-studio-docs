@@ -3,7 +3,10 @@ title: API-integrasjon
 description: Bruk og integrasjon med app-API.
 weight: 20
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
+# Den tomme siden «Send inn data via appens API-er» under Kom i gang er fjernet. Adressen sender videre hit.
+aliases:
+- /altinn-studio/v9/getting-started/use-apis/
 ---
 
 Appens API-er er dokumentert med OpenAPI. Det finnes to varianter av OpenAPI-spesifikasjonen:
@@ -22,12 +25,16 @@ viste hvordan du logger inn med systembruker i Maskinporten. Der så du også et
 skjemautfyllingen i en Altinn 3-app starter. Her skal du se videre på app-API-ene for å komme i mål med en komplett innsending.
 Se eksempler på instansieringer nedenfor.
 
-`<access-token>` i eksemplene her er et Maskinporten systembruker token som er innvekslet til et Altinn token.
-Responsene i eksemplene er forkortet for enkelhets skyld. Se OpenAPI spec for komplett beskrivelse av forespørsler og svar.
+`<access-token>` i eksemplene her er et Maskinporten-token for systembrukeren som er vekslet inn til et Altinn-token.
+Responsene i eksemplene er forkortet for enkelhets skyld. Se OpenAPI-spesifikasjonen for en fullstendig beskrivelse av forespørsler og svar.
 
-### 1.1 Enkel instansiering med JSON prefill
+### 1. Lage instans
 
-Endepunkt for enkel instansiering støtter enkel JSON prefill.
+Du kan lage en instans på to måter.
+
+#### Enkel instansiering med forhåndsutfylling i JSON
+
+Endepunktet for enkel instansiering støtter enkel forhåndsutfylling (prefill) i JSON.
 
 ```http
 POST https://brg.apps.tt02.altinn.no/brg/aarsregnskap/instances/create
@@ -74,13 +81,13 @@ Content-Type: application/json; charset=utf-8
       "instanceGuid": "232c5390-9479-4506-a266-9890d7287bfb",
       "dataType": "model",
       "filename": null,
-      "contentType": "application/xml",
+      "contentType": "application/xml"
     }
   ]
 }
 ```
 
-### 1.2 Multipart-instansiering
+#### Multipart-instansiering
 
 Appen har også et multipart-endepunkt hvor du kan laste opp datamodeller og vedlegg i samme forespørsel:
 
@@ -139,7 +146,7 @@ Content-Type: application/json; charset=utf-8
       "instanceGuid": "232c5390-9479-4506-a266-9890d7287bfb",
       "dataType": "model",
       "filename": null,
-      "contentType": "application/xml",
+      "contentType": "application/xml"
     }
   ]
 }
@@ -201,6 +208,8 @@ Content-Type: application/json; charset=utf-8
   "endEvent": "EndEvent_1"
 }
 ```
+
+Appen kan også svare på andre måter, for eksempel med `202 Accepted` når prosessen står i en systemoppgave som venter på et annet system. Se [Flytte prosessen videre fra et system]({{< relref "/altinn-studio/v9/develop-a-service/process/process-api" >}}) for alle svarene og hvordan systemet følger med til prosessen er ferdig.
 
 ### 4. Hente kvittering
 

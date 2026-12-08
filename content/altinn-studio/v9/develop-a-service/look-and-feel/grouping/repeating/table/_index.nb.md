@@ -4,7 +4,7 @@ linktitle: Tabell
 description: Slik bestemmer du hvilke kolonner, rader og knapper brukeren ser i tabellen til en repeterende gruppe
 weight: 2
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Når radene i en repeterende gruppe ikke er åpne, viser appen dem i en tabell. Med [`edit.mode` satt til `"showAll"`]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/grouping/repeating/edit#mode" >}}) viser appen ingen tabell, og innstillingene på denne siden har ingen virkning. Komponentene i gruppen blir kolonner i tabellen. Du bestemmer selv hvilke kolonner brukeren ser, hvor brede de er, og om brukeren kan redigere direkte i tabellen.
@@ -62,7 +62,7 @@ Med `tableColumns` kan du sette egenskaper for hver kolonne. Nøkkelen er ID-en 
 - `textOverflow` bestemmer hva som skjer når teksten er for lang for cellen:
   - `lineWrap` bestemmer om appen skal korte ned lang tekst. Med `false` viser appen hele teksten. Standardverdien er `true`.
   - `maxHeight` er antallet linjer appen viser før den kutter resten av teksten og setter inn tre prikker (…). Standardverdien er `2`. Med `0` viser appen hele teksten.
-- `hidden` skjuler kolonnen, se [Skjule kolonner](#skjule-kolonner).
+- `hidden` skjuler kolonnen. Se [Skjule kolonner](#skjule-kolonner).
 - `editInTable` lar brukeren redigere komponenten direkte i tabellen. Standardverdien er `false`. Se [Redigere direkte i tabellen](#redigere-direkte-i-tabellen).
 - `showInExpandedEdit` bestemmer om komponenten skal være med når brukeren åpner raden. Standardverdien er `true`. Se [Redigere noen felter i tabellen](#redigere-noen-felter-i-tabellen).
 
@@ -85,6 +85,7 @@ App/ui/{taskId}/layouts/{page}.json
       }
     },
     "postnummer": {
+      "width": "15%",
       "alignText": "right"
     },
     "poststed": {
@@ -133,7 +134,7 @@ Med `"stickyHeader": true` blir overskriftene i tabellen liggende øverst mens b
 
 ## Redigere direkte i tabellen
 
-Du kan la brukeren redigere komponenter direkte i tabellen, uten å åpne raden. Det passer for små komponenter, der det er unødvendig å åpne raden for å endre en verdi. Tabellen kan ligne på [Grid-komponenten]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/components/Grid" >}}), men brukeren kan legge til og fjerne rader. Appen lagrer dataene i listen i datamodellen.
+Du kan la brukeren redigere komponenter direkte i tabellen, uten å åpne raden. Det passer for små komponenter, der det er unødvendig å åpne raden for å endre en verdi. Tabellen kan ligne på [Grid-komponenten]({{< relref "/altinn-studio/v9/develop-a-service/components/Grid" >}}), men brukeren kan legge til og fjerne rader. Appen lagrer dataene i listen i datamodellen.
 
 ![Redigering i tabell](components-in-table.png "Redigering i tabell")
 
@@ -151,6 +152,12 @@ Brukeren kan ikke redigere alle typer komponenter i tabellen. Disse skjemakompon
 - `Custom`
 
 Andre komponenter, for eksempel `Address` og `FileUpload`, viser bare verdien i tabellen. Brukeren må da åpne raden for å endre dem. Hvis `edit.mode` er `"onlyTable"`, kan brukeren ikke åpne raden, og da kan de ikke endre slike komponenter.
+
+### Meldinger ved redigering i tabellen
+
+Redigerer brukeren felt direkte i tabellen, samler appen meldingene for disse feltene og selve raden i et panel under raden. På mobil står feltmeldingene ved feltene.
+
+![Redigerbare felt med piler til en felles meldingsliste under raden](./row-validation-panel.png "Felles meldingsliste i tabellen")
 
 ### Redigere alle felter i tabellen
 
@@ -214,7 +221,7 @@ Med `rowsBefore` og `rowsAfter` kan du legge til faste rader i tabellen:
 
 Faste rader passer for innhold som bare hører hjemme i tabellen, for eksempel summer, forklaringer eller en ekstra overskriftsrad. Med `rowsAfter` kan du for eksempel lage en bunnlinje med summer eller totaler.
 
-Radene og cellene har samme oppbygning som i [Grid-komponenten]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/components/Grid" >}}). Hver rad har en liste med celler i `cells`, og du kan sette disse egenskapene på raden:
+Radene og cellene har samme oppbygning som i [Grid-komponenten]({{< relref "/altinn-studio/v9/develop-a-service/components/Grid" >}}). Hver rad har en liste med celler i `cells`, og du kan sette disse egenskapene på raden:
 
 - `header` gjør raden til en overskriftsrad. Standardverdien er `false`.
 - `readOnly` gir raden grå bakgrunn. Brukeren kan fortsatt endre komponentene i raden. Hvis en komponent ikke skal kunne endres, setter du `readOnly` på selve komponenten. Standardverdien er `false`.
@@ -293,7 +300,7 @@ App/ui/{taskId}/layouts/{page}.json
 
 ### Slå sammen celler og skjule kolonner i de faste radene
 
-En celle i en fast rad kan strekke seg over flere kolonner. Det gjør du med `cellStyle.colSpan`. Du må fjerne cellene som den sammenslåtte cellen dekker fra listen. Hvis du setter dem til `null`, blir de tomme celler i en ekstra kolonne.
+En celle i en fast rad kan strekke seg over flere kolonner. Det gjør du med `cellStyle.colSpan`. Du må fjerne cellene den sammenslåtte cellen dekker, fra listen. Hvis du setter dem til `null`, blir de tomme celler i en ekstra kolonne.
 
 Hvis du vil skjule en kolonne bare i de faste radene, setter du `columnOptions.hidden` på cellen i den første overskriftsraden (`"header": true`) i `rowsBefore` eller `rowsAfter`. Innstillingen gjelder bare radene i samme liste. Du kan bruke `true` eller et uttrykk.
 

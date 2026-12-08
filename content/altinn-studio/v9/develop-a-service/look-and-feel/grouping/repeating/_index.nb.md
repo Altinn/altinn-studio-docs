@@ -4,7 +4,7 @@ linktitle: Repeterende
 description: Slik lar du brukeren fylle ut de samme feltene flere ganger i skjemaet
 weight: 1
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 En repeterende gruppe lar brukeren fylle ut de samme feltene flere ganger i skjemaet. Brukeren kan for eksempel legge til ett familiemedlem om gangen, med navn og adresse for hver person. Hver gang brukeren legger til noe nytt, lager appen en ny rad i gruppen.
@@ -28,7 +28,7 @@ I JSON er listen en liste med objekter, der hvert objekt er én rad. I XML er li
 
 Skjemaet under har en repeterende gruppe som
 
-- har to komponenter: en avkrysningsboks og en adresse
+- har to komponenter: en avmerkingsboks og en adresse
 - lar brukeren legge til opptil tre rader
 - er knyttet til listen `GruppeListe` i datamodellen
 
@@ -126,7 +126,7 @@ App/ui/{taskId}/layouts/{page}.json
 
 ## Egenskaper
 
-Tabellen viser de viktigste egenskapene. [Komponentsiden for `RepeatingGroup`]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/components/RepeatingGroup" >}}) har den fullstendige listen.
+Tabellen viser de viktigste egenskapene. [Komponentsiden for `RepeatingGroup`]({{< relref "/altinn-studio/v9/develop-a-service/components/RepeatingGroup" >}}) har den fullstendige listen.
 
 | Egenskap                                                        | Påkrevd | Beskrivelse                                                                                                                                                  |
 |-----------------------------------------------------------------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -145,7 +145,7 @@ Tabellen viser de viktigste egenskapene. [Komponentsiden for `RepeatingGroup`]({
 | [`stickyHeader`]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/grouping/repeating/table#feste-overskriftene-i-tabellen" >}})        | Nei     | Fester overskriftene i tabellen øverst mens brukeren ruller nedover.                                                                                         |
 | [`pagination`](#dele-radene-inn-i-sider)                        | Nei     | Deler radene inn i sider.                                                                                                                                    |
 | [`hiddenRow`](#skjule-rader)                                    | Nei     | Skjuler rader. Kan være `true`, `false` eller et uttrykk som appen vurderer for hver rad.                                                                     |
-| [`showValidations`](#kontrollere-radene)                        | Nei     | Feilene på selve gruppen appen viser med en gang de oppstår.                                                                                                |
+| [`showValidations`](#kontrollere-radene)                        | Nei     | Meldingene om selve gruppen og hele rader appen viser med en gang de oppstår.                                                                           |
 | [`validateOnSaveRow`](#kontrollere-radene)                      | Nei     | Valideringstypene appen skal sjekke når brukeren lagrer en rad.                                                                                             |
 
 ## Tekster
@@ -229,16 +229,27 @@ Dette skjer når du deler radene inn i sider:
 - Sideinndelingen virker både i tabellvisningen og når du viser alle radene åpne med `"mode": "showAll"` i [`edit`]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/grouping/repeating/edit#mode" >}}).
 - Når brukeren åpner en rad som ligger på en annen side, går appen til den siden.
 - Når brukeren bytter side, lukker appen raden som er åpen.
+- Sideknappene markerer sider med synlige feil, også feil som gjelder en hel rad.
 
-Du kan endre tekstene på knappene med `paginationNextButton` og `paginationBackButton`, se [Tekster](#tekster).
+Du kan endre tekstene på knappene med `paginationNextButton` og `paginationBackButton`. Se [Tekster](#tekster).
+
+## Meldinger i rader
+
+En rad med synlige valideringsmeldinger får et ikon ved radknappene. Ikonet viser den høyeste alvorlighetsgraden: feil, advarsel, informasjon eller suksess. Brukeren klikker på ikonet for å lese meldingene, og på selve meldingsteksten for å gå til feltet. Gjelder meldingen hele raden, går appen til det første synlige feltet i raden. Et suksessikon krever en egen suksessmelding.
+
+![Rader med ulike meldingsikoner og en åpen liste med feil og advarsel](./row-validation-messages.png "Meldinger i en rad")
+
+Meldinger kan gjelde [et felt, hele raden eller hele listen]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/csharp#knytte-meldingen-til-en-rad-eller-hele-listen" >}}). Meldinger om hele listen står under gruppen. Du trenger ingen egen innstilling for meldingsvisningen. Se [Kontrollere radene](#kontrollere-radene) for å velge hvilke meldinger appen viser og kontrollerer.
+
+**Rediger**-knappen beholder teksten fra `editButtonOpen` og `editButtonClose`, også når raden har feil.
 
 ## Kontrollere radene
 
 Du kan kontrollere radene i gruppen på tre måter:
 
 - Med `minCount` bestemmer du hvor mange rader brukeren må legge til. Skjulte rader teller ikke med. Gruppen viser en valideringsfeil hvis den har for få rader. Appen viser feilen på samme tidspunkt som feil for påkrevde felter.
-- Med `validateOnSaveRow` kontrollerer appen raden før brukeren forlater den. Det skjer når brukeren lukker raden, åpner en annen rad, legger til en ny rad eller bytter side. Hvis raden har valideringsfeil, må brukeren rette dem først. Se [Når brukeren lagrer en rad i en repeterende gruppe]({{< relref "/altinn-studio/v9/develop-a-service/data/validation#når-brukeren-lagrer-en-rad-i-en-repeterende-gruppe" >}}).
-- Med `showValidations` bestemmer du hvilke feil på selve gruppen appen viser med en gang. Innstillingen gjelder ikke feltene i radene. Vil du vise feilen for for få rader med en gang, tar du med `Required`. Se [Velge hvilke meldinger appen viser med en gang]({{< relref "/altinn-studio/v9/develop-a-service/data/validation#velge-hvilke-meldinger-appen-viser-med-en-gang" >}}).
+- Med `validateOnSaveRow` kontrollerer appen raden før brukeren forlater den. Det skjer når brukeren lukker raden, åpner en annen rad, legger til en ny rad eller bytter side. Hvis raden har valideringsfeil av typene du har valgt, må brukeren rette dem først, også feil som gjelder hele raden. Radfeil inngår også i feiloppsummeringen og kontrollen ved sidebytte når du har satt opp `validationOnNavigation` for de aktuelle valideringstypene. Se [Når brukeren lagrer en rad i en repeterende gruppe]({{< relref "/altinn-studio/v9/develop-a-service/data/validation#når-brukeren-lagrer-en-rad-i-en-repeterende-gruppe" >}}).
+- Med `showValidations` bestemmer du hvilke meldinger på selve gruppen og hele rader appen viser med en gang. Innstillingen gjelder ikke feltene i radene. Vil du vise feilen for for få rader med en gang, tar du med `Required`. Se [Velge hvilke meldinger appen viser med en gang]({{< relref "/altinn-studio/v9/develop-a-service/data/validation#velge-hvilke-meldinger-appen-viser-med-en-gang" >}}).
 
 `validateOnSaveRow` har ingen virkning når [`mode`]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/grouping/repeating/edit#mode" >}}) i `edit` er `"showAll"` eller `"onlyTable"`, fordi brukeren ikke åpner og lukker rader i de modusene.
 

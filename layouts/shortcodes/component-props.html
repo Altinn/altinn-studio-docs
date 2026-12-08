@@ -10,8 +10,20 @@
 {{- with $remote.Err -}}
   {{- errorf "Could not retrieve generated component properties for %s from %s: %s" $component $url . -}}
 {{- else with $remote.Value -}}
+  {{- /*
+    Filen starter med en innledning i Markdown (lenken til de felles komponentegenskapene),
+    og resten er HTML. Innledningen gjør vi om til HTML her, ellers vises den som rå Markdown.
+  */ -}}
+  {{- $content := .Content -}}
+  {{- $intro := "" -}}
+  {{- $parts := split $content "\n\n<" -}}
+  {{- if and (gt (len $parts) 1) (not (hasPrefix (strings.TrimSpace $content) "<")) -}}
+    {{- $intro = index $parts 0 -}}
+    {{- $content = strings.TrimPrefix $intro $content -}}
+  {{- end -}}
   <div class="component-properties component-properties--{{ $locale }}">
-    {{- .Content | safeHTML -}}
+    {{- with $intro }}{{ $.Page.RenderString (dict "display" "block") . }}{{ end -}}
+    {{- $content | safeHTML -}}
   </div>
 {{- else -}}
   {{- errorf "Could not retrieve generated component properties for %s from %s" $component $url -}}

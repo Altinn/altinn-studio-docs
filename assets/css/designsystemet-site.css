@@ -27,8 +27,12 @@
   --ds-size-base: 11.25;
 }
 
-/* Innholdet bruker skrifttypen til Designsystemet. Temaet setter egne skrifttyper på overskrifter og avsnitt. */
+/*
+  Innholdet bruker skrifttypen til Designsystemet. Temaet setter egne skrifttyper på overskrifter og avsnitt.
+  Forsiden står ved siden av sidemenyen. Derfor følger brytepunktene på forsiden bredden på innholdet (@container), ikke bredden på skjermen.
+*/
 .studio-hub {
+  container-type: inline-size;
   font-family: var(--ds-font-family), system-ui, sans-serif;
   font-feature-settings: 'cv05' 1;
 }
@@ -218,12 +222,97 @@
 .studio-link-card .ds-paragraph {
   color: var(--ds-color-neutral-text-subtle);
 }
+/* Det tekniske navnet på kortene i komponentoversikten: liten kodeskrift uten bakgrunn, så tittelen og teksten kommer først. */
+.studio-link-card-meta code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
 .studio-link-card .ds-link {
   text-decoration: none;
 }
 .studio-link-card:hover .ds-link,
 .studio-link-card .ds-link:focus-visible {
   text-decoration: underline;
+}
+/*
+  Kort med bilde øverst (komponentoversikten). Bildet fyller hele bredden på kortet, og teksten og pilen kommer under.
+  Skjermbildene har ulik størrelse. Alle får samme høyde og står midt på en lys flate, så kortene blir like.
+*/
+.studio-link-card--image {
+  flex-wrap: wrap;
+}
+.studio-link-card-image {
+  flex: 1 0 100%;
+  height: var(--ds-size-30);
+  padding: var(--ds-size-3);
+  object-fit: contain;
+  background: var(--ds-color-neutral-background-tinted);
+  border-radius: var(--ds-border-radius-md);
+}
+.studio-link-card--image .studio-link-card-text {
+  flex: 1;
+}
+/*
+  Kort med illustrasjon (komponentoversikten), slik som komponentkortene på designsystemet.no.
+  Illustrasjonen går helt ut til kantene øverst i kortet, med en strek under, i stedet for å stå i en egen grå boks inne i kortet.
+  Tittel og pil starter øverst under illustrasjonen, så titlene i samme rad står på linje uansett hvor lang teksten er.
+*/
+.studio-link-card--image:has(.studio-link-card-image--illustration) {
+  align-items: flex-start;
+  align-content: flex-start;
+}
+/* Illustrasjonen fyller bredden på kortet og skalerer med det (SVG, så den er skarp i alle størrelser), med samme luft rundt som på designsystemet.no. */
+.studio-link-card-image--illustration {
+  flex: 0 0 calc(100% + 2 * var(--dsc-card-padding));
+  width: calc(100% + 2 * var(--dsc-card-padding));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 216 / 106;
+  box-sizing: content-box;
+  margin: calc(-1 * var(--dsc-card-padding)) calc(-1 * var(--dsc-card-padding)) 0;
+  padding: var(--ds-size-6) 0;
+  object-fit: contain;
+  background: none;
+  border-bottom: var(--ds-border-width-default) solid var(--ds-color-neutral-border-subtle);
+  border-radius: var(--dsc-card-border-radius) var(--dsc-card-border-radius) 0 0;
+}
+.studio-link-card--image:has(.studio-link-card-image--illustration) > .studio-link-card-text,
+.studio-link-card--image:has(.studio-link-card-image--illustration) > .studio-link-card-arrow {
+  margin-block-start: var(--ds-size-5);
+}
+/*
+  Teksten i kortene med illustrasjon har tre nivåer, så øyet går fra bilde til tittel og kan hoppe over resten:
+  1. Tittelen er det eneste som er stort og farget.
+  2. Det tekniske navnet står tett under tittelen (de hører sammen), i liten, dempet kodeskrift.
+  3. Beskrivelsen er liten og grå, med litt luft over seg, så den leses som tilleggsinformasjon. Den er der for den som vil vite mer.
+  Kodeord i beskrivelsen (som oftest det tekniske navnet en gang til) får ingen egen bakgrunn, så de ikke trekker blikket.
+*/
+.studio-link-card--image:has(.studio-link-card-image--illustration) .studio-link-card-text {
+  gap: 0;
+}
+.studio-link-card--image:has(.studio-link-card-image--illustration) .studio-link-card-meta {
+  margin: 0;
+  font-size: var(--ds-body-xs-font-size);
+  line-height: var(--ds-body-xs-line-height);
+  color: var(--ds-color-neutral-text-subtle);
+}
+.studio-link-card--image:has(.studio-link-card-image--illustration) .studio-link-card-meta ~ .ds-paragraph,
+.studio-link-card--image:has(.studio-link-card-image--illustration) .studio-link-card-text > .ds-paragraph:not(.studio-link-card-meta) {
+  margin-block-start: var(--ds-size-3);
+  font-size: var(--ds-body-xs-font-size);
+  line-height: var(--ds-body-xs-line-height);
+  color: var(--ds-color-neutral-text-subtle);
+}
+.studio-link-card--image:has(.studio-link-card-image--illustration) .studio-link-card-text > .ds-paragraph:not(.studio-link-card-meta) code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
 }
 .studio-link-card-arrow {
   flex-shrink: 0;
@@ -268,7 +357,7 @@
   color: var(--ds-color-neutral-text-subtle);
 }
 
-@media (max-width: 1050px) {
+@container (max-width: 1050px) {
   .studio-hero-grid {
     grid-template-columns: 1fr;
     gap: var(--ds-size-10);
@@ -277,7 +366,7 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (max-width: 760px) {
+@container (max-width: 760px) {
   .studio-wrap {
     width: calc(100% - 2 * var(--ds-size-4));
   }
@@ -303,6 +392,13 @@
   .studio-news {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+/* Kortene fra kortkoden children står utenfor .studio-hub og har ingen container å måle. Derfor følger kortene også bredden på skjermen. */
+@media (max-width: 760px) {
+  .studio-grid,
+  .studio-grid-2 {
+    grid-template-columns: 1fr;
   }
 }
 @media (prefers-reduced-motion: reduce) {

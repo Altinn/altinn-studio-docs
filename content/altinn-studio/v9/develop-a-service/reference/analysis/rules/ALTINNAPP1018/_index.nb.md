@@ -28,4 +28,4 @@ Finnes ingen av datatypene i `<altinn:dataTypesToSign>`, melder bygget
 [ALTINNAPP1013]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1013" >}})
 i stedet.
 
-Se [referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/tasks/signing" >}}).
+Se [referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}).

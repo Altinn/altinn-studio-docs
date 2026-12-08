@@ -5,7 +5,7 @@ linktitle: Hendelser
 description: Slik slår du på hendelsene appen sender selv, og slik sender du dine egne hendelser til Altinn Events
 weight: 70
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Appen kan sende hendelser til [Altinn Events]({{< relref "/events" >}}) når noe skjer med en instans, for eksempel når brukeren sender inn skjemaet. Andre systemer, for eksempel fagsystemet deres, kan abonnere på hendelsene og hente dataene når de er klare.
@@ -68,8 +68,6 @@ App/logic/SendFerdigEvent.cs
 {{< /code-title >}}
 
 ```csharp
-using System.Security.Cryptography;
-using System.Text;
 using Altinn.App.Core.Features;
 using Altinn.App.Core.Features.Process;
 using Altinn.App.Core.Internal.Events;
@@ -82,13 +80,12 @@ public sealed class SendFerdigEvent(IEventsClient eventsClient) : IOnProcessEnde
     public async Task<HandlerResult> Execute(OnProcessEndedContext context)
     {
         Instance instance = context.InstanceDataMutator.Instance;
-        Guid idempotencyKey = new(MD5.HashData(Encoding.UTF8.GetBytes($"{EventType}/{instance.Id}")));
 
         await eventsClient.AddEvent(
             EventType,
             instance,
             StorageAuthenticationMethod.ServiceOwner(),
-            idempotencyKey,
+            context.StepId,
             context.CancellationToken
         );
 
@@ -114,7 +111,7 @@ void RegisterCustomAppServices(
 }
 {{< / highlight >}}
 
-Appen kan bare ha én `IOnProcessEndedHandler`. Prosess-hooken kan kjøre flere ganger hvis noe feiler. Derfor lager eksempelet nøkkelen ut fra navnet på hendelsen og ID-en til instansen. Da får hendelsen samme nøkkel hver gang hooken kjører for samme instans, og Altinn Events registrerer den bare én gang. Se [Prosess-hooks]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}) for mer om hookene.
+Appen kan bare ha én `IOnProcessEndedHandler`. Registrerer du flere, starter ikke appen. Prosess-hooken kan kjøre flere ganger hvis noe feiler. Derfor bruker eksempelet `context.StepId` som nøkkel. Den er den samme hver gang hooken prøver på nytt, så Altinn Events registrerer hendelsen bare én gang. Sender hooken flere hendelser, må hver av dem ha sin egen nøkkel. Lag nøkkelen av `StepId` og noe som skiller hendelsene fra hverandre og er det samme hver gang hooken prøver på nytt, for eksempel navnet på hendelsen. Sender hooken to hendelser med samme navn, er ikke navnet nok, for da får begge samme nøkkel, og Altinn Events registrerer bare den første. Se [Prosess-hooks]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}) for mer om hookene.
 
 Hendelsen inneholder ikke skjemadataene. Den sier hvilken instans det gjelder, og hvem som eier den. Den som abonnerer, henter dataene fra instansen.
 
@@ -131,7 +128,7 @@ I v8 kunne appen ta imot hendelser gjennom `IEventHandler` og endepunktet `event
 Hva du gjør i stedet, kommer an på hva appen brukte hendelsene til:
 
 - **Appen abonnerte på sine egne hendelser for å gjøre noe senere.** Legg arbeidet i en systemoppgave i prosessen i stedet. Se [Systemoppgaver]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks" >}}).
-- **Appen ventet på svar fra et annet system.** La systemoppgaven vente på svaret. Den kan spørre igjen etter en pause, eller ta imot svaret som en melding i en postkasse. Svaret kommer da inn gjennom et endepunkt dere lager selv i appen. Se [Systemoppgaver med flere steg]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/flere-steg" >}}).
+- **Appen ventet på svar fra et annet system.** La systemoppgaven vente på svaret. Den kan spørre igjen etter en pause, eller sende en svaradresse med forespørselen og ta imot svaret som en melding. Svaret kommer da inn gjennom en kanal dere lager selv i appen, for eksempel et endepunkt eller en lytter på en meldingskø. Se [Systemoppgaver med flere steg]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/flere-steg" >}}).
 
 Å sende hendelser fungerer som i v8. `AddEvent(eventType, instance)` virker som før. De nye parameterne er valgfrie.
 

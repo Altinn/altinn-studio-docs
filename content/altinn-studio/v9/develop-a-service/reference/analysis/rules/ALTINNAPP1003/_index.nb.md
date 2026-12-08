@@ -23,4 +23,4 @@ Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
 
 Endre oppgaven til elementet meldingen oppgir.
 
-Se [oppgavetypene og elementene de bruker]({{< relref "/altinn-studio/v9/develop-a-service/process/reference/task-types" >}}).
+Se [oppgavetypene og elementene de bruker]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types" >}}).

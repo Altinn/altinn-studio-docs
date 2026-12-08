@@ -27,4 +27,4 @@ elementet står.
 Rett navnet eller navnerommet slik meldingen foreslår, eller fjern elementet. Har du to av et
 element appen bare leser én av, beholder du bare det ene.
 
-Se [oppgavetypene og innstillingene deres]({{< relref "/altinn-studio/v9/develop-a-service/process/reference/task-types" >}}).
+Se [oppgavetypene og innstillingene deres]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types" >}}).

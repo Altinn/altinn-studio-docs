@@ -16,4 +16,4 @@ sekvensflytene kan hindre at noen instans følger løkken.
 
 Legg en oppgave inn i løkken, eller fjern en av sekvensflytene i den.
 
-Se [veiledningen for flytkontroll]({{< relref "/altinn-studio/v9/develop-a-service/reference/process/flowcontrol" >}}).
+Se [veiledningen for flytkontroll]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol" >}}).

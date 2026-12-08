@@ -1,5 +1,5 @@
 baseURL = "https://docs.altinn.studio/"
-languageCode = "nb"
+locale = "nb"
 defaultContentLanguage = "nb"
 defaultContentLanguageInSubdir = true
 disableDefaultLanguageRedirect = false
@@ -20,15 +20,15 @@ disableKinds = ["RSS", "taxonomy", "term"] # page home section taxonomy term RSS
 [languages]
   [languages.nb]
     title = "Altinn docs"
-    languageName = "Bokmål"
+    label = "Bokmål"
     weight = 1
   [languages.en]
     title = "Altinn docs"
-    languageName = "English"
+    label = "English"
     weight = 2
 # [languages.nn]
 #   title = "Altinn"
-#   languageName = "Nynorsk"
+#   label = "Nynorsk"
 #   weight = 3
 
 [markup.goldmark]
@@ -43,6 +43,13 @@ title = true
 
 [markup.goldmark.renderer]
 unsafe = true
+
+# From Hugo 0.171 the embedded link render hook is used by default ("fallback").
+# It rewrites fragment-only links in inserted content (the insert shortcode) to
+# point at the front page, and turns some URLs into "#ZgotmplZ". "never" gives
+# the same links as before.
+[markup.goldmark.renderHooks.link]
+useEmbedded = "never"
 
 [markup.highlight]
 style = "dracula"

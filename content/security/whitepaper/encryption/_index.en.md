@@ -18,7 +18,9 @@ For encryption at rest, Azure Storage Encryption and Azure Disk Encryption are u
 The encryption algorithm for these mechanisms is AES-256.
 The encryption keys used are mainly managed by Microsoft/Azure due to the complexity and risk of managing encryption keys.
 
-HTTP traffic is encrypted with TLS 1.2 (or TLS 1.3 where available).
+Traffic is encrypted with TLS 1.3, using hybrid post-quantum key exchange for clients that support it.
+TLS 1.2 remains available as a fallback for clients that do not support TLS 1.3, but may be removed in the future.
+
 [Qualys SSL Labs](https://www.ssllabs.com/) is a tool that checks and grades the SSL/TLS setup of websites.
 Figures 4 and 5 show the results of Altinn Studio and an Altinn Apps cluster.
 

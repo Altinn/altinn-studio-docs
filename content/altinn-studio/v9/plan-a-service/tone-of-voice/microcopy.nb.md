@@ -1,5 +1,6 @@
 ---
 title: Tekster i tjenesten
+description: Slik skriver du korte tekster som ledetekster, knappetekster og hjelpetekster.
 weight: 5
 tags: [Reviewed]
 ---
@@ -25,7 +26,7 @@ Ledetekster i skjema kan være korte og rett frem. I stedet for «Oppgi fødsels
 
 Veiledningstekster som viser brukeren hvor langt de har kommet, gjør tjenesten mer brukervennlig.
 
-- ✅ «Da er du snart i mål! Bekreft at du godtar betingelsene og velg Signer.»
+- {{< ds-icon do >}} «Da er du snart i mål! Bekreft at du godtar betingelsene og velg Signer.»
 
 ## Lag gode ledetekster
 
@@ -64,8 +65,8 @@ Bedre: «Vi henter siden, vennligst vent.»
 
 Lenketekster skal være forståelige også når de leses utenfor sammenhengen. Skriv hele setninger som lenketekst, ikke bare «klikk her» eller «les mer».
 
-- ❌ For mer informasjon, klikk her
-- ✅ Les mer om hvordan du fyller ut skjemaet
+- {{< ds-icon dont >}} For mer informasjon, klikk her
+- {{< ds-icon do >}} Les mer om hvordan du fyller ut skjemaet
 
 ### All tekst skal være aktiv tekst
 
