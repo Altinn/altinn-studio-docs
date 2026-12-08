@@ -15,10 +15,6 @@ Beskyttede data er informasjon som krever ekstra tilgangskontroll, for eksempel 
 
 Du kan lese mer om konseptet [her](/nb/altinn-studio/v8/concepts/data-model/restricted-data/).
 
-{{% notice warning %}}
-Felt som er skjult i skjemaet, eller som ikke er knyttet til en komponent, er ikke beskyttet mot lesing eller endring. Legg data som brukeren ikke skal se eller endre, i en egen datatype med `actionRequiredToRead` og `actionRequiredToWrite`.
-{{% /notice %}}
-
 ## Konfigurasjon av Maskinporten
 Du må konfigurere Maskinporten for at appen skal kunne utføre handlinger på vegne av tjenesteeier.
 

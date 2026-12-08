@@ -9,10 +9,6 @@ tags: [needsReview]
 
 Beskyttede data er informasjon som krever ekstra tilgangskontroll, for eksempel personopplysninger eller konfidensiell/klassifisert informasjon. Les mer om [konseptet beskyttede data](/nb/altinn-studio/v9/parkinglot/explanations/data-model/restricted-data/).
 
-{{% notice warning %}}
-Felt som er skjult i skjemaet, eller som ikke er knyttet til en komponent, er ikke beskyttet mot lesing eller endring. Legg data som brukeren ikke skal se eller endre, i en egen datatype med `actionRequiredToRead` og `actionRequiredToWrite`.
-{{% /notice %}}
-
 ## Sett opp Maskinporten
 Du må sette opp Maskinporten for at appen skal kunne utføre handlinger på vegne av tjenesteeier. Se [integrere en Altinn-app med Maskinporten](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/).
 
