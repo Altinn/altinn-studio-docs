@@ -9,7 +9,7 @@ Du kan enkelt sette opp flere sider i Altinn Studio Designer. Hvis du vil gjøre
 
 ## Oppsett
 
-Du plasserer sidene i `layouts`-mappen under mappen for prosessteget. Mappenavnet under `App/ui/` må være nøyaktig det samme som prosesstegets ID i `process.bpmn`, for eksempel `Task_1`. Det er mappenavnet som kobler sidene til riktig prosessteg. Vil du endre rekkefølgen på sidene, se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#vise-en-sidemeny-med-rekkefølgen-på-sidene). Under ser du et eksempel på filstrukturen for en app med to prosessteg:
+Du plasserer sidene i `layouts`-mappen under mappen for prosessteget. Mappenavnet under `App/ui/` må være nøyaktig det samme som prosesstegets ID i `process.bpmn`, for eksempel `Task_1`. Det er mappenavnet som kobler sidene til riktig prosessteg. Vil du endre rekkefølgen på sidene, se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#angi-rekkefølgen-på-sidene). Under ser du et eksempel på filstrukturen for en app med to prosessteg:
 
 ```
 |- App/
@@ -109,7 +109,7 @@ Dette er innstillingene du har tilgjengelig:
 | showExpandWidthButton | Boolean | Om appen skal vise knappen for å utvide bredden. Lar brukeren utvide siden slik at den fyller hele nettleservinduet.           |
 | showProgress          | Boolean | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#vise-en-fremdriftsindikator)                               |
 | pdfLayoutName         | String  | Se [PDF]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#custom-pdf-layout)                                     |
-| order                 | Array   | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#vise-en-sidemeny-med-rekkefølgen-på-sidene)         |
+| order                 | Array   | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#angi-rekkefølgen-på-sidene)         |
 | groups                | Array   | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#gruppere-sider)                                            |
 | excludeFromPdf        | Array   | Sider som appen ikke tar med i PDF-en.                                                                                         |
 | expandedWidth         | Boolean | Se [Utvidet skjemabredde](#utvidet-skjemabredde)                                                                               |
