@@ -80,7 +80,7 @@ Appen kjenner igjen disse instansene og behandler dem som en systemoppgave som h
 - **Prøv igjen** starter oppgaven på nytt. Det samme gjør et system som kaller `process/next` eller `process/resume`. Når oppgaven er ferdig, går prosessen videre som vanlig.
 - Instansen blir stående til brukeren klikker på **Prøv igjen** eller et system kaller ett av de to endepunktene. Instansen har ingen arbeidsflyt, så Altinn Studio viser den ikke under **Instanser med problemer**, og du kan ikke starte oppgaven på nytt derfra.
 
-Appen starter oppgaven på nytt, som om instansen nettopp kom dit. Det betyr dette:
+Appen starter oppgaven på nytt som om instansen nettopp kom dit:
 
 - Har oppgaven en `IOnTaskStartingHandler`, kjører handleren, selv om oppgaven allerede startet én gang i v8.
 - Appen registrerer at oppgaven har startet en gang til. Sender appen hendelser, kommer `app.instance.process.movedTo.{taskId}` også en gang til.
