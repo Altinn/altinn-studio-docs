@@ -54,8 +54,11 @@
   font-size: var(--ds-body-md-font-size);
   line-height: var(--ds-body-long-md-line-height);
 }
-/* Brødsmulene, sidehodet, innholdet og bunnen av siden blir ikke bredere enn --docs-content-max-width. */
-:where(.docs-main) > * {
+/*
+  Brødsmulene, sidehodet, innholdet og bunnen av siden blir ikke bredere enn --docs-content-max-width.
+  Forsiden (.docs-landing) fyller hele kolonnen, fordi brytepunktene der følger bredden på innholdet.
+*/
+:where(.docs-main:not(.docs-landing)) > * {
   max-width: var(--docs-content-max-width);
 }
 /* Temaet gjør tabeller 98 % brede (#body-inner table i custom.css). Her er de like brede som resten av innholdet, og ruller fortsatt sidelengs når de er for brede. */
