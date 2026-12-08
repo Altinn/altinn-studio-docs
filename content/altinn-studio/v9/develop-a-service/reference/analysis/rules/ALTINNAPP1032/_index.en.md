@@ -42,7 +42,8 @@ If the app uses version [[FIX BEFORE MERGE: first version of Altinn.App after 9.
 action on the data types when you add a signing task, provided `policy.xml` grants the service
 owner the action for the task. If no rule grants it already, Designer adds a rule that does.
 Designer does not check whether anyone other than the service owner has the action in existing
-rules, so you need to check that yourself.
+rules, so you need to check that yourself. If the app uses an earlier version, or Designer does
+not set the action, follow the steps above.
 
 The data type for the signatures:
 

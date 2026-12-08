@@ -41,7 +41,8 @@ Bruker appen versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0
 handlingen på datatypene når du legger til en signeringsoppgave, så sant `policy.xml` gir
 tjenesteeieren handlingen for oppgaven. Gir ingen regel det fra før, legger Designer til en regel
 som gjør det. Designer sjekker ikke om andre enn tjenesteeieren har handlingen i regler som finnes
-fra før, så det må du sjekke selv.
+fra før, så det må du sjekke selv. Har appen en eldre versjon, eller setter ikke Designer
+handlingen, følger du stegene over.
 
 Datatypen for signaturene:
 
