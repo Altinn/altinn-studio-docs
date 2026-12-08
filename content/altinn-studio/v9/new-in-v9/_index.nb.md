@@ -26,18 +26,13 @@ Skal du oppgradere en app fra v8? Følg [veiledningen for å oppgradere appen fr
 
 I v9 er det prosessmotoren som flytter prosessen fra ett steg til det neste. Den er en egen tjeneste i Altinn-plattformen. Appen bestemmer hva som skal skje, og prosessmotoren kaller appen for å gjøre hvert steg. Etter hvert steg lagrer prosessmotoren hvor langt den har kommet.
 
-Det gir disse fordelene:
+Feiler et steg fordi noe er midlertidig nede, prøver prosessmotoren på nytt. Steg som allerede er fullført, kjører ikke en gang til. Gir prosessmotoren til slutt opp, stopper instansen der feilen skjedde. Du finner den under **Instanser med problemer** i Altinn Studio og kan prøve på nytt derfra når feilen er rettet.
 
-- Feiler et steg fordi noe er midlertidig nede, prøver prosessmotoren på nytt. Steg som allerede er fullført, kjører ikke en gang til.
-- Gir prosessmotoren opp, stopper instansen der feilen skjedde. Du finner den under **Instanser med problemer** i Altinn Studio og kan prøve på nytt derfra når feilen er rettet.
-- En systemoppgave kan gjøre arbeidet i flere steg og vente på svar fra et annet system, for eksempel en kvittering fra eFormidling. [Slik lager du en systemoppgave med flere steg]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/flere-steg" >}}).
+Systemoppgavene kan også gjøre mer enn før. En systemoppgave kan gjøre arbeidet i flere steg og vente på svar fra et annet system, for eksempel en kvittering fra eFormidling. [Slik lager du en systemoppgave med flere steg]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/flere-steg" >}}).
 
-Det betyr dette for deg:
+Brukeren som sender inn, venter fortsatt til prosessen har gått videre. Mens prosessmotoren flytter prosessen videre, er instansen låst, og ingen kan endre dataene i den.
 
-- Brukeren som sender inn, venter fortsatt til prosessen har gått videre.
-- Et steg kan kjøre mer enn én gang. Har appen egen kode i prosessen, må koden tåle det. [Slik prøver prosessmotoren på nytt]({{< relref "/altinn-studio/v9/develop-a-service/process" >}}#prosessmotoren-prøver-på-nytt).
-- Mens prosessmotoren flytter prosessen videre, er instansen låst, og ingen kan endre dataene i den.
-- Systemer som flytter prosessen med API-et til appen, kan få nye svar. [Slik svarer appen systemet]({{< relref "/altinn-studio/v9/develop-a-service/process/process-api" >}}).
+Fordi prosessmotoren [prøver på nytt]({{< relref "/altinn-studio/v9/develop-a-service/process" >}}#prosessmotoren-prøver-på-nytt), kan et steg kjøre mer enn én gang. Har appen egen kode i prosessen, må koden tåle det. Systemer som flytter prosessen med API-et til appen, kan også få [nye svar fra appen]({{< relref "/altinn-studio/v9/develop-a-service/process/process-api" >}}).
 
 Siden om [prosessen]({{< relref "/altinn-studio/v9/develop-a-service/process" >}}) forklarer hvordan prosessmotoren virker.
 
@@ -45,15 +40,9 @@ Siden om [prosessen]({{< relref "/altinn-studio/v9/develop-a-service/process" >}
 
 I v8 hentet appene frontenden fra ett felles sted hos Altinn. Rettelser og forbedringer i frontenden kom dermed ut til alle appene uten at tjenesteeierne gjorde noe.
 
-I v9 er frontenden en del av pakkene appen bygger på, og appen leverer den selv. Det betyr dette for deg:
+I v9 er frontenden en del av pakkene appen bygger på, og appen leverer den selv. Frontenden og backenden har derfor alltid samme versjonsnummer, så du slipper å finne ut hvilke versjoner som passer sammen. Til gjengjeld kommer ikke rettelsene lenger av seg selv. Appen får dem når dere [oppdaterer den til en nyere versjon av v9]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}#oppdatere-til-en-nyere-versjon-av-v9) og publiserer den.
 
-- Frontenden og backenden har alltid samme versjonsnummer. Du slipper å finne ut hvilken frontend-versjon som passer med hvilken backend-versjon.
-- Rettelser og forbedringer i frontenden kommer ikke lenger av seg selv. Appen får dem når dere [oppdaterer den til en nyere versjon av v9]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}#oppdatere-til-en-nyere-versjon-av-v9) og publiserer den.
-
-Appen bygger også HTML-siden selv, så de fleste apper har ikke lenger filen `Index.cshtml` etter oppgraderingen. Det gir to fordeler:
-
-- Appen kan gjøre klar mer av informasjonen med en gang og laster derfor raskere i nettleseren til brukeren.
-- Vi kan videreutvikle bibliotekene uten å be deg endre denne filen. Du kan fortsatt [legge til egne JavaScript- og CSS-filer]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/custom-css-js" >}}) hvis du vil overstyre noe.
+Appen bygger også HTML-siden selv, så de fleste apper har ikke lenger filen `Index.cshtml` etter oppgraderingen. Appen kan da gjøre klar mer av informasjonen med en gang og laster raskere i nettleseren til brukeren. Vi kan også videreutvikle bibliotekene uten å be deg endre filen. Du kan fortsatt [legge til egne JavaScript- og CSS-filer]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/custom-css-js" >}}) hvis du vil overstyre noe.
 
 Noen apper beholder `Index.cshtml`. Det gjelder apper som
 
