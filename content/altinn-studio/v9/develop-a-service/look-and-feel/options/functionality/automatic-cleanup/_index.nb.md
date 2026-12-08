@@ -2,25 +2,25 @@
 title: Automatisk opprydding
 description: Slik fjerner systemet ukjente svaralternativer automatisk fra datamodellen
 weight: 100
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
-Noen svaralternativer for komponenter kan være dynamiske. Enten direkte via [dynamiske svaralternativer](../../sources/dynamic/), [svaralternativer hentet fra en endrende datamodell](../../sources/from-data-model/), eller via [statiske svaralternativer](../../sources/static/) hvor noen verdier kan være [filtrert](../filtering/) bort.
+Svaralternativene til en komponent kan endre seg mens brukeren fyller ut skjemaet. Det gjelder [dynamiske svaralternativer](../../sources/dynamic/), [svaralternativer fra datamodellen](../../sources/from-data-model/) når datamodellen endrer seg, og [statiske svaralternativer](../../sources/static/) der du har [filtrert](../filtering/) bort noen av verdiene.
 
-Når svaralternativene er dynamiske, kan datamodellen inneholde verdier som ikke lenger er gyldige. Dette kan skje hvis brukeren (eller forhåndsutfyllingen) har valgt et alternativ som ikke lenger er tilgjengelig. I slike tilfeller fjerner systemet ukjente svaralternativer automatisk for å forhindre at datamodellen inneholder ugyldige verdier.
+Når svaralternativene endrer seg, kan datamodellen inneholde verdier som ikke lenger er gyldige. Det kan skje hvis brukeren eller forhåndsutfyllingen har valgt et alternativ som ikke lenger finnes. Da fjerner systemet de ukjente verdiene automatisk, slik at datamodellen ikke inneholder ugyldige verdier.
 
 ## Slik fungerer det
 
-Når skjemaet lastes, henter systemet svaralternativene for alle komponenter og sammenligner dem med verdiene i datamodellen. Selv om en komponent ikke er synlig (her mener vi at den er på en side som for øyeblikket ikke er synlig, _ikke_ at den er aktivt skjult via `hidden`-egenskapen), vil app-frontend fortsatt sjekke svaralternativene for den komponenten og fjerne eventuelle verdier som ikke er i svaralternativlisten.
+Når brukeren åpner skjemaet, henter systemet svaralternativene for alle komponentene og sammenligner dem med verdiene i datamodellen. Det gjelder også komponenter på sider som brukeren ikke ser akkurat nå. Systemet fjerner verdier som ikke finnes blant svaralternativene. Komponenter du har skjult med egenskapen `hidden`, sjekker systemet ikke. Les mer om det under [Når det _ikke_ skjer](#når-det-ikke-skjer).
 
-Dette har noen implikasjoner som du bør være klar over:
+Dette betyr det for deg:
 
-- Hvis du konfigurerer flere komponenter som peker på det samme feltet i datamodellen, bør svaralternativene for alle disse komponentene være de samme. Hvis de ikke er det, vil systemet rydde opp feltet i datamodellen slik at det kun inneholder svaralternativene som er gyldige for alle komponentene.
-- Hvis komponenten ikke er merket som `required`, kan brukeren sende inn skjemaet selv om verdien fjernes fra datamodellen. Hvis du vil sikre at brukeren velger et gyldig alternativ, bør du merke komponenten som påkrevd.
+- Hvis flere komponenter er koblet til det samme feltet i datamodellen, bør de ha de samme svaralternativene. Ellers fjerner systemet alle verdier som ikke er gyldige for hver av komponentene.
+- Hvis komponenten ikke er påkrevd (`required`), kan brukeren sende inn skjemaet selv om systemet har fjernet verdien. Vil du sikre at brukeren velger et gyldig alternativ, gjør du komponenten påkrevd.
 
 ## Når det _ikke_ skjer
 
-- Den automatiske oppryddingen av ukjente svaralternativer skjer for øyeblikket bare når skjemaet lastes via app-frontend, dvs. når brukeren åpner skjemaet i en nettleser.
-- Automatisk opprydding skjer ikke når komponenten er merket som `hidden`. Derfor kan du også ha flere komponenter som peker på det samme feltet i datamodellen, hvor noen er skjulte og noen er synlige. I slike tilfeller vil bare de synlige komponentene ha svaralternativene sjekket og ryddet opp. Dette er også tilfellet hvis en komponent er skjult fordi den er på en skjult side, eller inne i en annen skjult komponent. Begrepet 'skjult' i denne sammenhengen refererer til [dynamiske uttrykk]({{< relref "../../../dynamics" >}}) brukt for å skjule komponenter, ikke hvilke komponenter som for øyeblikket er synlige på siden.
-- Systemet fjerner ikke ukjente merkeverdier for komponenten `FileUpload`.
+- Systemet rydder bare opp når brukeren har skjemaet åpent i nettleseren.
+- Systemet rydder ikke opp i komponenter du har skjult med egenskapen `hidden`. Derfor kan flere komponenter være koblet til det samme feltet, der noen er skjult og noen er synlige. Da sjekker systemet bare svaralternativene til de synlige komponentene. Det gjelder også komponenter på en skjult side eller inne i en annen skjult komponent. «Skjult» betyr her at du har brukt [dynamiske uttrykk]({{< relref "../../../dynamics" >}}) for å skjule komponenten, ikke at komponenten er utenfor skjermen akkurat nå.
+- Systemet rydder ikke opp i merkene på vedlegg i komponenten `FileUpload`.
 - Systemet fjerner ikke ukjente verdier for komponenter konfigurert med `renderAsSummary` satt til `true`.

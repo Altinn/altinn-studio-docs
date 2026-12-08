@@ -1,21 +1,17 @@
 ---
-title: Gruppering av felter
+title: Gruppere felter
 linktitle: Gruppering
 description: Slik grupperer du felter i skjemaet
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
-Du kan gruppere felter i et skjema. Dette er nyttig når du har flere felter og ønsker å gruppere dem logisk.
-En gruppe med felter ser ut som enkeltfelter rent visuelt, men du kan behandle hele gruppen som ett felt
-når du bruker [dynamikk for å vise eller skjule felter](/nb/altinn-studio/v9/develop-a-service/expressions/), og når du lager en
-[oppsummeringsvisning](/nb/altinn-studio/v9/develop-a-service/components/summary/) kan du referere til hele gruppen med felter i stedet for hvert enkelt felt.
+Du kan samle felter som hører sammen, i en gruppe, og behandle hele gruppen som ett felt. Du kan for eksempel
 
-Gruppering av felter blir veldig nyttig når du konfigurerer en gruppe til å bli [repeterende]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/grouping/repeating" >}}). Da
-kan du repetere en gruppe med felter flere ganger i et skjema — for eksempel ved å la brukeren legge til og fjerne
-flere adresser.
+- vise eller skjule hele gruppen med [dynamikk]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/dynamics" >}})
+- vise hele gruppen i en [oppsummering]({{< relref "/altinn-studio/v9/develop-a-service/components/Summary2" >}}) i stedet for hvert enkelt felt
 
-Hvis du vil gruppere felter visuelt i et skjema, kan du se på
-[sidestilling av komponenter](/nb/altinn-studio/v9/develop-a-service/components/grid/), eller vurdere
-[Grid-komponenten](/nb/altinn-studio/v9/develop-a-service/components/grid/).
+Grupper er særlig nyttige når du gjør dem [repeterende]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/grouping/repeating" >}}). Da kan brukeren fylle ut den samme gruppen med felter flere ganger, for eksempel for å legge til flere adresser.
+
+Vil du bare plassere felter ved siden av hverandre, setter du bredden på hvert felt med egenskapen `grid`. Se [Felles komponentegenskaper]({{< relref "/altinn-studio/v9/develop-a-service/components/common-properties" >}}). Vil du stille opp felter i rader og kolonner, som i en tabell, kan du bruke [Grid-komponenten]({{< relref "/altinn-studio/v9/develop-a-service/components/Grid" >}}).
 
 {{<children />}}

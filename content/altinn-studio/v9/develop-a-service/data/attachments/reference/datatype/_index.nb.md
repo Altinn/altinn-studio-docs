@@ -3,7 +3,7 @@ title: Egenskaper på datatypen for vedlegg
 linktitle: Datatype
 description: Oversikt over egenskapene på en datatype for vedlegg i applicationmetadata.json.
 weight: 10
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Hver vedleggstype er en datatype i listen `dataTypes` i filen `App/config/applicationmetadata.json`. Egenskapene under gjelder datatyper for vedlegg. Egenskapene for virusskanning står på siden [Egenskaper og tekstnøkler for virusskanning]({{< relref "/altinn-studio/v9/develop-a-service/data/attachments/reference/virusskanning" >}}).
@@ -27,7 +27,9 @@ Du kan lese mer om MIME-typer i [oversikten fra MDN](https://developer.mozilla.o
 
 ## Verdier i allowedContributors
 
-Med `allowedContributors` bestemmer du hvem som kan opprette og endre vedlegg av en datatype. Hvert valg skriver du på formen `{nøkkelord}:{verdi}`:
+Med `allowedContributors` bestemmer du hvem som kan opprette og endre vedlegg av en datatype. Er listen tom eller ikke satt, kan alle med skrivetilgang til instansen gjøre det. Har listen verdier, er det bare de som står i listen, som kan det. Det gjelder også brukeren som fyller ut skjemaet.
+
+Hvert valg skriver du på formen `{nøkkelord}:{verdi}`:
 
 - `org:{kortnavn}` gir en tjenesteeier tilgang. Kortnavnet er forkortelsen til tjenesteeieren, for eksempel `nav`.
 - `orgNo:{organisasjonsnummer}` gir en organisasjon tilgang ut fra organisasjonsnummeret.

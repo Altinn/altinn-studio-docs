@@ -19,7 +19,7 @@ En instans er ikke ferdig for Altinn når prosessen er slutt. Den er ferdig når
 Bekreftelsen gjør to ting:
 
 - **Den skiller nytt fra gammelt når du poller.** Spør du Storage med `excludeConfirmedBy={org}`, får du bare instanser du ikke har bekreftet ennå. Uten bekreftelsen må du selv holde rede på hva du har hentet.
-- **Den lar Altinn slette instansen.** Når brukeren sletter en arkivert instans permanent fra meldingsboksen, eller appen sletter den med `autoDeleteOnProcessEnd`, fjerner Altinn dataene sju dager etter slettingen. Det skjer bare hvis du har bekreftet mottak. Bekrefter du aldri, blir dataene liggende.
+- **Den lar Altinn fjerne en slettet instans.** Når brukeren sletter en arkivert instans permanent fra innboksen, eller appen sletter den med `autoDeleteOnProcessEnd`, forsvinner den for brukeren med en gang. Du har fortsatt tilgang til den. En jobb som kjører hver natt, fjerner instansen og dataene for godt når det har gått minst sju dager både siden slettingen og siden du bekreftet mottak. Bekrefter du aldri, blir instansen liggende. Se [Slette instanser og data automatisk]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/auto-delete" >}}).
 
 ### Bekrefte selv
 
@@ -33,9 +33,9 @@ Endepunktet er beskrevet i [appens OpenAPI-spesifikasjon]({{< relref "/altinn-st
 
 Endepunktet svarer `409 Conflict` mens arbeidsflytmotoren jobber med instansen, for eksempel mens en systemoppgave kjører. Da prøver du igjen senere. Det svarer `403 Forbidden` hvis organisasjonen din mangler handlingen `complete` i `App/config/authorization/policy.xml`. App-malen gir organisasjonen denne handlingen, så det skjer bare hvis noen har fjernet den.
 
-### La eFormidling eller Fiks Arkiv bekrefte for deg
+### La appen bekrefte når prosessen er ferdig
 
-eFormidling-oppgaven bekrefter når integrasjonspunktet melder at meldingen er levert. Fiks Arkiv-oppgaven bekrefter når arkivet har kvittert for saken, så lenge `MarkInstanceComplete` står på, og det gjør den som standard. Da trenger du ikke kalle endepunktet selv.
+Leverer appen dataene til deg, for eksempel med eFormidling eller Fiks Arkiv, kan appen bekrefte for deg når prosessen er ferdig. Du slår det på med `"onProcessEnd": { "confirm": true }` i `applicationmetadata.json`. Systemoppgavene bekrefter ikke selv. Se [Bekrefte mottak når prosessen er avsluttet]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/confirm-on-process-end" >}}).
 
 ### Referanse
 

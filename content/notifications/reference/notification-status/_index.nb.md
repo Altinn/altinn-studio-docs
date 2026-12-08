@@ -66,10 +66,10 @@ Ordrestatus beskriver hvor langt en varslingsordre har kommet i behandlingen.
 | Enum-verdi           | API-statusstreng      | Beskrivelse                                                                 | Type              |
 |----------------------|----------------------|-----------------------------------------------------------------------------|-------------------|
 | `Registered`         | `Order_Registered`   | Ordren er opprettet og lagret, men behandlingen har ikke startet ennå.     | Midlertidig       |
-| `Processing`         | `Order_Processing`   | Ordren behandles nå (mottakeroppslag, evaluering av sendebetingelser osv.).| Midlertidig       |
+| `Processing`         | `Order_Processing`   | Ordren behandles nå (mottakeroppslag osv.).| Midlertidig       |
 | `Processed`          | `Order_Processed`    | Ordren er ferdig behandlet og er overlevert til e‑post- og SMS‑kanalene.   | Midlertidig       |
 | `Completed`          | `Order_Completed`    | Ordren er ferdig behandlet, og alle varsler har fått endelig leveringsstatus. | Endelig        |
-| `SendConditionNotMet`| `Order_SendConditionNotMet` | Sendebetingelsen var ikke oppfylt, derfor ble ingen varsler sendt. | Endelig           |
+| `SendConditionNotMet`| `Order_SendConditionNotMet` | Settes ikke lenger for nye ordrer. Sendebetingelsen evalueres per varsel, og resultatet vises som `Email_SendConditionNotMet` eller `SMS_SendConditionNotMet` på mottakernivå. | Endelig           |
 | `Cancelled`          | `Order_Cancelled`    | Ordren ble kansellert før utsending.                                       | Endelig           |
 
 **Forskjellen mellom `Completed` og `Processed`**
@@ -86,7 +86,7 @@ Status for ett enkelt e‑postvarsel til én mottaker.
 | Enum-verdi                     | API-statusstreng               | Beskrivelse                                                  | Type        |
 |--------------------------------|--------------------------------|--------------------------------------------------------------|-------------|
 | `New`                          | `Email_New`                    | E‑posten er opprettet, men ikke sendt videre ennå.          | Midlertidig |
-| `Sending`                      | `Email_Sending`                | E‑posten er i ferd med å bli sendt.                         | Midlertidig |
+| `Sending`                      | `Email_Sending`                | E‑posten er i ferd med å bli sendt. Statusen vises også mens e‑posten venter på et nytt forsøk etter en ubesluttet sendebetingelse. | Midlertidig |
 | `Succeeded`                    | `Email_Succeeded`              | E‑posten er akseptert av e‑postleverandøren og ingen leveringsbekreftelse er mottatt.                | Midlertidig |
 | `Delivered`                    | `Email_Delivered`              | Leverandøren har bekreftet at e‑posten er levert.           | Endelig     |
 | `Failed`                       | `Email_Failed`                 | Feil uten mer spesifikk årsak.                              | Endelig     |
@@ -101,6 +101,7 @@ Status for ett enkelt e‑postvarsel til én mottaker.
 | `Failed_TTL`                   | `Email_Failed_TTL`                    | E‑posten utløp før den kunne leveres.               | Endelig     |
 | `Failed_PayloadTooLarge`       | `Email_Failed_PayloadTooLarge`        | Samlet størrelse på vedleggene er større enn e‑posttjenesten tillater. | Endelig     |
 | `Failed_ContentTooLarge`       | `Email_Failed_ContentTooLarge`        | E‑posten er for stor til å bli sendt videre til utsending. Se forklaringen under. | Endelig     |
+| `SendConditionNotMet`          | `Email_SendConditionNotMet`           | Sendebetingelsen var ikke oppfylt, derfor ble e‑posten ikke sendt. | Endelig     |
 
 ## SmsNotificationResultType (SMS-resultat)
 
@@ -109,7 +110,7 @@ Status for én SMS til én mottaker.
 | Enum-verdi                     | API-statusstreng               | Beskrivelse                                                  | Type        |
 |--------------------------------|--------------------------------|--------------------------------------------------------------|-------------|
 | `New`                          | `SMS_New`                      | SMS-en er opprettet, men ikke sendt videre ennå.            | Midlertidig |
-| `Sending`                      | `SMS_Sending`                  | SMS-en er i ferd med å bli sendt.                           | Midlertidig |
+| `Sending`                      | `SMS_Sending`                  | SMS-en er i ferd med å bli sendt. Statusen vises også mens SMS-en venter på et nytt forsøk etter en ubesluttet sendebetingelse. | Midlertidig |
 | `Accepted`                     | `SMS_Accepted`                 | Akseptert av SMS‑gatewayen.                                 | Midlertidig |
 | `Delivered`                    | `SMS_Delivered`                | Bekreftet levert til mottakerens mobiltelefon.              | Endelig     |
 | `Failed`                       | `SMS_Failed`                   | Feil uten mer spesifikk årsak.                              | Endelig     |
@@ -123,6 +124,7 @@ Status for én SMS til én mottaker.
 | `Failed_Rejected`              | `SMS_Failed_Rejected`          | Avvist av leverandør eller operatør.                        | Endelig     |
 | `Failed_TTL`                   | `SMS_Failed_TTL`               | Varslingen nådde levetiden (TTL) i Altinn uten at en endelig leveringsrapport kom inn. Se forklaringen under. | Endelig     |
 | `Failed_ContentTooLarge`       | `SMS_Failed_ContentTooLarge`   | SMS-en er for stor til å bli sendt videre til utsending. Se forklaringen under. | Endelig     |
+| `SendConditionNotMet`          | `SMS_SendConditionNotMet`      | Sendebetingelsen var ikke oppfylt, derfor ble SMS-en ikke sendt. | Endelig     |
 
 ## Når innholdet er for stort
 

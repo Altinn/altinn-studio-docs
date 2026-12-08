@@ -1,0 +1,22 @@
+{{- /*
+  Ett kort i komponentoversikten. Brukes inne i kortkoden component-cards.
+  Tar imot:
+    type - det tekniske navnet, som også er mappenavnet under develop-a-service/components
+  Navnet og beskrivelsen hentes fra frontmatter på komponentsiden (componentName og description),
+  så de står ett sted og er like på oversikten og på komponentsiden.
+  Beskrivelsen kan ha Markdown (kode og lenker). Lenker må være vanlige stier, fordi relref ikke virker i frontmatter.
+  Bygget stopper hvis komponentsiden ikke finnes, eller hvis den mangler componentName eller description.
+  Kortet viser en illustrasjon øverst. Den hentes fra mappen illustrations ved siden av oversiktssiden (for eksempel illustrations/Input.svg).
+  Illustrasjonene er fra Designsystemet (designsystemet.no/no/components) eller tegnet i samme stil, så kortene er lette å skumme.
+  Finnes ingen illustrasjon, viser kortet skjermbildet i komponentmappen (for eksempel Input/Input.png), hvis det finnes.
+*/ -}}
+{{- $type := .Get "type" -}}
+{{- $target := .Page.GetPage $type -}}
+{{- if not $target }}{{ errorf "component-card: fant ikke komponentsiden %q under %s" $type .Page.File.Path }}{{ end -}}
+{{- $name := $target.Params.componentName -}}
+{{- if not $name }}{{ errorf "component-card: %s mangler componentName i frontmatter" $target.File.Path }}{{ end -}}
+{{- if not $target.Description }}{{ errorf "component-card: %s mangler description i frontmatter" $target.File.Path }}{{ end -}}
+{{- $image := "" -}}
+{{- with .Page.Resources.GetMatch (printf "illustrations/%s.svg" $type) }}{{ $image = . }}
+{{- else }}{{ with $target.Resources.GetMatch (printf "%s.png" $type) }}{{ $image = . }}{{ end }}{{ end -}}
+{{ partial "designsystemet/link-card.html" (dict "id" (printf "komponent-%s" (lower $type)) "href" $target.RelPermalink "title" $name "meta" $type "text" ($target.Description | $target.RenderString) "image" $image) }}

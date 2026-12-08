@@ -1,15 +1,15 @@
 ---
 title: Sider
-description: Slik setter du opp en app med flere sider og oppsummering.
+description: Slik setter du opp en app med flere sider.
 toc: true
-tags: [needsReview, translate]
+tags: [Reviewed, translate]
 ---
 
-Du kan sette opp flere sider enkelt i Altinn Studio Designer. Vil du gjøre det manuelt, se [Oppsett](#oppsett). Enkelte innstillinger er ikke tilgjengelige i Designer, og disse må du sette manuelt — se [Innstillinger](#innstillinger) for dem.
+Du kan enkelt sette opp flere sider i Altinn Studio Designer. Hvis du vil gjøre det manuelt, se [Oppsett](#oppsett). Noen innstillinger finnes ikke i Designer, og dem må du sette manuelt. Se [Innstillinger](#innstillinger).
 
 ## Oppsett
 
-Du plasserer sidene i `layouts`-mappen under mappen for prosessteget. Mappenavnet under `App/ui/` må være nøyaktig det samme som prosesstegets ID i `process.bpmn`, for eksempel `Task_1` — det er denne mappenavn-matchen som kobler sidene til riktig prosessteg. Vil du endre rekkefølgen på sidene, se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#vise-en-sidemeny-med-rekkefølgen-på-sidene). Under ser du et eksempel på filstrukturen for en app med to prosessteg:
+Du plasserer sidene i `layouts`-mappen under mappen for prosessteget. Mappenavnet under `App/ui/` må være nøyaktig det samme som prosesstegets ID i `process.bpmn`, for eksempel `Task_1`. Det er mappenavnet som kobler sidene til riktig prosessteg. Vil du endre rekkefølgen på sidene, se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#angi-rekkefølgen-på-sidene). Under ser du et eksempel på filstrukturen for en app med to prosessteg:
 
 ```
 |- App/
@@ -32,19 +32,21 @@ Du plasserer sidene i `layouts`-mappen under mappen for prosessteget. Mappenavne
         |- side3.json
 ```
 
-Mappenavnet skiller mellom store og små bokstaver, og må være helt likt prosesstegets ID — som ofte har stor forbokstav, for eksempel `Task_1`.
+Mappenavnet skiller mellom store og små bokstaver og må være helt likt ID-en til prosessteget. ID-en har ofte stor forbokstav, for eksempel `Task_1`. Underskjemaer har sin egen mappe under `App/ui`. Se [Underskjema]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/subform" >}}).
 
-Datamodellen til prosessteget setter du i `Settings.json`-filen til mappen, med egenskapen `defaultDataType`. Se [Innstillinger](#innstillinger) for de andre innstillingene du kan sette i denne fila.
+Datamodellen til prosessteget setter du i `Settings.json`-filen til mappen, med egenskapen `defaultDataType`. Se [Innstillinger](#innstillinger) for de andre innstillingene du kan sette i denne filen.
 
 ## Innstillinger
 
-Du kan konfigurere flere ulike innstillinger for sidene dine. Du gjør dette i `Settings.json`-filen til prosesstegmappen, som du ser i mappestrukturen over, under `pages`-objektet. Hvert prosessteg har sin egen fil.
+Du kan sette opp flere innstillinger for sidene. Du gjør det under `pages` i `Settings.json`-filen til prosesstegmappen. Se mappestrukturen over. Hvert prosessteg har sin egen fil.
 
-I tillegg finnes en valgfri, felles `Settings.json`-fil i `App/ui/` for innstillinger som gjelder hele appen, som `taskNavigation`, `showProgress` og `autoSaveBehavior`. Denne fila er flat — innstillingene ligger direkte i roten av fila, ikke inni et `pages`-objekt.
+I tillegg finnes en valgfri, felles `Settings.json`-fil i `App/ui/` for innstillinger som gjelder hele appen, som `taskNavigation`, `showProgress` og `autoSaveBehavior`. Filen er flat: Innstillingene ligger direkte i roten av filen, ikke i et `pages`-objekt.
 
 {{% notice warning %}}
-Legger du innstillingene i et `pages`-objekt i denne fila, slik du gjør i prosesstegets `Settings.json`, blir de stille ignorert. Du får ingen feilmelding, men innstillingen slår rett og slett ikke inn.
+Hvis du legger innstillingene i et `pages`-objekt i denne filen, slik du gjør i prosesstegets `Settings.json`, bruker ikke appen dem. Du får ingen feilmelding.
 {{% /notice %}}
+
+I denne filen kan du sette alle innstillingene i tabellen under, unntatt `order`, `groups`, `pdfLayoutName` og `excludeFromPdf`, som bare gjelder ett prosessteg. En verdi du setter for prosessteget, overstyrer den felles verdien. Se [Innstillinger for sider og oppgaver]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings" >}}).
 
 **Eksempel på prosesstegets `Settings.json`:**
 
@@ -103,21 +105,25 @@ Dette er innstillingene du har tilgjengelig:
 | Egenskap              | Type    | Verdi                                                                                                                          |
 | --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | hideCloseButton       | Boolean | Om appen skal skjule knappen for å gå tilbake til innboksen, øverst til venstre.                                               |
-| showLanguageSelector  | Boolean | Om appen skal vise språkvelgeren. Lar brukeren bytte språk etter at utfyllingen er startet.                                    |
+| showLanguageSelector  | Boolean | Om appen skal vise språkvelgeren. Lar brukeren bytte språk etter at de har begynt å fylle ut skjemaet.                                    |
 | showExpandWidthButton | Boolean | Om appen skal vise knappen for å utvide bredden. Lar brukeren utvide siden slik at den fyller hele nettleservinduet.           |
 | showProgress          | Boolean | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#vise-en-fremdriftsindikator)                               |
 | pdfLayoutName         | String  | Se [PDF]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#custom-pdf-layout)                                     |
-| order                 | Array   | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#vise-en-sidemeny-med-rekkefølgen-på-sidene)         |
+| order                 | Array   | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#angi-rekkefølgen-på-sidene)         |
 | groups                | Array   | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#gruppere-sider)                                            |
-| excludeFromPdf        | Array   | Se [PDF](/nb/altinn-studio/v8/reference/ux/pdf/#automatisk-konfigurasjon)                                                       |
+| excludeFromPdf        | Array   | Sider som appen ikke tar med i PDF-en.                                                                                         |
 | expandedWidth         | Boolean | Se [Utvidet skjemabredde](#utvidet-skjemabredde)                                                                               |
-
-{{<content-version-selector classes="border-box">}}
-{{<content-version-container version-label="v4 (App Frontend)">}}
+| hideOptionalIndicator | Boolean | Se [Innstillinger for sider og oppgaver]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings" >}}#skjule-etiketten-for-valgfrie-felt) |
+| autoSaveBehavior      | String  | Se [Innstillinger for sider og oppgaver]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings" >}}#automatisk-lagring) |
+| navigationTitle       | String eller uttrykk | Se [Innstillinger for sider og oppgaver]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings" >}}#visning-og-navigasjon) |
+| taskNavigation        | Array   | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#vise-prosess-og-oppgaver-i-navigasjonsmenyen) |
+| validationOnNavigation | Object | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#angi-validering-ved-sidebytte) |
+| validateOnBackToSummary | Object | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#validering-ved-retur-til-oppsummering-eller-en-annen-side) |
+| hideAppNameInPdf      | Boolean eller uttrykk | Om appen skal skjule navnet på appen øverst i PDF-en. |
 
 ## Utvidet skjemabredde
 
-Du kan sette standardverdien for sidebredden til utvidet ved å legge til `expandedWidth`-egenskapen i `data`-egenskapen til en layout. Da fyller siden hele bredden av nettleservinduet når den åpnes. Setter du `expandedWidth` på flere nivåer, overskriver den mest spesifikke verdien de mer generelle.
+Du kan sette standardverdien for sidebredden til utvidet ved å legge til `expandedWidth`-egenskapen i `data`-egenskapen til en layout. Da fyller siden hele bredden av nettleservinduet når brukeren åpner den. Setter du `expandedWidth` på flere nivåer, overskriver den mest spesifikke verdien de mer generelle. Hvis du også viser knappen for å utvide bredden (`showExpandWidthButton`), kan brukeren endre bredden selv. Da gjelder valget til brukeren.
 
 `App/ui/Settings.json` (globalt, for hele appen):
 
@@ -170,8 +176,5 @@ App/ui/{taskId}/layouts/{page}.json
   }
 }
 ```
-
-{{</content-version-container>}}
-{{</content-version-selector>}}
 
 {{<children />}}

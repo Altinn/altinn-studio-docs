@@ -1,0 +1,18 @@
+{{- /*
+  Skjermbilde av en komponent øverst på komponentsiden (develop-a-service/components/<Type>/).
+  Bildet står i en tonet ramme med bildetekst, så det er tydelig at det er et bilde og ikke et felt eller en knapp på siden.
+  Tar imot:
+    src - bildet i samme mappe som siden, for eksempel "Input.png"
+    alt - hva bildet viser
+  Kortkoden henter bredde og høyde fra bildet, så siden ikke hopper når bildet lastes.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $image := .Page.Resources.Get $src -}}
+{{- if not $image }}{{ errorf "component-screenshot: fant ikke %q ved siden av %s" $src .Page.File.Path }}{{ end -}}
+{{- $caption := cond (eq .Page.Language.Lang "en") "Screenshot of the component in an app" "Skjermbilde av komponenten i en app" -}}
+<figure class="docs-screenshot">
+  <div class="docs-screenshot-frame">
+    <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ .Get "alt" }}" loading="lazy">
+  </div>
+  <figcaption class="ds-paragraph" data-size="sm">{{ $caption }}</figcaption>
+</figure>

@@ -22,6 +22,16 @@ både det opprinnelige varselet som ber om handlingen og påminnelsesvarselet be
 
 En sendebetingelse blir evaluert som enten **sant** eller **usant**, og den anses som **sant** når betingelsen for å sende varselet er oppfylt.
 
+Betingelsen evalueres separat for hvert varsel, på det tidspunktet varselet skal sendes.
+Det betyr at betingelsesendepunktet kalles når varselet plukkes opp for utsending, ikke når ordren registreres eller behandles.
+For varsler med sendetidspolicyen `Daytime` skjer dette når sendevinduet er åpent.
+En ordre med flere mottakere kan derfor gi flere kall til betingelsesendepunktet, og resultatet kan variere mellom varslene i samme ordre.
+
+- Hvis betingelsen er **sann**, sendes varselet.
+- Hvis betingelsen er **usann**, sendes ikke varselet, og det får den endelige statusen `Email_SendConditionNotMet` eller `SMS_SendConditionNotMet`.
+  Se [Statusverdier]({{< relref "/notifications/reference/notification-status" >}}).
+- Hvis betingelsen ikke kunne evalueres, forsøkes varselet på nytt én gang. Se [Ubesluttet betingelsessjekk](#ubesluttet-betingelsessjekk).
+
 ## Betingelsesendepunkt
 
 Sendebetingelsen blir sjekket av applikasjonen gjennom betingelsesendepunktet
@@ -90,7 +100,8 @@ Etter å ha evaluert betingelsen spesifisert i forespørselen,
 skal endepunktet svare med et JSON-objekt som indikerer om varselet skal sendes.
 Responskoden må være 200 OK, uavhengig av om betingelsen er oppfylt.
 
-Enhver annen statuskode resulterer i et nytt forsøk fra API-klienten.
+Enhver annen statuskode, eller manglende svar fra endepunktet, betyr at betingelsessjekken er ubesluttet.
+Se [Ubesluttet betingelsessjekk](#ubesluttet-betingelsessjekk).
 
 #### Eksempel på respons
 
@@ -101,3 +112,16 @@ Enhver annen statuskode resulterer i et nytt forsøk fra API-klienten.
 ```
 
 - sendNotification: En boolsk verdi (true eller false) som indikerer om varselet skal sendes (true) eller ikke (false).
+
+### Ubesluttet betingelsessjekk
+
+En betingelsessjekk er ubesluttet når endepunktet ikke svarer med `200 OK` og en gyldig respons, for eksempel fordi det er utilgjengelig eller returnerer en feil.
+Altinn Varslinger håndterer da varselet slik:
+
+1. Varselet sendes ikke, og statusen endres til `Email_Sending` eller `SMS_Sending` mens det venter på et nytt forsøk.
+2. Etter omtrent 90 sekunder kalles betingelsesendepunktet på nytt for samme varsel. Varselet forsøkes bare på nytt hvis det ikke har utløpt.
+3. Hvis det andre forsøket også feiler, regnes betingelsen som **oppfylt**, og varselet sendes.
+   Et betingelsesendepunkt som er nede holder derfor ikke varsler tilbake, men det kan føre til at varsler sendes selv om betingelsen ville stoppet dem.
+
+Varselet forsøkes på nytt én gang. Sørg for at betingelsesendepunktet er tilgjengelig og svarer med `200 OK` når betingelsen sjekkes.
+

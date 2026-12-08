@@ -12,6 +12,15 @@ cd <repo-root> && npm ci && hugo server
 ```
 Åpne nettleser på http://localhost:1313/
 
+### Søk lokalt
+
+Søket bruker Pagefind, og `hugo server` bygger ikke søkeindeksen. Uten indeksen gir søkefeltet ingen treff. Bygg nettstedet til `public/` og lag indeksen slik:
+```bash
+hugo
+npx -y pagefind --site "public"
+```
+`hugo server` leverer deretter indeksen fra `public/pagefind/`. Indeksen er et øyeblikksbilde, så kjør begge kommandoene på nytt for å få med nye eller endrede sider. CI bygger indeksen automatisk.
+
 ### Prosjektstruktur
 
 - `content/` - Dokumentasjonsinnhold i Markdown

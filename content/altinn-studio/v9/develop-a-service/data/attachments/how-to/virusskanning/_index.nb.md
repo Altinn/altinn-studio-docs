@@ -3,7 +3,7 @@ title: Slik slår du på virusskanning
 linktitle: Virusskanning
 description: Slik slår du på virusskanning for vedlegg og bestemmer om brukerne må vente på resultatet.
 weight: 30
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Altinn kan skanne opplastede filer for virus. Skanningen starter rett etter at filen er lastet opp til lagringstjenesten Altinn Storage. Altinn lagrer resultatet sammen med opplysningene om filen litt senere, og alle som har tilgang til instansen, kan se det.

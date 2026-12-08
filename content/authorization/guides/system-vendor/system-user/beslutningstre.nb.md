@@ -9,7 +9,7 @@ build:
   list: never
   render: always
 ---
-Dette beslutningstreet er oppdatert 10. november 2026. [Åpne presentasjonen med UI-illustrasjoner](../diskusjonsgrunnlag/).
+Dette beslutningstreet er oppdatert 8. desember 2026. [Åpne presentasjonen med UI-illustrasjoner](../diskusjonsgrunnlag/).
 
 Trærne under «Vedtatt» viser regler, ikke åpne alternativer. Punktene under «Fortsatt åpent» er ikke besluttet. Tidligere valg om implisitt deteksjon er erstattet av et eksplisitt flagg.
 
@@ -34,7 +34,7 @@ Synlig system i opprettelsesvalget er et annet begrep enn synlighet for opprette
 
 Vi lager `POST /authentication/api/v2/systemuser/request/vendor` med den utvidede forespørselen og kaller brukeren systembruker. Versjon 1 virker som før og får ingen nye felt. Vi varsler minst seks måneder før vi slutter å støtte versjon 1 (vedtatt 25. november 2026). Leverandørene får god dokumentasjon, men ikke annen hjelp til overgangen. Systembrukere fra versjon 1 får `vendorLocked=true`. Autentisering ligger nå i `altinn-auth`.
 
-Forespørselen har to lister for egen virksomhet, pakker og enkeltrettigheter, og fullmaktssett for klienter. Fullmaktssettene er et objekt der nøkkelen er en id leverandøren velger, og rekkefølgen i objektet bestemmer rekkefølgen på radene under systembrukeren i Klientadministrasjon. Når virksomheten knytter en klient til systembrukeren, viser vi til settet med id-en (vedtatt 18. november 2026). Navnet på det nye klientfeltet er ikke endelig fastsatt.
+Forespørselen har to lister for egen virksomhet, pakker og enkeltrettigheter, og fullmaktssett for klienter. Fullmaktssettene er et objekt der nøkkelen er en id leverandøren velger. Settene har ingen rekkefølge, og Klientadministrasjon sorterer radene alfabetisk etter navnet på brukerens språk (endret 1. og 4. desember 2026). Når virksomheten knytter en klient til systembrukeren, viser vi til settet med id-en (vedtatt 18. november 2026). Navnet på det nye klientfeltet er ikke endelig fastsatt.
 
 Systembruker for eget system uten systemregisteret skal være uten forhåndsdefinerte rettigheter, og kunne brukes for både egen virksomhet og klienter. Den skal dermed ha `vendorLocked=false`, typisk uten krav i forespørselen. Direkte Maskinporten-tilknytning er fortsatt et eget teknisk arbeidspunkt.
 
@@ -46,13 +46,13 @@ graph TD
   SETS -->|Ja| ERROR3["Valideringsfeil: fullmaktssett krever vendorLocked=true"]
   SETS -->|Nei| EMPTY{"Er listene for egen virksomhet tomme?"}
   EMPTY -->|Ja| FREE["Gyldig: Virksomheten bestemmer, ingen fullmakter ved aksept"]
-  EMPTY -->|Nei| PROPOSAL["Gyldig: Virksomheten bestemmer, og Altinn delegerer listene ved aksept som initialt forslag"]
+  EMPTY -->|Nei| ERROR4["Valideringsfeil: lister krever vendorLocked=true"]
   FLAG -->|true| CONTENT{"Minst én pakke, rettighet eller ett fullmaktssett?"}
   CONTENT -->|Ja| PRESET["Gyldig: Leverandøren bestemmer, bindende krav"]
   CONTENT -->|Nei| ERROR2["Valideringsfeil: mangler fullmakter"]
 {{< /mermaid >}}
 
-Fullmaktssett (`clientAccessSets`) er bare lov med `vendorLocked=true` (vedtatt 23. november 2026). Når virksomheten bestemmer, velger byrået selv hva hver klient gir, så settene har ingen funksjon.
+Fullmaktssett (`clientAccessSets`) er bare lov med `vendorLocked=true` (vedtatt 23. november 2026). Det samme gjelder innhold i listene for egen virksomhet, `rights` og `accessPackages`. Tomme lister er lov (endret 2. desember 2026, erstatter vedtaket 26. oktober om initialt forslag). Når virksomheten bestemmer, velger byrået selv hva hver klient gir, så settene har ingen funksjon.
 
 Gyldig kombinasjon betyr at reglene for flagg og lister er oppfylt. Øvrig validering og autorisasjon gjelder fortsatt.
 
@@ -69,6 +69,7 @@ Behandling av `null` og utelatte lister for egen virksomhet må beskrives i kont
 {{< mermaid >}}
 graph TD
   APPROVE["Forespørselen aksepteres"] --> CREATE["Systembrukeren opprettes"]
+  CREATE --> LINKED["Systembrukeren knyttes til eieren med Rightholder, Agent eller begge, etter flagget og kravene i forespørselen"]
   CREATE --> OWN["Forespurte fullmakter for egen virksomhet delegeres"]
   CREATE --> CLIENTCONFIG["Fullmaktssettene lagres på systembrukeren som ramme for senere delegering"]
   CLIENTCONFIG --> LINK["En klient knyttes til systembrukeren"]
@@ -76,7 +77,18 @@ graph TD
   CHECK --> DELEGATE["Deleger hele settet samlet"]
 {{< /mermaid >}}
 
-Ved `vendorLocked=false` delegerer Altinn eventuelle lister for egen virksomhet ved aksept, som initialt forslag. Systembrukeren har da ingen fullmaktssett. Klienttilgangene delegerer virksomheten først når den knytter en klient til systembrukeren og velger dem. Aksept er alt eller ingenting på listene. Den som godkjenner, må alltid være tilgangsstyrer, uansett flagg. Er listene for egen virksomhet tomme, er det eneste Altinn kontrollerer ved aksept. Pakker og enkeltrettigheter kan deretter legges til og fjernes i GUI. Flagget gjelder både egen virksomhet og klienter.
+Ved `vendorLocked=false` har forespørselen verken innhold i listene eller fullmaktssett, og aksepten oppretter systembrukeren uten fullmakter (endret 2. desember 2026). Klienttilgangene delegerer virksomheten først når den knytter en klient til systembrukeren og velger dem. Aksept er alt eller ingenting på listene. Den som godkjenner, må alltid være tilgangsstyrer, uansett flagg. Er listene for egen virksomhet tomme, er det eneste Altinn kontrollerer ved aksept. Pakker og enkeltrettigheter kan deretter legges til og fjernes i GUI. Flagget gjelder både egen virksomhet og klienter.
+
+Ved aksept lager Altinn assignment fra eieren til systembrukeren etter flagget og kravene (vedtatt 8. desember 2026, erstatter vedtaket 2. desember om Rightholder og Agent for alle):
+
+- Med `vendorLocked=false` får systembrukeren alltid både Rightholder og Agent.
+- Med `vendorLocked=true` gir lister for egen virksomhet Rightholder, også med bare enkeltrettigheter, og fullmaktssett gir Agent.
+- Senere gir det første settet Agent, og den første fullmakten fra en endringsforespørsel gir Rightholder. Fjerner leverandøren låsen, får systembrukeren den som mangler.
+- Rightholder eller Agent gir **Brukere**, og Agent gir Klientadministrasjon.
+- Ingen kan fjerne Rightholder eller Agent fra en systembruker. De forsvinner bare når systembrukeren slettes.
+- Siden ingen kan legge til en systembruker, kan en underenhet ikke få andre fullmakter enn hovedenheten gjennom systembrukeren til hovedenheten. Fullmakter gitt på hovedenheten gjelder alle underenhetene. Trenger en underenhet egne fullmakter, må leverandøren sende en egen forespørsel for underenheten, så den får sin egen systembruker.
+
+Agent for systembrukere som ikke er agent-systembrukere i dag, krever at sikkerhetsvurderingen av klientfullmakter er godkjent.
 
 ## Vedtatt: Vanlige bruker- og klientflater
 
@@ -109,7 +121,7 @@ graph TD
   ROW --> CLIENTS["Virksomheten legger klientene til selv"]
 {{< /mermaid >}}
 
-Leverandøren kan ikke endre eller slette et fullmaktssett, bare legge til nye (vedtatt 23. november 2026). Det som er delegert, endrer seg ikke. Kunden trenger ikke godkjenne et nytt sett, et sett kan ikke stoppes for bruk, og modellen har ingen måte å si at et nytt sett erstatter et gammelt. Det er ingen grense for hvor mange sett en systembruker kan ha, så flaten må tåle mange rader. En id som finnes på systembrukeren fra før, gir 200 uten endring når innholdet er likt, og 409 når innholdet er ulikt (vedtatt 24. november 2026). Endepunktet gjelder bare `vendorLocked=true`. Mot en systembruker med `vendorLocked=false` gir det valideringsfeil. Altinn vurderer «komplett» per sett: en klient kan være komplett i ett sett og mangle noe i et annet (vedtatt 23. november 2026). Mangler en klient like mye til flere sett, viser listen hva som mangler for hvert sett, uten å fremheve ett av dem. Listen viser bare virksomheter som har gitt byrået en fullmakt. Systembrukeren har fortsatt fullmakten for en klient som er slettet i Enhetsregisteret, fordi det kan være behov for å rapportere for klienten. Byrået kan fjerne klienten fra systembrukeren. Byrået får ikke varsel om nye sett eller endrede navn i første versjon (vedtatt 25. november 2026). Settene trenger ikke dekke de samme tjenestene. En leverandør kan for eksempel bruke ett sett per produkt eller modul den har solgt til kundene. Oftest vil settene trolig gjelde ulike kundetyper, men det har vi ikke fått tilbakemelding på ennå (vedtatt 25. november 2026). Klienten kan ikke fjerne fullmakter fra en ansatt eller en systembruker hos byrået, verken enkelte fullmakter eller alle. Klienten kan bare trekke fullmakten fra byrået. Altinn har en sperre mot det, men flaten ser i dag ut som om det går (vedtatt 25. november 2026). Altinn sammenligner tilgangspakkene i settet med pakkene klienten har gitt byrået, ikke tjenestene pakkene gir tilgang til. En annen pakke som gir tilgang til de samme tjenestene, teller ikke. Enkelttjenester i settet må klienten ha gitt som enkelttjenester. Grunnen er at Altinn gir klientfullmakter videre per pakke, og at innholdet i pakkene kan endre seg over tid (vedtatt 24. november 2026). Hvert fullmaktssett må ha et navn i feltet `name`. Navnet er et objekt med språkene `nb`, `nn` og `en`. Alle tre språkene er påkrevd (endret 25. november 2026 etter diskusjon). Andre språkkoder gir 400. Hvert navn kan ha høyst 100 tegn. Det er ren tekst uten linjeskift og HTML, og det kan ikke være tomt. Altinn fjerner mellomrom først og sist. Altinn viser navnet på språket brukeren har valgt. To sett på samme systembruker kan ikke ha samme navn på samme språk, og ikke det samme innholdet. Altinn skiller ikke mellom store og små bokstaver i navnet, og ser bort fra rekkefølgen på tilgangspakkene og enkeltrettighetene. I en forespørsel gir det 400, og mot et sett som finnes fra før, gir det 409. Navnet kan endres. Sender leverandøren en id som finnes fra før, med de samme tilgangene og et annet navn, endrer Altinn navnet og svarer 200. Leverandøren kan ikke endre tilgangene i settet (vedtatt 25. november 2026). Endringsforespørselen virker ikke på fullmaktssett, og leverandøren kan ikke be om fullmakt for klienter. Når virksomheten bestemmer, må leverandøren derfor selv gi virksomheten beskjed når systemet trenger nye fullmakter for klienter, og virksomheten gir dem i Tilgangsstyring (vedtatt 25. november 2026). Når virksomheten bestemmer, gir endringsforespørselen 400. Leverandøren ber i stedet om flere fullmakter for egen virksomhet med API-et for forespørsler om fullmakt. Systembrukeren sender forespørselen selv, med et token leverandøren henter fra Maskinporten (vedtatt 25. november 2026).
+Leverandøren kan legge til, endre og slette fullmaktssett (endret 30. november 2026, erstatter vedtaket 23. november om at sett ikke kan endres eller slettes). Det som er delegert, endrer seg ikke. Kunden trenger ikke godkjenne et nytt, endret eller slettet sett (vedtatt 24. november og 3. desember 2026), et sett kan ikke stoppes for bruk, og modellen har ingen måte å si at et nytt sett erstatter et gammelt. Det er ingen grense for hvor mange sett en systembruker kan ha, så flaten må tåle mange rader. Legger leverandøren til et sett med en id som finnes på systembrukeren fra før, gir `POST` 200 uten endring når innholdet er likt, og 409 når innholdet er ulikt (vedtatt 24. november 2026). Endepunktet gjelder bare `vendorLocked=true`. Mot en systembruker med `vendorLocked=false` gir det valideringsfeil. Altinn vurderer «komplett» per sett: en klient kan være komplett i ett sett og mangle noe i et annet (vedtatt 23. november 2026). Mangler en klient like mye til flere sett, viser listen hva som mangler for hvert sett, uten å fremheve ett av dem. Listen viser bare virksomheter som har gitt byrået en fullmakt. Systembrukeren har fortsatt fullmakten for en klient som er slettet i Enhetsregisteret, fordi det kan være behov for å rapportere for klienten. Byrået kan fjerne klienten fra systembrukeren. Byrået får ikke varsel om nye sett eller endrede navn i første versjon (vedtatt 25. november 2026). Settene trenger ikke dekke de samme tjenestene. En leverandør kan for eksempel bruke ett sett per produkt eller modul den har solgt til kundene. Oftest vil settene trolig gjelde ulike kundetyper, men det har vi ikke fått tilbakemelding på ennå (vedtatt 25. november 2026). Klienten kan ikke fjerne fullmakter fra en ansatt eller en systembruker hos byrået, verken enkelte fullmakter eller alle. Klienten kan bare trekke fullmakten fra byrået. Altinn har en sperre mot det, men flaten ser i dag ut som om det går (vedtatt 25. november 2026). Altinn sammenligner tilgangspakkene i settet med pakkene klienten har gitt byrået, ikke tjenestene pakkene gir tilgang til. En annen pakke som gir tilgang til de samme tjenestene, teller ikke. Enkelttjenester i settet må klienten ha gitt som enkelttjenester. Grunnen er at Altinn gir klientfullmakter videre per pakke, og at innholdet i pakkene kan endre seg over tid (vedtatt 24. november 2026). Hvert fullmaktssett må ha et navn i feltet `name`. Navnet er et objekt med språkene `nb`, `nn` og `en`. Alle tre språkene er påkrevd (endret 25. november 2026 etter diskusjon). Andre språkkoder gir 400. Hvert navn kan ha høyst 100 tegn. Det er ren tekst uten linjeskift og HTML, og det kan ikke være tomt. Altinn fjerner mellomrom først og sist. Altinn viser navnet på språket brukeren har valgt. To sett på samme systembruker kan ikke ha samme navn på samme språk, og ikke det samme innholdet. Altinn skiller ikke mellom store og små bokstaver i navnet, og ser bort fra rekkefølgen på tilgangspakkene og enkeltrettighetene. I en forespørsel gir det 400, og mot et sett som finnes fra før, gir det 409. Navnet kan endres. Sender leverandøren en id som finnes fra før, med de samme tilgangene og et annet navn, endrer Altinn navnet og svarer 200. Tilgangene i settet kan endres med `PUT` (endret 30. november 2026). Endringsforespørselen virker ikke på fullmaktssett, og leverandøren kan ikke be om fullmakt for klienter. Når virksomheten bestemmer, må leverandøren derfor selv gi virksomheten beskjed når systemet trenger nye fullmakter for klienter, og virksomheten gir dem i Tilgangsstyring (vedtatt 25. november 2026). Når virksomheten bestemmer, gir endringsforespørselen 400. Leverandøren ber i stedet om flere fullmakter for egen virksomhet med API-et for forespørsler om fullmakt. Systembrukeren sender forespørselen selv, med et token leverandøren henter fra Maskinporten (vedtatt 25. november 2026).
 
 Fullmaktene skal aldri bli usynlige. Uansett hvilket sett virksomheten åpner, viser flaten på klienten at systembrukeren har fullmakter fra klienten gjennom andre sett.
 
@@ -117,7 +129,7 @@ Eksisterende klientkoblinger flyttes ikke automatisk til nye systembrukere. Klie
 
 ## Vedtatt: Forespørsel om flere fullmakter for egen virksomhet
 
-Leverandøren kan be kunden om flere fullmakter for egen virksomhet med `/accessmanagement/api/v1/enduser/request`, det samme API-et som sluttbrukersystemer bruker i dag. Det gjelder både med `vendorLocked=true` og `vendorLocked=false`. Forespørsel om fullmakter for klienter er ikke planlagt i denne endringen. Vedtatt 9. november 2026.
+Leverandøren kan be kunden om flere fullmakter for egen virksomhet med `/accessmanagement/api/v1/enduser/request`, det samme API-et som sluttbrukersystemer bruker i dag. Det gjelder bare med `vendorLocked=false`. For en systembruker med `vendorLocked=true` avviser Altinn forespørselen, og leverandøren bruker endringsforespørselen (endret 3. desember 2026 etter diskusjon i teamet). Forespørsel om fullmakter for klienter er ikke planlagt i denne endringen. Vedtatt 9. november 2026.
 
 ## Vedtatt: Tilbakekalling følger rettighetsgrunnlaget
 
@@ -140,7 +152,7 @@ Vedtatt 23. november 2026. Klientlisten har én gruppe per fullmaktssett, og en 
 
 ## Vedtatt: Én rad for systembrukeren, og en rad per sett i Klientadministrasjon
 
-Vedtatt 23. november 2026, endret 25. november 2026. På **Brukere** er en systembruker én rad med systemnavnet, hos byrået og hos klienten. Siden for systembrukeren viser fullmaktene for egen virksomhet, fullmaktssettene med antall klienter og **Slett systembruker**. I **Klientadministrasjon** står hvert fullmaktssett som en rad under systembrukeren. En systembruker uten sett, for eksempel med `vendorLocked=false`, er én rad også der. Klienten ser alle fullmaktene systembrukeren har fra klienten, uten sett.
+Vedtatt 23. november 2026, endret 25. november 2026. På **Brukere** er en systembruker én rad med systemnavnet, hos byrået og hos klienten. Siden for systembrukeren viser fullmaktene for egen virksomhet, merket **Har klienttilgang** når systembrukeren har klienter, og **Slett bruker**, men ikke settene (endret 1. desember 2026). I **Klientadministrasjon** står hvert fullmaktssett som en rad under systembrukeren. En systembruker uten sett, for eksempel med `vendorLocked=false`, er én rad også der. Klienten ser alle fullmaktene systembrukeren har fra klienten, uten sett.
 
 {{< mermaid >}}
 graph TD
@@ -176,10 +188,10 @@ Vedtatt 23. november 2026.
 | Fjerne låsen | Vedtatt 26. oktober, 10. november og 24. november 2026: bare leverandøren kan fjerne låsen, bare fra `vendorLocked=true` til `false`, og en åpen systembruker kan ikke låses igjen. Vedtatt 25. november 2026: leverandøren fjerner låsen med et eget endepunkt. Altinn logger det som en handling fra leverandøren, og tilgangsstyreren hos virksomheten får et varsel |
 | Eksisterende Agent-brukere | Intern representasjon: videreføre med kompatibilitet eller overføre til utvidet modell. Klientene flyttes ikke automatisk |
 | Navn og merker i grensesnittet | Om grensesnittet skal si «systembruker» i stedet for «systemtilgang», og hvordan det viser om leverandøren eller virksomheten bestemmer. Kom fra UX 24. november 2026 |
-| Delvis tilbakekalling | Forslag 24. november 2026, som RUNLAR støtter: klienten blir stående knyttet til settet, og raden viser hva som mangler. Altinn flytter ikke klienten til et annet sett av seg selv. Forslaget skal drøftes med resten av teamet før det blir vedtatt. Alternativene var å fjerne hele klienttilknytningen, beholde resten eller bytte til et annet sett |
+| Delvis tilbakekalling | Vedtatt 3. desember 2026, etter diskusjon i teamet og tilbakemelding fra en leverandør: systembrukeren beholder resten, og klienten står i raden med det som mangler. Altinn fjerner ikke resten og flytter ikke klienten til et annet sett. Alternativene var å fjerne hele klienttilknytningen, beholde resten eller bytte til et annet sett |
 | Bytte Maskinporten-klient | Tillate bytte eller kreve ny bruker |
 
-Presentasjonen har ett åpent valg per lysbilde. Ingen av disse alternativene er markert som vedtatt.
+Presentasjonen har ett åpent valg per lysbilde. Fjerne låsen og delvis tilbakekalling er vedtatt, og radene viser vedtaket. De andre valgene er åpne.
 
 ## Tekniske detaljer som må beskrives videre
 

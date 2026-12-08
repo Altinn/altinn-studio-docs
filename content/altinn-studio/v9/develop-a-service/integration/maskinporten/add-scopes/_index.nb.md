@@ -4,7 +4,7 @@ linktitle: Legg til scopes
 description: Slik legger du til Maskinporten-scopes i en app i Altinn Studio.
 weight: 10
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Før du starter må du være logget inn med Ansattporten på vegne av virksomheten som eier appen. Appen må også ha en tjenesteeierregel i `App/config/authorization/policy.xml` som gir `[org]` rettighetene `read` og `write`.
@@ -13,9 +13,9 @@ Før du starter må du være logget inn med Ansattporten på vegne av virksomhet
 Hvis appen bare trenger standardscopene for tjenesteeier, `altinn:serviceowner`, `altinn:serviceowner/instances.read` og `altinn:serviceowner/instances.write`, kan apper som bruker Altinn App v8.3 eller nyere bruke knappen **Legg til standard-scopes** når den vises. Apper som bruker Altinn App v9 får disse scopene automatisk hvis de mangler.
 {{% /notice %}}
 
-## Steg
+## Legg til scopes
 
-1. Åpne appen i Altinn Studio. Gå til **Innstillinger**, og åpne fanen **Maskinporten**. Hvis knappen **Legg til standard-scopes** vises, kan du bruke den til å legge til standardscopene. Klikk på **Legg til** for å legge til andre scopes manuelt.
+1. Åpne appen i Altinn Studio. Gå til **Innstillinger**, og åpne fanen **Maskinporten**. Klikk på **Legg til** for å legge til scopes.
 
    ![Maskinporten-fanen i appinnstillingene med knappene Legg til standard-scopes og Legg til](maskinporten-scopes-overview.nb.png "Maskinporten-fanen i appinnstillingene.")
 
@@ -36,7 +36,7 @@ Hvis appen bare trenger standardscopene for tjenesteeier, `altinn:serviceowner`,
 
 ## Hvis du ikke har tilgang
 
-Hvis Studio viser meldingen **Du har ikke tilgang på vegne av virksomheten**, kan ikke Studio hente tilgjengelige Maskinporten-scopes for virksomheten som eier appen med Ansattporten-tilgangen du allerede er logget inn med. Scopes som allerede er lagt til i appen vises fortsatt, men du kan ikke legge til eller fjerne scopes før tilgangen er på plass.
+Hvis Studio viser meldingen **Du har ikke tilgang på vegne av virksomheten**, kan ikke Studio hente tilgjengelige Maskinporten-scopes for virksomheten som eier appen med Ansattporten-tilgangen du allerede er logget inn med. Studio viser fortsatt scopes som allerede er lagt til i appen, men du kan ikke legge til eller fjerne scopes før tilgangen er på plass.
 
 ![Maskinporten-fanen viser melding om manglende tilgang på vegne av virksomheten](maskinporten-scopes-no-access.nb.png "Melding om manglende tilgang på vegne av virksomheten.")
 
@@ -48,3 +48,5 @@ For å løse dette:
 4. Prøv igjen i Altinn Studio når tilgangen er på plass.
 5. Kontakt Altinn servicedesk hvis tilgangen skal være riktig, men meldingen fortsatt vises.
 {.floating-bullet-numbers}
+
+Studio kan også vise en melding om at du må være medlem av organisasjonen som eier appen i Altinn Studio. Da må du bli medlem av organisasjonen før du kan se og velge scopes.

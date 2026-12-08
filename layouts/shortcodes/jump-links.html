@@ -1,0 +1,19 @@
+{{- /*
+  «På denne siden» som en rad med lenker øverst i innholdet, i stedet for kolonnen til høyre.
+  Brukes på sider der innholdet trenger hele bredden, som komponentoversikten. Siden skal da ha toc: false.
+  Lenkene lages fra overskriftene på nivå 2 i Markdown-filen, så raden følger med når du legger til eller endrer en gruppe.
+  Id-ene lages på samme måte som Hugo lager id-er på overskrifter (autoHeadingIDType = "github").
+  data-docs-toc gjør at assets/js/docs-toc.js markerer gruppen brukeren leser, slik som i kolonnen til høyre.
+*/ -}}
+{{- $headings := findRE `(?m)^## .+$` .Page.RawContent -}}
+{{- if $headings }}
+<nav class="docs-jumplinks" aria-labelledby="docs-jumplinks-title" data-docs-toc>
+  <p class="ds-paragraph docs-jumplinks-title" data-size="md" id="docs-jumplinks-title">{{ T "docs-on-this-page" }}</p>
+  <ul class="docs-jumplinks-list" role="list">
+    {{- range $headings }}
+    {{- $title := strings.TrimSpace (strings.TrimPrefix "## " .) }}
+    <li><a class="ds-link" href="#{{ anchorize $title }}">{{ $title }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}
