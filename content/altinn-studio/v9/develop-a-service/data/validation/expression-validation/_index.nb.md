@@ -14,7 +14,7 @@ Med validering med uttrykk kan du lage regler som er mer fleksible enn begrensni
 Du kan foreløpig ikke konfigurere validering med uttrykk gjennom Altinn Studio Designer.
 {{% /notice %}}
 
-Du legger reglene i en egen fil i mappen `App/models`, ved siden av datamodellen. Filen har samme navn som ID-en til datatypen, med endelsen `.validation.json`. Heter datatypen `skjema`, har du blant annet filene `skjema.cs` og `skjema.schema.json` fra før. Da skal den nye filen hete `skjema.validation.json`.
+Du legger reglene i en egen fil i mappen `App/models`, ved siden av datamodellen. Filen har samme navn som ID-en til datatypen, med endelsen `.validation.json`. ID-en finner du i `id` på datatypen i listen `dataTypes` i `App/config/applicationmetadata.json`. Den er ikke alltid lik navnet på C#-klassen til datamodellen. Heter datatypen `skjema`, har du blant annet filen `skjema.schema.json` fra før. Da skal den nye filen hete `skjema.validation.json`.
 
 Du kan kopiere innholdet nedenfor som utgangspunkt:
 

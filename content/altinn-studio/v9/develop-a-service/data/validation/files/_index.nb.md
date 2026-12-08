@@ -73,7 +73,7 @@ Hvis du vil skrive din egen validator, må du implementere to grensesnitt: `IFil
     public string Id { get; private set; } = "mimeTypeAnalyser";
     ```
     Metoden `Analyze` får bytestrømmen som representerer filen og et filnavn hvis tilgjengelig (vanligvis er det tilgjengelig). Strømmen er allerede satt til posisjon 0 og kan leses direkte.
-    Eksempel fra standardimplementeringen av MIME-type-analysatoren:
+    Eksempelet bygger på MIME-type-analysatoren som følger med pakken:
     ```csharp
       public Task<FileAnalysisResult> Analyze(Stream stream, string? filename = null)
         {
@@ -83,11 +83,12 @@ Hvis du vil skrive din egen validator, må du implementere to grensesnitt: `IFil
 
             // Du oppgir ID-en til analysatoren i resultatet for å kunne skille mellom resultater fra forskjellige analysatorer.
             var fileAnalysisResult = new FileAnalysisResult(Id);
+            // Sett filnavnet også når analysen ikke finner filtypen, slik at feilmeldingen kan vise det.
+            fileAnalysisResult.Filename = filename;
             if (match != null)
             {
                 fileAnalysisResult.Extensions = match.Definition.File.Extensions.ToList();
                 fileAnalysisResult.MimeType = match.Definition.File.MimeType;
-                fileAnalysisResult.Filename = filename;
                 fileAnalysisResult.Metadata.Add("key", "value"); //Dette viser bare hvordan du legger til egendefinerte metadata.
             }
 
@@ -104,7 +105,7 @@ Hvis du vil skrive din egen validator, må du implementere to grensesnitt: `IFil
    ```
    Metoden `Validate` får datatypen den kjører for, og resultatene fra analysen. Den returnerer om valideringen gikk bra, og en liste med feil hvis den ikke gjorde det.
 
-   Eksempelet under bygger på MIME-type-validatoren. Det avviser filen hvis innholdet ikke er av en av filtypene som er tillatt for datatypen. Feilmeldingen er en tekstnøkkel i tekstressursene, og filnavnet sendes med som parameter. Se [Tekster og flere språk]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/csharp" >}}#tekster-og-flere-språk).
+   Eksempelet under bygger på MIME-type-validatoren. Det avviser filen hvis innholdet ikke er av en av filtypene som er tillatt for datatypen, med mindre `application/octet-stream` står blant de tillatte filtypene. Feilmeldingen er en tekstnøkkel i tekstressursene, og filnavnet sendes med som parameter. Se [Tekster og flere språk]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/csharp" >}}#tekster-og-flere-språk).
    ```csharp
    public Task<(bool Success, IEnumerable<ValidationIssue> Errors)> Validate(
        DataType dataType,
@@ -113,8 +114,11 @@ Hvis du vil skrive din egen validator, må du implementere to grensesnitt: `IFil
        List<ValidationIssue> errors = [];
 
        var fileMimeTypeResult = fileAnalysisResults.FirstOrDefault(x => x.MimeType is not null);
+       var filename = fileAnalysisResults.FirstOrDefault(x => x.Filename is not null)?.Filename ?? "";
 
-       // Sjekk om filtypen er tillatt for datatypen
+       // Sjekk om filtypen er tillatt for datatypen.
+       // Står application/octet-stream i allowedContentTypes, godtar validatoren alle filtyper,
+       // på samme måte som MIME-type-validatoren i pakken.
        if (!dataType.AllowedContentTypes.Contains(fileMimeTypeResult?.MimeType, StringComparer.InvariantCultureIgnoreCase)
            && !dataType.AllowedContentTypes.Contains("application/octet-stream"))
        {
@@ -123,7 +127,7 @@ Hvis du vil skrive din egen validator, må du implementere to grensesnitt: `IFil
                Code = ValidationIssueCodes.DataElementCodes.ContentTypeNotAllowed,
                Severity = ValidationIssueSeverity.Error,
                CustomTextKey = "validering.fil.feil-filtype",
-               CustomTextParameters = new() { ["filnavn"] = fileMimeTypeResult?.Filename ?? "" },
+               CustomTextParameters = new() { ["filnavn"] = filename },
            });
 
            return Task.FromResult<(bool, IEnumerable<ValidationIssue>)>((false, errors));
