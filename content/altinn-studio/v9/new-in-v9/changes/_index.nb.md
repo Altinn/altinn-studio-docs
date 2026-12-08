@@ -148,9 +148,9 @@ En signeringsoppgave som har handlingen `sign`, men ikke krever noen signatur, e
 
 - Signaturdatatypen får `minCount` 1 hvis den ikke har en `minCount` over 0.
 - Har signaturdatatypen ingen `taskIds`, setter oppgraderingen `taskIds` til oppgaven. Da gjelder `minCount` og `maxCount` på datatypen i den oppgaven, og dataene kan bare endre seg i den oppgaven. Har datatypen en `maxCount` over 0, tar oppgaven ikke imot flere signaturer enn det. Da får du en TODO som oppgir grensen. Skal flere signere i oppgaven, øker du `maxCount`.
-- Har oppgaven en `signeeProviderId`, legger oppgraderingen også til `runDefaultValidator`. Da må alle som `ISigneeProvider` oppgir, signere, og hver signatur må ha et fødselsnummer eller et organisasjonsnummer. Du får en TODO om å sjekke dette. Lar en egen validator i appen oppgaven bli ferdig med færre signaturer, eller signerer noen uten et av disse numrene, setter du `runDefaultValidator` til `false`.
+- Har oppgaven en `signeeProviderId`, legger oppgraderingen også til `runDefaultValidator`. Da må alle som `ISigneeProvider` oppgir, signere, og hver signatur må ha et fødselsnummer eller et organisasjonsnummer. Du får en TODO om å sjekke dette. Lar en egen validator i appen oppgaven bli ferdig med færre signaturer, eller signerer noen uten et av disse numrene, setter du `runDefaultValidator` til `false`. Da må du føre opp oppgaven i `taskIds` på signaturdatatypen, slik at `minCount` fortsatt gjelder i oppgaven, med mindre den egne validatoren krever signaturene.
 
-Hver signeringsoppgave trenger en egen signaturdatatype. En signeringsoppgave som mangler handlingen `sign`, får en egen signaturdatatype når en instans kan gå videre fra den til en signeringsoppgave som har `sign` og bruker samme signaturdatatype, og ingen oppgave med den datatypen kommer før. Den nye datatypen får innstillingene fra den delte datatypen, men `minCount` 0. Oppgaven får også TODO-en for oppgaver som mangler `sign`, se under.
+Hver signeringsoppgave trenger en egen signaturdatatype. En signeringsoppgave som mangler handlingen `sign`, får en egen signaturdatatype når en instans kan gå videre fra den til en signeringsoppgave som har `sign` og bruker samme signaturdatatype, ingen oppgave med den datatypen kommer før, og ingen oppgave av en annen type bruker datatypen. Den nye datatypen får innstillingene fra den delte datatypen, men `minCount` 0. Oppgaven får også TODO-en for oppgaver som mangler `sign`, se under.
 
 Utskriften fra oppgraderingen viser hvilke oppgaver og datatyper den har endret. En oppgave som oppgraderingen har endret, går ikke videre før den er signert. Skal appen la en instans gå videre fra oppgaven uten signatur, endrer du innstillingene tilbake.
 
@@ -163,11 +163,12 @@ Oppgraderingen lar en signeringsoppgave som ikke krever noen signatur, være som
 - `taskIds` på signaturdatatypen bare inneholder andre oppgaver
 - `minCount` på signaturdatatypen også ville gjelde i en oppgave som oppgraderingen ikke endrer
 - oppgaven bruker samme signaturdatatype som en tidligere signeringsoppgave, altså en som en instans kan gå videre fra til denne uten å avslå den
+- oppgaven bruker samme signaturdatatype som en oppgave av en annen type som har `<altinn:signatureConfig>`
 
 Har appen en egen validator som krever signaturene, kan du la oppgaven være. Ellers følger du TODO-en:
 
 - Mangler oppgaven `sign` og er den til for signering, legger du til `sign` og sørger for at oppgaven krever en signatur. Signerer ingen i oppgaven, passer en annen oppgavetype enn signering bedre.
-- Bruker oppgaven samme signaturdatatype som en annen signeringsoppgave, gir du den en egen signaturdatatype med oppgaven i `taskIds` og `minCount` på minst 1.
+- Bruker oppgaven samme signaturdatatype som en annen signeringsoppgave eller en oppgave av en annen type, gir du den en egen signaturdatatype med oppgaven i `taskIds` og `minCount` på minst 1.
 - Ville `minCount` eller `taskIds` på signaturdatatypen også gjelde i andre signeringsoppgaver, oppgir TODO-en hvilke. Er samme `minCount` riktig i dem også, fører du dem og oppgaven opp i `taskIds` på datatypen. Ellers gir du oppgaven en egen signaturdatatype med oppgaven i `taskIds` og `minCount` på minst 1.
 
 Du får også en TODO i disse tilfellene:

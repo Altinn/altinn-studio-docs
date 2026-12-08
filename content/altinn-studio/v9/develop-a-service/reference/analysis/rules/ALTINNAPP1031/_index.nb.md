@@ -20,9 +20,11 @@ den. En sekvensflyt som en gateway rett etter oppgaven bare tar ved `reject`
 (`["equals", ["gatewayAction"], "reject"]`), teller ikke. To alternative signeringsoppgaver
 som begge sender instansen tilbake til skjemaet ved `reject`, kan derfor dele signaturdatatype.
 
-I v8 melder regelen også fra når `<altinn:signatureDataType>` i en signeringsoppgave oppgir en id
-som ikke er id-en til en datatype i `config/applicationmetadata.json`, og
-`<altinn:runDefaultValidator>` ikke er `true`.
+Regelen er litt annerledes i v8. Der sjekker den alle signeringsoppgavene i
+`config/process/process.bpmn`, og `minCount` gjelder i oppgaven når `<altinn:runDefaultValidator>`
+er `true`, eller når `taskId` på signaturdatatypen er oppgaven. Regelen melder også fra når `<altinn:signatureDataType>` oppgir en id som ikke er
+id-en til en datatype i `config/applicationmetadata.json`, og `<altinn:runDefaultValidator>` ikke er
+`true`. Da setter du `<altinn:signatureDataType>` til id-en til datatypen oppgaven lagrer signaturene i.
 
 Kategori `Process`, alvorlighetsgrad **advarsel**. Det er en advarsel fordi appen kan ha en egen
 validator som krever signaturene.
@@ -32,7 +34,6 @@ Du retter det slik:
 - Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`.
 - Sett `minCount` på signaturdatatypen til det minste antallet signaturer oppgaven trenger, minst 1. `maxCount` må være 0, som betyr ingen øvre grense, eller minst like høy som `minCount`.
 - Gi oppgaven en egen signaturdatatype hvis den deler signaturdatatype med en tidligere signeringsoppgave.
-- Sett `<altinn:signatureDataType>` til id-en til datatypen oppgaven lagrer signaturene i, hvis id-en ikke finnes i `config/applicationmetadata.json`.
 
 Når du legger til en signeringsoppgave i Altinn Studio Designer, setter Designer
 `runDefaultValidator` og `minCount` for deg, og gir oppgaven en egen signaturdatatype.

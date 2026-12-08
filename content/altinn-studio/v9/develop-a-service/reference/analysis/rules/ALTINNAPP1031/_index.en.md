@@ -21,9 +21,13 @@ rejecting it. A sequence flow that a gateway right after the task takes only on 
 (`["equals", ["gatewayAction"], "reject"]`) does not count. Two alternative signing tasks that
 both send the instance back to the form on `reject` can therefore share a signature data type.
 
-In v8, the rule also reports a signing task whose `<altinn:signatureDataType>` names an id that
-is not the id of a data type in `config/applicationmetadata.json`, when
-`<altinn:runDefaultValidator>` is not `true`.
+The rule differs slightly in v8. There it checks every signing task in
+`config/process/process.bpmn`, and `minCount` applies in the task when
+`<altinn:runDefaultValidator>` is `true`, or when `taskId` on the signature data type is the task.
+The rule also reports a signing task whose
+`<altinn:signatureDataType>` names an id that is not the id of a data type in
+`config/applicationmetadata.json`, when `<altinn:runDefaultValidator>` is not `true`. You then set
+`<altinn:signatureDataType>` to the id of the data type the task keeps its signatures in.
 
 Category `Process`, severity **warning**. It is a warning because the app may have a validator of
 its own that requires the signatures.
@@ -33,7 +37,6 @@ You fix it like this:
 - Set `<altinn:runDefaultValidator>` to `true` in `<altinn:signatureConfig>`.
 - Set `minCount` on the signature data type to the fewest signatures the task needs, at least 1. `maxCount` must be 0, which means no upper limit, or at least as high as `minCount`.
 - Give the task a signature data type of its own if it shares one with an earlier signing task.
-- Set `<altinn:signatureDataType>` to the id of the data type the task keeps its signatures in, if that id is not in `config/applicationmetadata.json`.
 
 When you add a signing task in Altinn Studio Designer, Designer sets `runDefaultValidator` and
 `minCount` for you, and gives the task a signature data type of its own.

@@ -157,7 +157,7 @@ App/config/applicationmetadata.json
 
 ### Krev signatur i oppgaven
 
-Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`, som i eksempelet øverst. Da kjører standardvalidatoren. Den kontrollerer at alle som skal signere, har signert, og at antallet signaturer er minst `minCount` på signaturdatatypen. Sett `minCount` til antallet signaturer oppgaven trenger, minst 1. `maxCount` må være 0, som betyr ingen øvre grense, eller minst like høy som `minCount`.
+Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`, som i eksempelet øverst. Da kjører standardvalidatoren. Den kontrollerer at alle som skal signere, har signert, og at antallet signaturer er minst `minCount` på signaturdatatypen. Sett `minCount` til antallet signaturer oppgaven trenger, minst 1. `maxCount` må være 0, som betyr ingen øvre grense, eller minst like høy som `minCount`. Standardvalidatoren krever også at hver signatur har et fødselsnummer eller et organisasjonsnummer. En systembruker som signerer uten å oppgi en virksomhet, gir en signatur uten noen av dem. Skal oppgaven bare kreve et antall signaturer, kan du i stedet føre opp oppgaven i `taskIds` på signaturdatatypen. Da gjelder `minCount` i oppgaven uten standardvalidatoren.
 
 Krever ikke oppgaven noen signatur, melder bygget fra med advarselen [ALTINNAPP1031]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1031" >}}).
 
@@ -311,7 +311,7 @@ App/config/process/process.bpmn
             </altinn:actions>
             <altinn:signatureConfig>
                 <altinn:dataTypesToSign>
-                    <altinn:dataType>Model</altinn:dataType>
+                    <altinn:dataType>Modell</altinn:dataType>
                 </altinn:dataTypesToSign>
                 <altinn:signatureDataType>signatur</altinn:signatureDataType>
                 <altinn:runDefaultValidator>true</altinn:runDefaultValidator>
@@ -330,7 +330,7 @@ App/config/process/process.bpmn
             </altinn:actions>
             <altinn:signatureConfig>
                 <altinn:dataTypesToSign>
-                    <altinn:dataType>Model</altinn:dataType>
+                    <altinn:dataType>Modell</altinn:dataType>
                 </altinn:dataTypesToSign>
                 <altinn:signatureDataType>signatur2</altinn:signatureDataType>
                 <altinn:uniqueFromSignaturesInDataTypes>

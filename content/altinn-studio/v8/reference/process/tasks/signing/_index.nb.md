@@ -142,7 +142,7 @@ Eksempel på en applicationmetadata.json-fil med en signaturdatatypen kalt "sign
 
 ### Kreve signatur i oppgaven
 
-Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`, som i eksempelet øverst. Da kjører standardvalidatoren. Den kontrollerer at antallet signaturer er minst `minCount` på signaturdatatypen. Sett `minCount` til antallet signaturer oppgaven trenger, minst 1. `maxCount` må være 0, som betyr ingen øvre grense, eller minst like høy som `minCount`. Dette krever versjon 8.6.0 eller nyere av appen. Eldre versjoner kontrollerer oppgaven før de signerer, og avviser da signeringen når oppgaven krever en signatur.
+Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`, som i eksempelet øverst. Da kjører standardvalidatoren. Den kontrollerer at antallet signaturer er minst `minCount` på signaturdatatypen. Sett `minCount` til antallet signaturer oppgaven trenger, minst 1. `maxCount` må være 0, som betyr ingen øvre grense, eller minst like høy som `minCount`. Dette krever versjon 8.6.0 eller nyere av appen. Eldre versjoner kontrollerer oppgaven før de signerer, og avviser da signeringen når oppgaven krever en signatur. Standardvalidatoren krever også at hver signatur har et fødselsnummer eller et organisasjonsnummer. En systembruker som signerer uten å oppgi en virksomhet, gir en signatur uten noen av dem. Skal oppgaven bare kreve et antall signaturer, kan du i stedet sette `taskId` på signaturdatatypen til oppgaven. Da gjelder `minCount` i oppgaven uten standardvalidatoren.
 
 ### Holde signaturene i appen
 
@@ -276,7 +276,7 @@ For å konfigurere dette må vi legge til det første signaturdataobjektet i lis
             </altinn:actions>
             <altinn:signatureConfig>
                 <altinn:dataTypesToSign>
-                    <altinn:dataType>Model</altinn:dataType>
+                    <altinn:dataType>Modell</altinn:dataType>
                 </altinn:dataTypesToSign>
                 <altinn:signatureDataType>signatur</altinn:signatureDataType>
                 <altinn:runDefaultValidator>true</altinn:runDefaultValidator>
@@ -295,7 +295,7 @@ For å konfigurere dette må vi legge til det første signaturdataobjektet i lis
             </altinn:actions>
             <altinn:signatureConfig>
                 <altinn:dataTypesToSign>
-                    <altinn:dataType>Model</altinn:dataType>
+                    <altinn:dataType>Modell</altinn:dataType>
                 </altinn:dataTypesToSign>
                 <altinn:signatureDataType>signatur2</altinn:signatureDataType>
                 <altinn:uniqueFromSignaturesInDataTypes>
