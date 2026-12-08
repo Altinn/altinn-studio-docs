@@ -7,7 +7,7 @@ toc: true
 tags: [Reviewed]
 ---
 
-Med v9 tåler appen feil bedre, systemoppgavene kan gjøre mer, og du ser i Altinn Studio når noe har stoppet. Altinn er i full drift for alle innbyggere og virksomheter i Norge, og da må innsendingene komme helt frem, også når noe feiler underveis.
+Med v9 tåler appen feil bedre, systemoppgavene kan gjøre mer, og i Altinn Studio ser du hvordan det går med innsendingene og hvilke som har stoppet.
 
 {{% notice info %}}
 Skal du oppgradere en app fra v8? Følg [veiledningen for å oppgradere appen fra v8 til v9]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}).
