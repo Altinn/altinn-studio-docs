@@ -189,6 +189,8 @@ Dette defineres med property `bindingToShowInSummary`, og vil se slik ut:
 På samme måte som med kodelister kan man for datalister også sikre listene dersom de inneholder sensitive data. Da benytter
 man interfacet `IInstanceDataListProvider`, og tillegg må man legge til en `secure` boolean på komponenten.
 
+Appen sjekker bare at brukeren kan lese instansen som står i adressen til endepunktet. Hvis koden din slår opp data ut fra en spørringsparameter, for eksempel et organisasjonsnummer eller fødselsnummer, må du selv sjekke at brukeren har tilgang til de dataene.
+
 ## Mobilvisning
 Tabell i mobilvisning er ganske komprimert, og man kan derfor velge hvilke felter per rad man vil vise på mobil. Det gjør man 
 med feltet `tableHeadersMobile` som er en array med strings som representerer de headerverdiene man vil vise på mobil. 

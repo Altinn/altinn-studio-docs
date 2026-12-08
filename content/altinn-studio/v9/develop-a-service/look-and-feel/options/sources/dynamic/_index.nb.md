@@ -91,6 +91,9 @@ App/ui/{taskId}/layouts/{page}.json
 ## Sikrede kodelister
 
 Ønsker du å lage kodelister som inneholder sensitive data som ikke skal være tilgjengelige i et åpent API, kan du implementere `IInstanceAppOptionsProvider`. Slike sikrede kodelister kontrollerer at brukeren har lesetilgang som definert i applikasjonens `policy.xml`-fil før brukeren kan hente innholdet i kodelisten.
+
+Appen sjekker bare at brukeren kan lese instansen som står i adressen til endepunktet. Hvis koden din slår opp data ut fra en spørringsparameter, for eksempel et organisasjonsnummer eller fødselsnummer, må du selv sjekke at brukeren har tilgang til de dataene.
+
 Under ser du et eksempel på hvordan du setter opp en sikret kodeliste.
 
 ```C#
