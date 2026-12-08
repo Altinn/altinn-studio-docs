@@ -10,12 +10,15 @@ type `ref-data-as-pdf` does not require the same action.
 
 The app creates PDFs as the service owner and stores them as `ref-data-as-pdf`. Everyone who can read that data type
 sees the whole PDF. When a data type needs its own action to read, such as `sensitiveDataRead`, only those with that
-action see the data in the form. In the PDF, everyone who can read the instance's PDFs sees the same data.
+action see the data in the form. When `App/config/authorization/policy.xml` gives the org that action, the PDF shows
+the data to everyone who can read the instance's PDFs. Otherwise the app refuses the service owner the data, and the
+PDF can lack it or the PDF task can fail.
 
 The rule looks at what the PDF shows:
 
-- the pages of the tasks in `autoPdfTaskIds`, or the page that `pdfLayoutName` names. `pages.excludeFromPdf` leaves
-  pages out of the automatic PDF. `components.excludeFromPdf` in a UI folder leaves its components out, with everything
+- the pages of the tasks in `autoPdfTaskIds`, or the page that `pdfLayoutName` names, and for a `subformPdf` service
+  task the pages of its `subformUiFolder`, or the page its `pdfLayoutName` names. `pages.excludeFromPdf` leaves pages
+  out of the automatic PDF. `components.excludeFromPdf` in a UI folder leaves its components out, with everything
   inside them, wherever the PDF shows them, summaries included. A page with `hidden: true` leaves out its components
   the same way.
 - in the automatic PDF, every top-level subform in the tasks' UI folders, also when its page or the component is in
@@ -32,9 +35,11 @@ A component or page that an expression hides counts, since the expression may sh
 
 Category `Authorization`, severity **warning**.
 
-Give `ref-data-as-pdf` the same `actionRequiredToRead` in `config/applicationmetadata.json`, or leave the data out of
-the PDF, for example with `components.excludeFromPdf` in the UI folder that has the component. When the PDF shows data
-from data types that need different actions, leave some of it out, since `ref-data-as-pdf` can require only one action.
+Leave the data out of the PDF, for example with `components.excludeFromPdf` in the UI folder that has the component,
+or give `ref-data-as-pdf` the same `actionRequiredToRead` in `config/applicationmetadata.json`. That action then applies
+to every PDF on the instance, from all `pdf` and `subformPdf` tasks: everyone without it, the user who submitted
+included, can no longer read them. When the PDF shows data from data types that need different actions, leave some of
+it out, since `ref-data-as-pdf` can require only one action.
 
 In the automatic PDF, this does not work on a top-level `Subform` component: the PDF shows its entries anyway.
 Leave out the components in the subform's own UI folder instead, change `entryDisplayName`, or create the PDF

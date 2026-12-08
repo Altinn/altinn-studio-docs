@@ -198,9 +198,11 @@ V9 støtter i tillegg egenskapen `pageBreak` på `Summary2`-komponenter. Det gjo
 
 I v8 laget appen PDF-en med rettighetene til den som flyttet prosessen videre, som regel brukeren. I v9 lager PDF-oppgaven PDF-en som tjenesteeier. For de fleste skjemaer blir PDF-en lik, men innholdet kan endre seg:
 
-- **Data som krever en egen handling for å leses.** Viser PDF-en data fra en datatype med `actionRequiredToRead`, kommer dataene med også når brukeren ikke har den handlingen. Alle som kan lese PDF-ene på instansen, ser dem.
+- **Data som krever en egen handling for å leses.** Viser PDF-en data fra en datatype med `actionRequiredToRead`, kommer dataene med når `App/config/authorization/policy.xml` gir organisasjonen den handlingen, også når brukeren ikke har den. Da ser alle som kan lese PDF-ene på instansen, dataene. Gir `policy.xml` ikke organisasjonen handlingen, nekter appen tjenesteeieren dataene, og PDF-en kan mangle dem eller PDF-oppgaven kan feile.
 - **`authContext` i uttrykk.** I PDF-en svarer `["authContext", ...]` for tjenesteeieren, ikke for brukeren.
 - **Kode som krever en innlogget bruker.** Krever `ProcessDataRead` eller en options-provider en bruker, feiler PDF-oppgaven. Advarselen fra bygget ser bare på selve metoden, så sjekk også metodene den kaller.
+
+Forhåndsvisningen av PDF-en i skjemaet, og skjemaet åpnet med `pdf=1`, lages fortsatt med rettighetene til brukeren som åpner dem. Vil du se hva appen lagrer, åpner du PDF-en som PDF-oppgaven laget på instansen.
 
 Bygget gir advarslene [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), [ALTINNAPP0803]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0803" >}}) og [ALTINNAPP0804]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0804" >}}) for disse tilfellene. Se [Appen lager PDF-en som tjenesteeier]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#appen-lager-pdf-en-som-tjenesteeier) for hva du gjør med dem.
 

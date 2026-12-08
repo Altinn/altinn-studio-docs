@@ -38,9 +38,11 @@ The app creates the PDF with the service owner's rights, not with those of the u
 
 For most forms, the PDF matches what the user saw. Three things can still change its content:
 
-- **Data that needs its own action to read.** When a data type has `actionRequiredToRead`, only those with that action see the data in the form. When the PDF shows such data, everyone who can read the PDF sees it. Give `ref-data-as-pdf` the same `actionRequiredToRead` in `applicationmetadata.json`, or leave the data out of the PDF. When the PDF shows data from data types that need different actions, leave some of it out, since `ref-data-as-pdf` can require only one action.
-- **`authContext` in expressions.** In a PDF, `["authContext", ...]` answers for the service owner, not for the user. Base the content on the form data or the process instead. The PDF preview in the form is created for the user who opens it, so it can differ from the PDF the app stores.
+- **Data that needs its own action to read.** When a data type has `actionRequiredToRead`, only those with that action see the data in the form. The service owner gets the data for the PDF only when `App/config/authorization/policy.xml` gives the org that action. Then everyone who can read the PDF sees the data. Otherwise the app refuses the service owner the data, and the PDF can lack it or the PDF task can fail. Leave the data out of the PDF, or give `ref-data-as-pdf` the same `actionRequiredToRead` in `applicationmetadata.json`. That action then applies to every PDF on the instance, from all `pdf` and `subformPdf` tasks: everyone without it, the user who submitted included, can no longer read them. When the PDF shows data from data types that need different actions, leave some of it out, since `ref-data-as-pdf` can require only one action.
+- **`authContext` in expressions.** In a PDF, `["authContext", ...]` answers for the service owner, not for the user. Base the content on the form data or the process instead.
 - **Code that requires a logged-in user.** The app runs `ProcessDataRead` and options providers also when it creates the PDF. Code that requires a user, such as `UserHelper.GetUserContext`, then fails, and the PDF task fails with it. Check the caller first, also in the methods this code calls. The build warning looks only at the method itself.
+
+The PDF preview in the form, and the form opened with `pdf=1`, are created with the rights of the user who opens them. They can show content the stored PDF does not, and miss content or errors that come from the service owner's rights. To see what the app stores, open the PDF the PDF task created on the instance.
 
 The build warns about each of these: [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), [ALTINNAPP0803]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0803" >}}) and [ALTINNAPP0804]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0804" >}}).
 
@@ -227,4 +229,4 @@ Fill out the form and proceed. When you reach the PDF service task in the workfl
 
 ## Troubleshooting
 
-If you get an error message that the service task failed during PDF generation, you can open the form in the app and add the query parameter `pdf=1`. You will then see the same content the PDF should have displayed, and any error messages.
+If you get an error message that the service task failed during PDF generation, you can open the form in the app and add the query parameter `pdf=1`. You will then see the pages the PDF shows, and any error messages. The page is created with your rights, not the service owner's, so content and errors that depend on who reads can differ. When the task succeeds, check the PDF it created on the instance.

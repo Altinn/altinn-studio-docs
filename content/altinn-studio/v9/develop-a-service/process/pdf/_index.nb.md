@@ -33,9 +33,11 @@ Appen lager PDF-en med rettighetene til tjenesteeieren, ikke til brukeren som se
 
 For de fleste skjemaer blir PDF-en lik det brukeren så. Tre ting kan likevel gi et annet innhold:
 
-- **Data som krever en egen handling for å leses.** Har en datatype `actionRequiredToRead`, ser bare de som har den handlingen dataene i skjemaet. Viser PDF-en slike data, ser alle som kan lese PDF-en dem. Gi `ref-data-as-pdf` den samme `actionRequiredToRead` i `applicationmetadata.json`, eller hold dataene utenfor PDF-en. Viser PDF-en data fra flere datatyper som krever ulike handlinger, må du holde noe av det utenfor PDF-en, fordi `ref-data-as-pdf` bare kan kreve én handling.
-- **`authContext` i uttrykk.** I en PDF svarer `["authContext", ...]` for tjenesteeieren, ikke for brukeren. Styr innholdet med data fra skjemaet eller prosessen i stedet. Forhåndsvisningen av PDF-en i skjemaet lages for brukeren som åpner den, så den kan avvike fra PDF-en appen lagrer.
+- **Data som krever en egen handling for å leses.** Har en datatype `actionRequiredToRead`, ser bare de som har den handlingen dataene i skjemaet. Tjenesteeieren får dataene til PDF-en bare når `App/config/authorization/policy.xml` gir organisasjonen den handlingen. Da ser alle som kan lese PDF-en dataene. Ellers nekter appen tjenesteeieren dataene, og PDF-en kan mangle dem eller PDF-oppgaven kan feile. Hold dataene utenfor PDF-en, eller gi `ref-data-as-pdf` den samme `actionRequiredToRead` i `applicationmetadata.json`. Da gjelder handlingen alle PDF-ene på instansen, fra alle `pdf`- og `subformPdf`-oppgaver: alle som ikke har den, også brukeren som sendte inn, kan ikke lenger lese dem. Viser PDF-en data fra flere datatyper som krever ulike handlinger, må du holde noe av det utenfor PDF-en, fordi `ref-data-as-pdf` bare kan kreve én handling.
+- **`authContext` i uttrykk.** I en PDF svarer `["authContext", ...]` for tjenesteeieren, ikke for brukeren. Styr innholdet med data fra skjemaet eller prosessen i stedet.
 - **Kode som krever en innlogget bruker.** Appen kjører `ProcessDataRead` og options-providere også når den lager PDF-en. Kode som krever en bruker, for eksempel `UserHelper.GetUserContext`, feiler da, og PDF-oppgaven feiler med den. Sjekk kalleren først, også i metodene koden kaller. Advarselen fra bygget ser bare på selve metoden.
+
+Forhåndsvisningen av PDF-en i skjemaet, og skjemaet åpnet med `pdf=1`, lages med rettighetene til brukeren som åpner dem. De kan vise innhold som den lagrede PDF-en ikke viser, og mangle innhold eller feil som kommer av rettighetene til tjenesteeieren. Vil du se hva appen lagrer, åpner du PDF-en som PDF-oppgaven laget på instansen.
 
 Bygget gir en advarsel for hver av disse: [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), [ALTINNAPP0803]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0803" >}}) og [ALTINNAPP0804]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0804" >}}).
 
@@ -222,4 +224,4 @@ Fyll ut skjemaet og gå videre. Når du når PDF-systemoppgaven i prosessen, gen
 
 ## Feilsøking
 
-Hvis du får en feilmelding om at systemoppgaven feilet under PDF-generering, kan du åpne skjemaet i appen og legge til query-parameteren `pdf=1`. Da ser du det samme innholdet som PDF-en skulle ha vist, og eventuelle feilmeldinger.
+Hvis du får en feilmelding om at systemoppgaven feilet under PDF-generering, kan du åpne skjemaet i appen og legge til query-parameteren `pdf=1`. Da ser du sidene PDF-en viser, og eventuelle feilmeldinger. Siden lages med dine rettigheter, ikke med rettighetene til tjenesteeieren, så innhold og feil som avhenger av hvem som leser, kan avvike. Når oppgaven lykkes, sjekker du PDF-en den laget på instansen.
