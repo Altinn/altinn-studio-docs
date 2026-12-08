@@ -10,21 +10,21 @@ Oppgraderingen gjør de fleste endringene på denne siden for deg. Det den ikke 
 
 ## Dette må du gjøre
 
-Du må selv skrive om
+Noen endringer må du gjøre selv:
 
-- [egendefinerte systemoppgaver](#egendefinerte-systemoppgaver-trenger-ny-form-og-nye-svarverdier)
-- [oppgave-hookene](#oppgave-hookene-har-fått-nye-grensesnitt)
-- [koden som kjører når prosessen er ferdig](#iprocessend-er-erstattet-av-ionprocessendedhandler)
-- [systemer som bruker API-et til appen](#systemer-som-bruker-api-et-til-appen-får-nye-svar)
+- Skriv om [egendefinerte systemoppgaver](#egendefinerte-systemoppgaver-trenger-ny-form-og-nye-svarverdier).
+- Skriv om [oppgave-hookene](#oppgave-hookene-har-fått-nye-grensesnitt).
+- Flytt [koden som kjører når prosessen er ferdig](#iprocessend-er-erstattet-av-ionprocessendedhandler).
+- Oppdater [systemer som bruker API-et til appen](#systemer-som-bruker-api-et-til-appen-får-nye-svar).
 
-Se over og test
+Andre endringer gjør oppgraderingen for deg, men du bør se over og teste dem:
 
-- [PDF-oppgavene og hvordan PDF-en ser ut](#pdf-en-har-fått-sitt-eget-steg-i-prosessen)
-- [sidene i systemoppgavene](#systemoppgaver-viser-sidene-i-ui-mappen-mens-de-kjører)
-- [eFormidling-oppgaven](#eformidling-har-fått-sitt-eget-steg-i-prosessen)
-- [dynamikken oppgraderingen har laget av regelfilene](#regelfilene-forsvinner)
-- valideringen på [navigasjonskomponentene](#navigasjonskomponenter-bruker-egne-valideringsinnstillinger) og [returknappene](#returknapper-følger-valideringen-for-neste)
-- [tilbakeknappen](#mindre-endringer-i-komponentene-og-tekstene), som `NavigationButtons` nå viser som standard
+- Se over [PDF-oppgavene og hvordan PDF-en ser ut](#pdf-en-har-fått-sitt-eget-steg-i-prosessen).
+- Se over [sidene i systemoppgavene](#systemoppgaver-viser-sidene-i-ui-mappen-mens-de-kjører).
+- Test [eFormidling-oppgaven](#eformidling-har-fått-sitt-eget-steg-i-prosessen).
+- Test [dynamikken oppgraderingen har laget av regelfilene](#regelfilene-forsvinner).
+- Test valideringen på [navigasjonskomponentene](#navigasjonskomponenter-bruker-egne-valideringsinnstillinger) og [returknappene](#returknapper-følger-valideringen-for-neste).
+- Bestem om [tilbakeknappen](#mindre-endringer-i-komponentene-og-tekstene) skal vises. `NavigationButtons` viser den nå som standard.
 
 Resten ordner oppgraderingen for deg, for eksempel [URL-ene](#url-er-bruker-ikke-lenger-hash-ruting), [UI-mappene](#ui-mappen-følger-nå-prosessen), [data i skjulte felt](#appen-beholder-data-i-skjulte-felt-som-i-v8), [mottaksbekreftelsen](#appen-bekrefter-mottak-når-prosessen-er-ferdig) og [navnene på komponenter og tekster](#mindre-endringer-i-komponentene-og-tekstene).
 

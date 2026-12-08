@@ -42,13 +42,7 @@ I v9 er frontenden en del av pakkene appen bygger på, og appen leverer den selv
 
 Appen bygger også HTML-siden selv, så de fleste apper har ikke lenger filen `Index.cshtml` etter oppgraderingen. Appen kan da gjøre klar mer av informasjonen med en gang og laster raskere i nettleseren til brukeren. Vi kan også videreutvikle bibliotekene uten å be deg endre filen. Du kan fortsatt [legge til egne JavaScript- og CSS-filer]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/custom-css-js" >}}) hvis du vil overstyre noe.
 
-Noen apper beholder `Index.cshtml`. Det gjelder apper som
-
-- ikke tilbyr brukeropplevelsen fra app-frontenden vår
-- har bygget sin egen versjon av app-frontenden
-- har en helt egen frontend
-
-Har appen din fortsatt filen etter oppgraderingen, går vi ut fra at du vil styre innholdet og frontenden selv.
+Noen apper beholder `Index.cshtml`. Det gjelder apper som ikke tilbyr brukeropplevelsen fra app-frontenden vår, apper som har bygget sin egen versjon av app-frontenden og apper med en helt egen frontend. Har appen din fortsatt filen etter oppgraderingen, går vi ut fra at du vil styre innholdet og frontenden selv.
 
 ## Skjemaene er lettere å lese og fylle ut
 

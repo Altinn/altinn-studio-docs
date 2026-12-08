@@ -11,12 +11,12 @@ Vi anbefaler at du oppgraderer appen med kommandolinjeverktøyet studioctl, som 
 
 ## Dette gjør du som tjenesteeier
 
-Det er som regel utvikleren eller leverandøren din som kjører oppgraderingen. Som tjenesteeier bør du
+Det er som regel utvikleren eller leverandøren din som kjører oppgraderingen. Som tjenesteeier bør du gjøre dette:
 
-- avtale med dem når dere skal oppgradere appen
-- lese [Dette endrer oppgraderingen i appen din]({{< relref "/altinn-studio/v9/new-in-v9/upgrade/changes" >}}) og vurdere hva endringene betyr for brukerne
-- teste appen grundig i testmiljøet før dere publiserer den i produksjon
-- avtale når dere skal [publisere den første v9-versjonen](#5-publiser-den-første-v9-versjonen)
+- Avtal med dem når dere skal oppgradere appen.
+- Les [Dette endrer oppgraderingen i appen din]({{< relref "/altinn-studio/v9/new-in-v9/upgrade/changes" >}}), og vurder hva endringene betyr for brukerne.
+- Test appen grundig i testmiljøet før dere publiserer den i produksjon.
+- Avtal når dere skal [publisere den første v9-versjonen](#5-publiser-den-første-v9-versjonen).
 
 ## 1. Sett opp studioctl og hent appen
 
