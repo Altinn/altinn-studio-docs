@@ -307,8 +307,8 @@
 }
 
 /*
-  På denne siden: overskriftene på nivå 2 er litt tykkere, og nivå 3 er rykket inn under dem.
-  Overskriften brukeren leser, er markert med strek og bakgrunn.
+  På denne siden: alle lenkene har vanlig vekt, og overskriftene på nivå 3 er rykket inn under nivå 2.
+  Overskriften brukeren leser, er markert med strek, bakgrunn og litt tykkere skrift.
   Lenkene får letter-spacing fra Designsystemet, fordi temaet setter en egen verdi på alle lenker.
   Listen er skjult til skjermen er stor nok, se «Svært store skjermer».
 */
@@ -333,13 +333,12 @@
   color: var(--ds-color-neutral-text-default);
   font-size: var(--ds-body-md-font-size);
   line-height: var(--ds-body-md-line-height);
-  font-weight: var(--ds-font-weight-medium);
+  font-weight: var(--ds-font-weight-regular);
   letter-spacing: var(--ds-body-md-letter-spacing);
   text-decoration: none;
 }
 :where(.docs-toc-list .docs-toc-list) .docs-toc-link {
   padding-inline-start: var(--ds-size-6);
-  font-weight: var(--ds-font-weight-regular);
 }
 .docs-toc-link:hover {
   background-color: var(--ds-color-neutral-surface-hover);
