@@ -2,7 +2,7 @@
 title: Uttrykk
 linktitle: Uttrykk
 description: Introduksjon til uttrykksspråket i Altinn Studio og hvordan du kan bruke det til å lage mer dynamiske skjemaer.
-tags: [expressions, dynamics, needsReview]
+tags: [expressions, dynamics, Reviewed]
 toc: true
 weight: 50
 ---
@@ -20,16 +20,6 @@ Du bruker uttrykk typisk i forbindelse med dynamikk, blant annet til å:
 - kontrollere hvordan prosessen skal være, for eksempel hoppe over et signeringsteg hvis reglene tilsier at det ikke er nødvendig
 
 Uansett hva du bruker uttrykk til, er språket det samme, og du kjenner igjen funksjonene selv om du bruker dem på forskjellige steder.
-
-## Terminologi
-
-- **Uttrykk**: En enhet som består av et boolsk komponentfelt og det faktiske uttrykket som evalueres til å være en boolsk verdi når det beregnes i en kjørende app. Det enkleste uttrykket kan bestå av en enkelt underenhet, mens et mer avansert uttrykk kan bestå av flere underuttrykk kombinert med en operator.
-- **Underuttrykk**: Et begrep som brukes for å omtale den mest elementære enheten i et uttrykk. Et underuttrykk består av en funksjon og to verdier, der en verdi kan være et enkelt element eller et sammensatt element der den første delen av elementet definerer en kilde hvor den etterfølgende verdien kan finnes.
-- **Egenskap** eller **Felt**: Den boolske egenskapen eller feltet til komponenten som uttrykket skal kobles til.
-- **Funksjon**: Funksjonen som brukes til å sammenligne de to verdiene i underuttrykket.
-- **Datakilde**: Kilden for verdiene i underuttrykket. Kan også omtales som _typen_ til verdien.
-- **Verdi for datakilde**: Den faktiske verdien som brukes til å evaluere underuttrykket. Hvis verdien har en datakilde som er `applikasjonsinnstillinger`, `komponent`, `datamodell` eller `instanskontekst`, fungerer den som en referanse til en verdi i stedet for en eksplisitt verdi.
-- **Operator**: Operatoren er bare relevant når det er mer enn ett underuttrykk, og den brukes til å evaluere om _alle_ underuttrykkene skal gjelde (bruk **OG**) eller om det er nok at bare ett av underuttrykkene gjelder (bruk **ELLER**).
 
 ## Oppbygging og skrivemåte (syntaks)
 
@@ -85,7 +75,7 @@ Det er ingen begrensninger rundt hvor store eller komplekse uttrykkene kan være
 ```
 
 {{% expandlarge id="answer-expandable" header="Røpealarm: Klikk her for en tolkning av uttrykket over" %}}
-Uttrykket sjekker verdien til en tenkt komponent med ID "alder". Hvis personen er 16 år eller mer, for eksempel 45 år gammel, returneres teksten:
+Uttrykket sjekker verdien til en tenkt komponent med ID "age". Hvis personen er 16 år eller mer, for eksempel 45 år gammel, returneres teksten:
 
 **Please consider applying for our open position!**
 
@@ -100,7 +90,9 @@ Og for en person som er 15 år (eller yngre, som for eksempel en fireåring), re
 
 ## Bruksområder
 
-Dynamiske uttrykk er tilgjengelig for bruk i disse egenskapene:
+Du kan blant annet bruke uttrykk i disse egenskapene. Layout-skjemaet for appen viser alle egenskapene som tar uttrykk.
+
+Kolonnen _Backend_ viser om serveren også regner ut uttrykket, for eksempel når den sjekker påkrevde felt eller fjerner data i skjulte felt. Egenskaper som bare regnes ut i nettleseren, påvirker ikke hva serveren godtar.
 
 | Komponenter                                                                                                     | Egenskap                      | Forventet verdi            | Frontend | Backend |
 | --------------------------------------------------------------------------------------------------------------- | ----------------------------- | -------------------------- | -------- | ------- |
@@ -122,6 +114,12 @@ Dynamiske uttrykk er tilgjengelig for bruk i disse egenskapene:
 | [Kodelistebaserte komponenter](/nb/altinn-studio/v9/develop-a-service/look-and-feel/options/sources/dynamic/#spørringsparametre)          | `queryParameters.[*]`         | Streng       | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
 | [Kodelistebaserte komponenter](/nb/altinn-studio/v9/develop-a-service/look-and-feel/options/functionality/filtering/)                     | `optionFilter`                | Streng       | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
 | Alle                                                                                                            | `textResourceBindings.[*]` \* | Streng       | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
+| Skjemakomponenter | `removeWhenHidden` | Boolsk | {{< ds-icon no >}} | {{< ds-icon yes >}} |
+| [`FileUpload`]({{< relref "/altinn-studio/v9/develop-a-service/components/FileUpload" >}}) | `minNumberOfAttachments`, `maxNumberOfAttachments` | Tall | {{< ds-icon yes >}} | {{< ds-icon no >}} |
+| [`FileUpload`]({{< relref "/altinn-studio/v9/develop-a-service/components/FileUpload" >}}) | `alertOnDelete` | Boolsk | {{< ds-icon yes >}} | {{< ds-icon no >}} |
+| Alle | `pageBreak.breakBefore`, `pageBreak.breakAfter` | Streng | {{< ds-icon yes >}} | {{< ds-icon no >}} |
+| [Validering med uttrykk]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/expression-validation" >}}) | `condition`, `message` | Boolsk, streng | {{< ds-icon yes >}} | {{< ds-icon yes >}} |
+| Prosess: gateways i `process.bpmn` | Betingelsen på en utgående flyt | Boolsk | {{< ds-icon no >}} | {{< ds-icon yes >}} |
 
 \* = Hvilke verdier du kan overstyre med textResourceBindings, varierer fra komponent til komponent, men den fungerer på alle steder der det brukes. TextResourceBindings for repeterende grupper finner du [mer informasjon om her]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/grouping/repeating#tekster" >}})
 
@@ -137,7 +135,7 @@ Det er også mulig å teste kjøring av et uttrykk direkte i utviklerverktøyene
 
 Her endrer vi teksten til redigeringsknappen i en repeterende gruppe basert på om `IsPrefill` er satt til `true` i en gitt adresse i datamodellen. Hvis `IsPrefill` er `true` for en adresse, har raden som viser frem den adressen en redigeringsknapp med teksten `"View"`. Hvis `IsPrefill` er `false`, er teksten på knappen til den spesifikke raden `"Edit"`.
 
-Det er verdt å merke seg at hvis et oppslag på `IsPrefill` gir resultatet `null` (ikke funnet), konverteres resultatet til `false` når det brukes i en `if`. Les mer detaljert om dette i seksjonene [if](/nb/altinn-studio/v9/develop-a-service/expressions/reference/functions/#func-if) og [datatyper](/nb/altinn-studio/v9/develop-a-service/expressions/reference/datatypes/)
+Det er verdt å merke seg at hvis et oppslag på `IsPrefill` gir resultatet `null` (ikke funnet), konverteres resultatet til `false` når det brukes i en `if`. Les mer om dette under [if]({{< relref "/altinn-studio/v9/develop-a-service/expressions/reference/functions" >}}#func-if) og [datatyper]({{< relref "/altinn-studio/v9/develop-a-service/expressions/reference/datatypes" >}}).
 
 {{< code-title >}}
 App/ui/{taskId}/layouts/{page}.json
@@ -176,7 +174,7 @@ App/ui/{taskId}/layouts/{page}.json
 
 ```json
 {
-   "$schema": "https://altinncdn.no/toolkits/altinn-app-frontend/4/schemas/json/layout/layout.schema.v1.json",
+   "$schema": "https://altinn.studio/designer/app-dist/9.0.0-preview.10/schemas/json/layout/layout.schema.v1.json",
    "data": {
       "hidden": ["or",
          ["equals", ["component", "hasComplaints"], "no"],
@@ -218,13 +216,13 @@ Gitt følgende uttrykk:
 
 Og med disse forutsetningene:
 
-1. Du har ikke gitt noen kontekst (eventuelt, uttrykket plasseres på en komponent som ikke er i nærheten av en `alder`-komponent)
+1. Du har ikke gitt noen kontekst, eller uttrykket står på en komponent utenfor den repeterende gruppen
 2. Du evaluerer uttrykket i kontekst av `navn-0`
 3. Du evaluerer uttrykket i kontekst av `navn-1`
 
 Hva blir resultatet i de forskjellige eksemplene? Her er svarene:
 
-1. Denne finner "første og beste" `alder`-komponent, og finner dermed `alder-0`. Den returnerer derfor _24_, Pers alder.
+1. Uttrykket gir en feil, fordi `alder` ligger i en repeterende gruppe og uttrykket ikke vet hvilken rad det gjelder. Vil du bruke verdier fra alle radene utenfra gruppen, slår du dem opp i datamodellen i stedet.
 2. Her prøver vi å lete i kontekst av `navn`-komponenten på første rad, og igjen finner vi _24_, Pers alder.
 3. I siste eksempel har vi spesifisert andre rad i den repeterende gruppen ved å evaluere i kontekst av `navn-1`. Her finner vi den nærmeste `alder`-komponenten `alder-1`, som er _36_, Karis alder.
 

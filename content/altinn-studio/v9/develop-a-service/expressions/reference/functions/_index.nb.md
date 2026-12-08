@@ -2,7 +2,7 @@
 title: Funksjoner
 linktitle: Funksjoner
 description: Oversikt over dynamiske uttrykk definert i JSON
-tags: [dynamics, needsReview]
+tags: [dynamics, Reviewed]
 toc: true
 ---
 
@@ -84,6 +84,7 @@ Disse funksjonene er tilgjengelige for bruk i uttrykk:
 | [`linkToComponent`](#func-linkToComponent)     | Streng, Streng, Boolsk (valgfri) | Streng                     | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
 | [`optionLabel`](#func-optionLabel)             | Streng, Streng                   | Streng                     | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
 | [`externalApi`](#func-externalApi)             | Streng, Streng                   | Streng                     | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
+| [`authContext`](#func-authContext)             | Streng                           | Boolsk                     | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
 
 ### Spesialfunksjoner
 
@@ -91,6 +92,9 @@ Disse funksjonene er tilgjengelige for bruk i uttrykk:
 | ---------------------- | -------------- | ---------- | -------- | ------- |
 | [`argv`](#func-argv)   | Tall           | Streng     | {{< ds-icon yes >}}       | {{< ds-icon yes >}}      |
 | [`value`](#func-value) | valgfri Streng | Streng     | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
+| [`gatewayAction`](#func-gatewayAction) | Ingenting | Streng | {{< ds-icon no >}} | {{< ds-icon yes >}} |
+
+Funksjoner som backend ikke har, gir en feil når serveren møter dem. Bruk dem derfor ikke i uttrykk som serveren også regner ut, som `hidden`, `required` og validering med uttrykk.
 
 Detaljerte beskrivelser og eksempler
 
@@ -282,7 +286,7 @@ App/ui/{taskId}/layouts/{page}.json
    "id": "lastName",
    "type": "Input",
    ...
-   "readOnly": ["equals", ["language"], "en"],
+   "readOnly": ["equals", ["language"], "en"]
 }
 ```
 
@@ -304,7 +308,7 @@ på samme vis vil funksjonen `endsWith` sjekke om første streng slutter med den
 
 Noen detaljer som er verdt å nevne om disse funksjonene:
 
-- Alle funksjoner starter og slutter med en tom streng, så `startsWith` og `endsWith` returnerer alltid `true` hvis du bruker et uttrykk `["startsWith", "...", ""]`. Dette er viktig å passe på hvis du bruker verdien til en komponent eller et oppslag i datamodellen som andre argument.
+- Alle strenger starter og slutter med en tom streng, så `startsWith` og `endsWith` returnerer alltid `true` hvis du bruker et uttrykk `["startsWith", "...", ""]`. Dette er viktig å passe på hvis du bruker verdien til en komponent eller et oppslag i datamodellen som andre argument.
 - Ingen strenger starter eller slutter med en `null`-verdi. Hvis du bruker et uttrykk som dette:
   ```json
   [
@@ -481,12 +485,12 @@ Eksempel:
 ["text", "min-nøkkel-id"]
 ```
 
-**Merk:** Husk å teste manuelt med tekstnøkler som inneholder variabler. Det er ikke sikkert disse fungerer som forventet.
+Finnes ikke tekstnøkkelen, returnerer funksjonen selve nøkkelen. Er argumentet `null`, returnerer den `null`.
 
 {{% /expandlarge %}}
 
 {{% expandlarge id="func-displayValue" header="displayValue" %}}
-Funksjonen `displayValue` gjør et oppslag på en komponent og returnerer en formattert tekststreng som representerer verdien i datamodellen. Dette er til forskjell fra [component](#func-component)-funksjonen som returnerer råverdien som ligger i datamodellen. Denne funksjonen egner seg best til visning av en komponents verdi for brukeren, og mindre til videre logikk basert på verdien som returneres. Dette er spesielt relevant for Input-felter med [tallformattering](/nb/altinn-studio/v8/reference/ux/styling/#formatering-av-tall), datofelter, radioknapper og andre komponenter med kodelister.
+Funksjonen `displayValue` gjør et oppslag på en komponent og returnerer en formattert tekststreng som representerer verdien i datamodellen. Dette er til forskjell fra [component](#func-component)-funksjonen som returnerer råverdien som ligger i datamodellen. Denne funksjonen egner seg best til visning av en komponents verdi for brukeren, og mindre til videre logikk basert på verdien som returneres. Dette er spesielt relevant for Input-felter med tallformatering, datofelter, radioknapper og andre komponenter med kodelister.
 
 Eksempel:
 
@@ -494,7 +498,7 @@ Eksempel:
 ["displayValue", "component-id"]
 ```
 
-**Merk:** Denne funksjonen er ikke tilgjengelig i backend-kode ennå, og gir derfor en feilmelding hvis den blir brukt noen steder hvor uttrykk kjøres på backend, og hvis du har slått på funksjonaliteten for å automatisk slette skjulte data `RemoveHiddenDataPreview`.
+**Merk:** Backend kjenner ikke funksjonen og gir en feil når den møter den. Bruk den derfor bare til å vise tekst, ikke i `hidden`, `required`, validering eller beregninger.
 
 {{% /expandlarge %}}
 
@@ -508,17 +512,17 @@ argument:
 | `instanceOwnerPartyId`   | Gjeldende aktør-ID             | `512345`                                            |
 | `instanceOwnerPartyType` | Hva slags aktør eier instansen | `"org", "person", "selfIdentified" eller "unknown"` |
 | `appId`                  | Den aktive appen sin ID        | `org/app-name`                                      |
+| `instanceOwnerName`      | Navnet på aktøren som eier instansen (bare frontend) | `Ola Nordmann`                         |
 
 Alle disse oppslagene gir verdien `null` hvis du jobber i en [tilstandsløs kontekst](/nb/altinn-studio/v9/develop-a-service/reference/configuration/stateless/). Hvis du bruker andre nøkler enn de over, resulterer oppslaget i en feilmelding. Denne oppførselen er unik blant oppslagsfunksjonene, og gjøres for å sikre at du ikke prøver å hente informasjon som finnes i instansen men som ikke (ennå) er eksponert via en nøkkel her. [Gi oss en tilbakemelding](https://github.com/Altinn/altinn-studio/issues/new/choose) hvis du har ønsker om å hente ut instansdata som ikke er tilgjengelig i denne funksjonen.
 
-Oppslaget gjøres i samme datakilde som er tilgjengelig for [språk/tekster](/nb/altinn-studio/v9/develop-a-service/look-and-feel/options/functionality/texts/).
+Oppslaget gjøres i samme datakilde som du kan bruke i [variabler i tekster]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/variabler" >}}).
 {{% /expandlarge %}}
 
 {{% expandlarge id="func-frontendsettings" header="frontendSettings (oppslag)" %}}
 Dette oppslaget gjør det mulig å hente informasjon fra en datakilde som kan styres ulikt for hvert kjøretidsmiljø.
 
-Oppslaget gjøres i samme datakilde som er tilgjengelig for [språk/tekster, og oppsettet er beskrevet
-i detalj der](/nb/altinn-studio/v9/develop-a-service/look-and-feel/options/functionality/texts/).
+Oppslaget gjøres i samme datakilde som du kan bruke i [variabler i tekster]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/variabler" >}}), og oppsettet er beskrevet der. Nøkkelen skiller mellom store og små bokstaver.
 
 **Merk**: Datakilden heter `applicationSettings` når du bruker den i språk/tekster, men verdiene må alltid lagres under nøkkelen `FrontEndSettings` i `appsettings.{miljø}.json`). Av den grunn har funksjonen fått navnet `frontendSettings` her, for å indikere at oppslag ikke kan gjøres i resten av `appsettings.{miljø}.json`.
 {{% /expandlarge %}}
@@ -781,6 +785,24 @@ Funksjonen returnerer tekst eller `null`. Lister, objekter, `0`, `false`, tom te
 Backend kjenner ikke funksjonen ennå og gir en feil når den møter den. Bruk den derfor bare til å vise tekst, ikke i `hidden`, `required`, validering, beregninger eller i prosessen. Se [Altinn/altinn-studio#21350](https://github.com/Altinn/altinn-studio/issues/21350).
 {{% /expandlarge %}}
 
+{{% expandlarge id="func-authContext" header="authContext" %}}
+Funksjonen `authContext` sjekker om brukeren har lov til å gjøre en handling i oppgaven instansen står i. Argumentet er navnet på handlingen: `read`, `write`, `instantiate`, `confirm`, `sign`, `reject` eller `complete`. Funksjonen returnerer `true` eller `false`. Andre navn gir en feilmelding.
+
+```json
+["authContext", "sign"]
+```
+
+Backend har ikke funksjonen. Bruk den derfor bare i nettleseren, for eksempel for å skjule en knapp, og ikke i `required` eller validering.
+{{% /expandlarge %}}
+
+{{% expandlarge id="func-gatewayAction" header="gatewayAction" %}}
+Funksjonen `gatewayAction` returnerer handlingen brukeren gjorde i oppgaven før en gateway i prosessen, for eksempel `"reject"`, eller `null`. Den virker bare i betingelser på gateways, som backend regner ut. I nettleseren gir den en feilmelding. Se [Slik styrer du flyten ut av en gateway med brukerhandlingen]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol" >}}#slik-styrer-du-flyten-ut-av-en-gateway-med-brukerhandlingen).
+
+```json
+["equals", ["gatewayAction"], "reject"]
+```
+{{% /expandlarge %}}
+
 {{% expandlarge id="func-argv" header="argv" %}}
 `argv`-funksjonen kan brukes for å hente ut argumenter som er sendt inn til uttrykket. Dette er foreløpig bare
 tilgjengelig for [validering vha. uttrykk](/nb/altinn-studio/v9/develop-a-service/data/validation/expression-validation/).
@@ -794,7 +816,7 @@ Funksjonen tar ett argument, som er indeksen til argumentet du vil hente ut. Ind
 {{% /expandlarge %}}
 
 {{% expandlarge id="func-value" header="value" %}}
-I likhet med `argv` er `value`-funksjonen også en metode for å hente ut argumenter som er sendt inn til uttrykket. Funksjonen kan brukes uten argumenter for å hente ut en verdi, eller med et argument for å hente ut andre typer verdier. Dette er foreløpig tilgjengelig for [filtrering av svaralternativer](/nb/altinn-studio/v9/develop-a-service/look-and-feel/options/functionality/filtering/) og vil snart være tilgjengelig som et alternativ til `argv` i [validering vha. uttrykk](/nb/altinn-studio/v9/develop-a-service/data/validation/expression-validation/).
+I likhet med `argv` er `value`-funksjonen også en metode for å hente ut argumenter som er sendt inn til uttrykket. Funksjonen kan brukes uten argumenter for å hente ut en verdi, eller med et argument for å hente ut andre typer verdier. Du kan bruke den i [filtrering av svaralternativer]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/options/functionality/filtering" >}}). Bruk den ikke i [validering med uttrykk]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/expression-validation" >}}): nettleseren forstår den der, men serveren har ikke funksjonen og gir en feil. Bruk `argv` i validering.
 
 ```json
 ["value"]

@@ -9,6 +9,16 @@ tags: [needsReview]
 
 Denne dokumentasjonen beskriver _hvordan_ du kan bygge uttrykk knyttet til komponentfelt ved hjelp av dynamikkverktøyet i Altinn Studio. I Altinn Studio kalles konseptet for _logikk_, der et uttrykk omtales som en _logikkregel_.
 
+## Ord som brukes i uttrykksverktøyet
+
+- **Uttrykk** (_logikkregel_ i Studio): Et uttrykk som er koblet til en boolsk egenskap på komponenten, og som gir `true` eller `false` når appen kjører. Det enkleste uttrykket har ett underuttrykk. Et mer avansert uttrykk har flere underuttrykk kombinert med en operator.
+- **Underuttrykk**: Den minste delen av et uttrykk i Studio. Et underuttrykk består av en funksjon og to verdier.
+- **Egenskap** eller **felt**: Den boolske egenskapen på komponenten som uttrykket kobles til, for eksempel `hidden`.
+- **Funksjon**: Funksjonen som sammenligner de to verdiene i underuttrykket.
+- **Datakilde**: Hvor verdien i underuttrykket kommer fra, eller hvilken type den har.
+- **Verdi**: Verdien som brukes i underuttrykket. Er datakilden app-innstillinger, komponent, datamodell eller instanskontekst, er verdien en henvisning til en verdi i stedet for en fast verdi.
+- **Operator**: Bare aktuelt når uttrykket har flere underuttrykk. Med **og** må alle underuttrykkene gjelde. Med **eller** holder det at ett av dem gjelder.
+
 ## Slik bygger du uttrykk i Altinn Studio
 
 Når du bygger uttrykk i uttrykkspanelet i Studio, kan du legge til ett uttrykk for hver av de følgende tilstandene:
