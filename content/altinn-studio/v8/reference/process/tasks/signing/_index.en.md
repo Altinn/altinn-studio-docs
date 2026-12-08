@@ -144,7 +144,7 @@ Example of a applicationmetadata.json with a signature datatype named signature:
 
 ### Require a signature in the task
 
-Set `<altinn:runDefaultValidator>` to `true` in `<altinn:signatureConfig>`, as in the first example. The default validator then runs. It checks that the number of signatures is at least `minCount` on the signature data type. Set `minCount` to the number of signatures the task needs, at least 1. `maxCount` must be 0, which means no upper limit, or at least as high as `minCount`.
+Set `<altinn:runDefaultValidator>` to `true` in `<altinn:signatureConfig>`, as in the first example. The default validator then runs. It checks that the number of signatures is at least `minCount` on the signature data type. Set `minCount` to the number of signatures the task needs, at least 1. `maxCount` must be 0, which means no upper limit, or at least as high as `minCount`. This requires version 8.6.0 or later of the app. Earlier versions check the task before they sign, so they refuse to sign when the task requires a signature.
 
 ### Keep the signatures to the app
 
