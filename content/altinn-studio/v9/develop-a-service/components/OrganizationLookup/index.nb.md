@@ -3,7 +3,7 @@ title: OrganizationLookup
 description: Slik lar du brukerne slå opp en virksomhet i Enhetsregisteret.
 componentName: "Finn virksomhet"
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 aliases:
   - /altinn-studio/v9/develop-a-service/look-and-feel/components/organisationlookup/
 ---
