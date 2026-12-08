@@ -2,7 +2,7 @@
 title: Validering
 description: Slik kontrollerer appen at dataene brukeren fyller inn, er gyldige
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Med validering kontrollerer appen at dataene brukeren fyller inn, er gyldige. Brukeren ser en melding ved feltet som er feil, og får ikke sende inn før feilene er rettet.

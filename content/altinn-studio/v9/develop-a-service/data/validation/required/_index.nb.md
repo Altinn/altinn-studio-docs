@@ -2,7 +2,7 @@
 title: Påkrevde felt
 description: Slik gjør du et felt påkrevd, og slik tilpasser du feilmeldingen brukeren ser
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 weight: 10
 ---
 

@@ -3,7 +3,7 @@ title: Lage validatorer i C#
 linktitle: Validatorer i C#
 description: Slik skriver du egne valideringsregler i C# som appen kjører på serveren
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 weight: 50
 ---
 

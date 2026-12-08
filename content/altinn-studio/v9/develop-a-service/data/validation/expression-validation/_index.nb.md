@@ -1,13 +1,12 @@
 ---
 title: Validering med uttrykk
-description: Slik konfigurerer du valideringer ved hjelp av dynamiske uttrykk.
+description: Slik lager du valideringsregler med dynamiske uttrykk
 toc: true
 weight: 30
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
-Validering med uttrykk gir deg mulighet til å definere valideringsregler som er mer fleksible enn begrensninger i datamodellen, men enklere å utvikle enn valideringer i backend-kode.
-Du definerer regler ved hjelp av [dynamiske uttrykk]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/dynamics" >}}).
+Med validering med uttrykk kan du lage regler som er mer fleksible enn begrensningene i datamodellen, men enklere å lage enn validatorer i C#. Du skriver reglene med [dynamiske uttrykk]({{< relref "/altinn-studio/v9/develop-a-service/expressions" >}}).
 
 ## Konfigurere validering med uttrykk
 
@@ -15,16 +14,16 @@ Du definerer regler ved hjelp av [dynamiske uttrykk]({{< relref "/altinn-studio/
 Du kan foreløpig ikke konfigurere validering med uttrykk gjennom Altinn Studio Designer.
 {{% /notice %}}
 
-Definer validering med uttrykk i en egen fil ved siden av datamodellen din. Filen bruker navnekonvensjonen `navn.validation.json`.
-Hvis datamodellen din heter `skjema`, har du blant annet filene `skjema.cs` og `skjema.schema.json` fra før. Da skal filen du oppretter ligge i samme mappe og hete `skjema.validation.json`.
+Du legger reglene i en egen fil i mappen `App/models`, ved siden av datamodellen. Filen har samme navn som ID-en til datatypen, med endelsen `.validation.json`. Heter datatypen `skjema`, har du blant annet filene `skjema.cs` og `skjema.schema.json` fra før. Da skal den nye filen hete `skjema.validation.json`.
+
 Du kan kopiere innholdet nedenfor som utgangspunkt:
 
 {{< code-title >}}
-template.validation.json
+App/models/{dataTypeId}.validation.json
 {{< /code-title >}}
 ```json
 {
-  "$schema": "https://altinncdn.no/toolkits/altinn-app-frontend/4/schemas/json/validation/validation.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/9.0.0-preview.10/schemas/json/validation/validation.schema.v1.json",
   "validations": {},
   "definitions": {}
 }
@@ -35,11 +34,11 @@ template.validation.json
 Nedenfor ser du et eksempel på en validering mot feltet `kontaktinfo.epost` i datamodellen:
 
 {{< code-title >}}
-example.validation.json
+App/models/{dataTypeId}.validation.json
 {{< /code-title >}}
 ```json
 {
-  "$schema": "https://altinncdn.no/toolkits/altinn-app-frontend/4/schemas/json/validation/validation.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/9.0.0-preview.10/schemas/json/validation/validation.schema.v1.json",
   "validations": {
     "kontaktinfo.epost": [
       {
@@ -68,8 +67,8 @@ Datamodellstien bruker akkurat samme format som `dataModelBindings` på en kompo
 En regel består av følgende felter:
 
 - **message** – Valideringsmeldingen som vises hvis regelen er brutt. Dette bør være en referanse til en tekstressurs.
-- **severity** – Typen valideringsfeil: `error`, `warning`, `info` eller `success`. Hvis feltet utelates, brukes `error`. Se [myke valideringer]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/" >}}).
-- **condition** – Et dynamisk uttrykk som returnerer `true` hvis feilen skal vises, og `false` ellers. Se [dynamiske uttrykk]().
+- **severity** – Typen valideringsfeil: `error`, `warning`, `info` eller `success`. Hvis feltet utelates, brukes `error`. Se [myke valideringer]({{< relref "/altinn-studio/v9/develop-a-service/data/validation" >}}#myke-valideringer).
+- **condition** – Et dynamisk uttrykk som returnerer `true` hvis feilen skal vises, og `false` ellers. Se [dynamiske uttrykk]({{< relref "/altinn-studio/v9/develop-a-service/expressions" >}}).
 
 ### Gjenbruke regler
 
@@ -77,11 +76,11 @@ Hvis du skal bruke den samme regelen flere steder, kan du gjøre den gjenbrukbar
 Du må gi regelen et navn som blir nøkkelen i objektet, og verdien er regelen. Eksempel:
 
 {{< code-title >}}
-example2.validation.json
+App/models/{dataTypeId}.validation.json
 {{< /code-title >}}
 ```json
 {
-  "$schema": "https://altinncdn.no/toolkits/altinn-app-frontend/4/schemas/json/validation/validation.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/9.0.0-preview.10/schemas/json/validation/validation.schema.v1.json",
   "validations": {
     "kontaktinfo.fornavn": ["tegn-ikke-tillatt"],
     "kontaktinfo.etternavn": [
@@ -128,11 +127,12 @@ Du kan også referere til en definert regel og deretter overstyre ett eller fler
 
 ## Kjøre valideringene i backend
 
-Som standard kjører validering med uttrykk både i appens frontend og i backend, slik at innsendinger via API også blir validert på samme måte. Bruker en regel en funksjon som bare finnes i frontend, som `displayValue` eller `formatNumber`, feiler valideringen i backend.
-Du kan slå av valideringen i backend ved å sette flagget `"ExpressionValidation": false` under `"AppSettings"` i `App/appsettings.json` som vist nedenfor:
+Som standard kjører validering med uttrykk både i nettleseren og på serveren, slik at appen også validerer data som kommer inn gjennom API-et. Bruker en regel en funksjon som bare finnes i nettleseren, som `displayValue` eller `formatNumber`, feiler valideringen på serveren.
+
+Du kan slå av valideringen på serveren med `"ExpressionValidation": false` under `"AppSettings"` i `App/appsettings.json`:
 
 {{< code-title >}}
-App/appsettings.*.json
+App/appsettings.json
 {{< /code-title >}}
 ```json
 {

@@ -3,7 +3,7 @@ title: Validere med datamodellen
 linktitle: Datamodell
 description: Slik setter du begrensninger på feltene i datamodellen, og slik tilpasser du feilmeldingene
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 weight: 20
 ---
 
@@ -11,13 +11,13 @@ Datamodellen bestemmer hva som er gyldige verdier i hvert felt, for eksempel hvo
 
 ## Sette begrensninger i datamodellen
 
-Nettleseren bruker datamodellen som hører til skjemaet, til å avgjøre hva som er gyldige verdier i et felt.
-Konkret bruker valideringen JSON Schema-utgaven av datamodellen. Systemet oppretter denne automatisk når du laster opp XSD.
-Du kan gjøre endringer i JSON Schema direkte for å tilpasse valideringen ved behov.
+Nettleseren bruker JSON Schema-utgaven av datamodellen til å avgjøre hva som er gyldige verdier i et felt. Altinn Studio lager JSON Schema automatisk når du laster opp en XSD. Du kan også endre JSON Schema direkte.
 
-**Merk at hvis du gjør tilpasninger i JSON Schema manuelt og deretter oppdaterer XSD og laster inn på nytt, oppretter systemet et nytt JSON Schema. Da må du gjøre alle manuelle tilpasninger på nytt. Vi anbefaler derfor å gjøre endringer i XSD eller datamodelleringsverktøyet slik at JSON Schema får med endringene.**
+{{% notice warning %}}
+Laster du opp en ny XSD, lager Altinn Studio JSON Schema på nytt, og endringer du har gjort for hånd i JSON Schema, forsvinner. Gjør derfor endringene i XSD-en eller i datamodelleringsverktøyet i Altinn Studio når du kan.
+{{% /notice %}}
 
-Et eksempel på hvordan du kan definere et felt i JSON Schema datamodellen:
+Slik kan du sette en begrensning på et felt i JSON Schema:
 
 {{< code-title >}}
 App/models/{model}.schema.json
@@ -30,29 +30,32 @@ App/models/{model}.schema.json
 }
 ```
 
-Systemet validerer inndata i dette feltet mot begrensningene du har satt opp. Brukeren får en feilmelding hvis inndata ikke oppfyller begrensningene – i dette tilfellet hvis teksten har mer enn fire tegn.
+Brukeren får en feilmelding hvis verdien ikke oppfyller begrensningen, i dette eksempelet hvis teksten har mer enn fire tegn.
 
 ## Standard feilmeldinger
 
-Det er satt opp standard feilmeldinger for alle valideringene som kjører på klientsiden:
+Appen har standard feilmeldinger for begrensningene i datamodellen. `{0}` er grensen du har satt, for eksempel det største antallet tegn.
 
-| Regel     | Feilmelding bokmål            | Feilmelding nynorsk           | Feilmelding engelsk                   |
-| --------- | ----------------------------- | ----------------------------- | ------------------------------------- |
-| minimum   | 'Minste gyldig verdi er {0}'  | 'Minste gyldig verdi er {0}'  | 'Minimum valid value is {0}'          |
-| maximum   | 'Største gyldig verdi er {0}' | 'Største gyldig verdi er {0}' | 'Maximum valid value is {0}'          |
-| minLength | 'Bruk {0} eller flere tegn'   | 'Bruk {0} eller flere tegn'   | 'Use {0} or more characters'          |
-| maxLength | 'Bruk {0} eller færre tegn'   | 'Bruk {0} eller færre tegn'   | 'Use {0} or fewer characters'         |
-| length    | 'Antall tillatte tegn er {0}' | 'Antall tillatte tegn er {0}' | 'Number of characters allowed is {0}' |
-| pattern   | 'Feil format eller verdi'     | 'Feil format eller verdi'     | 'Wrong format or value'               |
-| required  | 'Du må fylle ut {0}'          | 'Du må fylle ut {0}'          | 'You have to fill out {0}'            |
-| enum      | 'Kun verdiene {0} er tillatt' | 'Kun verdiene {0} er tillatt' | 'Only the values {0} are permitted'   |
+| Regel | Bokmål | Nynorsk | Engelsk |
+| --- | --- | --- | --- |
+| `minimum`, `exclusiveMinimum` | Minste gyldig tall er {0} | Minste gyldige tal er {0} | Minimum valid number is {0} |
+| `maximum`, `exclusiveMaximum` | Største gyldig tall er {0} | Største gyldige tal er {0} | Maximum valid number is {0} |
+| `formatMinimum` (for eksempel datoer) | Minste gyldig verdi er {0} | Minste gyldige verdi er {0} | Minimum valid value is {0} |
+| `formatMaximum` (for eksempel datoer) | Største gyldig verdi er {0} | Største gyldige verdi er {0} | Maximum valid value is {0} |
+| `minLength` | Bruk {0} eller flere tegn | Bruk {0} eller fleire teikn | Use {0} or more characters |
+| `maxLength` | Bruk {0} eller færre tegn | Bruk {0} eller færre teikn | Use {0} or fewer characters |
+| `pattern`, `format` | Feil format eller verdi | Feil format eller verdi | Wrong format or value |
+| `enum` | Kun verdiene {0} er tillatt | Kun verdiane {0} er tillatne | Only the values {0} are permitted |
+| `minItems` | Minst {0} rader er påkrevd | Minst {0} radar er påkravd | A minimum of {0} rows are required |
+| `maxItems` | Maks {0} rader er tillatt | Maks {0} radar er tillatne | A maximum of {0} rows are permitted |
+
+`required` i JSON Schema gir ingen feilmelding i nettleseren. Bruk `required` på komponenten i stedet. Se [Påkrevde felt]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/required" >}}).
 
 ## Egne feilmeldinger
 
-Du kan definere egne feilmeldinger som vises når et felt får valideringsfeil. Dette gjør du ved å legge på en parameter `errorMessage` der
-feltet er definert i JSON Schema. JSON Schema-filen ligger i mappen `App/models` og følger navnestandarden `*.schema.json`.
+Du kan lage din egen feilmelding for et felt med `errorMessage` i JSON Schema. JSON Schema-filen ligger i mappen `App/models` og heter `*.schema.json`.
 
-Du kan for eksempel utvide eksempelet over:
+Slik utvider du eksempelet over:
 
 {{< code-title >}}
 App/models/{model}.schema.json
@@ -61,41 +64,37 @@ App/models/{model}.schema.json
 ```json {hl_lines=[4]}
 "someField": {
   "type": "string",
-  "maxLength": "4",
+  "maxLength": 4,
   "errorMessage": "myCustomError"
 }
 ```
 
-Du kan skrive ønsket tekst direkte inn her, eller bruke en tekstnøkkel for en [tekst definert i ressursfilene](/nb/altinn-studio/v9/develop-a-service/look-and-feel/options/functionality/texts/) for språkstøtte.
+Du kan skrive teksten direkte, eller bruke en tekstnøkkel fra [tekstressursene]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}) slik at meldingen finnes på alle språkene appen støtter.
 
-Legg merke til at hvis du har en referanse til en definisjon, må feilmeldingen ligge på `property`-feltet, ikke på referansen/definisjonen.
-Eksempel:
+`errorMessage` må stå i samme objekt som regelen den gjelder. Er regelen i en definisjon som feltet viser til med `$ref`, legger du `errorMessage` i definisjonen. Da får alle feltene som bruker definisjonen, samme feilmelding:
 
 {{< code-title >}}
 App/models/{model}.schema.json
 {{< /code-title >}}
 
-```json {hl_lines=[5]}
+```json {hl_lines=[10]}
 {
   "properties": {
-    "person": {
-        "$ref" : "#/definitions/personDefinition",
-        "errorMessage": "myCustomError",
-    }
+    "telefon": { "$ref": "#/definitions/Telefonnummer" },
+    "mobil": { "$ref": "#/definitions/Telefonnummer" }
   },
   "definitions": {
-    "personDefinition" : {
-      "age": {
-        "type": "number"
-      },
-      ...
+    "Telefonnummer": {
+      "type": "string",
+      "pattern": "^[0-9]{8}$",
+      "errorMessage": "feil-telefonnummer"
+    }
   }
 }
 ```
 
 {{% notice warning %}}
-Merk at ved XSD-endringer forsvinner eventuelle egendefinerte feilmeldinger fordi JSON Schema-filen genereres på nytt fra XSD. På sikt er det planlagt at
-du skal kunne sette opp egendefinerte feilmeldinger via datamodelleringsverktøyet i Altinn Studio. Foreløpig må dette gjøres manuelt.
+Laster du opp en ny XSD, forsvinner feilmeldingene du har lagt inn i JSON Schema, fordi Altinn Studio lager filen på nytt. Da må du legge dem inn igjen.
 {{% /notice %}}
 
 ## Begrensningene på serveren
