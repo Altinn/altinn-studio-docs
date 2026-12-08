@@ -157,7 +157,7 @@ Standardstørrelsen på logoen passer ikke alltid like godt. Du kan angi større
 
 - `"small"`: 32 px høy.
 - `"medium"`: 56 px høy.
-- `"large"`: 72 px høy, 120 px på skjermer som er bredere enn 576 px.
+- `"large"`: 72 px høy, 120 px på skjermer som er 576 px eller bredere.
 
 Hvis du ikke angir noe, er størrelsen `"small"`.
 
