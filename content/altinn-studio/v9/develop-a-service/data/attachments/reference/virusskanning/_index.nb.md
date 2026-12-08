@@ -3,7 +3,7 @@ title: Egenskaper og tekstnøkler for virusskanning
 linktitle: Virusskanning
 description: Oversikt over egenskapene og tekstnøklene som styrer virusskanning for vedlegg.
 weight: 20
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Du slår på virusskanning per datatype i filen `App/config/applicationmetadata.json`. Du finner fremgangsmåten i [Slik slår du på virusskanning]({{< relref "/altinn-studio/v9/develop-a-service/data/attachments/how-to/virusskanning" >}}).
