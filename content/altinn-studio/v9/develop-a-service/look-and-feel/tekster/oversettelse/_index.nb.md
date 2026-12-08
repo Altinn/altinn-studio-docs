@@ -105,4 +105,4 @@ Du kan dele en lenke med `?lang=en` for å åpne appen på engelsk. Hvis URL-en 
 
 URL-parameteren gjelder bare når brukeren åpner appen med lenken, og lagrer ikke et nytt språkvalg. Når brukeren velger et språk i språkvelgeren, lagrer appen valget i en informasjonskapsel og fjerner `lang` fra URL-en.
 
-Rekkefølgen avgjør bare hvilket språk appen bruker. Appen henter ikke en manglende tekst fra et annet språk. Hvis en tekst mangler på språket brukeren har valgt, viser appen tekstnøkkelen i stedet, for eksempel `felt.kommentar`. Sørg for at tekstressursene inneholder tekstene appen bruker.
+Rekkefølgen avgjør bare hvilket språk appen bruker. Hvis en tekst mangler i tekstressursfilen for språket brukeren har valgt, henter ikke appen teksten fra en annen tekstressursfil. Hvis Altinn har en innebygd tekst for nøkkelen, for eksempel for språkvelgeren, bruker appen den. Ellers viser appen tekstnøkkelen, for eksempel `felt.kommentar`. Sørg for at tekstressursene inneholder tekstene appen bruker.
