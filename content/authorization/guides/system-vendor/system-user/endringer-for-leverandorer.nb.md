@@ -338,6 +338,7 @@ I versjon 2 avviser Altinn forespørselen hvis `vendorLocked` mangler. Altinn av
 ## Dette er ikke avklart ennå
 
 - Endelig navn på `clientAccessSets`.
+- Om virksomheten fortsatt skal kunne opprette en systembruker selv, ved å velge et system, når siden **Systembrukere** forsvinner. I dag skjer det bare på den siden.
 - Om grensesnittet skal bruke navnet «systembruker» i stedet for «systemtilgang», nå som systembrukeren står i brukerlisten. Det kan påvirke tekstene i dine egne flyter.
 - Hvordan grensesnittet viser om leverandøren eller virksomheten bestemmer fullmaktene.
 - Når de gamle rutene i Authentication for å knytte klienter (`/authentication/api/v1/enduser/systemuser/clients`) slutter å virke for endringer. Etter overgangen virker de videre for systembrukere med ett fullmaktssett, og alle systembrukerne kundene dine har godkjent for klienter i dag, får ett sett. Har systembrukeren flere sett, må du bruke API-et i «Forbedring 8». Det gamle klientdelegerings-API-et i Access Management avviser endringer for systembrukere der leverandøren bestemmer (vedtatt 1. og 3. desember 2026). Vi varsler før de gamle rutene stenges, og ikke før du kan gjøre det samme med det nye API-et.
@@ -896,7 +897,7 @@ Klienten ser systembrukere hos byrået på samme måte som byråets ansatte, uan
 | R2 | **Klientadministrasjon** og klientens side viser også systembrukere som kan få klienter: alle der virksomheten bestemmer, og dem med fullmaktssett (R26). |
 | R3 | Det går fram at raden er en systembruker, og hvilket system og hvilken leverandør den tilhører. |
 | R3a | På **Brukere** er en systembruker én rad med systemnavnet, også hos klienten. Siden for systembrukeren ligner siden for en ansatt: den viser fullmaktene for egen virksomhet og merket **Har klienttilgang**, men ikke settene. I Klientadministrasjon står hvert fullmaktssett som en rad under systembrukeren, og siden for raden heter system + navnet på settet. En systembruker uten sett er én rad også der. Klienten ser alle fullmaktene systembrukeren har fra klienten, uten sett. |
-| R4 | Virksomheten oppretter ikke systembrukere med **Ny bruker**. De kommer fra en forespørsel fra leverandøren, eller fra siden **Systembrukere** når virksomheten velger et system selv. |
+| R4 | Virksomheten oppretter ikke systembrukere med **Ny bruker**. De kommer fra en forespørsel fra leverandøren. I dag kan virksomheten også velge et system selv på siden **Systembrukere**. Den siden skal etter planen bort, og vi har ikke bestemt om virksomheten fortsatt skal kunne opprette systembrukere selv. |
 
 ---
 ## Reglene bak skissene: leverandøren bestemmer
@@ -904,7 +905,7 @@ Klienten ser systembrukere hos byrået på samme måte som byråets ansatte, uan
 | Regel | Hva den betyr |
 |---|---|
 | R5 | Siden viser tilgangspakker og enkelttjenester uten knapper for å fjerne eller legge til enkelte fullmakter. |
-| R6 | Virksomheten kan bare slette hele systembrukeren, med alle fullmakter og klientdelegeringer. Knappen heter **Slett bruker** på siden for systembrukeren, som for andre brukere, og **Slett systembruker** på siden for hvert sett. Bekreftelsen sier hva systembrukeren mister for virksomheten selv og for klientene, at alle settene og klientkoblingene forsvinner, og at leverandøren må sende en ny forespørsel. Ingen side har en handling som bare fjerner systembrukeren fra **Brukere** eller Klientadministrasjon (R26). |
+| R6 | Virksomheten kan bare slette hele systembrukeren, med alle fullmakter og klientdelegeringer. Knappen heter **Slett bruker** på siden for systembrukeren, som for andre brukere, og **Slett systembruker** på siden for hvert sett. Bekreftelsen sier hva systembrukeren mister for virksomheten selv og for klientene, at alle settene og klientkoblingene forsvinner, og at leverandøren må sende en ny forespørsel. Ingen side har en handling som bare fjerner systembrukeren fra **Brukere** eller Klientadministrasjon (R26). Virksomheten sletter systembrukeren bare fra disse sidene, ikke fra siden **Systembrukere**, som skal bort (R23). |
 | R7 | Siden forklarer at leverandøren bestemmer fullmaktene, og at endringer kommer som en endringsforespørsel. |
 | R8 | Siden for en rad viser bare det fullmaktssettet. Virksomheten knytter klienten til settet og gir hele settet. En klient kan være knyttet til flere sett, altså flere rader. |
 | R8a | Leverandøren kan legge til, endre og slette fullmaktssett. Et nytt sett blir en ny rad under systembrukeren, uten klienter, sortert alfabetisk etter navnet som de andre radene. Når leverandøren endrer eller sletter et sett, blir fullmaktene klientene har gitt, stående. Sletter leverandøren det siste settet, blir systembrukeren stående i Klientadministrasjon med raden **Alle fullmakter**. Når leverandøren fjerner låsen, sletter Altinn alle settene (R25). |
@@ -939,7 +940,7 @@ Klienten ser systembrukere hos byrået på samme måte som byråets ansatte, uan
 |---|---|
 | R21 | Trekker en klient tilbake en fullmakt, forsvinner klientdelegeringene til systembrukeren automatisk, og virksomheten får vite det. |
 | R22 | Bare den som har myndighet, ser handlingene. Den som ikke er tilgangsstyrer eller klientadministrator, ser det samme som i dag. |
-| R23 | Lenker fra siden **Systembrukere** leder til de nye sidene, ikke til den gamle klientsiden. |
+| R23 | Så lenge siden **Systembrukere** finnes, leder lenkene derfra til de nye sidene, ikke til den gamle klientsiden. Siden skal etter planen bort, og da gjør virksomheten alt på **Brukere** og i Klientadministrasjon. |
 | R24 | Systembrukerens side viser hvem som bestemmer fullmaktene. Hvordan, har vi ikke bestemt. |
 | R25 | Leverandøren kan fjerne låsen uten at virksomheten må godkjenne det. Da bestemmer virksomheten fullmaktene, og Altinn sletter fullmaktssettene uten å fjerne fullmakter. En systembruker som har vært åpen, kan ikke bli låst igjen. Bare leverandøren kan fjerne låsen. Virksomheten kan ikke fjerne den selv, med mindre den selv er leverandør av systemet. |
 | R26 | Forespørselen bestemmer hvor systembrukeren står. Med `vendorLocked: false` står den på **Brukere** og i Klientadministrasjon fra godkjenningen. Med `vendorLocked: true` står den på **Brukere**, og i Klientadministrasjon hvis forespørselen har fullmaktssett. Legger leverandøren til det første settet eller fjerner låsen, kommer systembrukeren inn i Klientadministrasjon. Ingen kan fjerne systembrukeren fra en av listene. Den forsvinner bare når den slettes, og blir stående når den siste fullmakten, klienten eller det siste settet er borte (vedtatt 8. desember 2026). En underenhet får derfor enten de samme fullmaktene som hovedenheten, eller sin egen systembruker fra en egen forespørsel. |
