@@ -7,7 +7,7 @@ toc: true
 tags: [Reviewed]
 ---
 
-Vi anbefaler at du oppgraderer appen med kommandolinjeverktøyet studioctl, som gjør mesteparten av jobben for deg. Hva verktøyet endrer og hva du må gjøre selv, står i [Dette endrer oppgraderingen i appen din]({{< relref "/altinn-studio/v9/new-in-v9/upgrade/changes" >}}).
+Vi anbefaler at du oppgraderer appen med kommandolinjeverktøyet `studioctl`, som gjør mesteparten av jobben for deg. Hva verktøyet endrer og hva du må gjøre selv, står i [Dette endrer oppgraderingen i appen din]({{< relref "/altinn-studio/v9/new-in-v9/upgrade/changes" >}}).
 
 ## Dette gjør du som tjenesteeier
 
@@ -20,9 +20,9 @@ Det er som regel utvikleren eller leverandøren din som kjører oppgraderingen. 
 
 ## 1. Sett opp studioctl og hent appen
 
-Har du ikke appen på maskinen din, følger du [veiledningen for å sette opp utviklingsmiljøet på egen maskin]({{< relref "/altinn-studio/v9/getting-started/studioctl" >}}). Der installerer du studioctl, logger inn og henter appen.
+Har du ikke appen på maskinen din, følger du [veiledningen for å sette opp utviklingsmiljøet på egen maskin]({{< relref "/altinn-studio/v9/getting-started/studioctl" >}}). Der installerer du `studioctl`, logger inn og henter appen.
 
-Har du appen fra før, men ikke studioctl, [installerer du verktøyet]({{< relref "/altinn-studio/v9/getting-started/studioctl#installer-studioctl" >}}). Har du begge deler, oppdaterer du studioctl til siste versjon:
+Har du appen fra før, men ikke `studioctl`, [installerer du verktøyet]({{< relref "/altinn-studio/v9/getting-started/studioctl#installer-studioctl" >}}). Har du begge deler, oppdaterer du `studioctl` til siste versjon:
 
 ```bash
 studioctl self update
