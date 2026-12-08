@@ -7,9 +7,7 @@ toc: true
 tags: [Reviewed]
 ---
 
-Altinn har bak seg mange år med høyt utviklingstempo og mange leveranser. Nå er plattformen i full drift for alle innbyggere og bedrifter i Norge, og da endrer behovene seg. Vi må stabilisere plattformen og gjøre den klar for mer trafikk og videre utvikling.
-
-V9 gir derfor lite ny funksjonalitet for deg som er tjenesteeier. Til gjengjeld gir versjonen bedre ytelse og stabilitet på områder som betyr mye når du skal forvalte og videreutvikle tjenesten din over tid.
+Med v9 tåler appen feil bedre, systemoppgavene kan gjøre mer, og du ser i Altinn Studio når noe har stoppet. Altinn er i full drift for alle innbyggere og virksomheter i Norge, og da må innsendingene komme helt frem, også når noe feiler underveis.
 
 {{% notice info %}}
 Skal du oppgradere en app fra v8? Følg [veiledningen for å oppgradere appen fra v8 til v9]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}).
@@ -18,6 +16,8 @@ Skal du oppgradere en app fra v8? Følg [veiledningen for å oppgradere appen fr
 ## Dette er de største endringene
 
 - En ny prosessmotor flytter prosessen videre og prøver på nytt når noe feiler.
+- Altinn Studio viser instansene der prosessen har stoppet, og du kan prøve på nytt derfra.
+- Systemoppgavene kan gjøre arbeidet i flere steg og vente på svar fra andre systemer.
 - Frontenden følger med appen og har samme versjon som backenden.
 - Skjemaene har fått en skrifttype som er lettere å lese, og de viser tydeligere hvilke felt som er påkrevde.
 - `studioctl` er kommandolinjeverktøyet for å utvikle og oppgradere apper.
@@ -30,7 +30,7 @@ Det gir disse fordelene:
 
 - Feiler et steg fordi noe er midlertidig nede, prøver prosessmotoren på nytt. Steg som allerede er fullført, kjører ikke en gang til.
 - Gir prosessmotoren opp, stopper instansen der feilen skjedde. Du finner den under **Instanser med problemer** i Altinn Studio og kan prøve på nytt derfra når feilen er rettet.
-- En systemoppgave kan vente på svar fra et annet system, for eksempel en kvittering fra eFormidling. Brukeren trenger ikke vente imens.
+- En systemoppgave kan gjøre arbeidet i flere steg og vente på svar fra et annet system, for eksempel en kvittering fra eFormidling. Brukeren trenger ikke vente imens. [Slik lager du en systemoppgave med flere steg]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/flere-steg" >}}).
 
 Det betyr dette for deg:
 
