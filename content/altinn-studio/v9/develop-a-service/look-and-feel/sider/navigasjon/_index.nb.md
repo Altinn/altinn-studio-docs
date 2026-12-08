@@ -48,7 +48,7 @@ App/ui/{taskId}/layouts/{page}.json
 
 Du definerer rekkefølgen på sidene i `Settings.json`-filen til prosesstegmappen.
 
-Med bare `order` viser ikke appen en sidemeny. Appen viser sidemenyen når du [grupperer sidene](#gruppere-sider) eller [viser oppgavene i navigasjonsmenyen](#vise-prosess-og-oppgaver-i-navigasjonsmenyen).
+Med bare `order` viser ikke appen en sidemeny. Appen viser sidemenyen når du [grupperer sidene](#gruppere-sider) eller [viser oppgavene i navigasjonsmenyen](#vise-prosess-og-oppgaver-i-navigasjonsmenyen). På store skjermer står sidemenyen til venstre for skjemaet. På mindre skjermer, eller når skjemaet har utvidet bredde, åpner brukeren den med knappen **Skjemasider**.
 
 **Filplassering:** `App/ui/Task_1/Settings.json` (bytt ut `Task_1` med prosesstegets egen ID)
 
@@ -105,7 +105,7 @@ App/ui/Task_1/Settings.json
 | name | Tekstressurs som angir navnet på sidegruppen. Må være med hvis gruppen inneholder mer enn én side. |
 | type | Valgfritt. Bruk «info» eller «default». |
 | markWhenCompleted | Valgfritt. Markerer sider som ferdig utfylt når brukeren har rettet alle valideringsfeil og sett siden. |
-| expandedByDefault | Valgfritt. Viser gruppen som åpen, også når brukeren ikke står på en side i gruppen. Uten denne er gruppen åpen bare når den inneholder siden brukeren står på. |
+| expandedByDefault | Valgfritt. Viser gruppen som åpen, også når brukeren ikke står på en side i gruppen. Uten denne er gruppen lukket til brukeren åpner den, med mindre den inneholder siden brukeren står på. |
 | order | Angir hvilke sider som inngår i gruppen. |
 
 ![Sidemeny med grupperte sider](./grouped-navigation.png "Sidemeny med grupperte sider")
