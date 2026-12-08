@@ -25,7 +25,7 @@ The rule differs slightly in v8. There it checks every signing task in
 `config/process/process.bpmn`, and `minCount` applies in the task when
 `<altinn:runDefaultValidator>` is `true`, or when `taskId` on the signature data type is the task.
 The rule also reports a signing task whose
-`<altinn:signatureDataType>` names an id that is not the id of a data type in
+`<altinn:signatureDataType>` is empty or names an id that is not the id of a data type in
 `config/applicationmetadata.json`, when `<altinn:runDefaultValidator>` is not `true`. You then set
 `<altinn:signatureDataType>` to the id of the data type the task keeps its signatures in.
 

@@ -22,8 +22,8 @@ som begge sender instansen tilbake til skjemaet ved `reject`, kan derfor dele si
 
 Regelen er litt annerledes i v8. Der sjekker den alle signeringsoppgavene i
 `config/process/process.bpmn`, og `minCount` gjelder i oppgaven når `<altinn:runDefaultValidator>`
-er `true`, eller når `taskId` på signaturdatatypen er oppgaven. Regelen melder også fra når `<altinn:signatureDataType>` oppgir en id som ikke er
-id-en til en datatype i `config/applicationmetadata.json`, og `<altinn:runDefaultValidator>` ikke er
+er `true`, eller når `taskId` på signaturdatatypen er oppgaven. Regelen melder også fra når `<altinn:signatureDataType>` er tom eller oppgir en id
+som ikke er id-en til en datatype i `config/applicationmetadata.json`, og `<altinn:runDefaultValidator>` ikke er
 `true`. Da setter du `<altinn:signatureDataType>` til id-en til datatypen oppgaven lagrer signaturene i.
 
 Kategori `Process`, alvorlighetsgrad **advarsel**. Det er en advarsel fordi appen kan ha en egen
