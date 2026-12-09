@@ -19,6 +19,7 @@ Du bør legge til ekstra tilgangskontroller hvis appen din:
 - Har flere brukere som ikke skal se hverandres data
 - Samler inn sensitiv eller klassifisert informasjon om tredjeparter
 - Inneholder data som kun skal være lesbare
+- Har data i datamodellen som brukeren ikke skal se eller endre, selv om feltene er skjult i skjemaet
 
 ## Les mer
 - [Guide for konfigurasjon av beskyttede datatyper](/nb/altinn-studio/v8/guides/development/restricted-data/)

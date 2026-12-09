@@ -33,6 +33,10 @@ Selv om datamodellen og skjemaets visuelle utforming ofte henger sammen, er det 
 - **Nøyaktig speiling**: I noen tilfeller speiler datamodellen skjemaet nøyaktig – hvert felt i skjemaet har en tilsvarende definisjon i modellen.
 - **Mer kompleks**: I andre tilfeller kan datamodellen være mer abstrakt eller sammensatt enn skjemaet, for eksempel hvis flere skjemaer samler inn data som appen lagrer i én felles modell, eller hvis samme modell brukes på tvers av ulike skjemaer.
 
+{{% notice warning %}}
+Felt som er skjult i skjemaet, eller som ikke er knyttet til en komponent, er ikke beskyttet mot lesing eller endring. Legg data som brukeren ikke skal se eller endre, i en egen datatype med `actionRequiredToRead` og `actionRequiredToWrite`. Se [beskyttede data](/nb/altinn-studio/v9/parkinglot/explanations/data-model/restricted-data/).
+{{% /notice %}}
+
 ### Hvorfor trenger du en datamodell?
 
 Formålet med en datamodell er å sikre konsistens, struktur og gjenbruk av data. Den gir utviklere, designere og systemeiere en felles forståelse av hva slags informasjon appen skal håndtere, og hvordan den skal organiseres, uavhengig av hvordan skjemaet vises for brukeren.

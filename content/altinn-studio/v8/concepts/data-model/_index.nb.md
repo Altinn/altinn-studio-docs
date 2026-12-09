@@ -20,6 +20,10 @@ I noen tilfeller kan datamodellen speile skjemaet nøyaktig – hvert felt i skj
 i modellen. I andre tilfeller kan datamodellen være mer abstrakt eller sammensatt enn skjemaet, for eksempel dersom 
 flere skjemaer samler inn data som lagres i én felles modell, eller hvis samme modell brukes på tvers av ulike skjemaer.
 
+{{% notice warning %}}
+Felt som er skjult i skjemaet, eller som ikke er knyttet til en komponent, er ikke beskyttet mot lesing eller endring. Legg data som brukeren ikke skal se eller endre, i en egen datatype med `actionRequiredToRead` og `actionRequiredToWrite`. Se [beskyttede data](/nb/altinn-studio/v8/concepts/data-model/restricted-data/).
+{{% /notice %}}
+
 Formålet med en datamodell er å sikre konsistens, struktur og gjenbruk av data. Den gir utviklere, designere og 
 systemeiere en felles forståelse av hva slags informasjon som skal håndteres, og hvordan den skal organiseres, uavhengig 
 av hvordan skjemaet vises for brukeren.
