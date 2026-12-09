@@ -13,6 +13,10 @@ I en Altinn 3-app kan du lage dynamiske kodelister som systemet genererer fortl�
 
 For åpne kodelister implementerer du `IAppOptionsProvider`-interfacet, mens for sikrede kodelister implementerer du `IInstanceAppOptionsProvider`. Fremgangsmåten er den samme for begge, og modellen du returnerer er lik. Hold implementeringen adskilt for ikke å eksponere kodelister som skulle vært sikret.
 
+{{% notice warning %}}
+Ikke eksponer sensitive data i en åpen kodeliste. Bruk `IInstanceAppOptionsProvider` hvis koden henter opplysninger om personer eller virksomheter, eller kaller andre systemer med appens egne tilganger.
+{{% /notice %}}
+
 ## Åpne kodelister
 
 Under ser du et eksempel på hvordan du setter opp en åpen kodeliste.
@@ -87,6 +91,9 @@ App/ui/{taskId}/layouts/{page}.json
 ## Sikrede kodelister
 
 Ønsker du å lage kodelister som inneholder sensitive data som ikke skal være tilgjengelige i et åpent API, kan du implementere `IInstanceAppOptionsProvider`. Slike sikrede kodelister kontrollerer at brukeren har lesetilgang som definert i applikasjonens `policy.xml`-fil før brukeren kan hente innholdet i kodelisten.
+
+Appen sjekker bare at brukeren kan lese instansen som står i adressen til endepunktet. Hvis koden din slår opp data ut fra en spørringsparameter, for eksempel et organisasjonsnummer eller fødselsnummer, må du selv sjekke at brukeren har tilgang til de dataene.
+
 Under ser du et eksempel på hvordan du setter opp en sikret kodeliste.
 
 ```C#
@@ -170,6 +177,8 @@ App/ui/{taskId}/layouts/{page}.json
 ## Spørringsparametre
 
 Kodeliste-endepunktet du lager, støtter spørringsparametre. Systemet sender parameteren `language` med automatisk, og du kan sende andre parametre fra komponentkonfigurasjonen. Du kan lese disse ut fra `keyValuePairs`-parameteren i implementasjonen. Dette er nyttig for å filtrere kodelisten basert på data i datamodellen, eller variere kodelisten basert på kontekst.
+
+Den som kaller endepunktet, kan sende andre parametre og verdier enn dem skjemaet bruker. Det gjelder både åpne og sikrede kodelister. Kontroller parameterne i koden før du bruker dem.
 
 Tenk deg et skjema med to `Dropdown`-komponenter som er knyttet sammen. Den første lar brukeren velge et fylke, og den andre lar brukeren velge en kommune. Kommunene som vises i den andre komponenten skal være filtrert basert på fylket som er valgt i den første komponenten. Du løser dette ved å sende med fylket som en spørringsparameter til kodelisten for kommuner.
 

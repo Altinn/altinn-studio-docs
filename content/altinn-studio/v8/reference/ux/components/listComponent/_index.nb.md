@@ -46,7 +46,12 @@ Komponenten er av typen `List`. Eksempel på hvordan man kan definere kompoenten
 ## Populering av tabell
 Listekomponenten populeres med dynamiske data. Dataene defineres i en egen fil som implementerer interfacet `IDataListProvider`. 
 Dette fungerer tilsvarende kodelister/options. Feltet `dataListId` må legges til på komponenten som definerer hvilken dataliste komponenten referer til. 
-Dynamiske datalister kan enten være åpen eller sikret. 
+Dynamiske datalister kan enten være åpne, slik at alle kan hente dem uten å logge inn, eller [sikret](#sikrede-datalister), slik at brukeren må ha tilgang til instansen.
+
+{{% notice warning %}}
+Ikke eksponer sensitive data i en åpen dataliste. Bruk en sikret dataliste med `IInstanceDataListProvider` hvis koden henter opplysninger om personer eller virksomheter, eller kaller andre systemer med appens egne tilganger.
+{{% /notice %}}
+
 Etter at du er laget ferdig din implementasjon reigstreres denne som en service i metoden `RegisterCustomAppServices` i filen `Program.cs`
 Eksempel på en klasse som implementerer interfacet `IDataListProvider`
 
@@ -183,6 +188,8 @@ Dette defineres med property `bindingToShowInSummary`, og vil se slik ut:
 ## Sikrede datalister
 På samme måte som med kodelister kan man for datalister også sikre listene dersom de inneholder sensitive data. Da benytter
 man interfacet `IInstanceDataListProvider`, og tillegg må man legge til en `secure` boolean på komponenten.
+
+Appen sjekker bare at brukeren kan lese instansen som står i adressen til endepunktet. Hvis koden din slår opp data ut fra en spørringsparameter, for eksempel et organisasjonsnummer eller fødselsnummer, må du selv sjekke at brukeren har tilgang til de dataene.
 
 ## Mobilvisning
 Tabell i mobilvisning er ganske komprimert, og man kan derfor velge hvilke felter per rad man vil vise på mobil. Det gjør man 
