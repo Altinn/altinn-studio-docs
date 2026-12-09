@@ -101,7 +101,9 @@ En åpen dataliste er et åpent API. Hvem som helst kan hente den på `{org}/{ap
 inn og uten å starte tjenesten. Den som kaller API-et, bestemmer selv alle verdiene i `keyValuePairs`.
 {{%/notice%}}
 
-Bruk en åpen dataliste bare til data som alle kan se, for eksempel en liste over yrker eller kommuner. En app uten
+Bruk en åpen dataliste bare til data som alle kan se, for eksempel en liste over yrker eller kommuner. Bruk en sikret
+dataliste hvis koden henter opplysninger om personer eller virksomheter, eller kaller andre systemer med appens egne
+tilganger. En app uten
 instans (stateless) kan bare bruke åpne datalister.
 
 En åpen dataliste lager du med grensesnittet `IDataListProvider`. Metoden heter `GetDataList` og får ikke vite hvilken

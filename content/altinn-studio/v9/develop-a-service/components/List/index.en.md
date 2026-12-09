@@ -102,7 +102,9 @@ An open data list is an open API. Anyone can fetch it from `{org}/{app}/api/data
 and without starting the service. The caller decides every value in `keyValuePairs`.
 {{%/notice%}}
 
-Use an open data list only for data anyone may see, such as a list of professions or municipalities. An app without
+Use an open data list only for data anyone may see, such as a list of professions or municipalities. Use a secured data
+list if the code fetches information about people or organisations, or calls other systems with the app's own access.
+An app without
 instances (stateless) can only use open data lists.
 
 You create an open data list with the interface `IDataListProvider`. The method is called `GetDataList` and does not
