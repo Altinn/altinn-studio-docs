@@ -11,7 +11,7 @@ Varslingsklienten er allerede registrert i appen. Du bruker den ved å ta inn gr
 Grensesnittet har metoden `Order`, som bestiller et varsel fra [Altinn Varslinger-API-et]({{< relref "/notifications" >}}). Den samme klienten sender både e-post og SMS. Mottakeren du oppgir i bestillingen, bestemmer kanalen.
 
 {{% notice warning %}}
-`ISmsNotificationClient` er foreldet. Den bruker et endepunkt i Altinn Varslinger som blir fjernet. Bruker appen din `ISmsNotificationClient`, bytter du til `INotificationOrderClient` slik eksempelet nedenfor viser.
+`ISmsNotificationClient` er fjernet i v9. Den brukte et endepunkt i Altinn Varslinger som blir fjernet. Brukte appen din `ISmsNotificationClient` i v8, bytter du til `INotificationOrderClient` slik eksempelet nedenfor viser.
 {{% /notice %}}
 
 ### Kodeeksempel
