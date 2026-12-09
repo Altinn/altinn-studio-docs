@@ -19,8 +19,12 @@ standardflyten i gatewayen uten å stå i listen, melder bygget også
 [ALTINNAPP1005]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1005" >}}).
 Da legger du den til i `<bpmn:outgoing>`.
 
-Alle de andre sekvensflytene gatewayen lister, trenger også en betingelse, ellers starter ikke
-appen. Unntakene er en gateway der koden din (`IProcessExclusiveGateway`) velger sekvensflyten, og
-en gateway med bare én sekvensflyt og ingen standardflyt.
+Sekvensflyten du gjør til standardflyt, kan ikke ha en betingelse, ellers melder bygget
+[ALTINNAPP1023]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1023" >}}).
+Alle sekvensflytene gatewayen lister, utenom standardflyten, trenger en betingelse, ellers starter
+ikke appen. Unntakene er en gateway uten betingelser der koden din (`IProcessExclusiveGateway`)
+velger sekvensflyten, og en gateway med bare én sekvensflyt og uten `default`. Får ikke appen
+lastet koden din for gatewayer ved oppstart, hopper den over denne sjekken for gatewayer uten
+betingelser.
 
 Se [veiledningen for flytkontroll]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol" >}}).
