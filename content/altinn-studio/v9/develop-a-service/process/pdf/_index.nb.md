@@ -2,7 +2,7 @@
 title: PDF
 linktitle: PDF
 description: Slik setter du opp PDF-generering som systemoppgave
-tags: [altinn-apps, process, bpmn, task, service task, pdf, systemoppgave, needsReview]
+tags: [altinn-apps, process, bpmn, task, service task, pdf, systemoppgave, Reviewed]
 weight: 20
 ---
 
@@ -29,20 +29,20 @@ Skal du generere PDF av underskjema, finnes det en egen systemoppgave for det. S
 
 ## Oppsett
 
-Du kan bruke prosess-fanen i Altinn Studio for å legge til en PDF-systemoppgave.
+Nye apper på versjon 9 har allerede en PDF-systemoppgave, **Lag PDF**, rett etter utfyllingsoppgaven. Den bruker standard oppsett med utfyllingsoppgaven. Du endrer den, eller legger til flere, under **Prosess** i Altinn Studio.
 
-![Legg til PDF-systemoppgave](add-pdf-step.png "Legg til PDF-systemoppgave")
+![Prosessen med PDF-systemoppgaven Lag PDF etter Utfylling](./add-pdf-step.png "Prosessen med PDF-systemoppgaven Lag PDF etter Utfylling")
 
-Dra og slipp PDF-systemoppgaven dit i prosessen der du ønsker å generere en PDF, ofte rett etter en dataoppgave.
+Vil du legge til en ny, drar du **Lag PDF-systemoppgave** fra verktøylinjen til stedet i prosessen der appen skal lage PDF-en, ofte rett etter en utfyllingsoppgave.
 
-Når du har plassert oppgaven, åpner et konfigurasjonspanel seg til høyre i skjermbildet.
-Der velger du mellom to tilnærminger: standard eller egendefinert PDF.
+Når du klikker på oppgaven, viser Studio innstillingene for den til høyre.
+Under **PDF-generering** velger du **Standard** eller **Eget oppsett**.
 
-{{% expandlarge id="auto-generated-pdf" header="Standard PDF basert på tidligere oppgaver" %}}
+{{% expandlarge id="auto-generated-pdf" header="Standard: PDF basert på tidligere oppgaver" %}}
 
-Velger du dette alternativet, angir du hvilke tidligere oppgaver som skal inngå i PDF-en. Innholdet bygger på komponentene i de valgte oppgavene, vist i oppsummeringsmodus.
+Velger du dette alternativet, angir du hvilke tidligere oppgaver som skal inngå i PDF-en. Innholdet bygger på komponentene i de valgte oppgavene, vist i oppsummeringsmodus. Du velger oppgavene under **Velg oppgaver**.
 
-![Eksempeloppsett standard PDF](auto-pdf.png "Eksempeloppsett standard PDF")
+![Standard valgt under PDF-generering, med Utfylling (Task_1) valgt under Velg oppgaver](./auto-pdf.png "Standard PDF")
 
 Altinn Studio setter inn en systemoppgave i `process.bpmn`. Resultatet kan avvike noe fra eksempelet nedenfor.
 
@@ -70,15 +70,15 @@ Altinn Studio setter inn en systemoppgave i `process.bpmn`. Resultatet kan avvik
 
 {{% /expandlarge %}}
 
-{{% expandlarge id="custom-pdf-layout" header="Egendefinert PDF med egendefinert innhold" %}}
+{{% expandlarge id="custom-pdf-layout" header="Eget oppsett: PDF med egendefinert innhold" %}}
 
 Velger du dette alternativet, bestemmer du selv innholdet i PDF-en med en egen side i UI-mappen til PDF-systemoppgaven. Siden er den `pdfLayoutName` peker på.
 
-Du oppgir først et navn for PDF-systemoppgaven og velger deretter en datamodell som standardmodell. Du kan f.eks. velge modellen til en av oppgavene som inngår i PDF-en.
+Du velger en datamodell under **Datamodell** og klikker **Opprett**. Du kan for eksempel velge modellen til en av oppgavene som inngår i PDF-en. Deretter klikker du **Utform PDF** for å lage innholdet i Utforming.
 
-![Eksempeloppsett egendefinert PDF](manual-pdf.png "Eksempeloppsett egendefinert PDF")
+![Eget oppsett valgt under PDF-generering, med datamodellen model og knappen Opprett](./manual-pdf.png "Eget oppsett for PDF")
 
-Altinn Studio setter inn en systemoppgave i `process.bpmn` og lager UI-mappen til oppgaven med en tom `PdfLayout.json`.
+Altinn Studio setter inn en systemoppgave i `process.bpmn` og lager UI-mappen til oppgaven med en tom `PdfLayout.json`. Studio kan la `autoPdfTaskIds` stå, men appen ser bort fra den når oppgaven har `pdfLayoutName`.
 
 {{< code-title >}}
   App/config/process/process.bpmn
@@ -101,7 +101,7 @@ Altinn Studio setter inn en systemoppgave i `process.bpmn` og lager UI-mappen ti
 
 ### Mappestruktur og filer
 
-PDF-systemoppgaven trenger en egen UI-mappe med siden som blir PDF-en. Bruker du prosess-editoren, lager Altinn Studio mappen for deg. Da trenger du bare å redigere innholdet i `PdfLayout.json`.
+PDF-systemoppgaven trenger en egen UI-mappe med siden som blir PDF-en. Bruker du **Prosess** i Altinn Studio, lager Studio mappen når du klikker **Opprett**. Da trenger du bare å redigere innholdet i `PdfLayout.json`.
 
 Filene og mappestrukturen skal se omtrent slik ut:
 
@@ -145,7 +145,7 @@ App/ui/
 
 #### PdfLayout.json
 
-I denne filen definerer du innholdet i PDF-en. Du bruker typisk Summary2-komponenten, enten mot enkeltkomponenter eller mot hele sider og prosessteg.
+I denne filen definerer du innholdet i PDF-en. Vanligvis bruker du Summary2-komponenten, enten mot enkeltkomponenter eller mot hele sider og oppgaver.
 
 {{< code-title >}}
   App/ui/Pdf/layouts/PdfLayout.json
@@ -175,13 +175,13 @@ I denne filen definerer du innholdet i PDF-en. Du bruker typisk Summary2-kompone
 
 #### Venteside
 
-Altinn Studio lager ingen venteside. Mens appen lager PDF-en, ser brukeren den vanlige lastevisningen, og feiler PDF-genereringen, viser appen sin egen feilside med **Prøv igjen**. Vil du vise en egen side mens oppgaven kjører, legger du den til i `pages.order`. Den blir aldri en del av PDF-en. Se [Hva brukeren ser mens en systemoppgave kjører]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/visning" >}}).
+Altinn Studio lager ingen venteside. Mens appen lager PDF-en, ser brukeren den vanlige lastevisningen. Hvis PDF-genereringen feiler, viser appen sin egen feilside med **Prøv igjen**. Vil du vise en egen side mens oppgaven kjører, legger du den til i `pages.order`. Den blir aldri en del av PDF-en. Se [Hva brukeren ser mens en systemoppgave kjører]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/visning" >}}).
 
 {{% /expandlarge %}}
 
 ## Filnavn
 
-Det er valgfritt å inkludere `<altinn:filenameTextResourceKey>`. Her oppgir du en tekstressursnøkkel som appen bruker som filnavn, med støtte for språk og variabler. Utelater du den, får PDF-en applikasjonens navn som filnavn.
+`<altinn:filenameTextResourceKey>` er valgfri. Her oppgir du en tekstressursnøkkel som appen bruker som filnavn, med støtte for språk og variabler. I Studio legger du den inn under **Filnavn for PDF**. Utelater du den, får PDF-en navnet på appen som filnavn.
 
 {{< code-title >}}
 App/config/texts/resource.{language}.json
@@ -201,13 +201,13 @@ App/config/texts/resource.{language}.json
 ```
 
 {{<notice warning>}}
-  Ved bruk av standard PDF kan du ikke bruke `dataModel.default`. Du må bruke den faktiske ID-en til datamodellen, f.eks. `dataModel.model`.
+  Når du bruker **Standard**, kan du ikke bruke `dataModel.default`. Bruk ID-en til datamodellen, for eksempel `dataModel.model`.
 {{</notice>}}
 
-## Test
+## Teste PDF-en
 
 Fyll ut skjemaet og gå videre. Når du når PDF-systemoppgaven i prosessen, genererer appen PDF-en og går automatisk videre til neste steg i prosessen, for eksempel kvittering.
 
-## Feilsøking
+## Feilsøke
 
-Hvis du får en feilmelding om at systemoppgaven feilet under PDF-generering, kan du åpne skjemaet i appen og legge til query-parameteren `pdf=1`. Da ser du det samme innholdet som PDF-en skulle ha vist, og eventuelle feilmeldinger.
+Hvis appen viser en feilmelding om at PDF-genereringen feilet, kan du åpne instansen og legge til URL-parameteren `pdf=1` i adressen til PDF-oppgaven, for eksempel `…/PdfTask_Task_1?pdf=1`. Bruker oppgaven **Standard**, legger du også til `&task=` med ID-en til hver oppgave som skal være med, for eksempel `&task=Task_1`. Da ser du det samme innholdet som PDF-en skulle ha vist, og eventuelle feilmeldinger. Står adressen på en annen oppgave, ser du PDF-visningen av den oppgaven i stedet.
