@@ -8,6 +8,10 @@ tags: [needsReview]
 
 Hjelpefelter er felt i datamodellen som skjemaet bare trenger underveis, for eksempel til dynamikk eller beregninger. Appen fjerner dem når oppgaven er ferdig, eller lagrer en kopi uten dem, slik at de ikke er med når du henter ut dataene.
 
+{{% notice warning %}}
+Hjelpefelter er vanlige felt i skjemadataene frem til oppgaven er ferdig. Opplysninger brukeren ikke skal se, legger du i en egen datatype i stedet. Se [beskyttede data](/nb/altinn-studio/v9/parkinglot/explanations/data-model/restricted-data/). Kontroller verdiene i hjelpefeltene i koden før appen bruker dem.
+{{% /notice %}}
+
 ## Lage hjelpefelter i datamodellen
 
 Gi hjelpefeltene et felles prefiks i navnet, for eksempel `HF_`. Med dette prefikset kan et hjelpefelt hete `HF_mittHjelpefelt`. Appen skiller mellom store og små bokstaver i prefikset.
