@@ -786,13 +786,13 @@ Backend kjenner ikke funksjonen ennå og gir en feil når den møter den. Bruk d
 {{% /expandlarge %}}
 
 {{% expandlarge id="func-authContext" header="authContext" %}}
-Funksjonen `authContext` sjekker om brukeren har lov til å gjøre en handling i oppgaven instansen står i. Argumentet er navnet på handlingen: `read`, `write`, `instantiate`, `confirm`, `sign`, `reject` eller `complete`. Funksjonen returnerer `true` eller `false`. Andre navn gir en feilmelding.
+Funksjonen `authContext` sjekker om brukeren har lov til å gjøre en handling i oppgaven instansen står i. Argumentet er navnet på handlingen, for eksempel `read`, `write`, `instantiate`, `confirm`, `sign`, `reject`, `complete` eller en egendefinert handling på oppgaven. Funksjonen returnerer `true` eller `false`. Navn på handlinger som ikke finnes på oppgaven, gir en feilmelding.
 
 ```json
 ["authContext", "sign"]
 ```
 
-Backend har ikke funksjonen. Bruk den derfor bare i nettleseren, for eksempel for å skjule en knapp, og ikke i `required` eller validering.
+Backend kjenner ikke funksjonen ennå og gir en feil når den møter den. Backend regner ut `hidden` på alle komponenter, også knapper, så bruk den ikke i `hidden`, `required`, validering eller beregninger. Se [Altinn/altinn-studio#21350](https://github.com/Altinn/altinn-studio/issues/21350).
 {{% /expandlarge %}}
 
 {{% expandlarge id="func-gatewayAction" header="gatewayAction" %}}

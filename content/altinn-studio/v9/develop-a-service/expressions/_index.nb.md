@@ -114,7 +114,7 @@ Kolonnen _Backend_ viser om serveren også regner ut uttrykket, for eksempel nå
 | [Kodelistebaserte komponenter](/nb/altinn-studio/v9/develop-a-service/look-and-feel/options/sources/dynamic/#spørringsparametre)          | `queryParameters.[*]`         | Streng       | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
 | [Kodelistebaserte komponenter](/nb/altinn-studio/v9/develop-a-service/look-and-feel/options/functionality/filtering/)                     | `optionFilter`                | Streng       | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
 | Alle                                                                                                            | `textResourceBindings.[*]` \* | Streng       | {{< ds-icon yes >}}       | {{< ds-icon no >}}      |
-| Skjemakomponenter | `removeWhenHidden` | Boolsk | {{< ds-icon no >}} | {{< ds-icon yes >}} |
+| Komponenter med datamodellbinding | `removeWhenHidden` | Boolsk | {{< ds-icon no >}} | {{< ds-icon yes >}} |
 | [`FileUpload`]({{< relref "/altinn-studio/v9/develop-a-service/components/FileUpload" >}}) | `minNumberOfAttachments`, `maxNumberOfAttachments` | Tall | {{< ds-icon yes >}} | {{< ds-icon no >}} |
 | [`FileUpload`]({{< relref "/altinn-studio/v9/develop-a-service/components/FileUpload" >}}) | `alertOnDelete` | Boolsk | {{< ds-icon yes >}} | {{< ds-icon no >}} |
 | Alle | `pageBreak.breakBefore`, `pageBreak.breakAfter` | Streng | {{< ds-icon yes >}} | {{< ds-icon no >}} |
