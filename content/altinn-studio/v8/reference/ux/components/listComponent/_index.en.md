@@ -6,11 +6,6 @@ toc: false
 weight: 10
 ---
 
-{{%notice warning%}}
-This is new functionality. 
-The setup must be done manually as of today. Support for setup through Altinn Studio will be launched shortly.
-{{%/notice%}}
-
 ![ListComponent](listComponent.png "Eksempel på hvordan listekomponenten ser ut")
 
 ## How to define the component in code 
