@@ -2,7 +2,7 @@
 title: Oppgavetyper
 linktitle: Oppgavetyper
 description: Oversikt over de forskjellige oppgavetypene i Altinn Studio
-tags: [needsReview]
+tags: [Reviewed]
 weight: 10
 aliases:
   - /altinn-studio/v9/develop-a-service/process/reference/task-types/
@@ -12,15 +12,15 @@ aliases:
 Du angir typen til en oppgave i `<altinn:taskType>` inne i `<altinn:taskExtension>` på oppgaven i `process.bpmn`.
 
 ## Brukeroppgaver
-Brukeroppgaver er oppgaver som krever input fra en bruker, enten sluttbruker eller tjenesteeier.
+Brukeroppgaver er oppgaver der en person må gjøre noe, enten sluttbrukeren eller tjenesteeieren.
 
 ### Datainnsamling (`data`)
 
-En dataoppgave er der brukeren/systemet som bruker den digitale tjenesten gjennom brukergrensesnittet eller API kan lese, skrive og endre data relatert til en digital tjeneste.
+I en dataoppgave kan brukeren lese, skrive og endre data, enten i nettleseren eller gjennom API-et.
 
-En dataoppgave krever at all data for en gitt prosessoppgave er gyldig og at brukeren/systemet har lagt til all nødvendig data.
+Før prosessen kan gå videre, må alle dataene i oppgaven være gyldige, og alt som er påkrevd, må være fylt ut.
 
-Datavalidering er en del av standardlogikken i malen. Applikasjonsutviklere kan legge til egendefinert validering for hvert dataelement og oppgave.
+Appen kontrollerer dataene som standard, og du kan legge til egne kontroller for hvert dataelement og hver oppgave.
 
 {{< code-title >}}
 App/config/process/process.bpmn
@@ -40,9 +40,9 @@ App/config/process/process.bpmn
 
 ### Bekreftelse (`confirmation`)
 
-En bekreftelsesoppgave er der sluttbrukeren som bruker applikasjonen gjennom nettleseren eller systemet gjennom API kan bekrefte data som er en del av prosessen.
+I en bekreftelsesoppgave bekrefter brukeren dataene i prosessen, enten i nettleseren eller gjennom API-et.
 
-Når en bruker bekrefter en bekreftelsesoppgave oppretter systemet en bekreftelseslogg for instansen som detaljerer at bruker/system X har bekreftet.
+Når brukeren bekrefter, går prosessen videre, og instansen får en hendelse som viser hvem som bekreftet.
 
 Eksempel på en bekreftelsesoppgave:
 
@@ -67,9 +67,9 @@ App/config/process/process.bpmn
 
 ### Signering (`signing`)
 
-En signeringsoppgave er der sluttbrukeren som bruker applikasjonen gjennom nettleseren eller systemet gjennom API kan signere data som er en del av prosessen.
+I en signeringsoppgave signerer brukeren dataene i prosessen, enten i nettleseren eller gjennom API-et.
 
-Når en bruker utfører en signering genererer systemet et signaturobjekt som inneholder brukerinformasjonen og en hash av dataelementene du har definert i prosessoppgaven. Samtidig oppretter systemet en hendelseslogg for instansen som detaljerer at bruker/system X har signert.
+Når brukeren signerer, lager appen et signaturobjekt med informasjon om brukeren og en hash av dataelementene du har valgt i oppgaven. Samtidig får instansen en hendelse som viser hvem som signerte.
 
 Eksempel på en signeringsoppgave:
 
@@ -101,7 +101,9 @@ App/config/process/process.bpmn
 </bpmn:task>
 ```
 
-Som eksempelet ovenfor viser, krever en signaturoppgave ekstra informasjon. Se [Konfigurering av signering]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}) for detaljer om hvordan du konfigurerer en signaturoppgave og dens effekter. Siden om [signering]({{< relref "/altinn-studio/v9/develop-a-service/process/signing" >}}) viser hvilke måter brukerne kan signere på.
+Som eksempelet viser, trenger en signeringsoppgave flere innstillinger. [Referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}) viser hvordan du setter opp oppgaven og hva innstillingene gjør. Siden om [signering]({{< relref "/altinn-studio/v9/develop-a-service/process/signing" >}}) viser hvilke måter brukerne kan signere på.
+
+I **Prosess** i Altinn Studio finnes både **Lag signeringsoppgave** og **Lag brukerstyrt signeringsoppgave**. Begge lager en oppgave med typen `signing`. Den brukerstyrte varianten har flere innstillinger, fordi appen selv bestemmer hvem som skal signere mens prosessen pågår. Se [Brukerstyrt signering]({{< relref "/altinn-studio/v9/develop-a-service/process/signing#brukerstyrt-signering" >}}).
 
 ### Tilbakemelding (`feedback`)
 
@@ -127,10 +129,9 @@ App/config/process/process.bpmn
 
 ### Betaling (`payment`)
 
-En betalingsoppgave lar brukeren betale for tjenester direkte i app-flyten. Ved inngang til betalingssteget omdirigeres 
-brukeren til en ekstern betalingsleverandør, og returneres til tjenesten når betalingen er fullført. Se [Slik setter du opp betaling i appen]({{< relref "/altinn-studio/v9/develop-a-service/process/payment" >}}) for hele oppsettet.
+En betalingsoppgave lar brukeren betale for tjenester direkte i app-flyten. Når brukeren kommer til betalingssteget, sender appen brukeren videre til en ekstern betalingsleverandør. Når betalingen er fullført, kommer brukeren tilbake til tjenesten. Se [Slik setter du opp betaling i appen]({{< relref "/altinn-studio/v9/develop-a-service/process/payment" >}}) for hele oppsettet.
 
-Eksempel på betalingsoppgave:
+Eksempel på en betalingsoppgave:
 
 {{< code-title >}}
 App/config/process/process.bpmn
@@ -158,17 +159,17 @@ App/config/process/process.bpmn
 ```
 
 ## Systemoppgaver
-En systemoppgave er en prosessoppgave som kjører automatisk på serveren. Prosessen går som hovedregel videre til neste 
-steg når den har kjørt ferdig, men dette kan systemoppgaven definere selv. 
+En systemoppgave er en prosessoppgave som kjører automatisk på serveren. Prosessen går som hovedregel videre til neste
+steg når oppgaven har kjørt ferdig, men systemoppgaven kan bestemme noe annet.
 
 Plattformen kjører systemoppgaven for seg: den prøver på nytt hvis noe utenfor appen svikter, og kan holde 
 prosessen i steget mens oppgaven venter på svar fra et annet system.
 
-Tjenesteeiere kan lage sine egne systemoppgaver og legge dem inn som steg i prosessen til appen. Se 
+Du kan også lage egne systemoppgaver og legge dem inn som steg i prosessen til appen. Se 
 [Systemoppgaver]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks" >}}).
 
 ### Generere PDF (`pdf`)
-Genererer PDF basert på valgt oppsett. Bruker standard oppsett for PDF, eller egendefinert visning. Se [Slik setter du opp PDF-generering]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}) for hele oppsettet.
+Lager en PDF ut fra oppsettet du har valgt, **Standard** eller **Eget oppsett**. Se [Slik setter du opp PDF-generering]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}) for hele oppsettet.
 
 Eksempel på PDF-systemoppgave:
 
@@ -232,7 +233,7 @@ App/config/process/process.bpmn
 ```
 
 ### Overføre data via Fiks Arkiv (`fiksArkiv`)
-Sender en NOARK 5-arkivmelding med dokumentene fra instansen til et arkivsystem gjennom KS Fiks når prosessen når oppgaven. Oppgaven venter deretter på kvitteringen fra arkivet, og prosessen går først videre når den har kommet. Du skal derfor ikke legge en tilbakemeldingsoppgave etter den. Prosessen går alltid videre når arkiveringen er avgjort, med `reject` når den ikke kunne lykkes, så oppgaven må følges av en eksklusiv gateway som skiller de to utfallene. Appen nekter å starte uten. All konfigurasjon av meldingen ligger i `appsettings.json`, ikke i prosessen. Oppgaven ligger i en egen NuGet-pakke, `Altinn.App.Clients.Fiks`, som du legger til i appen. Se [Slik setter du opp Fiks Arkiv]({{< relref "/altinn-studio/v9/receive-data/fiks-arkiv" >}}) for hele oppsettet.
+Sender en NOARK 5-arkivmelding med dokumentene fra instansen til et arkivsystem gjennom KS Fiks når prosessen når oppgaven. Oppgaven venter deretter på kvitteringen fra arkivet, og prosessen går først videre når den har kommet. Du skal derfor ikke legge en tilbakemeldingsoppgave etter den. Prosessen går alltid videre når arkiveringen er avgjort, med `reject` når den ikke kunne lykkes. Derfor må du legge en eksklusiv gateway rett etter oppgaven, som skiller de to utfallene. Uten den starter ikke appen. All konfigurasjon av meldingen ligger i `appsettings.json`, ikke i prosessen. Oppgaven ligger i en egen NuGet-pakke, `Altinn.App.Clients.Fiks`, som du legger til i appen. Se [Slik setter du opp Fiks Arkiv]({{< relref "/altinn-studio/v9/receive-data/fiks-arkiv" >}}) for hele oppsettet.
 
 Eksempel på Fiks Arkiv-systemoppgave:
 
