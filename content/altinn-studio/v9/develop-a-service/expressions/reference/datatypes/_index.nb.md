@@ -59,7 +59,7 @@ Boolske verdier omfatter `true` (sann) og `false` (usann). Når du kaller en fun
 - tallene `1` og `0` fungerer som henholdsvis `true` og `false`
 - strengene `"1"` og `"0"` fungerer likt som tallene (og blir henholdsvis `true` og `false`)
 - strengene `"true"` og `"false"` med små bokstaver konverteres også til en boolsk verdi
-- verdien [`null`](#null) fungerer likt som `false`
+- verdien [`null`](#null) og strengen `"null"` fungerer likt som `false`
 
 Alle andre verdier gir en feilmelding hvis de sendes til en funksjon som forventer en boolsk verdi. Legg merke til
 at disse reglene er litt forskjellige fra reglene til [strenger](#strenger). Det er dermed forskjell på hvilke verdier

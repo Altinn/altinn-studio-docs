@@ -90,7 +90,7 @@ Og for en person som er 15 år (eller yngre, som for eksempel en fireåring), re
 
 ## Bruksområder
 
-Du kan blant annet bruke uttrykk i disse egenskapene. Layout-skjemaet for appen viser alle egenskapene som tar uttrykk.
+Du kan blant annet bruke uttrykk i disse egenskapene. Layout-skjemaet for appen viser alle egenskapene i layoutfilene som tar uttrykk. Validering med uttrykk og betingelser på gatewayer står i egne filer.
 
 Kolonnen _Backend_ viser om serveren også regner ut uttrykket, for eksempel når den sjekker påkrevde felt eller fjerner data i skjulte felt. Egenskaper som bare regnes ut i nettleseren, påvirker ikke hva serveren godtar.
 

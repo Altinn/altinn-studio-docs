@@ -796,7 +796,7 @@ Backend kjenner ikke funksjonen ennå og gir en feil når den møter den. Backen
 {{% /expandlarge %}}
 
 {{% expandlarge id="func-gatewayAction" header="gatewayAction" %}}
-Funksjonen `gatewayAction` returnerer handlingen brukeren gjorde i oppgaven før en gateway i prosessen, for eksempel `"reject"`, eller `null`. Den virker bare i betingelser på gateways, som backend regner ut. I nettleseren gir den en feilmelding. Se [Slik styrer du flyten ut av en gateway med brukerhandlingen]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol" >}}#slik-styrer-du-flyten-ut-av-en-gateway-med-brukerhandlingen).
+Funksjonen `gatewayAction` returnerer handlingen fra oppgaven før en gateway i prosessen, for eksempel `"reject"`, eller `null`. Handlingen kan komme fra brukeren eller fra appen selv, som når en Fiks Arkiv-oppgave ikke får arkivert. Den virker bare i betingelser på gateways, som backend regner ut. I nettleseren gir den en feilmelding. Se [Slik styrer du flyten ut av en gateway med brukerhandlingen]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol" >}}#slik-styrer-du-flyten-ut-av-en-gateway-med-brukerhandlingen).
 
 ```json
 ["equals", ["gatewayAction"], "reject"]
