@@ -1,33 +1,31 @@
 ---
 title: Skjule instanser
 linktitle: Skjule instanser
-description: Slik skjuler du instanser fra meldingsboksen.
+description: Slik skjuler du instanser fra innboksen
 weight: 200
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
-For apper med en kompleks appflyt kan det være nyttig å skjule instanser fra meldingsboksen under deler av prosessen eller for hele prosessen.
+For apper med en sammensatt prosess kan det være nyttig å skjule instansene fra innboksen i deler av prosessen eller i hele prosessen.
+
+Innboksen viser ikke skjulte instanser, men dialogen finnes fortsatt i API-et til Dialogporten.
 
 ## Konfigurasjon
 
-{{% notice info  %}}
-Denne konfigurasjonen gjelder også for instanser som allerede er opprettet.
-{{% /notice %}}
+Du setter opp skjulingen med `messageBoxConfig` og `hideSettings` i `App/config/applicationmetadata.json`. `hideSettings` har to egenskaper:
 
-Konfigurasjon av skjuling fra meldingsboks gjøres i `applicationmetadata.json` som ligger i repoet under mappen `App/config`.
+| Navn | Beskrivelse |
+| --- | --- |
+| `hideOnTask` | En liste med oppgaver. Instansen er skjult mens den står i en av dem. |
+| `hideAlways` | Er verdien `true`, er instansen alltid skjult. |
 
-Legg til en ny seksjon med navn `messageBoxConfig` med følgende underfelt: `hideSettings`.
+Endrer du innstillingene, gjelder de også instanser som finnes fra før. Det skjer neste gang Altinn synkroniserer instansen med Dialogporten, det vil si neste gang noe på instansen endrer seg.
 
-`hideSettings` kan igjen bestå av én av to egenskaper:
-
-| Navn         | Beskrivelse                                                                                 |
-|--------------|---------------------------------------------------------------------------------------------|
-| hideOnTask   | En liste med oppgaver der instanser skal skjules fra meldingsboksen.                       |
-| hideAlways   | En boolean som indikerer om instansen alltid skal skjules fra meldingsboksen.              |
+Er instansen alltid skjult, viser ikke appen lenken tilbake til innboksen, verken øverst i skjemaet eller på kvitteringen.
 
 ## Eksempler
 
-Konfigurasjonen til en app der instanser skal skjules på `Task_1` og `Task_3`, men være synlige på alle andre prosess-steg:
+Instansene er skjult i `Task_1` og `Task_3`, men innboksen viser dem i alle de andre stegene i prosessen:
 
 {{< code-title >}}
 App/config/applicationmetadata.json
@@ -36,12 +34,12 @@ App/config/applicationmetadata.json
 ```json
 "messageBoxConfig": {
   "hideSettings": {
-      "hideOnTask":["Task_1", "Task_3"]
+    "hideOnTask": ["Task_1", "Task_3"]
   }
 }
 ```
 
-Konfigurasjonen til en app der instanser aldri skal vises i meldingsboksen:
+Innboksen viser aldri instansene:
 
 {{< code-title >}}
 App/config/applicationmetadata.json
@@ -50,7 +48,7 @@ App/config/applicationmetadata.json
 ```json
 "messageBoxConfig": {
   "hideSettings": {
-      "hideAlways":true
+    "hideAlways": true
   }
 }
 ```

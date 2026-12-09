@@ -1,28 +1,26 @@
 ---
 title: Presentasjonsfelter
 linktitle: Presentasjonsfelter
-description: Slik konfigurerer du presentasjonsfelter for en app.
+description: Slik viser du verdier fra skjemadataene i tittelen på dialogen i innboksen
 weight: 200
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
-I noen tilfeller kan det være nyttig med presentasjonsfelter for å enklere kunne skille mellom flere instanser av samme app.
+Har en bruker flere instanser av samme app, kan det være vanskelig å skille dem fra hverandre i innboksen. Med presentasjonsfelter kan du legge verdier fra skjemadataene til i tittelen, for eksempel navnet på en ansatt eller et årstall.
 
-Ved å konfigurere presentasjonsfelter på en app henter du ut verdier fra skjemadataene og legger disse på instansobjektet. Disse verdiene brukes i meldingsboksen i Altinn til å berike tittelen til instansen med dataverdiene.
+Appen henter verdiene fra skjemadataene og lagrer dem som presentasjonstekster på instansen. Den oppdaterer tekstene hver gang den lagrer skjemadataene. Dialogporten legger tekstene til etter tittelen på dialogen i innboksen.
 
 ## Konfigurasjon
 
-Du konfigurerer presentasjonsfelter i `applicationmetadata.json` som ligger i repoet under mappen `App/config`.
+Du setter opp presentasjonsfelter i listen `presentationFields` i `App/config/applicationmetadata.json`. Hvert felt har disse egenskapene:
 
-Legg til en ny seksjon med navn `presentationFields` med følgende underfelter:
+| Navn | Beskrivelse |
+| --- | --- |
+| `id` | Navnet på presentasjonsteksten på instansen. Du kan bare bruke hver ID én gang per datatype. |
+| `path` | Stien til feltet i datamodellen. Den har samme format som `dataModelBindings` på en komponent. |
+| `dataTypeId` | ID-en til datatypen som verdien skal hentes fra, slik den står i `dataTypes`. |
 
-| Navn        | Beskrivelse                                                                                                       |
-|-------------|-------------------------------------------------------------------------------------------------------------------|
-| id          | Id på presentasjonsfeltet. Brukes til å identifisere presentasjonsteksten når den er lagret på instansen.        |
-| path        | Datamodell path til presentasjonsfeltet. Denne verdien er den samme som bindes til en komponent i layoutfilen til appen. |
-| dataTypeId  | Id på datamodellen som verdien skal hentes fra.                                                                   |
-
-Konfigurasjonen til en app med to definerte presentasjonsfelter ser slik ut:
+Slik ser det ut med to presentasjonsfelter:
 
 {{< code-title >}}
 App/config/applicationmetadata.json
@@ -32,19 +30,19 @@ App/config/applicationmetadata.json
 "presentationFields": [
   {
     "id": "Ansettelse",
-    "path": "OpplysningerOmArbeidstakeren-grp-8819.Arbeidsforhold-grp-8856.AnsattAar-datadef-33267.value",
-    "dataTypeId": "default"
+    "path": "Arbeidsforhold.AnsattAar",
+    "dataTypeId": "model"
   },
   {
     "id": "Navn",
-    "path": "OpplysningerOmArbeidstakeren-grp-8819.OpplysningerOmArbeidstakeren-grp-8855.AnsattNavn-datadef-1223.value",
-    "dataTypeId": "default"
+    "path": "Arbeidstaker.Navn",
+    "dataTypeId": "model"
   }
 ]
 ```
 
 ## Resultat
 
-Resultatet i meldingsboksen blir tittel på appen med påfølgende presentasjonstekster i en kommaseparert liste.
+I innboksen ser brukeren tittelen på appen, og deretter presentasjonstekstene i en liste skilt med komma. Tomme verdier blir ikke vist. Blir tittelen for lang, kutter Dialogporten den.
 
-![Instanser med presentasjonsfelter i meldingsboks](./presentationtexts-msgbox.png "Instanser med presentasjonsfelter i meldingsboks")
+![Instanser med presentasjonsfelter i innboksen](./presentationtexts-msgbox.png "Instanser med presentasjonsfelter i innboksen")

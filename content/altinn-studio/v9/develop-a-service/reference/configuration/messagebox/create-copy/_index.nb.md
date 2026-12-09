@@ -1,64 +1,60 @@
 ---
 title: Lage ny kopi
 linktitle: Lag kopi
-description: Slik lar du brukere kopiere en tidligere instans.
+description: Slik lar du brukerne starte en ny instans som er en kopi av en tidligere innsendt instans
 weight: 200
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 ## Beskrivelse
 
-Hovedhensikten med **Lag ny kopi**-funksjonaliteten er å gjøre det enkelt for brukeren å starte en ny instans ved å kopiere en tidligere fullført instans (et tidligere innsendt eksemplar). Brukeren må bare navigere frem til instansen som skal kopieres, og klikke på lenken **Lag ny kopi**. Appen lager en kopi og åpner den i nettleseren klar for utfylling, med felter ferdig utfylt med data fra originalen.
+Du kan la brukeren starte en ny instans ved å kopiere en instans som er sendt inn tidligere. Brukeren finner instansen i innboksen og klikker **Lag en kopi**, som er standardteksten på knappen. Appen lager en ny instans og åpner den, med feltene fylt ut med dataene fra den gamle instansen.
 
-{{%notice info%}}
-Lag ny kopi-funksjonaliteten ble introdusert i versjon 7.9.0 av nuget-pakkene.
-[Les hvordan du oppdaterer nugetreferanser for appen din](/nb/altinn-studio/v9/manage-a-service/maintainance/dependencies/#nuget).
-{{% /notice%}}
+Brukeren kan bare kopiere instanser som er sendt inn (arkivert), og må ha lov til både å lese den gamle instansen og å starte en ny.
 
 ## Konfigurasjon
 
-{{%notice info%}}
-Konfigurasjonen har tilbakevirkende kraft på tidligere arkiverte instanser.
-{{% /notice%}}
+Du setter opp funksjonen med `copyInstanceSettings` i `App/config/applicationmetadata.json`. Appen leser innstillingene når brukeren lager kopien, så de gjelder også instanser som ble sendt inn før du endret dem.
 
-I tillegg til å slå funksjonaliteten av og på, er det mulig å velge om vedlegg skal kopieres og å ekskludere datatyper og datafelter fra kopien.
+Du kan slå funksjonen av og på, velge om appen skal kopiere vedlegg, og utelate datatyper og felt fra kopien.
 
-| Navn                      | Beskrivelse                                                                                              |
-| ------------------------- | -------------------------------------------------------------------------------------------------------- |
-| enabled                   | true/false for å indikere om funksjonaliteten er slått på eller ikke. Standardverdi er av (false).       |
-| excludedDataTypes         | Liste med navn på datatyper som ikke skal kopieres over. Gjelder både skjemadata og vedlegg.             |
-| excludedDataFields        | Liste med navn på felter som ikke skal kopieres over.                                                    |
-| includeAttachments        | true/false for å indikere om vedlegg skal kopieres over. Standardverdi er av (false).                    |
-| includeDueBefore          | true/false for å indikere om svarfristen (`dueBefore`) skal kopieres over. Standardverdi er av (false).  |
-| includedDataValues        | Liste med nøkler i `dataValues` som skal kopieres over fra originalinstansen.                            |
-| includedPresentationTexts | Liste med nøkler i `presentationTexts` som skal kopieres over fra originalinstansen.                     |
+| Navn | Beskrivelse |
+| --- | --- |
+| `enabled` | `true` slår på funksjonen. Standard er `false`. |
+| `excludedDataTypes` | Liste med datatyper som appen ikke skal kopiere. Gjelder både skjemadata og vedlegg. |
+| `excludedDataFields` | Liste med felt i skjemadataene som appen skal tømme i kopien. |
+| `includeAttachments` | `true` gjør at appen også kopierer vedlegg. Standard er `false`. |
+| `includeDueBefore` | `true` gjør at appen kopierer svarfristen (`dueBefore`). Standard er `false`. |
+| `includedDataValues` | Liste med nøkler i `dataValues` som appen skal kopiere fra den gamle instansen. |
+| `includedPresentationTexts` | Liste med nøkler i `presentationTexts` som appen skal kopiere fra den gamle instansen. |
 
-### Ekskludere datatyper
+### Hvilke data appen kopierer
 
-Det er mulig å angi en liste over datatyper du ikke ønsker at skal kopieres over i den nye instansen. Ekskluderingen gjelder både skjemadata og vedlegg. Alle datatyper som skal kopieres, må være knyttet til første steg i prosessen til appen.
+Appen kopierer bare datatyper som hører til det første steget i prosessen i den nye instansen, altså datatyper som har det steget i `taskIds`. Datatyper i `excludedDataTypes` kopierer appen ikke.
 
-### Kopiere vedlegg
+Vedlegg kopierer appen bare når `includeAttachments` er `true`. Vedlegg med en datatype i `excludedDataTypes` kopierer appen ikke.
 
-Vedlegg kopieres bare når `includeAttachments` er satt til `true`. Hvis innstillingen er `false` eller utelatt, blir vedlegg ikke kopiert. Vedlegg med en datatype som er oppført i `excludedDataTypes`, blir heller ikke kopiert.
+### Utelate felt
 
-### Ekskludere felter
-
-I listen med ekskluderte felter kan du angi navnene på felter du ikke ønsker å kopiere over i ny instans. Hensikten med denne funksjonaliteten er å tømme data i felter du vet må variere fra en instans til en annen. Det kan for eksempel være et felt som indikerer hvilket kvartal i året den nye instansen skal gjelde for. Her må apputvikler vurdere behovene og hva slags type bruk som blir mest vanlig. Felter angis ved hjelp av dot-notasjon på samme måte som du gjør ved databinding i layoutfiler.
+I `excludedDataFields` lister du felt som appen skal tømme i kopien. Det er nyttig for felt du vet at brukeren må fylle ut på nytt hver gang, for eksempel hvilket kvartal skjemaet gjelder for. Du skriver feltene med punktum mellom nivåene, på samme måte som i `dataModelBindings` på en komponent. Felt inne i en repeterende gruppe kan du ikke utelate på denne måten.
 
 ### Kopiere svarfrist, dataverdier og presentasjonstekster
 
+Som standard får den nye instansen ingen svarfrist. Den får bare dataverdiene og presentasjonstekstene som appen regner ut fra `dataFields` og [`presentationFields`]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/messagebox/presentationfields" >}}), fordi appen regner dem ut på nytt fra de kopierte skjemadataene.
 
-Som standard får den nye instansen ingen svarfrist, og bare dataverdier og presentasjonstekster som er utledet fra `dataFields` og `presentationFields` i applikasjonsmetadataen blir satt på den nye instansen (de beregnes på nytt fra de kopierte skjemadataene).
+Sett `includeDueBefore` til `true` for å kopiere svarfristen fra den gamle instansen. Lager et system kopien gjennom API-et og sender med en svarfrist, bruker appen den i stedet.
 
-Sett `includeDueBefore` til `true` for å kopiere `dueBefore` fra originalinstansen. Når en kopi lages gjennom det forenklede instansieringsendepunktet, har en `dueBefore` som er angitt eksplisitt i forespørselen forrang.
+Med `includedDataValues` og `includedPresentationTexts` velger du hvilke nøkler appen skal kopiere fra den gamle instansen. Nøkler som ikke finnes på den gamle instansen, hopper appen over. Regner appen også ut en nøkkel fra `dataFields` eller `presentationFields`, bruker den verdien den regner ut fra de kopierte skjemadataene. Det er nyttig for dataverdier som koden din setter, for eksempel en verdi som `ICopyInstanceValidator` sjekker. Uten innstillingen mangler verdien når brukeren lager en kopi av en kopi.
 
-Bruk `includedDataValues` og `includedPresentationTexts` til å angi hvilke nøkler som skal kopieres fra originalinstansen til den nye instansen. Nøkler som ikke finnes på originalinstansen, blir ignorert. Hvis en nøkkel også er utledet fra `dataFields` eller `presentationFields`, brukes verdien som beregnes på nytt fra de kopierte skjemadataene. Dette er nyttig for dataverdier som settes av applikasjonskoden, for eksempel en verdi som `ICopyInstanceValidator` sjekker, og som ellers ville manglet når en kopi kopieres på nytt.
+### Referanse til den gamle instansen
 
-### Referanse til originalinstansen
+Den nye instansen får dataverdien `copy.sourceInstanceId` med ID-en til instansen den ble kopiert fra, på formatet `{instanceOwnerPartyId}/{instanceGuid}`. I koden bruker du konstanten `DataValueKeys.CopySourceInstanceId` fra `Altinn.App.Core.Constants` i stedet for å skrive nøkkelen selv.
 
-Den nye instansen får dataverdien `copy.sourceInstanceId` med id-en til instansen den ble kopiert fra, på formatet `{instanceOwnerPartyId}/{instanceGuid}`. I applikasjonskoden bruker du konstanten `DataValueKeys.CopySourceInstanceId` fra `Altinn.App.Core.Constants` i stedet for å skrive nøkkelen selv.
+Lager brukeren en kopi av en kopi, peker verdien som standard på instansen brukeren kopierte. Legger du `copy.sourceInstanceId` til i `includedDataValues`, kopierer appen verdien fra den gamle instansen i stedet. Da peker alle kopiene i en kjede på den første instansen. Har den gamle instansen ingen slik verdi, bruker appen ID-en til den gamle instansen.
 
-Når en kopi kopieres på nytt, peker verdien som standard på instansen som ble kopiert direkte. Hvis du legger til `copy.sourceInstanceId` i `includedDataValues`, kopieres verdien fra originalinstansen i stedet, slik at alle kopier i en kjede peker på den første instansen. Hvis originalinstansen ikke har en slik verdi, brukes id-en til originalinstansen.
+{{< code-title >}}
+App/config/applicationmetadata.json
+{{< /code-title >}}
 
 ```json
 "copyInstanceSettings": {
@@ -71,10 +67,10 @@ Når en kopi kopieres på nytt, peker verdien som standard på instansen som ble
 
 ## Eksempler
 
-Konfigurasjon for å slå på **Lag ny kopi** uten ekskluderinger. Disse endringene gjøres i `applicationmetadata.json`.
+Slå på funksjonen uten å utelate noe:
 
 {{< code-title >}}
-applicationmetadata.json
+App/config/applicationmetadata.json
 {{< /code-title >}}
 
 ```json
@@ -83,10 +79,10 @@ applicationmetadata.json
 }
 ```
 
-Konfigurasjon hvor **Lag ny kopi** blir aktivert og vedlegg blir kopiert til den nye instansen.
+Slå på funksjonen, og kopier også vedleggene:
 
 {{< code-title >}}
-applicationmetadata.json
+App/config/applicationmetadata.json
 {{< /code-title >}}
 
 ```json
@@ -96,10 +92,10 @@ applicationmetadata.json
 }
 ```
 
-Konfigurasjon hvor **Lag ny kopi** blir aktivert samtidig som det legges til ekskludering av to ulike felter fra to modeller i skjema.
+Slå på funksjonen, og tøm to felt i kopien:
 
 {{< code-title >}}
-applicationmetadata.json
+App/config/applicationmetadata.json
 {{< /code-title >}}
 
 ```json
@@ -112,10 +108,10 @@ applicationmetadata.json
 }
 ```
 
-Konfigurasjon hvor svarfristen og utvalgte dataverdier og presentasjonstekster kopieres til den nye instansen.
+Slå på funksjonen, og kopier svarfristen og utvalgte dataverdier og presentasjonstekster:
 
 {{< code-title >}}
-applicationmetadata.json
+App/config/applicationmetadata.json
 {{< /code-title >}}
 
 ```json
@@ -132,23 +128,19 @@ applicationmetadata.json
 }
 ```
 
-## Programmatiske endringer
+## Endre dataene i kopien med kode
 
-Under kopiering av skjema utfører logikken metodekall mot **IInstantiationProcessor.DataCreation**. Dette gjør det mulig å gjøre programmatiske endringer i data som kopieres. [Les mer om egendefinert forhåndsutfylling]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/custom" >}}).
+Når appen kopierer skjemadataene, kjører den også [forhåndsutfyllingen]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill" >}}) for datatypen og `DataCreation` i `IInstantiationProcessor`. Der kan du endre dataene i kopien med kode. Se [Forhåndsutfylle data med egen kode]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/custom" >}}).
 
-## Validering
+## Begrense når brukeren kan lage en kopi
 
-{{%notice warning%}}Validering krever versjon 8.12.2 eller nyere av `Altinn.App`-bibliotekene.{{% /notice%}}
+Vil du begrense når brukerne kan kopiere instanser, for eksempel etter en frist eller når appen er endret, kan du skrive en egen sjekk i C#. Du lager en klasse som implementerer `ICopyInstanceValidator`. Appen kjører den bare når brukeren lager en kopi, etter de vanlige [reglene for å starte appen]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/instantiation-validation" >}}). Metoden `Validate` får en `IInstanceDataAccessor` for den gamle instansen og returnerer et `InstantiationValidationResult`, eller `null` hvis alt er i orden.
 
-Validering er nyttig hvis du som tjenesteeier ønsker å begrense når brukere kan kopiere instanser, for eksempel basert på tidsfrister eller endringer i applikasjonen.
-
-Du kan implementere `ICopyInstanceValidator` i applikasjonskoden for å legge til egendefinert validering som bare kjøres når noen ønsker å kopiere fra en instans. Grensesnittet tar imot en `IInstanceDataAccessor` basert på kildeinstansen som argument og returnerer en `InstantiationValidationResult`.
-
-Hvis valideringen returnerer `Valid = false`, får brukeren en feilmelding og kopieringen avbrytes.
+Returnerer sjekken `Valid = false`, ser brukeren en feilmelding, og appen lager ikke kopien. Vil du ha feilmeldingen på flere språk, bruker du `CustomTextKey` med en tekstnøkkel i stedet for `Message`.
 
 ### Eksempler
 
-Instansiering av kopi er ikke tillatt hvis det har gått mer enn 10 dager siden fristen for innsending.
+Brukeren kan ikke lage en kopi når det har gått mer enn ti dager siden svarfristen.
 
 ```C# {hl_lines=[12]}
 using System;
@@ -182,7 +174,7 @@ public class CopyInstanceValidator : ICopyInstanceValidator
 }
 ```
 
-Instansiering av kopi er ikke tillatt etter en fastsatt dato.
+Brukeren kan ikke lage en kopi etter en bestemt dato.
 
 ```C# {hl_lines=[12]}
 using System;
@@ -212,7 +204,7 @@ public class CopyInstanceValidator : ICopyInstanceValidator
 }
 ```
 
-Instansiering av kopi er ikke tillatt hvis applikasjonsversjonen er endret siden kildeinstansen ble opprettet.
+Brukeren kan ikke lage en kopi hvis appen har fått en ny versjon siden den gamle instansen ble opprettet.
 
 ```C# {hl_lines=[12]}
 using System.Linq;
