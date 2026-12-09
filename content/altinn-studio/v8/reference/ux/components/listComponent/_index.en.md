@@ -23,6 +23,7 @@ The component is of type `List`. One example on definition of list component in 
     },
     "bindingToShowInSummary": "SelectedItem",
     "dataListId": "people",
+    "secure": true,
     "tableHeaders": {
         "name": "Navn",
         "age": "Alder",
@@ -39,18 +40,21 @@ The component is of type `List`. One example on definition of list component in 
 ```
 
 ## Populating the table
-The list component is populated with dynamic data. The data is defined in a separate file which implements the interface
-`IDataListProvider`. This works similar to code lists/options. The field `dataListId` defines which data list the component refers to.
-The dynamic data lists can be either open or secured. Anyone can fetch an open data list without logging in, so [choose the right type before you create the list](#secured-data-lists).
-After you have written your implementation of `IDataListProvider` you have to register is as a service inside `RegisterCustomAppServices` in  `Program.cs`
-Here is one example of a class that implements the interface `IDataListProvider`
+The rows in the table come from a data list that you create in the app's code, in a class that implements the interface
+`IInstanceDataListProvider`. This works much like code lists. With `dataListId` on the component you set which data list
+the component uses, and with `"secure": true` the component fetches it as a secured data list.
+Read [what the app checks before it returns a secured data list](#secured-data-lists), and
+[when you can use an open data list instead](#open-data-lists).
+
+Register the class in the `RegisterCustomAppServices` method in `Program.cs`. Here is an example of a class that
+implements `IInstanceDataListProvider`:
 
 ```csharp
-public class ListCases : IDataListProvider
+public class ListCases : IInstanceDataListProvider
 {
     public string Id { get; set; } = "people";
 
-    public Task<DataList> GetDataListAsync(string language, Dictionary<string, string> keyValuePairs)
+    public Task<DataList> GetInstanceDataListAsync(InstanceIdentifier instanceIdentifier, string? language, Dictionary<string, string> keyValuePairs)
     {
         int start = 0;
         int count = 10;
@@ -113,28 +117,21 @@ public class ListCases : IDataListProvider
     }
 }
 ```
-To register this example as a service you would add `services.AddTransient<IDataListProvider, ListCases>();` in the `RegisterCustomAppServices` method located in `Program.cs`
+To register this example as a service you would add `services.AddTransient<IInstanceDataListProvider, ListCases>();` in the `RegisterCustomAppServices` method located in `Program.cs`
 In this example the list is created in code, but it is also possible to call an API which returns that data to be presented in the table. 
 If this API supports sorting, pagination and search, you can pass this variables to the API to avoid fetching unnecessary data. 
 
 ## Secured data lists
 
-{{%notice warning%}}
-A data list you create with `IDataListProvider` is an open API. Anyone can fetch it from
-`{org}/{app}/api/datalists/{dataListId}` without logging in and without starting the service.
-The caller decides every value in `keyValuePairs`.
-{{%/notice%}}
+With `IInstanceDataListProvider` and `"secure": true` the component fetches the list from
+`{org}/{app}/instances/{instanceOwnerPartyId}/{instanceGuid}/datalists/{dataListId}`. Before your code runs, the app
+checks that the user has read access to the instance according to the rules in `policy.xml`. A secured data list
+therefore needs an instance.
 
-Use `IDataListProvider` only for data anyone may see, such as a list of professions or municipalities.
-
-Use a secured data list with `IInstanceDataListProvider` when the list is based on data about the user or the instance
-owner, or on a lookup in a register or a case management system. Before your code runs, the app checks that the user has
-read access to the instance according to the rules in `policy.xml`. A secured data list therefore needs an instance.
-
-Work out who the list is about from the instance, not from `keyValuePairs`. In a secured data list too, the values in
-`keyValuePairs` come from the caller, and the user can change them. An organisation number in `keyValuePairs` does not
-mean that the user has access to that organisation. This also applies to values you send from the data model with
-`mapping`.
+The app only checks that the user can read the instance. The values in `keyValuePairs` come from the caller, and the
+user can change them. This also applies to values you send from the data model with `mapping`. So work out who the list
+is about from the instance. An organisation number in `keyValuePairs` does not mean that the user has access to that
+organisation.
 
 The example below gets the instance owner from the instance and uses the instance owner's organisation number in the
 lookup:
@@ -174,31 +171,62 @@ public class EmployeesDataListProvider(IAltinnPartyClient partyClient) : IInstan
 }
 ```
 
-Register the class in the `RegisterCustomAppServices` method:
+## Open data lists
+
+{{%notice warning%}}
+An open data list is an open API. Anyone can fetch it from `{org}/{app}/api/datalists/{dataListId}` without logging in
+and without starting the service. The caller decides every value in `keyValuePairs`.
+{{%/notice%}}
+
+Use an open data list only for data anyone may see, such as a list of professions or municipalities. An app without
+instances (stateless) can only use open data lists.
+
+You create an open data list with the interface `IDataListProvider`. The method is called `GetDataListAsync` and does
+not know which instance the list is for:
+
+{{< code-title >}}
+App/logic/DataLists/ProfessionsDataListProvider.cs
+{{< /code-title >}}
+
+```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Models;
+
+namespace Altinn.App.logic.DataLists;
+
+public class ProfessionsDataListProvider : IDataListProvider
+{
+    public string Id { get; } = "professions";
+
+    public Task<DataList> GetDataListAsync(string? language, Dictionary<string, string> keyValuePairs)
+    {
+        List<object> professions =
+        [
+            new { Profession = "Developer" },
+            new { Profession = "Nurse" },
+            new { Profession = "Carpenter" },
+        ];
+
+        return Task.FromResult(new DataList
+        {
+            ListItems = professions,
+            _metaData = new DataListMetadata { TotaltItemsCount = professions.Count },
+        });
+    }
+}
+```
+
+Register the class as an `IDataListProvider`:
 
 {{< code-title >}}
 App/Program.cs
 {{< /code-title >}}
 
 ```csharp
-services.AddTransient<IInstanceDataListProvider, EmployeesDataListProvider>();
+services.AddTransient<IDataListProvider, ProfessionsDataListProvider>();
 ```
 
-Set `secure` to `true` on the component. The component then fetches the list from
-`{org}/{app}/instances/{instanceOwnerPartyId}/{instanceGuid}/datalists/{dataListId}`:
-
-{{< code-title >}}
-App/ui/layouts/{page}.json
-{{< /code-title >}}
-
-```json {hl_lines=["4-5"]}
-{
-  "id": "employee-list",
-  "type": "List",
-  "dataListId": "employees",
-  "secure": true
-}
-```
+Leave out `secure` on the component, or set it to `false`.
 
 ## Columns
 The table columns is defined in the component with the field `tableHeaders`. It is an object, where the keys correspond to fields in your
@@ -210,8 +238,8 @@ need to make sure that the table data is structured in the same order as the tab
 In `layout.json` you define which columns should be sortable with the field `sortableColumns`.
 This is an array of strings, and the strings you use here also has to be defined as a header in the field `tableHeaders`.
 When a column is sortable the column header will have an arrow to show the direction of the sorting.
-The sorting logic you will have to implement your self. The method `GetDataListAsync` takes the parameter `keyValuePairs` 
-which contains `sortDirection` and `sortColumn` for this purpose. This logic can be implemented directly in the `GetDataListAsync`
+The sorting logic you will have to implement your self. The method `GetInstanceDataListAsync` takes the parameter `keyValuePairs` 
+which contains `sortDirection` and `sortColumn` for this purpose. This logic can be implemented directly in the `GetInstanceDataListAsync`
 method, like in the previous example, or you can forward the sorting parameters to an external API you use.
 
 ## Pagination

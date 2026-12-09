@@ -23,6 +23,7 @@ Komponenten er av typen `List`. Eksempel på hvordan man kan definere kompoenten
     },
     "bindingToShowInSummary": "SelectedItem",
     "dataListId": "people",
+    "secure": true,
     "tableHeaders": {
         "name": "Navn",
         "age": "Alder",
@@ -39,18 +40,21 @@ Komponenten er av typen `List`. Eksempel på hvordan man kan definere kompoenten
 ```
 
 ## Populering av tabell
-Listekomponenten populeres med dynamiske data. Dataene defineres i en egen fil som implementerer interfacet `IDataListProvider`. 
-Dette fungerer tilsvarende kodelister/options. Feltet `dataListId` må legges til på komponenten som definerer hvilken dataliste komponenten referer til. 
-Dynamiske datalister kan enten være åpne eller sikrede. Alle kan hente en åpen dataliste uten å logge inn, så [velg riktig type før du lager listen](#sikrede-datalister).
-Etter at du er laget ferdig din implementasjon reigstreres denne som en service i metoden `RegisterCustomAppServices` i filen `Program.cs`
-Eksempel på en klasse som implementerer interfacet `IDataListProvider`
+Radene i tabellen kommer fra en dataliste som du lager i koden til appen, i en klasse som implementerer grensesnittet
+`IInstanceDataListProvider`. Det fungerer omtrent som kodelister. Med `dataListId` på komponenten angir du hvilken
+dataliste komponenten skal bruke, og med `"secure": true` henter komponenten listen som en sikret dataliste.
+Les [hva appen sjekker før den sender en sikret dataliste](#sikrede-datalister), og
+[når du kan bruke en åpen dataliste i stedet](#åpne-datalister).
+
+Registrer klassen i metoden `RegisterCustomAppServices` i filen `Program.cs`. Her er et eksempel på en klasse som
+implementerer `IInstanceDataListProvider`:
 
 ```csharp
-public class ListCases : IDataListProvider
+public class ListCases : IInstanceDataListProvider
 {
     public string Id { get; set; } = "people";
 
-    public Task<DataList> GetDataListAsync(string language, Dictionary<string, string> keyValuePairs)
+    public Task<DataList> GetInstanceDataListAsync(InstanceIdentifier instanceIdentifier, string? language, Dictionary<string, string> keyValuePairs)
     {
         int start = 0;
         int count = 10;
@@ -113,28 +117,20 @@ public class ListCases : IDataListProvider
     }
 }
 ```
-For å registrere eksemplet over som en service legger man til `services.AddTransient<IDataListProvider, ListCases>();` i metoden `RegisterCustomAppServices` i filen `Program.cs`
+For å registrere eksemplet over som en service legger man til `services.AddTransient<IInstanceDataListProvider, ListCases>();` i metoden `RegisterCustomAppServices` i filen `Program.cs`
 Her blir listen laget i koden, men her kan man istedet kalle på et annet API som returnerer data man vil vise i tabellen.
 Hvis dette APIet støtter sortering og paginering kan man videresende disse verdiene til APIet slik at man ikke henter unødvendig data. 
 
 ## Sikrede datalister
 
-{{%notice warning%}}
-En dataliste du lager med `IDataListProvider`, er et åpent API. Hvem som helst kan hente den på
-`{org}/{app}/api/datalists/{dataListId}` uten å logge inn og uten å starte tjenesten.
-Den som kaller API-et, bestemmer selv alle verdiene i `keyValuePairs`.
-{{%/notice%}}
+Med `IInstanceDataListProvider` og `"secure": true` henter komponenten listen fra
+`{org}/{app}/instances/{instanceOwnerPartyId}/{instanceGuid}/datalists/{dataListId}`. Før koden din kjører, sjekker
+appen at brukeren har lesetilgang til instansen etter reglene i `policy.xml`. En sikret dataliste trenger derfor en
+instans.
 
-Bruk `IDataListProvider` bare til data som alle kan se, for eksempel en liste over yrker eller kommuner.
-
-Bruk en sikret dataliste med `IInstanceDataListProvider` når listen bygger på data om brukeren eller avgiveren, eller på
-oppslag i et register eller et fagsystem. Før koden din kjører, sjekker appen at brukeren har lesetilgang til instansen
-etter reglene i `policy.xml`. En sikret dataliste trenger derfor en instans.
-
-Finn ut fra instansen hvem listen gjelder, ikke fra `keyValuePairs`. Også i en sikret dataliste kommer verdiene i
-`keyValuePairs` fra den som kaller API-et, og brukeren kan endre dem. Et organisasjonsnummer i `keyValuePairs` betyr
-altså ikke at brukeren har tilgang til den organisasjonen. Det gjelder også verdier du sender fra datamodellen med
-`mapping`.
+Appen sjekker bare at brukeren kan lese instansen. Verdiene i `keyValuePairs` kommer fra den som kaller API-et, og
+brukeren kan endre dem. Det gjelder også verdier du sender fra datamodellen med `mapping`. Finn derfor ut fra instansen
+hvem listen gjelder. Et organisasjonsnummer i `keyValuePairs` betyr ikke at brukeren har tilgang til den organisasjonen.
 
 Eksempelet under henter avgiveren fra instansen og bruker organisasjonsnummeret til avgiveren i oppslaget:
 
@@ -173,31 +169,62 @@ public class EmployeesDataListProvider(IAltinnPartyClient partyClient) : IInstan
 }
 ```
 
-Registrer klassen i metoden `RegisterCustomAppServices`:
+## Åpne datalister
+
+{{%notice warning%}}
+En åpen dataliste er et åpent API. Hvem som helst kan hente den på `{org}/{app}/api/datalists/{dataListId}` uten å logge
+inn og uten å starte tjenesten. Den som kaller API-et, bestemmer selv alle verdiene i `keyValuePairs`.
+{{%/notice%}}
+
+Bruk en åpen dataliste bare til data som alle kan se, for eksempel en liste over yrker eller kommuner. En app uten
+instans (stateless) kan bare bruke åpne datalister.
+
+En åpen dataliste lager du med grensesnittet `IDataListProvider`. Metoden heter `GetDataListAsync` og får ikke vite
+hvilken instans listen gjelder:
+
+{{< code-title >}}
+App/logic/DataLists/ProfessionsDataListProvider.cs
+{{< /code-title >}}
+
+```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Models;
+
+namespace Altinn.App.logic.DataLists;
+
+public class ProfessionsDataListProvider : IDataListProvider
+{
+    public string Id { get; } = "professions";
+
+    public Task<DataList> GetDataListAsync(string? language, Dictionary<string, string> keyValuePairs)
+    {
+        List<object> professions =
+        [
+            new { Profession = "Utvikler" },
+            new { Profession = "Sykepleier" },
+            new { Profession = "Snekker" },
+        ];
+
+        return Task.FromResult(new DataList
+        {
+            ListItems = professions,
+            _metaData = new DataListMetadata { TotaltItemsCount = professions.Count },
+        });
+    }
+}
+```
+
+Registrer klassen som `IDataListProvider`:
 
 {{< code-title >}}
 App/Program.cs
 {{< /code-title >}}
 
 ```csharp
-services.AddTransient<IInstanceDataListProvider, EmployeesDataListProvider>();
+services.AddTransient<IDataListProvider, ProfessionsDataListProvider>();
 ```
 
-Sett `secure` til `true` på komponenten. Da henter komponenten listen fra
-`{org}/{app}/instances/{instanceOwnerPartyId}/{instanceGuid}/datalists/{dataListId}`:
-
-{{< code-title >}}
-App/ui/layouts/{page}.json
-{{< /code-title >}}
-
-```json {hl_lines=["4-5"]}
-{
-  "id": "employee-list",
-  "type": "List",
-  "dataListId": "employees",
-  "secure": true
-}
-```
+Utelat `secure` på komponenten, eller sett den til `false`.
 
 ## Kolonner
 Hvilke kolonner tabellen skal bestå av defineres med feltet `tableHeaders`. Dette feltet er et objekt. 
@@ -210,9 +237,9 @@ Du må selv sørge for at dataene i tabellen populeres i samme rekkefølge, slik
 I layout.json definerer du hvilke kolonner som skal være sorterbare gjennom feltet `sortableColumns`. 
 Dette er en array av strings, og strings du bruker her må også være en nøkkel i feltet `tableHeaders`. Dette gjør 
 at de valgte kolonnene får en pil som viser hvilken retning kolonnen er sortert, og kolonnen som styrer sortering nå blir markert. 
-Selve sorteringslogikken må man selv implementere. Metoden `GetDataListAsync` tar inn parameteren keyValuePairs som
+Selve sorteringslogikken må man selv implementere. Metoden `GetInstanceDataListAsync` tar inn parameteren keyValuePairs som
 inneholder sortDirection og sortColumn til dette formålet.
-For eksempel direkte i metoden GetDataListAsync slik som gjort i eksempelet over, eller ved å videresende sortDirection. 
+For eksempel direkte i metoden GetInstanceDataListAsync slik som gjort i eksempelet over, eller ved å videresende sortDirection. 
 
 ## Paginering
 For å definere paginering bruker du feltet `pagination` som har et objekt som verdi. I dette objektet defineres `alternatives` 
