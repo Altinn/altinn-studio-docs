@@ -59,7 +59,7 @@ Hookene kjører i arbeidsflytmotoren, og det samme gjør systemoppgavene. De kan
 | [`IAppOptionsProvider`]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/options/sources/dynamic" >}}) | lage en kodeliste i kode |
 | [`IInstanceAppOptionsProvider`]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/options/sources/dynamic" >}}) | lage en kodeliste ut fra dataene i instansen |
 | [`IAppOptionsFileHandler`](https://github.com/Altinn/altinn-studio/blob/main/src/App/backend/src/Altinn.App.Core/Features/Options/IAppOptionsFileHandler.cs) | endre hvordan appen leser kodelister fra filer |
-| [`IDataListProvider`]({{< relref "/altinn-studio/v9/develop-a-service/components/List#hente-radene-fra-appen" >}}) | lage en åpen dataliste i kode, som alle kan hente uten å logge inn |
+| [`IDataListProvider`]({{< relref "/altinn-studio/v9/develop-a-service/components/List#lage-en-åpen-dataliste" >}}) | lage en åpen dataliste i kode, som alle kan hente uten å logge inn |
 | [`IInstanceDataListProvider`]({{< relref "/altinn-studio/v9/develop-a-service/components/List#lage-en-sikret-dataliste" >}}) | lage en dataliste ut fra dataene i instansen, som bare de med tilgang til instansen kan hente |
 
 ## Betaling og signering

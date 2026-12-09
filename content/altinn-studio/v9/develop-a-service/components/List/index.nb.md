@@ -11,19 +11,13 @@ componentName: "Liste"
 Radene i tabellen kommer fra en dataliste som du lager i koden til appen. Komponenten finner datalisten med `dataListId`.
 Søk, sortering og sidevalg sender komponenten til koden din i `keyValuePairs`, og koden din må selv bruke dem.
 
-Datalisten kan være åpen eller sikret:
-
-- En åpen dataliste lager du med `IDataListProvider`. Bruk den bare til data som alle kan se, for eksempel en liste over yrker eller kommuner.
-- En sikret dataliste lager du med `IInstanceDataListProvider` og `"secure": true` på komponenten. Bruk den når listen bygger på data om brukeren eller avgiveren, eller på oppslag i et register eller et fagsystem.
-
-{{%notice warning%}}
-En åpen dataliste er et åpent API. Hvem som helst kan hente den på `{org}/{app}/api/datalists/{dataListId}` uten å logge
-inn og uten å starte tjenesten. Den som kaller API-et, bestemmer selv alle verdiene i `keyValuePairs`.
-{{%/notice%}}
+Lag en sikret dataliste med mindre alle kan få se dataene. Bare brukere med tilgang til instansen kan hente en sikret
+dataliste, mens [hvem som helst kan hente en åpen dataliste](#lage-en-åpen-dataliste) uten å logge inn.
 
 ### Lage en sikret dataliste
 
-Før koden din kjører, sjekker appen at brukeren har lesetilgang til instansen etter reglene i `policy.xml`. En sikret
+En sikret dataliste lager du med grensesnittet `IInstanceDataListProvider` og `"secure": true` på komponenten. Før
+koden din kjører, sjekker appen at brukeren har lesetilgang til instansen etter reglene i `policy.xml`. En sikret
 dataliste trenger derfor en instans.
 
 Appen sjekker bare at brukeren kan lese instansen. Verdiene i `keyValuePairs` kommer fortsatt fra den som kaller API-et,
@@ -100,7 +94,62 @@ App/ui/{taskId}/layouts/{page}.json
 }
 ```
 
-En åpen dataliste lager du på samme måte, men med `IDataListProvider`, metoden `GetDataList` og uten `secure`.
+### Lage en åpen dataliste
+
+{{%notice warning%}}
+En åpen dataliste er et åpent API. Hvem som helst kan hente den på `{org}/{app}/api/datalists/{dataListId}` uten å logge
+inn og uten å starte tjenesten. Den som kaller API-et, bestemmer selv alle verdiene i `keyValuePairs`.
+{{%/notice%}}
+
+Bruk en åpen dataliste bare til data som alle kan se, for eksempel en liste over yrker eller kommuner. En app uten
+instans (stateless) kan bare bruke åpne datalister.
+
+En åpen dataliste lager du med grensesnittet `IDataListProvider`. Metoden heter `GetDataList` og får ikke vite hvilken
+instans listen gjelder:
+
+{{< code-title >}}
+App/logic/DataLists/ProfessionsDataListProvider.cs
+{{< /code-title >}}
+
+```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Models;
+
+namespace Altinn.App.logic.DataLists;
+
+public class ProfessionsDataListProvider : IDataListProvider
+{
+    public string Id { get; } = "professions";
+
+    public Task<DataList> GetDataList(string? language, Dictionary<string, string> keyValuePairs)
+    {
+        List<object> professions =
+        [
+            new { Profession = "Utvikler" },
+            new { Profession = "Sykepleier" },
+            new { Profession = "Snekker" },
+        ];
+
+        return Task.FromResult(new DataList
+        {
+            ListItems = professions,
+            _metaData = new DataListMetadata { TotaltItemsCount = professions.Count },
+        });
+    }
+}
+```
+
+Registrer klassen som `IDataListProvider`:
+
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
+
+```csharp
+services.AddTransient<IDataListProvider, ProfessionsDataListProvider>();
+```
+
+Utelat `secure` på komponenten, eller sett den til `false`.
 
 ## Egenskaper
 
