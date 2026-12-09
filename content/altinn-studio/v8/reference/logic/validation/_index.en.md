@@ -177,6 +177,35 @@ App/appsettings.json
 }
 ```
 
+### Hidden fields
+
+When a field is hidden, for example because the user answered "No" to the question before it, the user no longer sees errors for it. If the server still finds an error in a hidden field, the user can't submit and can't fix it. Two settings make the server check the data model and the XSD without data from hidden components:
+
+| Setting | Data from hidden components |
+| --- | --- |
+| `RemoveHiddenData` | Removed when the task ends |
+| `ValidateWithoutHiddenData` | Kept, for apps that need data from fields the user can no longer see |
+
+`ValidateWithoutHiddenData` is available from version [[FIX BEFORE MERGE: first 8.x version with ValidateWithoutHiddenData]], which also makes `RemoveHiddenData` apply to the XSD. From version 8.12.12, `RemoveHiddenData` applies to the data model.
+
+{{< code-title >}}
+App/appsettings.json
+{{< /code-title >}}
+
+```json
+{
+  "AppSettings": {
+    "ValidateWithoutHiddenData": true
+  }
+}
+```
+
+The server checks a hidden field as if it were empty. A field that the data model or the XSD requires, for example with `[Required]` or `minOccurs="1"`, therefore gives an error when it is hidden. Required fields and validation using expressions always skip hidden components. [Custom validators]({{< relref "/altinn-studio/v8/reference/logic/validation/csharp" >}}) decide for themselves with `ShouldRunAfterRemovingHiddenData`.
+
+{{% notice info %}}
+In v9, `RemoveHiddenData` is turned on by default.
+{{% /notice %}}
+
 ### Custom validators
 
 If you need rules that the built-in validations and validation using expressions do not cover, you or your developer can write custom validators in C#, for example to
