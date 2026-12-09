@@ -2,7 +2,7 @@
 title: Uttrykk - guider
 linktitle: Guider
 description: Hvordan konfigurere uttrykk i Altinn Studio Designer?
-tags: [needsReview]
+tags: [Reviewed]
 weight: 10
 ---
 
