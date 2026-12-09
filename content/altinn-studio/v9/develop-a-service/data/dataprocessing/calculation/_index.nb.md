@@ -14,7 +14,7 @@ Med kalkulering med uttrykk regner appen ut verdien til et felt i datamodellen u
 - Appen regner ut alle skjemadataene i steget brukeren står i, ikke bare dataene brukeren endret.
 - Appen regner også ut felt som er skjult, eller som ligger på en skjult side.
 - Appen hopper over skjemadata som brukeren ikke har lesetilgang til.
-- Når brukeren åpner skjemaet, regner nettleseren ut verdiene og lagrer dem. Verdiene er derfor oppdatert før brukeren har endret noe. Er skjemaet skrivebeskyttet, eller kan ikke brukeren endre dataene, regner appen ikke ut verdiene.
+- Når brukeren åpner skjemaet, regner nettleseren ut verdiene og lagrer dem, med mindre appen er stateless. Verdiene er derfor oppdatert før brukeren har endret noe. Er skjemaet skrivebeskyttet, eller kan ikke brukeren endre dataene, regner appen ikke ut verdiene.
 - Når et steg starter og appen lager skjemadata automatisk (`autoCreate`), regner appen ut verdiene i de nye dataene.
 - Legger brukeren til en ny oppføring i et underskjema, regner appen ut verdiene i oppføringen med en gang.
 - Oppretter et annet system en instans og sender med skjemadata i samme forespørsel, regner appen ut verdiene i de nye dataene med en gang.

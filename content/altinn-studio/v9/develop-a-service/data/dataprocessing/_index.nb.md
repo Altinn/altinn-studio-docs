@@ -300,7 +300,7 @@ Når brukeren lagrer, kjører appen prosessorene i denne rekkefølgen:
 
 Kalkulering med uttrykk er selv en `IDataWriteProcessor`. Appen registrerer den i `AddAltinnAppServices`. Registrerer du prosessorene dine i `RegisterCustomAppServices`, slik malen for `Program.cs` legger opp til, kjører de før kalkuleringen. Registrerer du en `IDataWriteProcessor` etter `AddAltinnAppServices`, kjører den etter kalkuleringen.
 
-Alle prosessorene jobber på det samme modellobjektet. En prosessor ser derfor endringene fra prosessorene som kjørte før den. Kjører kalkuleringen sist, overskriver den felt som prosessorene dine har satt, hvis feltet også har en regel i `calculation.json`. Prosessorene dine ser da verdiene fra forrige utregning, ikke de nye. En prosessor som kjører etter kalkuleringen, ser de nye verdiene og kan overskrive dem. La derfor bare én regel eller prosessor endre hvert felt.
+Alle prosessorene jobber på det samme modellobjektet. En prosessor ser derfor endringene fra prosessorene som kjørte før den. Kjører kalkuleringen sist, overskriver den felt som prosessorene dine har satt, hvis feltet også har en regel i `calculation.json` og utregningen lykkes. Feiler utregningen, beholder feltet verdien det hadde. Prosessorene dine ser da verdiene fra forrige utregning, ikke de nye. En prosessor som kjører etter kalkuleringen, ser de nye verdiene og kan overskrive dem. La derfor bare én regel eller prosessor endre hvert felt.
 
 ## Slik finner appen endringene dine
 
