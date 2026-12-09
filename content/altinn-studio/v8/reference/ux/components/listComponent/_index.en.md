@@ -6,11 +6,6 @@ toc: false
 weight: 10
 ---
 
-{{%notice warning%}}
-This is new functionality. 
-The setup must be done manually as of today. Support for setup through Altinn Studio will be launched shortly.
-{{%/notice%}}
-
 ![ListComponent](listComponent.png "Eksempel på hvordan listekomponenten ser ut")
 
 ## How to define the component in code 
@@ -28,6 +23,7 @@ The component is of type `List`. One example on definition of list component in 
     },
     "bindingToShowInSummary": "SelectedItem",
     "dataListId": "people",
+    "secure": true,
     "tableHeaders": {
         "name": "Navn",
         "age": "Alder",
@@ -44,18 +40,21 @@ The component is of type `List`. One example on definition of list component in 
 ```
 
 ## Populating the table
-The list component is populated with dynamic data. The data is defined in a separate file which implements the interface
-`IDataListProvider`. This works similar to code lists/options. The field `dataListId` defines which data list the component refers to.
-The dynamic data lists kan be either open or secured. 
-After you have written your implementation of `IDataListProvider` you have to register is as a service inside `RegisterCustomAppServices` in  `Program.cs`
-Here is one example of a class that implements the interface `IDataListProvider`
+The rows in the table come from a data list that you create in the app's code, in a class that implements the interface
+`IInstanceDataListProvider`. This works much like code lists. With `dataListId` on the component you set which data list
+the component uses, and with `"secure": true` the component fetches it as a secured data list.
+Read [what the app checks before it returns a secured data list](#secured-data-lists), and
+[when you can use an open data list instead](#open-data-lists).
+
+Register the class in the `RegisterCustomAppServices` method in `Program.cs`. Here is an example of a class that
+implements `IInstanceDataListProvider`:
 
 ```csharp
-public class ListCases : IDataListProvider
+public class ListCases : IInstanceDataListProvider
 {
     public string Id { get; set; } = "people";
 
-    public Task<DataList> GetDataListAsync(string language, Dictionary<string, string> keyValuePairs)
+    public Task<DataList> GetInstanceDataListAsync(InstanceIdentifier instanceIdentifier, string? language, Dictionary<string, string> keyValuePairs)
     {
         int start = 0;
         int count = 10;
@@ -118,9 +117,118 @@ public class ListCases : IDataListProvider
     }
 }
 ```
-To register this example as a service you would add `services.AddTransient<IDataListProvider, ListCases>();` in the `RegisterCustomAppServices` method located in `Program.cs`
+To register this example as a service you would add `services.AddTransient<IInstanceDataListProvider, ListCases>();` in the `RegisterCustomAppServices` method located in `Program.cs`
 In this example the list is created in code, but it is also possible to call an API which returns that data to be presented in the table. 
 If this API supports sorting, pagination and search, you can pass this variables to the API to avoid fetching unnecessary data. 
+
+## Secured data lists
+
+With `IInstanceDataListProvider` and `"secure": true` the component fetches the list from
+`{org}/{app}/instances/{instanceOwnerPartyId}/{instanceGuid}/datalists/{dataListId}`. Before your code runs, the app
+checks that the user has read access to the instance according to the rules in `policy.xml`. A secured data list
+therefore needs an instance.
+
+The app only checks that the user can read the instance. The values in `keyValuePairs` come from the caller, and the
+user can change them. This also applies to values you send from the data model with `mapping`. So work out who the list
+is about from the instance. An organisation number in `keyValuePairs` does not mean that the user has access to that
+organisation.
+
+The example below gets the instance owner from the instance and uses the instance owner's organisation number in the
+lookup:
+
+{{< code-title >}}
+App/logic/DataLists/EmployeesDataListProvider.cs
+{{< /code-title >}}
+
+```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Internal.Registers;
+using Altinn.App.Core.Models;
+using Altinn.Platform.Register.Models;
+
+namespace Altinn.App.logic.DataLists;
+
+public class EmployeesDataListProvider(IAltinnPartyClient partyClient) : IInstanceDataListProvider
+{
+    public string Id { get; } = "employees";
+
+    public async Task<DataList> GetInstanceDataListAsync(
+        InstanceIdentifier instanceIdentifier,
+        string? language,
+        Dictionary<string, string> keyValuePairs)
+    {
+        Party? party = await partyClient.GetParty(instanceIdentifier.InstanceOwnerPartyId);
+
+        // Your own code that gets the organisation's employees from your case management system
+        List<object> employees = await GetEmployeesAsync(party?.OrgNumber);
+
+        return new DataList
+        {
+            ListItems = employees,
+            _metaData = new DataListMetadata { TotaltItemsCount = employees.Count },
+        };
+    }
+}
+```
+
+## Open data lists
+
+{{%notice warning%}}
+An open data list is an open API. Anyone can fetch it from `{org}/{app}/api/datalists/{dataListId}` without logging in
+and without starting the service. The caller decides every value in `keyValuePairs`.
+{{%/notice%}}
+
+Use an open data list only for data anyone may see, such as a list of professions or municipalities. Use a secured data
+list if the code fetches information about people or organisations, or calls other systems with the app's own access.
+An app without
+instances (stateless) can only use open data lists.
+
+You create an open data list with the interface `IDataListProvider`. The method is called `GetDataListAsync` and does
+not know which instance the list is for:
+
+{{< code-title >}}
+App/logic/DataLists/ProfessionsDataListProvider.cs
+{{< /code-title >}}
+
+```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Models;
+
+namespace Altinn.App.logic.DataLists;
+
+public class ProfessionsDataListProvider : IDataListProvider
+{
+    public string Id { get; } = "professions";
+
+    public Task<DataList> GetDataListAsync(string? language, Dictionary<string, string> keyValuePairs)
+    {
+        List<object> professions =
+        [
+            new { Profession = "Developer" },
+            new { Profession = "Nurse" },
+            new { Profession = "Carpenter" },
+        ];
+
+        return Task.FromResult(new DataList
+        {
+            ListItems = professions,
+            _metaData = new DataListMetadata { TotaltItemsCount = professions.Count },
+        });
+    }
+}
+```
+
+Register the class as an `IDataListProvider`:
+
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
+
+```csharp
+services.AddTransient<IDataListProvider, ProfessionsDataListProvider>();
+```
+
+Leave out `secure` on the component, or set it to `false`.
 
 ## Columns
 The table columns is defined in the component with the field `tableHeaders`. It is an object, where the keys correspond to fields in your
@@ -132,8 +240,8 @@ need to make sure that the table data is structured in the same order as the tab
 In `layout.json` you define which columns should be sortable with the field `sortableColumns`.
 This is an array of strings, and the strings you use here also has to be defined as a header in the field `tableHeaders`.
 When a column is sortable the column header will have an arrow to show the direction of the sorting.
-The sorting logic you will have to implement your self. The method `GetDataListAsync` takes the parameter `keyValuePairs` 
-which contains `sortDirection` and `sortColumn` for this purpose. This logic can be implemented directly in the `GetDataListAsync`
+The sorting logic you will have to implement your self. The method `GetInstanceDataListAsync` takes the parameter `keyValuePairs` 
+which contains `sortDirection` and `sortColumn` for this purpose. This logic can be implemented directly in the `GetInstanceDataListAsync`
 method, like in the previous example, or you can forward the sorting parameters to an external API you use.
 
 ## Pagination
@@ -181,10 +289,6 @@ Which value is defined with the property `bindingToShowInSummary`, and will look
 
 ![ListComponentSummary](listComponentSummary.png "List component in summary")
 
-
-## Secured data lists
-In the same way as with code lists, you can secure the data list if they contain sensitive data. You then use the interface
- `IInstanceDataListProvider` for the class, and add the `secure` boolean to the component in layout.json.
 
 ## Mobile view
 The table is quite compressed in mobile view, and you can therefore choose which fields to show on mobile. That is done 
