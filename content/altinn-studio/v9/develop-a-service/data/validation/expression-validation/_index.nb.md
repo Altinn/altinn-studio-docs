@@ -60,7 +60,8 @@ App/models/{dataTypeId}.validation.json
 }
 ```
 
-Sett reglene for feltene i datamodellen i `validations`-objektet, der datamodellstien er nøkkelen og verdien er en liste med regler.
+I `validations` angir du hvilke felt i datamodellen reglene skal gjelde for.
+Nøkkelen er stien til feltet, og verdien er en liste med regler for feltet.
 
 Datamodellstien bruker akkurat samme format som `dataModelBindings` på en komponent. Hvis feltet er i en repeterende gruppe, gjelder reglene alle radene dersom det ikke er satt noen indeksering (**eksempel**: `kontaktinfo.adresser.postnummer` der `kontaktinfo.adresser` er en liste).
 
@@ -69,6 +70,7 @@ En regel består av følgende felter:
 - **message** – Valideringsmeldingen som vises hvis regelen er brutt. Dette bør være en referanse til en tekstressurs.
 - **severity** – Typen valideringsfeil: `error`, `warning`, `info` eller `success`. Hvis feltet utelates, brukes `error`. Se [myke valideringer]({{< relref "/altinn-studio/v9/develop-a-service/data/validation" >}}#myke-valideringer).
 - **condition** – Et dynamisk uttrykk som returnerer `true` hvis feilen skal vises, og `false` ellers. Se [dynamiske uttrykk]({{< relref "/altinn-studio/v9/develop-a-service/expressions" >}}).
+- **showImmediately** – `showValidations` på komponenten bestemmer hvilke typer meldinger appen viser med en gang. Tar ikke `showValidations` med `Expression`, venter appen med å vise meldinger fra validering med uttrykk. Sett `showImmediately` til `true` på en regel hvis du vil at akkurat den meldingen likevel skal vises med en gang. Standard er `false`.
 
 ### Gjenbruke regler
 
@@ -125,11 +127,13 @@ Du kan bruke valideringsregler definert i `definitions` på et felt i `validatio
 Du kan også referere til en definert regel og deretter overstyre ett eller flere av feltene ved å legge inn et `ref`-felt med navnet på regelen, som ved `kontaktinfo.epost` i eksempelet over. Her brukes regelen `tegn-ikke-tillatt`, men `message`-feltet overstyres.
 
 
-## Kjøre valideringene i backend
+## Kjøre valideringene på serveren
 
-Som standard kjører validering med uttrykk både i nettleseren og på serveren, slik at appen også validerer data som kommer inn gjennom API-et. Bruker en regel en funksjon som bare finnes i nettleseren, som `displayValue` eller `formatNumber`, feiler valideringen på serveren.
+Som standard kjører validering med uttrykk både i nettleseren og på serveren, slik at appen også validerer data som kommer inn gjennom API-et.
 
-Du kan slå av valideringen på serveren med `"ExpressionValidation": false` under `"AppSettings"` i `App/appsettings.json`:
+Noen funksjoner finnes bare i nettleseren, for eksempel `displayValue` og `formatNumber`. Bruker en regel en slik funksjon, feiler valideringen på serveren, og brukeren kommer ikke videre. Vi ser på hvordan vi kan forbedre dette.
+
+Du kan slå av validering med uttrykk på serveren med `"ExpressionValidation": false` under `"AppSettings"` i `App/appsettings.json`. Da sjekker ikke serveren noen av reglene:
 
 {{< code-title >}}
 App/appsettings.json

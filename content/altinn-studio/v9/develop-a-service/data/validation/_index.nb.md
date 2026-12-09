@@ -43,7 +43,7 @@ Appen viser de fleste meldingene ved feltet med en gang, både når brukeren åp
 
 Feil om [påkrevde felt]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/required" >}}) viser appen først når brukeren prøver å sende inn, eller å bytte side hvis appen er satt opp til å sjekke ved sidebytte. Da slipper brukeren å se feil for felt brukeren ikke har kommet til ennå. Du kan endre hvilke meldinger appen viser med en gang. Se [Velge hvilke meldinger appen viser med en gang](#velge-hvilke-meldinger-appen-viser-med-en-gang).
 
-Vanligvis lar du derfor `required` sjekke om et felt er fylt ut, og lar de andre reglene godta tomme felt. Da ser brukeren en feil først når brukeren har fylt ut noe som er feil, eller når brukeren prøver å gå videre uten å ha fylt ut et påkrevd felt. En regel som slår til på et tomt felt, viser feilen før brukeren har rukket å fylle ut noe.
+Vanligvis bruker du derfor `required` på komponenten til å sjekke om feltet er fylt ut, og skriver de andre reglene slik at de godtar tomme felt. Da ser brukeren en feil først når brukeren har fylt ut noe som er feil, eller når brukeren prøver å gå videre uten å ha fylt ut et påkrevd felt. En regel som slår til på et tomt felt, viser feilen før brukeren har rukket å fylle ut noe.
 
 ### Når brukeren prøver å gå videre
 
@@ -55,13 +55,13 @@ Disse feilene vises først når brukeren prøver å sende inn:
 
 - Feil fra regler som bare kjører ved innsending, fordi de er tunge å kjøre eller sjekker hele oppgaven.
 - Feil som ikke gjelder et bestemt felt, for eksempel at en frist har gått ut.
-- Feil i felt som er skjult for brukeren.
+- Feil fra [validatorer i C#]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/csharp" >}}) i felt som er skjult for brukeren, hvis validatoren ikke er satt opp til å hoppe over skjulte felt.
 
 De to siste viser appen bare i feiloppsummeringen, fordi det ikke finnes noe synlig felt å vise dem ved.
 
 Du kan også sette opp appen til å sjekke feilene når brukeren bytter side. Se [Angi validering ved sidebytte]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#angi-validering-ved-sidebytte).
 
-Når brukeren retter feilene, fjerner appen dem fra oppsummeringen. Oppsummeringen forsvinner når det ikke er flere feil. Oppstår en feil på nytt senere, viser appen den ved feltet slik `showValidations` er satt på komponenten, men ikke i oppsummeringen før brukeren prøver å bytte side eller sende inn igjen.
+Når brukeren retter feilene, fjerner appen dem fra oppsummeringen. Oppsummeringen forsvinner når det ikke er flere feil. Oppstår en feil på nytt senere, viser appen den ved feltet hvis `showValidations` på komponenten tar med den typen feil, men ikke i oppsummeringen før brukeren prøver å bytte side eller sende inn igjen.
 
 ### Når brukeren lagrer en rad i en repeterende gruppe
 

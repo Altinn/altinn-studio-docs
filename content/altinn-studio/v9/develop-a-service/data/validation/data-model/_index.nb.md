@@ -7,7 +7,7 @@ tags: [Reviewed]
 weight: 20
 ---
 
-Datamodellen bestemmer hva som er gyldige verdier i hvert felt, for eksempel hvor lang en tekst kan være, eller hvilke tall som er lov. Appen sjekker verdiene mot begrensningene i nettleseren mens brukeren fyller ut, og viser feilen ved feltet med en gang.
+Datamodellen bestemmer hva som er gyldige verdier i hvert felt, for eksempel hvor lang en tekst kan være, eller hvilke tall som er lov. Mens brukeren fyller ut, sjekker nettleseren verdiene mot begrensningene og viser feilen ved feltet med en gang.
 
 ## Sette begrensninger i datamodellen
 
@@ -34,7 +34,7 @@ Brukeren får en feilmelding hvis verdien ikke oppfyller begrensningen, i dette 
 
 ## Standard feilmeldinger
 
-Appen har standard feilmeldinger for begrensningene i datamodellen. `{0}` er grensen du har satt, for eksempel det største antallet tegn.
+Appen har standard feilmeldinger for begrensningene i datamodellen. `{0}` er verdien fra regelen, for eksempel det største antallet tegn eller listen med tillatte verdier.
 
 | Regel | Bokmål | Nynorsk | Engelsk |
 | --- | --- | --- | --- |

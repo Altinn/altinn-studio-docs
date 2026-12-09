@@ -28,7 +28,7 @@ Verdien kan også være et [dynamisk uttrykk]({{< relref "/altinn-studio/v9/deve
 
 Brukeren ser ikke feil for tomme påkrevde felt mens brukeren fyller ut skjemaet. Appen viser feilen først når brukeren prøver å sende inn, lagre en rad i en repeterende gruppe eller bytte side, hvis du har satt opp appen til å sjekke når brukeren lagrer en rad eller bytter side. Se [Når brukeren ser valideringsmeldingene]({{< relref "/altinn-studio/v9/develop-a-service/data/validation" >}}#når-brukeren-ser-valideringsmeldingene).
 
-Alle andre valideringer viser appen med en gang. Vanligvis lar du derfor `required` sjekke om et felt er fylt ut, og lar de andre reglene godta tomme felt.
+Alle andre valideringer viser appen med en gang. Vanligvis bruker du derfor `required` på komponenten til å sjekke om feltet er fylt ut, og skriver de andre reglene slik at de godtar tomme felt.
 
 ## Skjulte felt
 
