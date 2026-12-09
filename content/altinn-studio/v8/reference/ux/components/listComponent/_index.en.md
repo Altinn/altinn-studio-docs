@@ -46,7 +46,7 @@ The component is of type `List`. One example on definition of list component in 
 ## Populating the table
 The list component is populated with dynamic data. The data is defined in a separate file which implements the interface
 `IDataListProvider`. This works similar to code lists/options. The field `dataListId` defines which data list the component refers to.
-The dynamic data lists kan be either open or secured. 
+The dynamic data lists can be either open or secured. Anyone can fetch an open data list without logging in, so [choose the right type before you create the list](#secured-data-lists).
 After you have written your implementation of `IDataListProvider` you have to register is as a service inside `RegisterCustomAppServices` in  `Program.cs`
 Here is one example of a class that implements the interface `IDataListProvider`
 
@@ -122,6 +122,89 @@ To register this example as a service you would add `services.AddTransient<IData
 In this example the list is created in code, but it is also possible to call an API which returns that data to be presented in the table. 
 If this API supports sorting, pagination and search, you can pass this variables to the API to avoid fetching unnecessary data. 
 
+## Secured data lists
+
+{{%notice warning%}}
+A data list you create with `IDataListProvider` is an open API. Anyone can fetch it from
+`{org}/{app}/api/datalists/{dataListId}` without logging in and without starting the service.
+The caller decides every value in `keyValuePairs`.
+{{%/notice%}}
+
+Use `IDataListProvider` only for data anyone may see, such as a list of professions or municipalities.
+
+Use a secured data list with `IInstanceDataListProvider` when the list is based on data about the user or the instance
+owner, or on a lookup in a register or a case management system. Before your code runs, the app checks that the user has
+read access to the instance according to the rules in `policy.xml`. A secured data list therefore needs an instance.
+
+Work out who the list is about from the instance, not from `keyValuePairs`. In a secured data list too, the values in
+`keyValuePairs` come from the caller, and the user can change them. An organisation number in `keyValuePairs` does not
+mean that the user has access to that organisation. This also applies to values you send from the data model with
+`mapping`.
+
+The example below gets the instance owner from the instance and uses the instance owner's organisation number in the
+lookup:
+
+{{< code-title >}}
+App/logic/DataLists/EmployeesDataListProvider.cs
+{{< /code-title >}}
+
+```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Internal.Registers;
+using Altinn.App.Core.Models;
+using Altinn.Platform.Register.Models;
+
+namespace Altinn.App.logic.DataLists;
+
+public class EmployeesDataListProvider(IAltinnPartyClient partyClient) : IInstanceDataListProvider
+{
+    public string Id { get; } = "employees";
+
+    public async Task<DataList> GetInstanceDataListAsync(
+        InstanceIdentifier instanceIdentifier,
+        string? language,
+        Dictionary<string, string> keyValuePairs)
+    {
+        Party? party = await partyClient.GetParty(instanceIdentifier.InstanceOwnerPartyId);
+
+        // Your own code that gets the organisation's employees from your case management system
+        List<object> employees = await GetEmployeesAsync(party?.OrgNumber);
+
+        return new DataList
+        {
+            ListItems = employees,
+            _metaData = new DataListMetadata { TotaltItemsCount = employees.Count },
+        };
+    }
+}
+```
+
+Register the class in the `RegisterCustomAppServices` method:
+
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
+
+```csharp
+services.AddTransient<IInstanceDataListProvider, EmployeesDataListProvider>();
+```
+
+Set `secure` to `true` on the component. The component then fetches the list from
+`{org}/{app}/instances/{instanceOwnerPartyId}/{instanceGuid}/datalists/{dataListId}`:
+
+{{< code-title >}}
+App/ui/layouts/{page}.json
+{{< /code-title >}}
+
+```json {hl_lines=["4-5"]}
+{
+  "id": "employee-list",
+  "type": "List",
+  "dataListId": "employees",
+  "secure": true
+}
+```
+
 ## Columns
 The table columns is defined in the component with the field `tableHeaders`. It is an object, where the keys correspond to fields in your
 data model representing a row. In the example above the model is ListItem with name, age and profession as fields. To support multiple 
@@ -181,10 +264,6 @@ Which value is defined with the property `bindingToShowInSummary`, and will look
 
 ![ListComponentSummary](listComponentSummary.png "List component in summary")
 
-
-## Secured data lists
-In the same way as with code lists, you can secure the data list if they contain sensitive data. You then use the interface
- `IInstanceDataListProvider` for the class, and add the `secure` boolean to the component in layout.json.
 
 ## Mobile view
 The table is quite compressed in mobile view, and you can therefore choose which fields to show on mobile. That is done 

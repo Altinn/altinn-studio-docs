@@ -46,12 +46,7 @@ Komponenten er av typen `List`. Eksempel på hvordan man kan definere kompoenten
 ## Populering av tabell
 Listekomponenten populeres med dynamiske data. Dataene defineres i en egen fil som implementerer interfacet `IDataListProvider`. 
 Dette fungerer tilsvarende kodelister/options. Feltet `dataListId` må legges til på komponenten som definerer hvilken dataliste komponenten referer til. 
-Dynamiske datalister kan enten være åpne, slik at alle kan hente dem uten å logge inn, eller [sikret](#sikrede-datalister), slik at brukeren må ha tilgang til instansen.
-
-{{% notice warning %}}
-Ikke eksponer sensitive data i en åpen dataliste. Bruk en sikret dataliste med `IInstanceDataListProvider` hvis koden henter opplysninger om personer eller virksomheter, eller kaller andre systemer med appens egne tilganger.
-{{% /notice %}}
-
+Dynamiske datalister kan enten være åpne eller sikrede. Alle kan hente en åpen dataliste uten å logge inn, så [velg riktig type før du lager listen](#sikrede-datalister).
 Etter at du er laget ferdig din implementasjon reigstreres denne som en service i metoden `RegisterCustomAppServices` i filen `Program.cs`
 Eksempel på en klasse som implementerer interfacet `IDataListProvider`
 
@@ -127,6 +122,88 @@ For å registrere eksemplet over som en service legger man til `services.AddTran
 Her blir listen laget i koden, men her kan man istedet kalle på et annet API som returnerer data man vil vise i tabellen.
 Hvis dette APIet støtter sortering og paginering kan man videresende disse verdiene til APIet slik at man ikke henter unødvendig data. 
 
+## Sikrede datalister
+
+{{%notice warning%}}
+En dataliste du lager med `IDataListProvider`, er et åpent API. Hvem som helst kan hente den på
+`{org}/{app}/api/datalists/{dataListId}` uten å logge inn og uten å starte tjenesten.
+Den som kaller API-et, bestemmer selv alle verdiene i `keyValuePairs`.
+{{%/notice%}}
+
+Bruk `IDataListProvider` bare til data som alle kan se, for eksempel en liste over yrker eller kommuner.
+
+Bruk en sikret dataliste med `IInstanceDataListProvider` når listen bygger på data om brukeren eller avgiveren, eller på
+oppslag i et register eller et fagsystem. Før koden din kjører, sjekker appen at brukeren har lesetilgang til instansen
+etter reglene i `policy.xml`. En sikret dataliste trenger derfor en instans.
+
+Finn ut fra instansen hvem listen gjelder, ikke fra `keyValuePairs`. Også i en sikret dataliste kommer verdiene i
+`keyValuePairs` fra den som kaller API-et, og brukeren kan endre dem. Et organisasjonsnummer i `keyValuePairs` betyr
+altså ikke at brukeren har tilgang til den organisasjonen. Det gjelder også verdier du sender fra datamodellen med
+`mapping`.
+
+Eksempelet under henter avgiveren fra instansen og bruker organisasjonsnummeret til avgiveren i oppslaget:
+
+{{< code-title >}}
+App/logic/DataLists/EmployeesDataListProvider.cs
+{{< /code-title >}}
+
+```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Internal.Registers;
+using Altinn.App.Core.Models;
+using Altinn.Platform.Register.Models;
+
+namespace Altinn.App.logic.DataLists;
+
+public class EmployeesDataListProvider(IAltinnPartyClient partyClient) : IInstanceDataListProvider
+{
+    public string Id { get; } = "employees";
+
+    public async Task<DataList> GetInstanceDataListAsync(
+        InstanceIdentifier instanceIdentifier,
+        string? language,
+        Dictionary<string, string> keyValuePairs)
+    {
+        Party? party = await partyClient.GetParty(instanceIdentifier.InstanceOwnerPartyId);
+
+        // Din egen kode som henter de ansatte i organisasjonen fra fagsystemet
+        List<object> employees = await GetEmployeesAsync(party?.OrgNumber);
+
+        return new DataList
+        {
+            ListItems = employees,
+            _metaData = new DataListMetadata { TotaltItemsCount = employees.Count },
+        };
+    }
+}
+```
+
+Registrer klassen i metoden `RegisterCustomAppServices`:
+
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
+
+```csharp
+services.AddTransient<IInstanceDataListProvider, EmployeesDataListProvider>();
+```
+
+Sett `secure` til `true` på komponenten. Da henter komponenten listen fra
+`{org}/{app}/instances/{instanceOwnerPartyId}/{instanceGuid}/datalists/{dataListId}`:
+
+{{< code-title >}}
+App/ui/layouts/{page}.json
+{{< /code-title >}}
+
+```json {hl_lines=["4-5"]}
+{
+  "id": "employee-list",
+  "type": "List",
+  "dataListId": "employees",
+  "secure": true
+}
+```
+
 ## Kolonner
 Hvilke kolonner tabellen skal bestå av defineres med feltet `tableHeaders`. Dette feltet er et objekt. 
 Nøkler i objektet skal tilsvare felter i modellen du har som representerer en rad.
@@ -184,12 +261,6 @@ Dette defineres med property `bindingToShowInSummary`, og vil se slik ut:
 
 ![ListComponentSummary](listComponentSummary.png "Eksempel på hvordan listekomponenten vises i oppsummering")
 
-
-## Sikrede datalister
-På samme måte som med kodelister kan man for datalister også sikre listene dersom de inneholder sensitive data. Da benytter
-man interfacet `IInstanceDataListProvider`, og tillegg må man legge til en `secure` boolean på komponenten.
-
-Appen sjekker bare at brukeren kan lese instansen som står i adressen til endepunktet. Hvis koden din slår opp data ut fra en spørringsparameter, for eksempel et organisasjonsnummer eller fødselsnummer, må du selv sjekke at brukeren har tilgang til de dataene.
 
 ## Mobilvisning
 Tabell i mobilvisning er ganske komprimert, og man kan derfor velge hvilke felter per rad man vil vise på mobil. Det gjør man 
