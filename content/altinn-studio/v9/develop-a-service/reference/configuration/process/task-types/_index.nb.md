@@ -12,7 +12,7 @@ aliases:
 Du angir typen til en oppgave i `<altinn:taskType>` inne i `<altinn:taskExtension>` på oppgaven i `process.bpmn`.
 
 ## Brukeroppgaver
-Brukeroppgaver er oppgaver der en person må gjøre noe, enten sluttbrukeren eller tjenesteeieren.
+Brukeroppgaver er oppgaver der en bruker må gjøre noe, enten en person i nettleseren eller et system gjennom API-et. Brukeren kan være sluttbrukeren eller tjenesteeieren.
 
 ### Datainnsamling (`data`)
 
@@ -233,7 +233,7 @@ App/config/process/process.bpmn
 ```
 
 ### Overføre data via Fiks Arkiv (`fiksArkiv`)
-Sender en NOARK 5-arkivmelding med dokumentene fra instansen til et arkivsystem gjennom KS Fiks når prosessen når oppgaven. Oppgaven venter deretter på kvitteringen fra arkivet, og prosessen går først videre når den har kommet. Du skal derfor ikke legge en tilbakemeldingsoppgave etter den. Prosessen går alltid videre når arkiveringen er avgjort, med `reject` når den ikke kunne lykkes. Derfor må du legge en eksklusiv gateway rett etter oppgaven, som skiller de to utfallene. Uten den starter ikke appen. All konfigurasjon av meldingen ligger i `appsettings.json`, ikke i prosessen. Oppgaven ligger i en egen NuGet-pakke, `Altinn.App.Clients.Fiks`, som du legger til i appen. Se [Slik setter du opp Fiks Arkiv]({{< relref "/altinn-studio/v9/receive-data/fiks-arkiv" >}}) for hele oppsettet.
+Sender en NOARK 5-arkivmelding med dokumentene fra instansen til et arkivsystem gjennom KS Fiks når prosessen når oppgaven. Oppgaven venter deretter på svar fra arkivet, og prosessen går først videre når svaret har kommet. Du skal derfor ikke legge en tilbakemeldingsoppgave etter den. Prosessen går alltid videre når arkiveringen er avgjort, enten arkivet har bekreftet meldingen eller arkiveringen ikke kan lykkes. Hvis den ikke kan lykkes, går prosessen videre med `reject`, med mindre du har valgt en annen handling under `errorHandling` i `appsettings.json`. Derfor må du legge en eksklusiv gateway rett etter oppgaven, som skiller de to utfallene. Uten den starter ikke appen. All konfigurasjon av meldingen ligger i `appsettings.json`, ikke i prosessen. Oppgaven ligger i en egen NuGet-pakke, `Altinn.App.Clients.Fiks`, som du legger til i appen. Se [Slik setter du opp Fiks Arkiv]({{< relref "/altinn-studio/v9/receive-data/fiks-arkiv" >}}) for hele oppsettet.
 
 Eksempel på Fiks Arkiv-systemoppgave:
 
