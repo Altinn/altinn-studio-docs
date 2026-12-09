@@ -46,10 +46,10 @@ Komponenten er av typen `List`. Eksempel på hvordan man kan definere kompoenten
 ## Populering av tabell
 Listekomponenten populeres med dynamiske data. Dataene defineres i en egen fil som implementerer interfacet `IDataListProvider`. 
 Dette fungerer tilsvarende kodelister/options. Feltet `dataListId` må legges til på komponenten som definerer hvilken dataliste komponenten referer til. 
-Dynamiske datalister kan enten være åpen eller sikret. 
+Dynamiske datalister kan enten være åpne, slik at alle kan hente dem uten å logge inn, eller [sikret](#sikrede-datalister), slik at brukeren må ha tilgang til instansen.
 
 {{% notice warning %}}
-Alle kan hente åpne datalister fra `IDataListProvider`, også uten å logge inn. Ikke bruk en åpen dataliste til oppslag med appens egne tilganger til andre systemer, eller til opplysninger om personer eller virksomheter. Bruk en [sikret dataliste](#sikrede-datalister) med `IInstanceDataListProvider` for slike lister.
+Ikke legg sensitive data i en åpen dataliste. Hvis koden henter opplysninger om personer eller virksomheter, eller slår opp i andre systemer med appens egne tilganger, bruker du en sikret dataliste med `IInstanceDataListProvider`.
 {{% /notice %}}
 
 Etter at du er laget ferdig din implementasjon reigstreres denne som en service i metoden `RegisterCustomAppServices` i filen `Program.cs`

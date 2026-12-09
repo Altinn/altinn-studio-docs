@@ -13,7 +13,7 @@ I en Altinn 3 app har man også mulighet til å ha dynamiske kodelister som blir
 For åpne kodelister implementerer man `IAppOptionsProvider` interfacet, mens for sikrede kodelister implementerer man `IInstanceAppOptionsProvider`. Fremgangsmåten er den samme for begge og modellen som returneres er lik. Implementeringen holdes adskilt for ikke å eksponere kodelister som skulle vært sikret.
 
 {{% notice warning %}}
-Alle kan hente åpne kodelister fra `IAppOptionsProvider`, også uten å logge inn. Ikke bruk en åpen kodeliste til oppslag med appens egne tilganger til andre systemer, eller til opplysninger om personer eller virksomheter. Bruk `IInstanceAppOptionsProvider` for slike kodelister.
+Ikke legg sensitive data i en åpen kodeliste. Hvis koden henter opplysninger om personer eller virksomheter, eller slår opp i andre systemer med appens egne tilganger, bruker du `IInstanceAppOptionsProvider`.
 {{% /notice %}}
 
 ## Åpne kodelister
