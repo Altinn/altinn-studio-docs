@@ -1,14 +1,14 @@
 ---
 hidden: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 ### Legge til PaymentDetails-komponenten i skjemaet ditt
 
-Dette viser en tabell som viser elementene brukeren må betale for.
-Du kan plassere dette hvor som helst i appen din, men vi anbefaler å sette det på den siste siden før brukeren blir bedt om å betale.
+Komponenten viser en tabell med det brukeren skal betale for.
+Du kan plassere den hvor som helst i appen, men vi anbefaler den siste siden før betalingen.
 
-Systemet beregner ordrelinjene ut fra data i skjemaet. Når brukeren endrer disse dataene, må appen hente ordrelinjene på nytt. Derfor legger du til datafeltene som systemet bruker i beregningen, i `refetchDependencies`. Hver verdi er et uttrykk som peker på et felt i datamodellen. Navnet på nøkkelen kan du velge fritt, og verdiene sendes ikke til serveren.
+Appen beregner ordrelinjene ut fra data i skjemaet. Når brukeren endrer disse dataene, må appen hente ordrelinjene på nytt. Derfor legger du til datafeltene som systemet bruker i beregningen, i `refetchDependencies`. Hver verdi er et uttrykk som peker på et felt i datamodellen. Navnet på nøkkelen kan du velge fritt, og appen sender ikke verdiene til serveren.
 
 {{< code-title >}}
 App/ui/{taskId}/layouts/{page}.json
@@ -30,9 +30,9 @@ App/ui/{taskId}/layouts/{page}.json
 
 ### Legge til layout for kvitteringen (valgfritt)
 
-Hvis du vil vise mer informasjon på kvitteringen som vises til kunden, må du legge til en egen tilpasset layout for den.
+Hvis du vil vise mer informasjon i betalingskvitteringen, lager du en egen layout for den. Betalingskvitteringen er PDF-en appen lager når betalingen er fullført.
 
-Legg til en layout-fil, for eksempel `receiptLayout.json`.
+Legg til en layoutfil, for eksempel `receiptLayout.json`.
 
 Her er et minimalt eksempel:
 
@@ -55,7 +55,7 @@ App/ui/{taskId}/layouts/receiptLayout.json
 }
 ```
 
-Oppdater `Settings.json` i UI-mappen til betalingsoppgaven (`App/ui/<taskId>/Settings.json`), og angi kvitteringslayouten din i feltet `pdfLayoutName`:
+Oppdater `Settings.json` i UI-mappen til betalingsoppgaven (`App/ui/{taskId}/Settings.json`), og angi kvitteringslayouten din i feltet `pdfLayoutName`:
 
 {{< code-title >}}
 App/ui/{taskId}/Settings.json
@@ -76,4 +76,4 @@ App/ui/{taskId}/Settings.json
 }
 ```
 
-Dette er alt du trenger for å vise en gyldig kvittering, men du kan også tilpasse `receiptLayout.json` ved å legge til ytterligere komponenter, for eksempel en paragrafkomponent hvis du ønsker å legge til mer informasjon.
+Mer trenger du ikke for en gyldig kvittering. Du kan også legge til flere komponenter i `receiptLayout.json`, for eksempel en `Paragraph` med mer informasjon.
