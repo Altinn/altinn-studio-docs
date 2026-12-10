@@ -21,6 +21,7 @@ Noen endringer må du gjøre selv:
 Andre endringer gjør oppgraderingen for deg, men du bør se over og teste dem:
 
 - Se over [PDF-oppgavene og hvordan PDF-en ser ut](#pdf-en-har-fått-sitt-eget-steg-i-prosessen).
+- Se over [hva PDF-en viser når appen lager den som tjenesteeier](#pdf-en-viser-det-tjenesteeieren-kan-se).
 - Se over [sidene i systemoppgavene](#systemoppgaver-viser-sidene-i-ui-mappen-mens-de-kjører).
 - Test [eFormidling-oppgaven](#eformidling-har-fått-sitt-eget-steg-i-prosessen).
 - Test [dynamikken oppgraderingen har laget av regelfilene](#regelfilene-forsvinner).
@@ -61,7 +62,7 @@ Som standard lager appen en PDF som oppsummerer det brukeren har fylt ut, slik s
 
 I v8 laget appen PDF-en med rettighetene til den som flyttet prosessen videre, som regel brukeren. I v9 lager PDF-oppgaven PDF-en som tjenesteeier. For de fleste skjemaer blir PDF-en lik, men innholdet kan endre seg:
 
-- **Data som krever en egen handling for å leses.** Viser PDF-en data fra en datatype med `actionRequiredToRead`, kommer dataene med når `App/config/authorization/policy.xml` gir organisasjonen den handlingen, også når brukeren ikke har den. Da ser alle som kan lese PDF-ene på instansen, dataene. Gir `policy.xml` ikke organisasjonen handlingen, nekter appen tjenesteeieren dataene, og PDF-en kan mangle dem eller PDF-oppgaven kan feile.
+- **Data som krever en egen handling for å leses.** Viser PDF-en data fra en datatype med `actionRequiredToRead`, kommer dataene med, også når brukeren ikke har handlingen. Da ser alle som kan lese PDF-ene på instansen, dataene. Hold dataene utenfor PDF-en, eller gi `ref-data-as-pdf` den samme `actionRequiredToRead`.
 - **`authContext` i uttrykk.** I PDF-en svarer `["authContext", ...]` for tjenesteeieren, ikke for brukeren.
 - **Kode som krever en innlogget bruker.** Krever `ProcessDataRead` eller en options-provider en bruker, feiler PDF-oppgaven. Advarselen fra bygget ser bare på selve metoden, så sjekk også metodene den kaller.
 

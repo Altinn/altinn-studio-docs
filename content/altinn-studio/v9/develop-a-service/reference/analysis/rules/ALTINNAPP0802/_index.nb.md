@@ -9,9 +9,8 @@ Bygget gir denne advarselen når en PDF viser data fra en datatype med `actionRe
 
 Appen lager PDF-er som tjenesteeier og lagrer dem som `ref-data-as-pdf`. Alle som kan lese den datatypen, ser hele
 PDF-en. Krever en datatype en egen handling for å leses, for eksempel `sensitiveDataRead`, ser bare de som har den
-handlingen dataene i skjemaet. Gir `App/config/authorization/policy.xml` organisasjonen den handlingen, viser PDF-en
-dataene til alle som kan lese instansens PDF-er. Ellers nekter appen tjenesteeieren dataene, og PDF-en kan mangle dem
-eller PDF-oppgaven kan feile.
+handlingen dataene i skjemaet. PDF-en viser dataene likevel, til alle som kan lese instansens PDF-er, enten
+`App/config/authorization/policy.xml` gir organisasjonen den handlingen eller ikke.
 
 Regelen ser på det PDF-en viser:
 
@@ -41,7 +40,8 @@ kan ikke lenger lese dem. Viser PDF-en data fra flere datatyper som krever ulike
 utenfor PDF-en, fordi `ref-data-as-pdf` bare kan kreve én handling.
 
 I den automatiske PDF-en virker ikke dette på en `Subform`-komponent på toppnivå: PDF-en viser oppføringene
-likevel. Hold i stedet komponentene utenfor i UI-mappen til underskjemaet, endre `entryDisplayName`, eller lag
-PDF-en fra en side med `pdfLayoutName`.
+likevel, hver med `entryDisplayName` som overskrift og komponentene i oppføringen under. Fjern dataene fra begge: hold
+komponentene utenfor i UI-mappen til underskjemaet, og ta dataene ut av `entryDisplayName`. Eller lag PDF-en fra en
+side med `pdfLayoutName`, og hold utenfor alle kolonnene i tabellen som viser dataene.
 
 Se [Appen lager PDF-en som tjenesteeier]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#appen-lager-pdf-en-som-tjenesteeier).

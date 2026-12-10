@@ -10,9 +10,8 @@ type `ref-data-as-pdf` does not require the same action.
 
 The app creates PDFs as the service owner and stores them as `ref-data-as-pdf`. Everyone who can read that data type
 sees the whole PDF. When a data type needs its own action to read, such as `sensitiveDataRead`, only those with that
-action see the data in the form. When `App/config/authorization/policy.xml` gives the org that action, the PDF shows
-the data to everyone who can read the instance's PDFs. Otherwise the app refuses the service owner the data, and the
-PDF can lack it or the PDF task can fail.
+action see the data in the form. The PDF shows the data anyway, to everyone who can read the instance's PDFs,
+whether `App/config/authorization/policy.xml` gives the org that action or not.
 
 The rule looks at what the PDF shows:
 
@@ -41,8 +40,9 @@ to every PDF on the instance, from all `pdf` and `subformPdf` tasks: everyone wi
 included, can no longer read them. When the PDF shows data from data types that need different actions, leave some of
 it out, since `ref-data-as-pdf` can require only one action.
 
-In the automatic PDF, this does not work on a top-level `Subform` component: the PDF shows its entries anyway.
-Leave out the components in the subform's own UI folder instead, change `entryDisplayName`, or create the PDF
-from a page with `pdfLayoutName`.
+In the automatic PDF, this does not work on a top-level `Subform` component: the PDF shows its entries anyway, each
+with `entryDisplayName` as its heading and the entry's components below it. Remove the data from both: leave out the
+components in the subform's own UI folder, and take it out of `entryDisplayName`. Or create the PDF from a page with
+`pdfLayoutName`, and leave out every table column that shows the data.
 
 See [The app creates the PDF as the service owner]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#the-app-creates-the-pdf-as-the-service-owner).
