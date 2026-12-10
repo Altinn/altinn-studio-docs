@@ -49,7 +49,8 @@ When you add a signing task in Altinn Studio Designer, Designer sets `runDefault
 
 If a validator of the app's own requires the signatures of every signing task, you can suppress
 the warning. Add `ALTINNAPP1031` to `NoWarn` in the project file. `NoWarn` turns the rule off for
-the whole app, so do it only when every signing task is covered:
+the whole app, so do it only when every signing task is covered. Check this again whenever you
+change the process:
 
 {{< code-title >}}
 App/App.csproj

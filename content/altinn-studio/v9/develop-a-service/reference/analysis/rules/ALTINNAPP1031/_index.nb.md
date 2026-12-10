@@ -46,7 +46,8 @@ Når du legger til en signeringsoppgave i Altinn Studio Designer, setter Designe
 
 Krever en egen validator i appen signaturene i alle signeringsoppgavene, kan du undertrykke
 advarselen. Legg da til `ALTINNAPP1031` i `NoWarn` i prosjektfilen. `NoWarn` slår av regelen for
-hele appen, så gjør det bare når alle signeringsoppgavene er dekket:
+hele appen, så gjør det bare når alle signeringsoppgavene er dekket. Sjekk det på nytt hver gang du
+endrer prosessen:
 
 {{< code-title >}}
 App/App.csproj
