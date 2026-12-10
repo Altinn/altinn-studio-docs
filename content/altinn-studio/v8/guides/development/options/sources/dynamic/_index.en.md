@@ -8,58 +8,135 @@ aliases:
   - /altinn-studio/guides/development/options/dynamic-codelists
 ---
 
-In an Altinn 3 app you can also have dynamic code lists that are generated runtime. This makes it possible to have dynamic lists that are filtered or looked up in external sources. Dynamic code lists can either be public (accessible to all, without authentication), or secured and limited to those with read access to the instance.
+In an Altinn 3 app you can also have dynamic code lists that the app generates at runtime. This makes it possible to have dynamic lists that are filtered or looked up in external sources.
 
-For public code lists, implement the `IAppOptionsProvider` interface, while for secured code lists, implement the `IInstanceAppOptionsProvider`. The approach is the same for both, and the model returned is the same. The implementation is kept separate to avoid exposing values that should be secured.
+Create a secured code list unless anyone may see the data. Only users with access to the instance can fetch a secured code list, whereas [anyone can fetch an open code list](#open-code-lists) without logging in. Keep the two implementations separate, so you don't make a code list open by mistake.
 
-### Public code lists
+## Secured code lists
 
-Below you find an example of how to implement a public code list provider.
+You create a secured code list with the interface `IInstanceAppOptionsProvider` and `"secure": true` on the component. Before your code runs, the app checks that the user has read access to the instance according to the rules in `policy.xml`. A secured code list therefore needs an instance.
 
-```C#
-using Altinn.App.Common.Models;
-using Altinn.App.PlatformServices.Options;
-using System.Collections.Generic;
-using System.Threading.Tasks;
+The app only checks that the user can read the instance in the address of the endpoint. The values in `keyValuePairs` come from the caller, and the user can change them. This also applies to values you send with `queryParameters` or `mapping`. So work out who the code list is about from the instance. If your code still looks up data based on a query parameter, such as an organisation number or a national identity number, you have to check yourself that the user has access to that data.
 
-namespace Altinn.App.Core
+The example below gets the instance owner from the instance and uses the instance owner's organisation number in the lookup:
+
+{{< code-title >}}
+App/logic/Options/DepartmentsAppOptionsProvider.cs
+{{< /code-title >}}
+
+```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Internal.Registers;
+using Altinn.App.Core.Models;
+using Altinn.Platform.Register.Models;
+
+namespace Altinn.App.logic.Options;
+
+public class DepartmentsAppOptionsProvider(IAltinnPartyClient partyClient) : IInstanceAppOptionsProvider
 {
-    public class CountryAppOptionsProvider : IAppOptionsProvider
+    public string Id { get; } = "departments";
+
+    public async Task<AppOptions> GetInstanceAppOptionsAsync(
+        InstanceIdentifier instanceIdentifier,
+        string? language,
+        Dictionary<string, string> keyValuePairs)
     {
-        public string Id { get; set; } = "countries";
+        Party? party = await partyClient.GetParty(instanceIdentifier.InstanceOwnerPartyId);
 
-        public Task<AppOptions> GetAppOptionsAsync(string language, Dictionary<string, string> keyValuePairs)
-        {
-            var options = new AppOptions
-            {
-                Options = new List<AppOption>
-                    {
-                        new AppOption
-                        {
-                            Label = "Norway",
-                            Value = "47"
-                        },
-                        new AppOption
-                        {
-                            Label = "Sweden",
-                            Value = "46"
-                        }
-                    }
-            };
+        // Your own code that gets the organisation's departments from your case management system
+        List<AppOption> departments = await GetDepartmentsAsync(party?.OrgNumber);
 
-            return Task.FromResult(options);
-        }
+        return new AppOptions { Options = departments };
     }
 }
 ```
 
-For your implementation to work up you need to add the following line in your `Program.cs`:
+Register the class in `RegisterCustomAppServices`:
 
-```C#
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
+
+```csharp
+services.AddTransient<IInstanceAppOptionsProvider, DepartmentsAppOptionsProvider>();
+```
+
+The app makes the code list available at `{org}/{app}/instances/{instanceOwnerPartyId}/{instanceGuid}/options/departments`. Set `optionsId` to the identifier and `secure` to `true` on the component:
+
+{{< code-title >}}
+App/ui/layouts/{page}.json
+{{< /code-title >}}
+
+```json {hl_lines=["10-11"]}
+{
+  "id": "dropdown-component",
+  "type": "Dropdown",
+  "textResourceBindings": {
+    "title": "Some title"
+  },
+  "dataModelBindings": {
+    "simpleBinding": "some.field"
+  },
+  "optionsId": "departments",
+  "secure": true
+}
+```
+
+## Open code lists
+
+{{% notice warning %}}
+An open code list is an open API. Anyone can fetch it from `{org}/{app}/api/options/{optionsId}` without logging in and without starting the service. The caller decides every value in `keyValuePairs`.
+{{% /notice %}}
+
+Use an open code list only for data anyone may see, such as a list of countries. Use a secured code list if the code fetches information about people or organisations, or calls other systems with the app's own access. An app without instances (stateless) can only use open code lists.
+
+You create an open code list with the interface `IAppOptionsProvider`. The method is called `GetAppOptionsAsync` and does not know which instance the code list is for:
+
+{{< code-title >}}
+App/logic/Options/CountryAppOptionsProvider.cs
+{{< /code-title >}}
+
+```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Models;
+
+namespace Altinn.App.logic.Options;
+
+public class CountryAppOptionsProvider : IAppOptionsProvider
+{
+    public string Id { get; } = "countries";
+
+    public Task<AppOptions> GetAppOptionsAsync(string? language, Dictionary<string, string> keyValuePairs)
+    {
+        var options = new AppOptions
+        {
+            Options =
+            [
+                new AppOption { Label = "Norway", Value = "47" },
+                new AppOption { Label = "Sweden", Value = "46" },
+            ],
+        };
+
+        return Task.FromResult(options);
+    }
+}
+```
+
+Register the class as an `IAppOptionsProvider`:
+
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
+
+```csharp
 services.AddTransient<IAppOptionsProvider, CountryAppOptionsProvider>();
 ```
 
-The result of this implementation will be available at the endpoint `{org}/{app}/api/options/countries`. The identifier can be used in components, so to use the code list in a `Dropdown` component you can set `optionsId` as in the following example:
+The app makes the code list available at `{org}/{app}/api/options/countries`. Set `optionsId` to the identifier on the component, and leave out `secure`:
+
+{{< code-title >}}
+App/ui/layouts/{page}.json
+{{< /code-title >}}
 
 ```json {hl_lines=[10]}
 {
@@ -75,85 +152,11 @@ The result of this implementation will be available at the endpoint `{org}/{app}
 }
 ```
 
-### Secured code lists
-
-If you need to generate sensitive code lists, you can implement the `IInstanceAppOptionsProvider` interface.
-This ensures that the user access is validated based on read rights defined in the authorization policy specified in the `policy.xml` file.
-Below you'll find an example of how to implement a secured options provider.
-
-```C#
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using Altinn.App.Common.Models;
-using Altinn.App.PlatformServices.Models;
-
-namespace Altinn.App.Core
-{
-    public class ChildrenAppOptionsProvider : IInstanceAppOptionsProvider
-    {
-        public string Id { get; set; } = "children";
-
-        public Task<AppOptions> GetInstanceAppOptionsAsync(InstanceIdentifier instanceIdentifier, string language, Dictionary<string, string> keyValuePairs)
-        {
-            // ...
-            // Some custom code to get the list of children from the instance owner
-            // ...
-
-            var options = new AppOptions
-            {
-                Options = new List<AppOption>
-                    {
-                        new AppOption
-                        {
-                            Label = "Ole",
-                            Value = "1"
-                        },
-                        new AppOption
-                        {
-                            Label = "Dole",
-                            Value = "2"
-                        },
-                        new AppOption
-                        {
-                            Label = "Doffen",
-                            Value = "3"
-                        }
-                    }
-            };
-
-            return Task.FromResult(options);
-        }
-    }
-}
-
-```
-
-For your implementation to work you need to add the following line in your `Program.cs`:
-
-```csharp
-services.AddTransient<IInstanceAppOptionsProvider, ChildrenAppOptionsProvider>();
-```
-
-The result of this implementation will be available at the endpoint `{org}/{app}/instances/{instanceOwnerId}/{instanceGUID}/options/children`. The identifier can be used in components, so to use the code list in a `Dropdown` component you can set `optionsId` as in the following example. It is also important to set the `secure` property to `true` to indicate that this is a secured code list.
-
-```json {hl_lines=["10-11"]}
-{
-  "id": "dropdown-component",
-  "type": "Dropdown",
-  "textResourceBindings": {
-    "title": "Some title"
-  },
-  "dataModelBindings": {
-    "simpleBinding": "some.field"
-  },
-  "optionsId": "children",
-  "secure": true
-}
-```
-
 ## Query parameters
 
 The options endpoint you create supports query parameters. The `language` parameter is sent automatically, and other parameters can be sent from the component configuration. These can be read from the `keyValuePairs` parameter in the implementation. This can be useful to filter the code list based on data in the data model, or in other ways vary the code list based on context.
+
+The caller of the endpoint can send other parameters and values than the ones the form uses. This applies to both open and secured code lists. Check the parameters in your code before you use them.
 
 As an example, consider a form with two `Dropdown` components that are linked together. The first lets the user choose a county, and the second lets the user choose a municipality. The municipalities shown in the second component should be filtered based on the county selected in the first component. This can be solved by sending the county as a query parameter to the code list for municipalities (and then filter the list based on this parameter in your implementation).
 
