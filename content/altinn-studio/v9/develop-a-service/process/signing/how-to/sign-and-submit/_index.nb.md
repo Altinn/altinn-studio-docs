@@ -26,6 +26,8 @@ Altinn Studio lager da datatypen for signaturene, og oppgaven krever minst én s
 ## 3. Velg datatype som skal signeres
 Velg datamodellen som medfølger appen, `model`, eller lag din egen datamodell og kom tilbake til dette steget.
 
+Datamodellen kan ikke ha hjelpefelter (`shadowFields`), fordi appen ikke kan fjerne dem fra data brukeren har signert. Har den det, stopper bygget med [ALTINNAPP1033]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1033" >}}). Data skjemaet bare trenger underveis, legger du i en egen datamodell som oppgaven ikke signerer.
+
 {{% notice warning %}}
 **OBS!** Det er ikke mulig å signere på PDF'en med denne flyten. Du kan altså ikke velge `ref-data-as-pdf` som datatype
 å signere på. Dette er fordi PDF ikke er generert ved signeringstidspunktet i denne flyten.
@@ -38,7 +40,9 @@ hver for seg.
 2. Rediger oppgaven ved å klikke på hamburger-menyen, og velg *Endre oppgave.*
 3. Velg den samme datatypen som skal signeres, f.eks. `model`.
 4. Klikk på "Utform", og utform visningen slik som du ønsker.
-5. Påse at du legger til en **Handlingsknapp** (`ActionButton`) med handlingen *Signer* (`sign`).
+5. Legg til en **Handlingsknapp** (`ActionButton`) med handlingen *Signer* (`sign`). Brukeren kan ikke signere med komponenten `SigningActions` i denne flyten. Skal flere signere, bruker du en egen signeringsoppgave.
+
+Når brukeren klikker på knappen, rydder appen først i skjemadataene, slik den ellers gjør når oppgaven er ferdig. Den fjerner for eksempel data i skjulte felt. Så signerer brukeren, og signaturen gjelder dataene slik appen lagrer dem. Stopper valideringen innsendingen, er dataene likevel ryddet, og brukeren ser skjemaet igjen med valideringsmeldingene.
 
 ## 5. Gi tilgang til å signere
 1. Klikk på **Innstillinger** og velg *Tilganger* fra menyen på venstre side.
