@@ -4,6 +4,7 @@ linktitle: Prosess
 description: Hva prosessen i en app er, og hvordan prosessmotoren flytter den videre fra steg til steg.
 weight: 60
 toc: true
+tags: [Reviewed]
 ---
 
 Prosessen bestemmer hvilke steg en instans går gjennom, fra brukeren starter tjenesten til innsendingen er ferdig. Den bestemmer hvilke steg brukeren fyller ut, signerer eller betaler i, hvilke steg appen gjør selv, og hvilken vei prosessen tar når den kan gå flere veier.
@@ -35,13 +36,13 @@ Appen gjør [systemoppgavene]({{< relref "/altinn-studio/v9/develop-a-service/pr
 
 Innstillingene til hver oppgave finner du under [Oppgavetyper]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types" >}}).
 
-Eldre apper kan også ha en tilbakemeldingsoppgave (`feedback`), der instansen venter til et system hos tjenesteeieren flytter prosessen videre. Oppgavetypen virker fortsatt i v9, men vi faser den ut, og nye apper bør ikke bruke den. Skal prosessen vente på et system, bruker dere en [systemoppgave som venter på svar]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/custom" >}}#vente-på-svar-fra-et-annet-system) i stedet.
+Eldre apper kan også ha en tilbakemeldingsoppgave (`feedback`), der instansen venter til et system hos tjenesteeieren flytter prosessen videre. Oppgavetypen virker fortsatt i v9, men vi faser den ut, og nye apper bør ikke bruke den. Skal prosessen vente på et system, bruker du en [systemoppgave som venter på svar]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/custom" >}}#vente-på-svar-fra-et-annet-system) i stedet.
 
 ## Prosessmotoren flytter prosessen videre
 
-Appen bestemmer hva som skal skje, og prosessmotoren sørger for at det blir gjort. Prosessmotoren er en egen tjeneste i Altinn-plattformen. Når prosessen skal videre, deler appen overgangen opp i steg og gir dem til prosessmotoren. Prosessmotoren kaller appen for hvert steg, så det er fortsatt appen som gjør selve arbeidet. Etter hvert steg lagrer prosessmotoren hvor langt den har kommet, så arbeidet fortsetter der det stoppet hvis noe går galt underveis.
+Appen bestemmer hva som skal skje, og prosessmotoren sørger for at det skjer. Prosessmotoren er en egen tjeneste i Altinn-plattformen. Når prosessen skal videre, deler appen overgangen opp i steg og gir dem til prosessmotoren. Prosessmotoren kaller appen for hvert steg, så det er fortsatt appen som gjør selve arbeidet. Etter hvert steg lagrer prosessmotoren hvor langt den har kommet, så arbeidet fortsetter der det stoppet hvis noe går galt underveis.
 
-![Altinn-appen sier hva som skal skje, og prosessmotoren ber appen gjøre ett steg om gangen. Prosessmotoren lagrer hvert steg: to er fullført, ett kjører, og ett står i kø.](./prosessmotor-oversikt.png "Appen sier hva som skal skje. Prosessmotoren sørger for at det blir gjort.")
+![Altinn-appen sier hva som skal skje, og prosessmotoren ber appen gjøre ett steg om gangen. Prosessmotoren lagrer hvert steg: to er fullført, ett kjører, og ett står i kø.](./prosessmotor-oversikt.png "Appen sier hva som skal skje. Prosessmotoren sørger for at det skjer.")
 
 Alle apper på v9 bruker prosessmotoren. Den er ikke noe du slår av eller på.
 
@@ -86,9 +87,9 @@ Noen feil går over av seg selv, og da går prosessen videre når prosessmotoren
 Når prosessmotoren har gitt opp, står instansen stille til noen har rettet feilen og startet arbeidsflyten på nytt:
 
 - Har en systemoppgave feilet, kan brukeren ofte klikke **Prøv igjen** selv.
-- Ellers ser brukeren siden «Noe gikk galt», med referanser til brukerservice. Da må dere eventuelt [starte arbeidsflyten på nytt]({{< relref "/altinn-studio/v9/manage-a-service/failed-workflows" >}}) fra **Instanser med problemer** i Altinn Studio.
+- Ellers ser brukeren siden «Noe gikk galt», med referanser til brukerservice. Da må du [starte arbeidsflyten på nytt]({{< relref "/altinn-studio/v9/manage-a-service/failed-workflows" >}}) fra **Instanser med problemer** i Altinn Studio.
 
-Under **Varslinger** i innstillingene for organisasjonen i Altinn Studio kan dere få varsel når appen ikke klarer å opprette en instans eller flytte prosessen videre. Ikke alle feil gir varsel, så følg også med på **Instanser med problemer**.
+Under **Varslinger** i innstillingene for organisasjonen i Altinn Studio kan du få varsel når appen ikke klarer å opprette en instans eller flytte prosessen videre. Ikke alle feil gir varsel, så følg også med på **Instanser med problemer**.
 
 ## Når du publiserer en ny versjon av appen
 
@@ -102,6 +103,6 @@ Det kan gå galt når den nye versjonen
 
 Da kan instansen feile, hoppe over arbeid eller gjøre arbeid om igjen. Det gjelder særlig instanser som står lenge i et steg, for eksempel i en systemoppgave som venter på svar, og arbeidsflyter som har feilet og venter på at noen starter dem på nytt. [Planlegg slike endringer]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/flere-steg" >}}#endre-en-oppgave-mens-instanser-er-underveis) sammen med utviklerne.
 
-Har dere publisert en v9-versjon av appen, skal dere ikke gå tilbake til v8. Versjon 8 [kan ikke gjøre ferdig]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}#v8-kan-ikke-gjøre-ferdig-det-v9-har-begynt-på) det prosessmotoren har begynt på.
+Har du publisert en v9-versjon av appen, skal du ikke gå tilbake til v8. Versjon 8 [kan ikke gjøre ferdig]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}#v8-kan-ikke-gjøre-ferdig-det-v9-har-begynt-på) det prosessmotoren har begynt på.
 
 {{<children />}}
