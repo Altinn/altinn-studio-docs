@@ -291,7 +291,7 @@ Hvis en app har flere signeringstrinn, kan du sørge for at én person ikke kan 
 
 For eksempel hvis to styremedlemmer skal signere, men samme person ikke kan utføre begge signeringstrinnene.
 
-Unike signaturer virker sammen med `actionRequiredToRead` på signaturdatatypene fra versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.16, med rettelsen fra altinn-studio#22200]] av appen.
+Unike signaturer virker sammen med `actionRequiredToRead` på signaturdatatypene fra versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.17, med rettelsen fra altinn-studio#22200]] av appen.
 
 For å sette opp dette må du legge til det første signaturdataobjektet i listen `<altinn:uniqueFromSignaturesInDataTypes>` for signeringsoppgave to:
 

@@ -38,7 +38,7 @@ or through your own code, set `actionRequiredToRead` to another action. Grant th
 those users and to the service owner. `actionRequiredToWrite` stays an action only the service
 owner has.
 
-If the app uses version [[FIX BEFORE MERGE: first version of Altinn.App after 9.0.0-preview.16, with the fix from altinn-studio#22200]] or later, Altinn Studio Designer sets the
+If the app uses version [[FIX BEFORE MERGE: first version of Altinn.App after 9.0.0-preview.17, with the fix from altinn-studio#22200]] or later, Altinn Studio Designer sets the
 action on the data types when you add a signing task, provided `policy.xml` grants the service
 owner the action for the task. If no rule grants it already, Designer adds a rule that does.
 Designer does not check whether anyone other than the service owner has the action in existing

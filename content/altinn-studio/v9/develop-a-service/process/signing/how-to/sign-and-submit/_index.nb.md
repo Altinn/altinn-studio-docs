@@ -21,7 +21,7 @@ Du har nå en tom prosess med kun start- og slutthendelse.
 ## 2. Legg til signeringsoppgave
 Dra inn en signeringsoppgave i prosessen. Gi oppgaven et navn, f.eks. `utfylling-signering`.
 
-Altinn Studio lager da datatypen for signaturene, og oppgaven krever minst én signatur. Bruker appen versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.16, med rettelsen fra altinn-studio#22200]] eller nyere, setter Studio også `signature-access` på datatypen, så sant `policy.xml` gir tjenesteeieren den handlingen. Gir ingen regel det fra før, legger Studio til en regel som gjør det. Ellers setter du opp dette selv, som vist under [Manuelt oppsett](#manuelt-oppsett-valgfritt). Sjekk også at bare tjenesteeieren har handlingen.
+Altinn Studio lager da datatypen for signaturene, og oppgaven krever minst én signatur. Bruker appen versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.17, med rettelsen fra altinn-studio#22200]] eller nyere, setter Studio også `signature-access` på datatypen, så sant `policy.xml` gir tjenesteeieren den handlingen. Gir ingen regel det fra før, legger Studio til en regel som gjør det. Ellers setter du opp dette selv, som vist under [Manuelt oppsett](#manuelt-oppsett-valgfritt). Sjekk også at bare tjenesteeieren har handlingen.
 
 ## 3. Velg datatype som skal signeres
 Velg datamodellen som medfølger appen, `model`, eller lag din egen datamodell og kom tilbake til dette steget.

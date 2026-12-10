@@ -37,7 +37,7 @@ eller gjennom egen kode, setter du `actionRequiredToRead` til en annen handling.
 handlingen til disse brukerne og til tjenesteeieren. `actionRequiredToWrite` skal fortsatt være
 en handling bare tjenesteeieren har.
 
-Bruker appen versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.16, med rettelsen fra altinn-studio#22200]] eller nyere, setter Altinn Studio Designer
+Bruker appen versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.17, med rettelsen fra altinn-studio#22200]] eller nyere, setter Altinn Studio Designer
 handlingen på datatypene når du legger til en signeringsoppgave, så sant `policy.xml` gir
 tjenesteeieren handlingen for oppgaven. Gir ingen regel det fra før, legger Designer til en regel
 som gjør det. Designer sjekker ikke om andre enn tjenesteeieren har handlingen i regler som finnes

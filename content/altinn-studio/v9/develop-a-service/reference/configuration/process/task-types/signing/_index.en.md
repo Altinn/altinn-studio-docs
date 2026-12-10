@@ -295,7 +295,7 @@ If an application has multiple signing steps it is possible to ensure that one p
 
 Example if two members of the board should sign, but the same person cannot perform both signing steps.
 
-Unique signatures work together with `actionRequiredToRead` on the signature data types from version [[FIX BEFORE MERGE: first version of Altinn.App after 9.0.0-preview.16, with the fix from altinn-studio#22200]] of the app.
+Unique signatures work together with `actionRequiredToRead` on the signature data types from version [[FIX BEFORE MERGE: first version of Altinn.App after 9.0.0-preview.17, with the fix from altinn-studio#22200]] of the app.
 
 To configure this we need to add the first signature dataobject to the list in `<altinn:uniqueFromSignaturesInDataTypes>` for signing task two
 

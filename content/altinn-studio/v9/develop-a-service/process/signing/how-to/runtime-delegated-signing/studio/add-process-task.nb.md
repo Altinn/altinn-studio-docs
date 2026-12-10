@@ -10,7 +10,7 @@ Når du drar inn en signeringsoppgave for brukerstyrt signering i prosessdesigne
 - `minCount` 1 på signaturdatatypen og `runDefaultValidator` på oppgaven, slik at oppgaven krever minst én signatur
 - `maxCount` 0 på signaturdatatypen, altså ingen øvre grense for antallet signaturer
 
-Bruker appen versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.16, med rettelsen fra altinn-studio#22200]] eller nyere, setter Studio også `actionRequiredToRead` og `actionRequiredToWrite` til `signature-access` på datatypene, så sant `policy.xml` gir tjenesteeieren den handlingen for oppgaven. Gir ingen regel det fra før, legger Studio til en regel som gjør det.
+Bruker appen versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.17, med rettelsen fra altinn-studio#22200]] eller nyere, setter Studio også `actionRequiredToRead` og `actionRequiredToWrite` til `signature-access` på datatypene, så sant `policy.xml` gir tjenesteeieren den handlingen for oppgaven. Gir ingen regel det fra før, legger Studio til en regel som gjør det.
 
 Får ikke Studio lagret en slik regel, eller har appen en eldre versjon, legger Studio til datatypene uten handlingene. Da setter du opp handlingene og regelen selv, som vist i fanen **Manuelt oppsett**. Se også [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}).
 
