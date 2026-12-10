@@ -19,6 +19,8 @@ En sikret kodeliste lager du med grensesnittet `IInstanceAppOptionsProvider` og 
 
 Appen sjekker bare at brukeren kan lese instansen som står i adressen til endepunktet. Verdiene i `keyValuePairs` kommer fra den som kaller endepunktet, og brukeren kan endre dem. Det gjelder også verdier du sender med `queryParameters`. Finn derfor ut fra instansen hvem kodelisten gjelder. Slår koden din likevel opp data ut fra en spørringsparameter, for eksempel et organisasjonsnummer eller fødselsnummer, må du selv sjekke at brukeren har tilgang til de dataene.
 
+Appen gir kodelisten til alle som kan lese instansen. Sjekk derfor at reglene i `policy.xml` bare gir lesetilgang til dem som skal få se dataene du slår opp, eller sjekk tilgangen i koden før du returnerer dataene.
+
 Eksempelet under henter avgiveren fra instansen og bruker organisasjonsnummeret til avgiveren i oppslaget:
 
 {{< code-title >}}

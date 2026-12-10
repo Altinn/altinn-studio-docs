@@ -18,6 +18,8 @@ You create a secured code list with the interface `IInstanceAppOptionsProvider` 
 
 The app only checks that the user can read the instance in the address of the endpoint. The values in `keyValuePairs` come from the caller, and the user can change them. This also applies to values you send with `queryParameters` or `mapping`. So work out who the code list is about from the instance. If your code still looks up data based on a query parameter, such as an organisation number or a national identity number, you have to check yourself that the user has access to that data.
 
+The app returns the code list to everyone who can read the instance. So check that the rules in `policy.xml` give read access only to those who may see the data you look up, or check access in your code before you return the data.
+
 The example below gets the instance owner from the instance and uses the instance owner's organisation number in the lookup:
 
 {{< code-title >}}
