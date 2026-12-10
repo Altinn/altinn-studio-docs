@@ -179,7 +179,7 @@ Signeringssteget trenger en layout som bestemmer hva som skal vises til brukeren
 
 Opprett en mappe i `App/ui/` med et navn som er nøyaktig likt prosesstegets ID, for eksempel `Task_2`. I denne mappen oppretter du filen `Settings.json` og en mappe med navn `layouts`. I `Settings.json` setter du `defaultDataType` til datatypen som sidene skal bruke. Uten `defaultDataType` får du feil når appen skal vise signeringssteget.
 
-I `layouts`-mappen oppretter du filene som bestemmer hvordan sidene skal se ut. En signering-layout må ha en komponent som lar brukeren signere: enten `SigningActions`, som viser **Signer**-knappen selv, eller en `ActionButton` med `"action": "sign"`. Med `ActionButton` går prosessen videre med en gang brukeren signerer. Med `SigningActions` signerer brukeren først, og prosessen går videre når noen med `write` klikker på **Send inn skjemaet** etter at alle har signert.
+I `layouts`-mappen oppretter du filene som bestemmer hvordan sidene skal se ut. En signering-layout må ha en komponent som lar brukeren signere: enten `SigningActions`, som viser **Signer**-knappen selv, eller en `ActionButton` med `"action": "sign"`. Med `ActionButton` går prosessen videre med en gang brukeren signerer. Med `SigningActions` signerer brukeren først, og prosessen går videre når noen med `write` klikker på **Send inn skjemaet** etter at alle har signert. Signerer oppgaven skjemadata som hører til oppgaven selv, kan brukeren bare signere med en `ActionButton`, som i [Signer og send inn]({{< relref "/altinn-studio/v9/develop-a-service/process/signing/how-to/sign-and-submit" >}}).
 
 Eksempel på en enkel layout med et read only-tekstfelt og en signeringsknapp kan se sånn her ut:
 

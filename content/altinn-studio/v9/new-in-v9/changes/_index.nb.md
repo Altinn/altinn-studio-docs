@@ -18,6 +18,7 @@ Noen endringer må du gjøre selv:
 - Flytt [koden som kjører når prosessen er ferdig](#iprocessend-er-erstattet-av-ionprocessendedhandler).
 - Oppdater [systemer som bruker API-et til appen](#systemer-som-bruker-api-et-til-appen-får-nye-svar).
 - Følg opp [TODO-ene for signeringsoppgavene](#dette-må-du-sjekke-selv).
+- Rett [oppgaver som signerer egne skjemadata](#brukeren-signerer-skjemadataene-slik-appen-lagrer-dem) hvis de har hjelpefelter eller bruker `SigningActions`.
 - Sett `allowedContributors` på [datatypen for betalingen](#datatypen-for-betalingen-må-være-eid-av-appen) hvis den ikke er `["app:owned"]`.
 
 Andre endringer gjør oppgraderingen for deg, men du bør se over og teste dem:
@@ -181,6 +182,14 @@ Du får også en TODO i disse tilfellene:
 Har appen egen kode som leser eller skriver signaturene eller signeringsstatusene, må koden gjøre det som tjenesteeier.
 
 Se [referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}) for eksempler.
+
+### Brukeren signerer skjemadataene slik appen lagrer dem
+
+Signerer en oppgave skjemadata som hører til oppgaven selv, rydder appen nå dataene når brukeren signerer, ikke når oppgaven er ferdig. Den fjerner `altinnRowId` og [data i skjulte felt](#v9-sletter-data-i-skjulte-felt-som-standard), og signaturen gjelder dataene slik appen lagrer dem.
+
+Datamodellen kan derfor ikke ha hjelpefelter (`shadowFields`). Har den det, stopper bygget med [ALTINNAPP1033]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1033" >}}). Flytt da hjelpefeltene til en egen datamodell som oppgaven ikke signerer.
+
+Brukeren må signere med en `ActionButton` med `sign`, som i [Signer og send inn]({{< relref "/altinn-studio/v9/develop-a-service/process/signing/how-to/sign-and-submit" >}}). `SigningActions` og `POST .../actions` med `sign` signerer ikke lenger slike data.
 
 ### Datatypen for betalingen må være eid av appen
 
