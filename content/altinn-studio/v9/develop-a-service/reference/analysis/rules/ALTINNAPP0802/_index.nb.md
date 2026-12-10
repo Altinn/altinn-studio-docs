@@ -9,8 +9,11 @@ Bygget gir denne advarselen når en PDF viser data fra en datatype med `actionRe
 
 Appen lager PDF-er som tjenesteeier og lagrer dem som `ref-data-as-pdf`. Alle som kan lese den datatypen, ser hele
 PDF-en. Krever en datatype en egen handling for å leses, for eksempel `sensitiveDataRead`, ser bare de som har den
-handlingen dataene i skjemaet. PDF-en viser dataene likevel, til alle som kan lese instansens PDF-er, enten
-`App/config/authorization/policy.xml` gir organisasjonen den handlingen eller ikke.
+handlingen dataene i skjemaet. Data fra datamodellene sidene i PDF-en binder til, kommer med likevel, enten
+`App/config/authorization/policy.xml` gir organisasjonen den handlingen eller ikke. Oppføringer i underskjemaer som en
+`Subform`-komponent eller et sammendrag viser, og vedlegg, kommer med bare når `policy.xml` gir organisasjonen
+handlingen. Ellers mangler PDF-en dem, eller PDF-oppgaven feiler. Alle som kan lese instansens PDF-er, ser det PDF-en
+viser.
 
 Regelen ser på det PDF-en viser:
 
@@ -39,9 +42,9 @@ PDF-ene på instansen, fra alle `pdf`- og `subformPdf`-oppgaver: alle som ikke h
 kan ikke lenger lese dem. Viser PDF-en data fra flere datatyper som krever ulike handlinger, må du holde noe av det
 utenfor PDF-en, fordi `ref-data-as-pdf` bare kan kreve én handling.
 
-I den automatiske PDF-en virker ikke dette på en `Subform`-komponent på toppnivå: PDF-en viser oppføringene
-likevel, hver med `entryDisplayName` som overskrift og komponentene i oppføringen under. Fjern dataene fra begge: hold
-komponentene utenfor i UI-mappen til underskjemaet, og ta dataene ut av `entryDisplayName`. Eller lag PDF-en fra en
-side med `pdfLayoutName`, og hold utenfor alle kolonnene i tabellen som viser dataene.
+I den automatiske PDF-en virker ikke dette på en `Subform`-komponent på toppnivå: kan organisasjonen lese oppføringene,
+viser PDF-en dem likevel, hver med `entryDisplayName` som overskrift og komponentene i oppføringen under. Fjern dataene
+fra begge: hold komponentene utenfor i UI-mappen til underskjemaet, og ta dataene ut av `entryDisplayName`. Eller lag
+PDF-en fra en side med `pdfLayoutName`, og hold utenfor alle kolonnene i tabellen som viser dataene.
 
 Se [Appen lager PDF-en som tjenesteeier]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#appen-lager-pdf-en-som-tjenesteeier).

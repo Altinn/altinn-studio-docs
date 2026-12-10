@@ -23,8 +23,9 @@ Kategori `Authorization`, alvorlighetsgrad **advarsel**.
 Styr innholdet med data fra skjemaet eller prosessen i stedet, eller hold komponenten utenfor PDF-en med
 `components.excludeFromPdf` i UI-mappen dens.
 
-I den automatiske PDF-en virker ikke dette på en `Subform`-komponent på toppnivå: PDF-en viser oppføringene
-likevel. Hold i stedet komponentene utenfor i UI-mappen til underskjemaet, endre `entryDisplayName`, eller lag
-PDF-en fra en side med `pdfLayoutName`.
+I den automatiske PDF-en virker ikke dette på en `Subform`-komponent på toppnivå: PDF-en viser oppføringene likevel.
+Hold i stedet komponenten utenfor i UI-mappen til underskjemaet når uttrykket står der, og endre `entryDisplayName` når
+det står der. Eller lag PDF-en fra en side med `pdfLayoutName`, og hold utenfor alle kolonnene i tabellen som bruker
+det.
 
 Se [Appen lager PDF-en som tjenesteeier]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#appen-lager-pdf-en-som-tjenesteeier).

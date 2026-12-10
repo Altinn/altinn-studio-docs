@@ -62,7 +62,7 @@ Som standard lager appen en PDF som oppsummerer det brukeren har fylt ut, slik s
 
 I v8 laget appen PDF-en med rettighetene til den som flyttet prosessen videre, som regel brukeren. I v9 lager PDF-oppgaven PDF-en som tjenesteeier. For de fleste skjemaer blir PDF-en lik, men innholdet kan endre seg:
 
-- **Data som krever en egen handling for å leses.** Viser PDF-en data fra en datatype med `actionRequiredToRead`, kommer dataene med, også når brukeren ikke har handlingen. Da ser alle som kan lese PDF-ene på instansen, dataene. Hold dataene utenfor PDF-en, eller gi `ref-data-as-pdf` den samme `actionRequiredToRead`.
+- **Data som krever en egen handling for å leses.** Viser PDF-en data fra en datatype med `actionRequiredToRead`, kommer data fra datamodellene sidene binder til, med også når brukeren ikke har handlingen. Da ser alle som kan lese PDF-ene på instansen, dataene. Hold dataene utenfor PDF-en, eller gi `ref-data-as-pdf` den samme `actionRequiredToRead`. Da gjelder handlingen alle PDF-ene på instansen, også kvitteringen til brukeren som sendte inn. Oppføringer i underskjemaer og vedlegg kommer derimot med bare når `App/config/authorization/policy.xml` gir organisasjonen handlingen. I v8 kom de med når brukeren som flyttet prosessen videre, hadde den. Ellers mangler PDF-en dem, eller PDF-oppgaven feiler.
 - **`authContext` i uttrykk.** I PDF-en svarer `["authContext", ...]` for tjenesteeieren, ikke for brukeren.
 - **Kode som krever en innlogget bruker.** Krever `ProcessDataRead` eller en options-provider en bruker, feiler PDF-oppgaven. Advarselen fra bygget ser bare på selve metoden, så sjekk også metodene den kaller.
 
