@@ -1,6 +1,6 @@
 ---
 hidden: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 ### Implementere grensesnittet IOrderDetailsCalculator i C#
