@@ -10,8 +10,8 @@
 {{/* Parse the URL path into components */}}
 {{- $pathParts := split (strings.Trim $relativeURL "/") "/" -}}
 {{- $supportedLanguages := slice -}}
-{{- range .Site.Languages -}}
-  {{- $supportedLanguages = $supportedLanguages | append .Lang -}}
+{{- range hugo.Sites -}}
+  {{- $supportedLanguages = $supportedLanguages | append .Language.Lang -}}
 {{- end -}}
 
 {{/* Determine if first part is a language code */}}

@@ -1,6 +1,7 @@
 ---
 title: Systemoppgaver
-linktitle: Systemoppgaver
+# Den myke bindestreken (U+00AD) lar tittelen dele seg som «System-oppgaver» på smale kort. Den er usynlig ellers.
+linktitle: "System\u00ADoppgaver"
 description: Slik bruker du systemoppgaver til arbeid appen gjør selv
 tags: [altinn-apps, process, bpmn, task, service task, systemoppgave, needsReview]
 ---

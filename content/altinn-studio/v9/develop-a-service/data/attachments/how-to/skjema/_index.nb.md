@@ -3,7 +3,7 @@ title: Slik tar du imot vedlegg i skjemaet
 linktitle: Vedlegg i skjemaet
 description: Slik legger du til en vedleggskomponent i skjemaet og setter opp filtyper, antall filer og merking.
 weight: 10
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Du legger til komponenten `FileUpload` i Designer. Du kan bruke flere vedleggskomponenter i samme skjema. Hvor mange du trenger, avhenger av hvilke dokumenter du ber om, og av hvilke begrensninger du vil sette for hver dokumenttype.
@@ -29,6 +29,8 @@ Komponenten `FileUploadWithTag` finnes ikke lenger. Du bruker `FileUpload` også
 ## Gjøre opplasting obligatorisk
 
 Egenskapen `required` virker ikke på `FileUpload`. Vil du kreve at brukeren laster opp minst én fil, setter du `minNumberOfAttachments` til 1 eller mer. Setter du den til 0, kan brukeren sende inn uten å laste opp noe.
+
+Verdien kan også være et [dynamisk uttrykk]({{< relref "/altinn-studio/v9/develop-a-service/expressions" >}}), slik at opplasting bare er obligatorisk i noen tilfeller. Da setter Designer `minCount` på datatypen til 0, og det er bare skjemaet som sjekker antallet. Serveren sjekker det ikke når brukeren sender inn.
 
 {{< code-title >}}
 App/ui/{taskId}/layouts/{page}.json

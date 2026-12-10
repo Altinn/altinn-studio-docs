@@ -2,7 +2,7 @@
 title: Tekster
 description: De ulike tekstegenskapene du kan bruke for svaralternativer
 weight: 150
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 ## Ledetekst
@@ -26,9 +26,9 @@ Du kan [også lagre den endelige teksten systemet viser for brukeren i datamodel
 
 ## Beskrivelse og hjelpetekst
 
-Hvis du trenger å gi ytterligere informasjon om et alternativ, kan du bruke egenskapene `description` og `helpText`. Komponentene `RadioButtons` og `Checkboxes` kan vise `description` og `helpText`.
+Hvis du trenger å gi mer informasjon om et alternativ, kan du bruke egenskapene `description` og `helpText`. `RadioButtons` og `Checkboxes` viser både `description` og `helpText`. `Dropdown` og `MultipleSelect` viser bare `description`.
 
-Du kan spesifisere beskrivelser og hjelpetekster på samme måte som en ledetekst (`label`), enten i [statiske](../../sources/static/), [dynamiske](../../sources/dynamic/) eller [svaralternativer fra datamodellen](../../sources/from-data-model/).
+Du angir beskrivelser og hjelpetekster på samme måte som en ledetekst (`label`), både i [statiske](../../sources/static/) og [dynamiske](../../sources/dynamic/) kodelister og i [kodelister fra datamodellen](../../sources/from-data-model/).
 
 Klikk på overskriftene nedenfor for å utvide eksemplene.
 
@@ -78,7 +78,7 @@ var options = new AppOptions
 {{% /expandlarge %}}
 
 {{% expandlarge id="from-data-model" header="Svaralternativer basert på repeterende strukturer i datamodellen" %}}
-Legg merke til at egenskapene `label`, `description` og `helpText` også kan være [dynamiske uttrykk]({{< relref "../../../dynamics" >}}) i denne modusen.
+Egenskapene `label`, `description` og `helpText` kan også være [dynamiske uttrykk]({{< relref "../../../dynamics" >}}) i denne modusen.
 
 {{< code-title >}}
 App/ui/{taskId}/layouts/{page}.json

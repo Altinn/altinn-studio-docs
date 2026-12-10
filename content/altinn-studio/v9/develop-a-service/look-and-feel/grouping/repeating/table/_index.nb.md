@@ -4,7 +4,7 @@ linktitle: Tabell
 description: Slik bestemmer du hvilke kolonner, rader og knapper brukeren ser i tabellen til en repeterende gruppe
 weight: 2
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Når radene i en repeterende gruppe ikke er åpne, viser appen dem i en tabell. Med [`edit.mode` satt til `"showAll"`]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/grouping/repeating/edit#mode" >}}) viser appen ingen tabell, og innstillingene på denne siden har ingen virkning. Komponentene i gruppen blir kolonner i tabellen. Du bestemmer selv hvilke kolonner brukeren ser, hvor brede de er, og om brukeren kan redigere direkte i tabellen.
@@ -62,7 +62,7 @@ Med `tableColumns` kan du sette egenskaper for hver kolonne. Nøkkelen er ID-en 
 - `textOverflow` bestemmer hva som skjer når teksten er for lang for cellen:
   - `lineWrap` bestemmer om appen skal korte ned lang tekst. Med `false` viser appen hele teksten. Standardverdien er `true`.
   - `maxHeight` er antallet linjer appen viser før den kutter resten av teksten og setter inn tre prikker (…). Standardverdien er `2`. Med `0` viser appen hele teksten.
-- `hidden` skjuler kolonnen, se [Skjule kolonner](#skjule-kolonner).
+- `hidden` skjuler kolonnen. Se [Skjule kolonner](#skjule-kolonner).
 - `editInTable` lar brukeren redigere komponenten direkte i tabellen. Standardverdien er `false`. Se [Redigere direkte i tabellen](#redigere-direkte-i-tabellen).
 - `showInExpandedEdit` bestemmer om komponenten skal være med når brukeren åpner raden. Standardverdien er `true`. Se [Redigere noen felter i tabellen](#redigere-noen-felter-i-tabellen).
 
@@ -85,6 +85,7 @@ App/ui/{taskId}/layouts/{page}.json
       }
     },
     "postnummer": {
+      "width": "15%",
       "alignText": "right"
     },
     "poststed": {
@@ -299,7 +300,7 @@ App/ui/{taskId}/layouts/{page}.json
 
 ### Slå sammen celler og skjule kolonner i de faste radene
 
-En celle i en fast rad kan strekke seg over flere kolonner. Det gjør du med `cellStyle.colSpan`. Du må fjerne cellene som den sammenslåtte cellen dekker fra listen. Hvis du setter dem til `null`, blir de tomme celler i en ekstra kolonne.
+En celle i en fast rad kan strekke seg over flere kolonner. Det gjør du med `cellStyle.colSpan`. Du må fjerne cellene den sammenslåtte cellen dekker, fra listen. Hvis du setter dem til `null`, blir de tomme celler i en ekstra kolonne.
 
 Hvis du vil skjule en kolonne bare i de faste radene, setter du `columnOptions.hidden` på cellen i den første overskriftsraden (`"header": true`) i `rowsBefore` eller `rowsAfter`. Innstillingen gjelder bare radene i samme liste. Du kan bruke `true` eller et uttrykk.
 

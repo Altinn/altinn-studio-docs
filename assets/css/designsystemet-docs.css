@@ -5,14 +5,20 @@
   Bredder er i px, fordi temaet setter rem til 10 px (se designsystemet-site.css). Brytepunktene er i em, som i media queries alltid er 16 px.
 */
 
+/*
+  Rammen vokser til 1920 px. Fra 1440 px vokser alle kolonnene jevnt med vinduet:
+  sidemenyen fra 272 til 300 px (10 %), innholdet fra 757 til 1024 px og «På denne siden» fra 256 til 384 px (50 %).
+  Alt innholdet stopper på samme bredde, så kode og tabeller står kant i kant med teksten.
+*/
 .docs-layout {
-  --docs-sidebar-width: 272px;
-  --docs-toc-width: 256px;
+  --docs-sidebar-width: clamp(272px, 5.833vw + 188px, 300px);
+  --docs-toc-width: clamp(256px, 26.667vw - 128px, 384px);
+  --docs-content-max-width: 1024px;
 
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ds-size-8);
-  max-width: 1440px;
+  max-width: 1920px;
   margin-inline: auto;
   padding: var(--ds-size-6) var(--ds-size-4) var(--ds-size-15);
   box-sizing: border-box;
@@ -30,6 +36,10 @@
 :where(.docs-layout) :where(h1, h2, h3, h4, h5, h6, p, a, li, td, th, dt, dd, strong, b, em, figcaption, label, summary, button) {
   font-family: inherit;
 }
+/* Temaet lager fet skrift med en egen skrifttype (DIN-bold) og vekt 400. Uten den skrifttypen må fet tekst få vekten tilbake. */
+:where(.docs-layout) :where(strong, b) {
+  font-weight: var(--ds-font-weight-semibold);
+}
 /* Temaet gir lenker en strek under med border-bottom. Lenkene i rammen og komponentene har egen understreking. */
 :where(.docs-sidebar, .docs-menu-dialog, .docs-breadcrumbs, .docs-toc, .docs-page-footer, .docs-overview, .docs-content .ds-card) a {
   border-bottom: 0;
@@ -44,6 +54,17 @@
   font-size: var(--ds-body-md-font-size);
   line-height: var(--ds-body-long-md-line-height);
 }
+/*
+  Brødsmulene, sidehodet, innholdet og bunnen av siden blir ikke bredere enn --docs-content-max-width.
+  Forsiden (.docs-landing) fyller hele kolonnen, fordi brytepunktene der følger bredden på innholdet.
+*/
+:where(.docs-main:not(.docs-landing)) > * {
+  max-width: var(--docs-content-max-width);
+}
+/* Temaet gjør tabeller 98 % brede (#body-inner table i custom.css). Her er de like brede som resten av innholdet, og ruller fortsatt sidelengs når de er for brede. */
+:where(.docs-content) > table {
+  width: 100%;
+}
 :where(.docs-content) :where(p, ul, ol, li, dl, dd, dt, td, th, blockquote):where(:not([class*='ds-'])) {
   font-size: inherit;
   line-height: inherit;
@@ -57,6 +78,14 @@
 :where(.docs-content) h2:where(:not(.ds-heading)) {
   margin-block-start: var(--ds-size-15);
   font-size: var(--ds-heading-sm-font-size);
+}
+/* Starter innholdet med en overskrift, står den like tett under streken i sidehodet som et avsnitt ville gjort. */
+:where(.docs-content) > :first-child {
+  margin-block-start: 0;
+}
+/* Kortene med undersidene får mer luft over seg enn et nytt avsnitt, så de skiller seg fra teksten foran. */
+:where(.docs-content) > * + .studio-grid {
+  margin-block-start: var(--ds-size-10);
 }
 :where(.docs-content) h3:where(:not(.ds-heading)) {
   font-size: var(--ds-heading-xs-font-size);
@@ -82,6 +111,13 @@
 /* Nummererte lister er som regel steg i en fremgangsmåte. Hvert steg får mer luft, så stegene ikke flyter sammen. */
 :where(.docs-content) :where(ol):where(:not([role='list'], .ds-list--unstyled)) > li {
   margin-block: var(--ds-size-6);
+}
+/*
+  Temaet legger sirkelen med tallet 1 px utenfor venstre kant av innholdet, og innholdet har overflow: auto (.highlightable i theme.css).
+  Da blir venstre kant av sirkelen kuttet. Regelen flytter sirkelen 1 px inn og gjør luften til teksten 1 px mindre, så teksten står der den sto.
+*/
+:where(.docs-content) :where(ol):where(:not([role='list'], .ds-list--unstyled)) > li::before {
+  margin-inline: -45px 14px;
 }
 /* Kode i et steg står under teksten i steget, med litt luft. */
 :where(.docs-content) :where(li) > :where(.highlight, pre) {
@@ -253,7 +289,6 @@
 }
 .docs-lead {
   color: var(--ds-color-neutral-text-subtle);
-  max-width: 70ch;
 }
 .docs-page-meta {
   display: flex;
@@ -288,7 +323,8 @@
 }
 
 /*
-  På denne siden: overskriftene på nivå 2 er litt tykkere, og nivå 3 er rykket inn under dem.
+  På denne siden: tittelen er en liten etikett med store bokstaver, så den skiller seg fra lenkene under.
+  Overskriftene på nivå 2 er litt tykkere, og nivå 3 er rykket inn under dem.
   Overskriften brukeren leser, er markert med strek og bakgrunn.
   Lenkene får letter-spacing fra Designsystemet, fordi temaet setter en egen verdi på alle lenker.
   Listen er skjult til skjermen er stor nok, se «Svært store skjermer».
@@ -297,10 +333,14 @@
   display: none;
 }
 .docs-toc-title {
-  margin: 0 0 var(--ds-size-2);
+  margin: 0 0 var(--ds-size-3);
   padding-inline-start: var(--ds-size-3);
   color: var(--ds-color-neutral-text-subtle);
+  font-size: var(--ds-body-xs-font-size);
+  line-height: var(--ds-body-xs-line-height);
   font-weight: var(--ds-font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 .docs-toc-list .docs-toc-list {
   margin-block-end: var(--ds-size-2);
@@ -479,6 +519,7 @@
 */
 .docs-layout.docs-layout--landing {
   gap: 0;
+  max-width: 1440px;
   padding: 0;
 }
 .docs-layout--landing .docs-mobile-nav {

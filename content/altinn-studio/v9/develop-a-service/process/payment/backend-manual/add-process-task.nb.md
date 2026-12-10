@@ -1,10 +1,10 @@
 ---
 hidden: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
-> Her beskrives hvordan du setter opp en betalingsoppgave i prosessen. Dette involverer flere steg i flere konfigurasjonsfiler.
-> Hvis du bruker Altinn Studio Designer, setter systemet opp all denne konfigurasjonen automatisk når du legger til betalingsoppgaven i prosessen.
+> Her ser du hvordan du setter opp en betalingsoppgave i prosessen. Det krever endringer i flere konfigurasjonsfiler.
+> Hvis du bruker Altinn Studio Designer, setter Altinn Studio opp alt dette automatisk når du legger til betalingsoppgaven i prosessen.
 
 ### Opprette to datatyper for å lagre betalingsinformasjon
 
@@ -48,18 +48,18 @@ App/config/applicationmetadata.json
 }
 ```
 
-Det er viktig å sette `allowedContributors` til `"app:owned"`. Det gjør at du ikke kan redigere disse dataene via API-et til appen, men bare via appen selv.
+Sett `allowedContributors` til `"app:owned"`. Da kan bare appen selv endre dataene, ikke andre gjennom API-et til appen.
 
 Du kan bruke andre ID-er, men de må være de samme som ID-ene du legger inn i `paymentDataType` og `paymentReceiptPdfDataType` i prosessteget, som vist i punktet under.
 
-### Utvide app-prosessen med payment task
+### Utvide prosessen med en betalingsoppgave
 
 Du må legge til et prosessteg og en gateway i `App/config/process/process.bpmn`, som i eksemplet nedenfor.
 
-Betaling bruker tre user actions. Hvis appen bruker Altinn-brukergrensesnittet, kaller systemet disse automatisk når du står i betalingssteget. Hvis du bare bruker API-et, må du kalle disse manuelt via `/actions`-endepunktet.
-- `pay`: Setter i gang betalingen, ofte ved å gjøre API-kall til betalingsbehandler. Systemet lagrer informasjon og status om den igangsatte betalingen i en JSON-datatype som du angir i prosesssteget for betaling.
-- `confirm`: Du kaller denne når betalingen er ferdig gjennomført, for å drive prosessen videre til neste steg.
-- `reject`: Hvis sluttbrukeren ser noe feil med ordren, kan vedkommende trykke **Tilbake** i betalingssteget. Da kansellerer systemet betalingen og sletter informasjon om den avbrutte betalingen. En gateway angir hvilket prosessteg du deretter går til, som eksemplifisert nedenfor.
+Betalingssteget bruker tre handlinger. Bruker appen Altinn-brukergrensesnittet, sender appen dem for deg. Bruker du bare API-et, sender du `pay` til `/actions`-endepunktet, og `confirm` og `reject` til `process/next`-endepunktet med handlingen i `action`.
+- `pay`: Starter betalingen, vanligvis med et API-kall til betalingsbehandleren. Appen lagrer informasjon om betalingen og statusen i JSON-datatypen du angir i betalingssteget.
+- `confirm`: Flytter prosessen videre til neste steg når betalingen er fullført.
+- `reject`: Ser brukeren noe feil i bestillingen, kan de klikke **Tilbake** i betalingssteget. Da avbryter appen betalingen og sletter informasjonen om den. En gateway bestemmer hvilket steg prosessen går til etterpå, som i eksempelet under.
 
 {{< code-title >}}
 App/config/process/process.bpmn
@@ -123,9 +123,9 @@ App/config/process/process.bpmn
       <bpmn:incoming>Flow_g1_end</bpmn:incoming>
     </bpmn:endEvent>
 ```
-NB: Verdien til noden `<altinn:paymentDataType>paymentInformation</altinn:paymentDataType>` må være den samme som ID-en til datatypen du konfigurerte i forrige steg. Det samme gjelder datatypen for PDF-kvittering.
+Verdien i `<altinn:paymentDataType>` må være den samme som ID-en til datatypen fra forrige steg. Det samme gjelder datatypen for betalingskvitteringen.
 
-### Legge til sidegruppe for betaling
+### Legge til sider for betalingssteget
 
 - Legg til en mappe under `App/ui` med samme navn som ID-en til betalingsoppgaven. I eksempelet over er ID-en `Task_2`, så mappen må hete `Task_2`.
 - Legg til `Settings.json` i mappen. Sett `defaultDataType` til datamodellen som betalingssteget skal bruke:
@@ -144,7 +144,7 @@ NB: Verdien til noden `<altinn:paymentDataType>paymentInformation</altinn:paymen
   }
   ```
 
-- Opprett mappen `App/ui/Task_2/layouts`, og legg til layout-filen `payment.json` med dette innholdet:
+- Opprett mappen `App/ui/Task_2/layouts`, og legg til layoutfilen `payment.json` med dette innholdet:
 
   {{< code-title >}}
   App/ui/Task_2/layouts/payment.json
@@ -167,4 +167,4 @@ NB: Verdien til noden `<altinn:paymentDataType>paymentInformation</altinn:paymen
   }
   ```
 
-  Dette er nødvendig for at betaling skal fungere. Uten dette viser betalingssteget ditt bare en hvit side.
+  Uten denne filen viser betalingssteget bare en hvit side.

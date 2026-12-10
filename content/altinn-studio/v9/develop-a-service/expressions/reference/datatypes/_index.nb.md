@@ -2,7 +2,7 @@
 title: Datatyper
 linktitle: Datatyper
 description: Oversikt over datatyper som brukes i uttrykk.
-tags: [dynamics, expressions, needsReview]
+tags: [dynamics, expressions, Reviewed]
 toc: true
 ---
 
@@ -31,16 +31,18 @@ Noen strenger kan også konverteres til andre datatyper:
 | -------------------------------------------------- | -------------------------- | -------------------------- |
 | Heltall med eller uten negativt fortegn            | [Tall](#tall)              | `3`, `-8`, `71254`         |
 | Desimaltall med eller uten negativt fortegn        | [Tall](#tall)              | `3.14`, `-33.0`, `123.123` |
-| `true` eller `false` med små eller store bokstaver | [Boolsk](#boolske-verdier) | `true`, `True`, `FALSE`    |
-| `null` med små eller store bokstaver               | [Null](#null)              | `null`, `Null`, `NULL`     |
+| `true` eller `false` med små bokstaver             | [Boolsk](#boolske-verdier) | `true`, `false`            |
+| `null` med små bokstaver                           | [Null](#null)              | `null`                     |
 
 Alle andre strenger enn de i tabellen over vil gi feilmelding hvis de forsøkes konvertert til andre typer.
+
+Når appen sammenligner verdier som strenger, for eksempel med `equals`, skiller den ikke mellom store og små bokstaver i `true`, `false` og `null`. `"True"` er altså lik `"true"`. Men `"True"` kan ikke brukes der en funksjon forventer en boolsk verdi.
 
 ### Tall
 
 Tallverdier gjelder positive og negative heltall og desimaltall. Noen strenger konverteres også automatisk til en tallverdi, som vist i tabellen til strenger over. For at konvertering av en streng til et tall skal fungere, må strengen oppfylle følgende:
 
-- strengen inneholder bare et tall, ingen annen tekst foran eller bak tallet
+- strengen inneholder bare et tall, ingen annen tekst foran eller bak tallet (mellomrom foran og bak er greit)
 - negativt fortegn (`-`) kan brukes, men positivt fortegn (`+`) støttes ikke
 - desimaltall må representeres med punktum, ikke komma
 - tusenskilletegn eller annen tallformattering støttes ikke
@@ -56,8 +58,8 @@ Boolske verdier omfatter `true` (sann) og `false` (usann). Når du kaller en fun
 
 - tallene `1` og `0` fungerer som henholdsvis `true` og `false`
 - strengene `"1"` og `"0"` fungerer likt som tallene (og blir henholdsvis `true` og `false`)
-- strengene `"true"` og `"false"` konverteres også til en boolsk verdi
-- verdien [`null`](#null) fungerer likt som `false`
+- strengene `"true"` og `"false"` med små bokstaver konverteres også til en boolsk verdi
+- verdien [`null`](#null) og strengen `"null"` fungerer likt som `false`
 
 Alle andre verdier gir en feilmelding hvis de sendes til en funksjon som forventer en boolsk verdi. Legg merke til
 at disse reglene er litt forskjellige fra reglene til [strenger](#strenger). Det er dermed forskjell på hvilke verdier
@@ -97,7 +99,8 @@ Noen eksempler på gyldige datoformater:
 - `2023-10-30T14:54:00.000` (antatt å være i lokal tidssone)
 - `2023-10-30T14:54:00` (antatt å være i lokal tidssone, uten millisekunder)
 - `2023-10-30` (bare dato, antatt å være midnatt i lokal tidssone)
-- `2023` (bare år, antatt å være midnatt 1. januar i lokal tidssone)
+
+Et årstall alene, som `2023`, er ikke en gyldig dato og gir en feilmelding.
 
 {{% notice info %}}
 Det er viktig å merke seg at datoer som inkluderer en tidssoneforskyvning (eller `Z` for UTC) blir konvertert til
@@ -112,12 +115,12 @@ Av denne grunn kan det være å foretrekke å spesifisere datoer og tider uten e
 
 ### Lister
 
-Siden hele uttrykksspråket er bygget opp av lister, er det ikke mulig å spesifisere lister direkte. Derfor har vi en egen funksjon som lager en liste av parametrene, nemlig [`list`](../functions/#func-list).
+Siden hele uttrykksspråket er bygget opp av lister, er det ikke mulig å spesifisere lister direkte. Derfor har vi en egen funksjon som lager en liste av parametrene, nemlig [`list`]({{< relref "/altinn-studio/v9/develop-a-service/expressions/reference/functions" >}}#func-list).
 En liste kan bestå av et ubegrenset antall elementer. Elementene kan ha hvilken som helst type, men vær oppmerksom på at funksjoner som tar imot en liste som en parameter ofte stiller krav til hva slags type elementene har.
 
 ### Objekter
 
-Uttrykksspråket har ikke noe støtte for JSONs objektsyntaks, men det er mulig å lage objekter ved hjelp av [funksjonen `object`](../functions/#func-object).
+Uttrykksspråket har ikke noe støtte for JSONs objektsyntaks, men det er mulig å lage objekter ved hjelp av [funksjonen `object`]({{< relref "/altinn-studio/v9/develop-a-service/expressions/reference/functions" >}}#func-object).
 Et objekt kan ha et ubegrenset antall par av nøkler og verdier. Nøklene må være [strenger](#strenger), mens verdiene kan være av hvilken som helst type.
 
 ## Streng eller mindre streng sammenligning?
@@ -139,10 +142,4 @@ Hvis du ønsker mindre streng sammenligning, kan du for eksempel konstruere et u
 ]
 ```
 
-Husk også at konvertering til [boolsk verdi](#boolske-verdier) tillater flere alternativer enn strenger
-(som `equals` forventer). Siden funksjonen `or` forventer boolske verdier som argumenter, og verdiene
-`0`, `false` og `null` allerede tillates som boolske verdier vil følgende fungere likt som uttrykket over:
-
-```json
-["or", ["dataModel", "My.Path"], ["equals", ["dataModel", "My.Path"], ""]]
-```
+Du kan ikke gjøre uttrykket kortere ved å bruke en boolsk funksjon som `not` direkte på verdien. Konvertering til [boolsk verdi](#boolske-verdier) godtar bare `0`, `1`, `true`, `false` og `null`, også når de står som tekst. Tom tekst, andre tall og annen tekst gir en feilmelding. Derfor er det tryggest å sammenligne med `equals`, som i eksempelet over.

@@ -12,6 +12,10 @@ brukt i forbindelse med dynamikk eller beregninger i skjema, men som ikke er en 
 Ved å ta i bruk funksjonalitet for hjelpefelt kan man lagre all slike data sammen med øvrig skjemadata underveis, for å
 så fjerne unødvendig data før det hentes ut til f.eks. fagsystem eller lignende.
 
+{{% notice warning %}}
+Hjelpefelter er vanlige felt i skjemadataene frem til oppgaven er ferdig. Opplysninger brukeren ikke skal se, legger du i en egen datatype i stedet. Se [beskyttede data](/nb/altinn-studio/v8/concepts/data-model/restricted-data/). Kontroller verdiene i hjelpefeltene i koden før appen bruker dem.
+{{% /notice %}}
+
 {{% notice info %}}
 For å kunne ta i bruk hjelpefelter-funksjonalitet må appen bruke version 7.9.0 eller nyere av pakkene Altinn.App.Api
 og Altinn.App.Core.

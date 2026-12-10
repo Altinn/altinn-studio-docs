@@ -3,14 +3,14 @@ title: Oversette tekster i appen
 description: Slik lar du brukeren velge språk for tekstene i appen.
 weight: 60
 toc: true
-tags: [needsReview, translate]
+tags: [Reviewed, translate]
 ---
 
-Du oversetter tekstene i appen ved å legge til flere tekstressursfiler – én fil per språk. Se {{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}} for mer om disse filene.
+Du oversetter tekstene i appen ved å legge til flere tekstressursfiler – én fil per språk. Se [Tekster]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}) for mer om disse filene.
 
-Under ser du et eksempel på norsk og engelsk:
+Appen har innebygde tekster for språkvelgeren på bokmål, nynorsk og engelsk. Du trenger bare å legge inn disse tekstene selv hvis du vil endre dem, eller hvis appen har et annet språk.
 
-`resource.nb.json`:
+Under ser du et eksempel på bokmål og engelsk:
 
 {{< code-title >}}
 App/config/texts/resource.nb.json
@@ -21,7 +21,7 @@ App/config/texts/resource.nb.json
   "language": "nb",
   "resources": [
     {
-      "id": "language.selector.label",
+      "id": "language.language_selection",
       "value": "Språk"
     },
     {
@@ -36,8 +36,6 @@ App/config/texts/resource.nb.json
 }
 ```
 
-`resource.en.json`:
-
 {{< code-title >}}
 App/config/texts/resource.en.json
 {{< /code-title >}}
@@ -47,7 +45,7 @@ App/config/texts/resource.en.json
   "language": "en",
   "resources": [
     {
-      "id": "language.selector.label",
+      "id": "language.language_selection",
       "value": "Language"
     },
     {
@@ -76,7 +74,7 @@ App/ui/Settings.json
 }
 ```
 
-Du kan overstyre innstillingen for en oppgave i `App/ui/<TaskId>/Settings.json`. Da legger du `showLanguageSelector` under `pages`:
+Du kan overstyre innstillingen for en oppgave i `App/ui/{taskId}/Settings.json`. Da legger du `showLanguageSelector` under `pages`:
 
 {{< code-title >}}
 App/ui/{taskId}/Settings.json
@@ -91,11 +89,11 @@ App/ui/{taskId}/Settings.json
 }
 ```
 
-Se [innstillinger for sider og oppgaver](/nb/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings/) for hvordan felles innstillinger og overstyringer virker.
+Se [innstillinger for sider og oppgaver]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings" >}}) for hvordan felles innstillinger og overstyringer virker.
 
-## Hvordan appen velger språk
+## Slik velger appen språk
 
-Appen velger det første språket i denne rekkefølgen som den har tekstressurser for:
+Appen går gjennom listen i rekkefølge og velger det første språket den har tekstressurser for:
 
 1. Språket i URL-parameteren `lang`.
 2. Brukerens tidligere valg, lagret i en informasjonskapsel.
@@ -103,8 +101,8 @@ Appen velger det første språket i denne rekkefølgen som den har tekstressurse
 4. Bokmål (`nb`), nynorsk (`nn`), deretter engelsk (`en`).
 5. Det første tilgjengelige språket i appen.
 
-Du kan dele en lenke med `?lang=en` for å åpne appen på engelsk. Hvis URL-en allerede har parametre, bruker du `&lang=en`. Appen hopper over språk den ikke støtter.
+Du kan dele en lenke med `?lang=en` for å åpne appen på engelsk. Hvis URL-en allerede har parametere, bruker du `&lang=en`. Appen hopper over språk den ikke støtter.
 
-URL-parameteren overstyrer språket for denne åpningen av appen og lagrer ikke et nytt språkvalg. Når brukeren velger et språk i språkvelgeren, lagrer appen valget i en informasjonskapsel og fjerner `lang` fra URL-en.
+URL-parameteren gjelder bare når brukeren åpner appen med lenken, og lagrer ikke et nytt språkvalg. Når brukeren velger et språk i språkvelgeren, lagrer appen valget i en informasjonskapsel og fjerner `lang` fra URL-en.
 
-Denne rekkefølgen gjelder valg av språk for appen. Den betyr ikke at en manglende tekstnøkkel automatisk hentes fra et annet språk. Sørg for at tekstressursene inneholder tekstene appen bruker.
+Rekkefølgen avgjør bare hvilket språk appen bruker. Hvis en tekst mangler i tekstressursfilen for språket brukeren har valgt, henter ikke appen teksten fra en annen tekstressursfil. Hvis Altinn har en innebygd tekst for nøkkelen, for eksempel for språkvelgeren, bruker appen den. Ellers viser appen tekstnøkkelen, for eksempel `felt.kommentar`. Sørg for at tekstressursene inneholder tekstene appen bruker.

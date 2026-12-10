@@ -25,7 +25,7 @@ Appen har ett eller flere underskjemaer. Denne veiledningen forklarer ikke hvord
 
 Listen viser UI-mappene som har `"type": "subform"` i `Settings.json`, og mappene en **Tabell for underskjema** åpner. Altinn Studio holder valget oppdatert. Gir du underskjemaet et nytt navn, endrer Studio `subformUiFolder`. Sletter du underskjemaet, fjerner Studio innstillingen, og du må velge et underskjema på nytt.
 
-Er oppgaven satt opp med `subformComponentId` og `subformDataTypeId` fra før, stopper bygget med [ALTINNAPP0602]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0602" >}}) til de gamle innstillingene er borte. Panelet fjerner dem ikke når du velger et underskjema. Kjør `studioctl app upgrade v9`, som skriver om oppgaven for deg. Kan ikke oppgraderingen skrive om oppgaven, lister den oppgaven som noe du må gjøre selv. Se [hva oppgraderingen endrer for PDF av underskjema]({{< relref "/altinn-studio/v9/new-in-v9/upgrade#pdf-av-underskjema-bruker-ui-mappen-til-underskjemaet" >}}).
+Er oppgaven satt opp med `subformComponentId` og `subformDataTypeId` fra før, stopper bygget med [ALTINNAPP0602]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0602" >}}) til de gamle innstillingene er borte. Panelet fjerner dem ikke når du velger et underskjema. Kjør `studioctl app upgrade v9`, som skriver om oppgaven for deg. Kan ikke oppgraderingen skrive om oppgaven, lister den oppgaven som noe du må gjøre selv. Se [hva oppgraderingen endrer for PDF av underskjema]({{< relref "/altinn-studio/v9/new-in-v9/changes#pdf-av-underskjema-bruker-ui-mappen-til-underskjemaet" >}}).
 
 ### process.bpmn
 
