@@ -26,14 +26,13 @@ men ikke den. En sekvensflyt som en gateway rett etter en signeringsoppgave bare
 (`["equals", ["gatewayAction"], "reject"]`), teller ikke. To alternative signeringsoppgaver
 som begge sender instansen tilbake til skjemaet ved `reject`, kan derfor dele signaturdatatype.
 
-Regelen er litt annerledes i v8. Der sjekker den alle signeringsoppgavene i
+Regelen er litt annerledes i v8. Der er den en advarsel, og den sjekker alle signeringsoppgavene i
 `config/process/process.bpmn`, og `minCount` gjelder i oppgaven når `<altinn:runDefaultValidator>`
 er `true`, eller når `taskId` på signaturdatatypen er oppgaven. Regelen melder også fra når `<altinn:signatureDataType>` er tom eller oppgir en id
 som ikke er id-en til en datatype i `config/applicationmetadata.json`, og `<altinn:runDefaultValidator>` ikke er
 `true`. Da setter du `<altinn:signatureDataType>` til id-en til datatypen oppgaven lagrer signaturene i.
 
-Kategori `Process`, alvorlighetsgrad **advarsel**. Det er en advarsel fordi appen kan ha en egen
-validator som krever signaturene.
+Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
 
 Du retter det slik:
 
@@ -45,7 +44,7 @@ Når du legger til en signeringsoppgave i Altinn Studio Designer, setter Designe
 `runDefaultValidator` og `minCount` for deg, og gir oppgaven en egen signaturdatatype.
 
 Krever en egen validator i appen signaturene i alle signeringsoppgavene, kan du undertrykke
-advarselen. Legg da til `ALTINNAPP1031` i `NoWarn` i prosjektfilen. `NoWarn` slår av regelen for
+feilen. Legg da til `ALTINNAPP1031` i `NoWarn` i prosjektfilen. `NoWarn` slår av regelen for
 hele appen, så gjør det bare når alle signeringsoppgavene er dekket. Sjekk det på nytt hver gang du
 endrer prosessen:
 
