@@ -9,7 +9,7 @@ build:
   list: never
   render: always
 ---
-Dette beslutningstreet er oppdatert 8. desember 2026. [Åpne presentasjonen med UI-illustrasjoner](../diskusjonsgrunnlag/).
+Dette beslutningstreet er oppdatert 11. desember 2026. [Åpne presentasjonen med UI-illustrasjoner](../diskusjonsgrunnlag/).
 
 Trærne under «Vedtatt» viser regler, ikke åpne alternativer. Punktene under «Fortsatt åpent» er ikke besluttet. Tidligere valg om implisitt deteksjon er erstattet av et eksplisitt flagg.
 
@@ -85,8 +85,8 @@ Ved aksept lager Altinn assignment fra eieren til systembrukeren etter flagget o
 - Med `vendorLocked=true` gir lister for egen virksomhet Rightholder, også med bare enkeltrettigheter, og fullmaktssett gir Agent.
 - Senere gir det første settet Agent, og den første fullmakten fra en endringsforespørsel gir Rightholder. Fjerner leverandøren låsen, får systembrukeren den som mangler.
 - Rightholder eller Agent gir **Brukere**, og Agent gir Klientadministrasjon.
-- Ingen kan fjerne Rightholder eller Agent fra en systembruker. De forsvinner bare når systembrukeren slettes.
-- Siden ingen kan legge til en systembruker, kan en underenhet ikke få andre fullmakter enn hovedenheten gjennom systembrukeren til hovedenheten. Fullmakter gitt på hovedenheten gjelder alle underenhetene. Trenger en underenhet egne fullmakter, må leverandøren sende en egen forespørsel for underenheten, så den får sin egen systembruker.
+- Klientadministratoren kan fjerne Agent og legge den til igjen. Det fjerner alle klientene, og en låst systembruker som får Agent igjen, har ingen klienter. Tilgangsstyreren kan fjerne Rightholder og legge den til igjen, men bare med `vendorLocked=false`. Med `vendorLocked=true` kan ingen fjerne Rightholder. Alt forsvinner når noen sletter systembrukeren (vedtatt 11. desember 2026, erstatter vedtaket 8. desember om at ingen kan fjerne Rightholder eller Agent).
+- Kunden kan ikke legge en systembruker til en underenhet, så en underenhet kan ikke få andre fullmakter enn hovedenheten gjennom systembrukeren til hovedenheten. Fullmakter gitt på hovedenheten gjelder alle underenhetene. Trenger en underenhet egne fullmakter, må leverandøren sende en egen forespørsel for underenheten, så den får sin egen systembruker.
 
 Agent for systembrukere som ikke er agent-systembrukere i dag, krever at sikkerhetsvurderingen av klientfullmakter er godkjent.
 
@@ -166,10 +166,50 @@ graph TD
 - BFF-en i frontend deler systembrukeren i rader. Vi endrer ikke API-et i Authentication for listene.
 - Siden for et sett heter system + `name` på settet. `name` er påkrevd (vedtatt 25. november 2026).
 - Virksomheten kan knytte samme klient til flere rader. Systembrukeren får summen.
-- **Slett systembruker** sletter hele systembrukeren, med alle settene. Bekreftelsen sier det.
+- **Slett systembruker** sletter hele systembrukeren, med alle settene. Bekreftelsen sier det. Ved siden av står en knapp som bare fjerner systembrukeren fra Klientadministrasjon, med alle klientene (se «Fjerne og slette systembrukere»).
 - API-et for å knytte en klient viser til systembrukeren, id-en til settet og klienten.
 - Altinn vurderer «komplett» per rad.
 - Uansett hvilken rad virksomheten åpner, viser flaten på klienten fullmakter systembrukeren har fra klienten utenfor settet.
+
+## Vedtatt: Fjerne og slette systembrukere
+
+Vedtatt 11. desember 2026. Erstatter vedtaket 8. desember om at ingen kan fjerne Rightholder eller Agent. Hvem som kan slette systembrukeren, avhenger av siden og av forholdene systembrukeren har til virksomheten.
+
+{{< mermaid >}}
+graph TD
+  START["Brukeren åpner systembrukeren"] --> PAGE{"Hvilken side?"}
+  PAGE -->|Brukere| B_ACT{"Fjerne fra listen eller slette?"}
+  PAGE -->|Klientadministrasjon| K_ACT{"Fjerne fra listen eller slette?"}
+  B_ACT -->|Fjerne| B_LOCK{"vendorLocked?"}
+  B_LOCK -->|false| B_REM["Tilgangsstyreren fjerner Rightholder med fullmaktene for egen virksomhet, og kan legge den til igjen"]
+  B_LOCK -->|true| B_NO["Ikke lov. Bare sletting"]
+  B_ACT -->|Slette| B_AGENT{"Har systembrukeren Agent?"}
+  B_AGENT -->|Nei| B_TS["Tilgangsstyrer kan slette"]
+  B_AGENT -->|Ja| B_HADM["Hovedadministrator kan slette"]
+  K_ACT -->|Fjerne| K_REM["Klientadministratoren fjerner Agent med alle klientene, og kan legge den til igjen uten klienter"]
+  K_ACT -->|Slette| K_RH{"Har systembrukeren Rightholder?"}
+  K_RH -->|Nei| K_KA["Klientadministrator kan slette"]
+  K_RH -->|Ja| K_HADM["Hovedadministrator kan slette"]
+  B_TS --> DEL["Authentication setter systembrukeren som slettet. Deretter fjerner Access Management forholdet på siden, og raden forsvinner"]
+  B_HADM --> DEL
+  K_KA --> DEL
+  K_HADM --> DEL
+  DEL --> SYNC["Når Register får statusen, fjerner Access Management resten"]
+{{< /mermaid >}}
+
+- **To knapper på begge sidene.** Den ene fjerner systembrukeren fra listen, med alle fullmaktene som hører til siden. Den andre sletter hele systembrukeren. Knappen for sletting heter **Slett bruker** på **Brukere** og **Slett systembruker** i Klientadministrasjon. Navnet på den andre knappen er ikke bestemt.
+- **Knappen er slått av når brukeren ikke har lov**, med en forklaring. Authentication får et endepunkt som svarer på om den innloggede brukeren kan slette systembrukeren, og hvorfor ikke.
+- **Hovedadministrator** betyr tilgangspakken Hovedadministrator. Det holder ikke å være både tilgangsstyrer og klientadministrator.
+- **Authentication sletter først.** Feiler det, fjerner ikke GUI-et forholdet, og systembrukeren blir stående. Fra slettingen får systembrukeren ikke token.
+- **Legge til igjen.** Klientadministratoren kan legge til alle låste systembrukere med fullmaktssett og alle åpne. Tilgangsstyreren kan legge til åpne systembrukere. UX har ikke tegnet funksjonen ennå.
+
+Ikke avklart:
+
+- Hvordan brukeren får vite at slettingen gikk bra, når ryddingen tar noen minutter.
+- Om leverandørene trenger en tydeligere feilmelding når systembrukeren er slettet.
+- Forslag fra tråden, ikke bekreftet av produkteierne: Et nytt fullmaktssett gir ikke Agent igjen, og settene blir stående når Agent fjernes.
+
+Se #5259 og #4637 i altinn-auth.
 
 ## Vedtatt: Ingen fullmaktssett når virksomheten bestemmer
 
