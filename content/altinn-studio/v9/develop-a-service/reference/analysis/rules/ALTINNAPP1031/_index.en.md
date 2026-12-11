@@ -27,7 +27,7 @@ not that one. A sequence flow that a gateway right after a signing task takes on
 (`["equals", ["gatewayAction"], "reject"]`) does not count. Two alternative signing tasks that
 both send the instance back to the form on `reject` can therefore share a signature data type.
 
-The rule differs slightly in v8. There it checks every signing task in
+The rule differs slightly in v8. There it is a warning, and it checks every signing task in
 `config/process/process.bpmn`, and `minCount` applies in the task when
 `<altinn:runDefaultValidator>` is `true`, or when `taskId` on the signature data type is the task.
 The rule also reports a signing task whose
@@ -35,8 +35,7 @@ The rule also reports a signing task whose
 `config/applicationmetadata.json`, when `<altinn:runDefaultValidator>` is not `true`. You then set
 `<altinn:signatureDataType>` to the id of the data type the task keeps its signatures in.
 
-Category `Process`, severity **warning**. It is a warning because the app may have a validator of
-its own that requires the signatures.
+Category `Process`, severity **error**. The rule therefore fails the build.
 
 You fix it like this:
 
@@ -48,7 +47,7 @@ When you add a signing task in Altinn Studio Designer, Designer sets `runDefault
 `minCount` for you, and gives the task a signature data type of its own.
 
 If a validator of the app's own requires the signatures of every signing task, you can suppress
-the warning. Add `ALTINNAPP1031` to `NoWarn` in the project file. `NoWarn` turns the rule off for
+the error. Add `ALTINNAPP1031` to `NoWarn` in the project file. `NoWarn` turns the rule off for
 the whole app, so do it only when every signing task is covered. Check this again whenever you
 change the process:
 

@@ -132,7 +132,7 @@ Går prosessen videre til flere oppgaver etter eFormidling eller Fiks Arkiv, kom
 
 ### Signeringsoppgaver krever signatur og holder signaturene i appen
 
-Har appen en signeringsoppgave, sjekker bygget i v9 at oppgaven krever en signatur, og at appen holder signaturene og signeringsstatusene for seg selv. Bygget sjekker også datatypen for signaturene i andre oppgaver som har `<altinn:signatureConfig>`. Oppgraderingen setter opp det meste av dette for deg.
+Har appen en signeringsoppgave, sjekker bygget i v9 at oppgaven krever en signatur, og at appen holder signaturene og signeringsstatusene for seg selv. Bygget sjekker også datatypen for signaturene i andre oppgaver som har `<altinn:signatureConfig>`. Mangler noe av dette, stopper bygget med en feil. Oppgraderingen setter opp det meste av dette for deg.
 
 #### Dette setter oppgraderingen opp
 
@@ -166,7 +166,7 @@ Oppgraderingen lar en signeringsoppgave som ikke krever noen signatur, være som
 - oppgaven bruker samme signaturdatatype som en tidligere signeringsoppgave, altså en som en instans kan gå videre fra til denne uten å avslå den
 - oppgaven bruker samme signaturdatatype som en oppgave av en annen type som har `<altinn:signatureConfig>`
 
-Har appen en egen validator som krever signaturene, kan du la oppgaven være. Ellers følger du TODO-en:
+Har appen en egen validator som krever signaturene, kan du la oppgaven være. Da legger du til `ALTINNAPP1031` i `NoWarn` i prosjektfilen, som beskrevet i [ALTINNAPP1031]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1031" >}}). Ellers følger du TODO-en:
 
 - Mangler oppgaven `sign` og er den til for signering, legger du til `sign` og sørger for at oppgaven krever en signatur. Signerer ingen i oppgaven, passer en annen oppgavetype enn signering bedre.
 - Bruker oppgaven samme signaturdatatype som en annen signeringsoppgave eller en oppgave av en annen type, gir du den en egen signaturdatatype med oppgaven i `taskIds` og `minCount` på minst 1.

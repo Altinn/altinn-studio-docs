@@ -159,7 +159,7 @@ App/config/applicationmetadata.json
 
 Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`, som i eksempelet øverst. Da kjører standardvalidatoren. Den kontrollerer at alle som skal signere, har signert, og at antallet signaturer er minst `minCount` på signaturdatatypen. Sett `minCount` til antallet signaturer oppgaven trenger, minst 1. `maxCount` må være 0, som betyr ingen øvre grense, eller minst like høy som `minCount`. Standardvalidatoren krever også at hver signatur har et fødselsnummer eller et organisasjonsnummer. En signatur fra en systembruker har ingen av dem. Skal oppgaven bare kreve et antall signaturer, for eksempel fordi en systembruker signerer, setter du `runDefaultValidator` til `false` og fører i stedet opp oppgaven i `taskIds` på signaturdatatypen. Bruker andre oppgaver samme signaturdatatype, fører du opp dem også. Da gjelder `minCount` i oppgaven uten standardvalidatoren.
 
-Krever ikke oppgaven noen signatur, melder bygget fra med advarselen [ALTINNAPP1031]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1031" >}}).
+Krever ikke oppgaven noen signatur, stopper bygget med feilen [ALTINNAPP1031]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1031" >}}).
 
 ### Hold signaturene i appen
 
