@@ -32,6 +32,20 @@ To generate PDFs of subforms, there is a separate service task. See [PDF generat
 Images in this guide show Norwegian GUI elements, as Altinn Studio Designer is only available in Norwegian.
 {{% /notice %}}
 
+## The app creates the PDF as the service owner
+
+The app creates the PDF with the service owner's rights, not with those of the user who submitted. The PDF shows what the service owner can see, and everyone who can read the instance's PDFs sees the same. This holds also when the PDF task runs right after the user submits.
+
+For most forms, the PDF matches what the user saw. Three things can still change its content:
+
+- **Data that needs its own action to read.** When a data type has `actionRequiredToRead`, only those with that action see the data in the form. Data from the data models the PDF's pages bind to comes with anyway, whether `App/config/authorization/policy.xml` gives the org that action or not. Subform entries that a `Subform` component or a summary shows, and attachments, come with only when `policy.xml` gives the org the action. Otherwise the PDF lacks them or the PDF task fails. Everyone who can read the instance's PDFs sees what the PDF shows. Leave the data out of the PDF, or give `ref-data-as-pdf` the same `actionRequiredToRead` in `applicationmetadata.json`. That action then applies to every PDF on the instance, from all `pdf` and `subformPdf` tasks: everyone without it, the user who submitted included, can no longer read them. When the PDF shows data from data types that need different actions, leave some of it out, since `ref-data-as-pdf` can require only one action.
+- **`authContext` in expressions.** In a PDF, `["authContext", ...]` answers for the service owner, not for the user. Base the content on the form data or the process instead.
+- **Code that requires a logged-in user.** The app runs `ProcessDataRead` and options providers also when it creates the PDF. Code that requires a user, such as `UserHelper.GetUserContext`, then fails, and the PDF task fails with it. Check the caller first, also in the methods this code calls. The build warning looks only at the method itself.
+
+The PDF preview in the form, and the form opened with `pdf=1`, are created with the rights of the user who opens them. They can show content the stored PDF does not, and miss content or errors that come from the service owner's rights. To see what the app stores, open the PDF the PDF task created on the instance.
+
+The build warns about each of these: [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), [ALTINNAPP0803]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0803" >}}) and [ALTINNAPP0804]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0804" >}}).
+
 ## Setup
 
 You can use the **Prosess** tab in Altinn Studio to add a PDF service task.
@@ -215,4 +229,4 @@ Fill out the form and proceed. When you reach the PDF service task in the workfl
 
 ## Troubleshooting
 
-If you get an error message that the service task failed during PDF generation, you can open the form in the app and add the query parameter `pdf=1`. You will then see the same content the PDF should have displayed, and any error messages.
+If you get an error message that the service task failed during PDF generation, you can open the form in the app and add the query parameter `pdf=1`. You will then see the pages the PDF shows, and any error messages. The page is created with your rights, not the service owner's, so content and errors that depend on who reads can differ. When the task succeeds, check the PDF it created on the instance.

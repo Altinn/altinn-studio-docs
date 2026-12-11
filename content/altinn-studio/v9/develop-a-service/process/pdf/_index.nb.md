@@ -27,6 +27,20 @@ Appen sjekker de to feilene også når den starter, og starter ikke med en slik 
 
 Skal du generere PDF av underskjema, finnes det en egen systemoppgave for det. Se [PDF-generering for underskjema]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/subform/subform-pdf" >}}).
 
+## Appen lager PDF-en som tjenesteeier
+
+Appen lager PDF-en med rettighetene til tjenesteeieren, ikke til brukeren som sendte inn. PDF-en viser altså det tjenesteeieren kan se, og alle som kan lese PDF-ene på instansen, ser det samme. Det gjelder også når PDF-oppgaven kjører rett etter at brukeren har sendt inn.
+
+For de fleste skjemaer blir PDF-en lik det brukeren så. Tre ting kan likevel gi et annet innhold:
+
+- **Data som krever en egen handling for å leses.** Har en datatype `actionRequiredToRead`, ser bare de som har den handlingen dataene i skjemaet. Data fra datamodellene sidene i PDF-en binder til, kommer med likevel, enten `App/config/authorization/policy.xml` gir organisasjonen den handlingen eller ikke. Oppføringer i underskjemaer som en `Subform`-komponent eller et sammendrag viser, og vedlegg, kommer med bare når `policy.xml` gir organisasjonen handlingen. Ellers mangler PDF-en dem, eller PDF-oppgaven feiler. Alle som kan lese PDF-ene på instansen, ser det PDF-en viser. Hold dataene utenfor PDF-en, eller gi `ref-data-as-pdf` den samme `actionRequiredToRead` i `applicationmetadata.json`. Da gjelder handlingen alle PDF-ene på instansen, fra alle `pdf`- og `subformPdf`-oppgaver: alle som ikke har den, også brukeren som sendte inn, kan ikke lenger lese dem. Viser PDF-en data fra flere datatyper som krever ulike handlinger, må du holde noe av det utenfor PDF-en, fordi `ref-data-as-pdf` bare kan kreve én handling.
+- **`authContext` i uttrykk.** I en PDF svarer `["authContext", ...]` for tjenesteeieren, ikke for brukeren. Styr innholdet med data fra skjemaet eller prosessen i stedet.
+- **Kode som krever en innlogget bruker.** Appen kjører `ProcessDataRead` og options-providere også når den lager PDF-en. Kode som krever en bruker, for eksempel `UserHelper.GetUserContext`, feiler da, og PDF-oppgaven feiler med den. Sjekk kalleren først, også i metodene koden kaller. Advarselen fra bygget ser bare på selve metoden.
+
+Forhåndsvisningen av PDF-en i skjemaet, og skjemaet åpnet med `pdf=1`, lages med rettighetene til brukeren som åpner dem. De kan vise innhold som den lagrede PDF-en ikke viser, og mangle innhold eller feil som kommer av rettighetene til tjenesteeieren. Vil du se hva appen lagrer, åpner du PDF-en som PDF-oppgaven laget på instansen.
+
+Bygget gir en advarsel for hver av disse: [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), [ALTINNAPP0803]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0803" >}}) og [ALTINNAPP0804]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0804" >}}).
+
 ## Oppsett
 
 Nye apper på versjon 9 har allerede en PDF-systemoppgave, **Lag PDF**, rett etter utfyllingsoppgaven. Den bruker standard oppsett med utfyllingsoppgaven. Du endrer den, eller legger til flere, under **Prosess** i Altinn Studio.
@@ -210,4 +224,4 @@ Fyll ut skjemaet og gå videre. Når du når PDF-systemoppgaven i prosessen, gen
 
 ## Feilsøke
 
-Hvis appen viser en feilmelding om at PDF-genereringen feilet, kan du åpne instansen og legge til URL-parameteren `pdf=1` i adressen til PDF-oppgaven, for eksempel `…/PdfTask_Task_1?pdf=1`. Bruker oppgaven **Standard**, legger du også til `&task=` med ID-en til hver oppgave som skal være med, for eksempel `&task=Task_1`. Da ser du det samme innholdet som PDF-en skulle ha vist, og eventuelle feilmeldinger. Står adressen på en annen oppgave, ser du PDF-visningen av den oppgaven i stedet.
+Hvis appen viser en feilmelding om at PDF-genereringen feilet, kan du åpne instansen og legge til URL-parameteren `pdf=1` i adressen til PDF-oppgaven, for eksempel `…/PdfTask_Task_1?pdf=1`. Bruker oppgaven **Standard**, legger du også til `&task=` med ID-en til hver oppgave som skal være med, for eksempel `&task=Task_1`. Da ser du sidene PDF-en viser, og eventuelle feilmeldinger. Står adressen på en annen oppgave, ser du PDF-visningen av den oppgaven i stedet. Siden lages med dine rettigheter, ikke med rettighetene til tjenesteeieren, så innhold og feil som avhenger av hvem som leser, kan avvike. Når oppgaven lykkes, sjekker du PDF-en den laget på instansen.
