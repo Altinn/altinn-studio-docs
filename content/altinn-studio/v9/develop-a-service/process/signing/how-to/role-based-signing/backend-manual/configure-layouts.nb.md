@@ -14,7 +14,7 @@ tags: [needsReview]
 
    ```json
    {
-     "$schema": "https://altinncdn.no/toolkits/altinn-app-frontend/4/schemas/json/layout/layoutSettings.schema.v1.json",
+     "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/layout/layoutSettings.schema.v1.json",
      "defaultDataType": "model",
      "pages": {
        "order": ["signing"]
@@ -40,7 +40,7 @@ tags: [needsReview]
 
    ```json
    {
-     "$schema": "https://altinncdn.no/toolkits/altinn-app-frontend/4/schemas/json/layout/layout.schema.v1.json",
+     "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/layout/layout.schema.v1.json",
      "data": {
        "layout": [
          {

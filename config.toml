@@ -69,6 +69,8 @@ noHomeIcon = true # default is false
 noSearch = false # default is false
 showVisitedLinks = false # default is false
 enableMermaid = true # enable Mermaid diagrams
+# Altinn app version used in JSON schema URLs in the v9 examples. Used by the app-dist-version shortcode.
+appDistVersion = "9.0.0-preview.17"
 
 [outputFormats.LLMS]
 baseName = "llms"

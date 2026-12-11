@@ -174,7 +174,7 @@ App/ui/{taskId}/layouts/{page}.json
 
 ```json
 {
-   "$schema": "https://altinn.studio/designer/app-dist/9.0.0-preview.10/schemas/json/layout/layout.schema.v1.json",
+   "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/layout/layout.schema.v1.json",
    "data": {
       "hidden": ["or",
          ["equals", ["component", "hasComplaints"], "no"],
