@@ -23,7 +23,7 @@ App/models/{dataTypeId}.validation.json
 {{< /code-title >}}
 ```json
 {
-  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/validation/validation.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version-v9 >}}/schemas/json/validation/validation.schema.v1.json",
   "validations": {},
   "definitions": {}
 }
@@ -38,7 +38,7 @@ App/models/{dataTypeId}.validation.json
 {{< /code-title >}}
 ```json
 {
-  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/validation/validation.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version-v9 >}}/schemas/json/validation/validation.schema.v1.json",
   "validations": {
     "kontaktinfo.epost": [
       {
@@ -82,7 +82,7 @@ App/models/{dataTypeId}.validation.json
 {{< /code-title >}}
 ```json
 {
-  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/validation/validation.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version-v9 >}}/schemas/json/validation/validation.schema.v1.json",
   "validations": {
     "kontaktinfo.fornavn": ["tegn-ikke-tillatt"],
     "kontaktinfo.etternavn": [

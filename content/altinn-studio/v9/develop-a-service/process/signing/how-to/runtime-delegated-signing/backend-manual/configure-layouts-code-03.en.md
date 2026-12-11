@@ -10,7 +10,7 @@ App/ui/SigningTask/Settings.json
 
 ```json
 {
-  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/layout/layoutSettings.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version-v9 >}}/schemas/json/layout/layoutSettings.schema.v1.json",
   "defaultDataType": "model",
   "pages": {
     "order": ["signing"]

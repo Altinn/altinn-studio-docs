@@ -80,7 +80,7 @@ App/ui/Task_2/Settings.json
 
 ```json
 {
-  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/layout/layoutSettings.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version-v9 >}}/schemas/json/layout/layoutSettings.schema.v1.json",
   "defaultDataType": "simple",
   "pages": {
     "order": ["formLayout"]
@@ -98,7 +98,7 @@ App/ui/Task_2/layouts/formLayout.json
 
 ```json
 {
-  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/layout/layout.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version-v9 >}}/schemas/json/layout/layout.schema.v1.json",
   "data": {
     "layout": [
       {
@@ -330,7 +330,7 @@ App/ui/CustomReceipt/Settings.json
 
 ```json
 {
-  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/layout/layoutSettings.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version-v9 >}}/schemas/json/layout/layoutSettings.schema.v1.json",
   "defaultDataType": "fields",
   "pages": {
     "order": ["side1", "side2"]
@@ -352,7 +352,7 @@ App/ui/CustomReceipt/layouts/side1.json
 
 ```json
 {
-  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/layout/layout.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version-v9 >}}/schemas/json/layout/layout.schema.v1.json",
   "data": {
     "layout": [
       {

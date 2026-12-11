@@ -10,7 +10,7 @@ App/ui/SigningTask/layouts/signing.json
 
 ```json
 {
-  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/layout/layout.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version-v9 >}}/schemas/json/layout/layout.schema.v1.json",
   "data": {
     "layout": [
       {

@@ -125,7 +125,7 @@ App/ui/
 
 ```json
 {
-  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/layout/layoutSettings.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version-v9 >}}/schemas/json/layout/layoutSettings.schema.v1.json",
   "defaultDataType": "model",
   "pages": {
     "pdfLayoutName": "PdfLayout",
@@ -153,7 +153,7 @@ I denne filen definerer du innholdet i PDF-en. Vanligvis bruker du Summary2-komp
 
 ```json
 {
-  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/layout/layout.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version-v9 >}}/schemas/json/layout/layout.schema.v1.json",
   "data": {
     "layout": [
       {

@@ -16,7 +16,7 @@ App/ui/footer.json
 
 ```json
 {
-  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version >}}/schemas/json/layout/footer.schema.v1.json",
+  "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version-v9 >}}/schemas/json/layout/footer.schema.v1.json",
   "footer": [
     {
       "type": "Link",

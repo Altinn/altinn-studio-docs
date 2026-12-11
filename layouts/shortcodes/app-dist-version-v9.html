@@ -1,0 +1,7 @@
+{{- /*
+  Prints the Altinn app version that the v9 examples use in their JSON schema
+  URLs, for example
+  https://altinn.studio/designer/app-dist/{{< app-dist-version-v9 >}}/schemas/json/layout/layout.schema.v1.json
+  Set the version once in config.toml (params.appDistVersionV9).
+*/ -}}
+{{- site.Params.appDistVersionV9 -}}
