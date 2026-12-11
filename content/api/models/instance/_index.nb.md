@@ -65,6 +65,13 @@ CompleteConfirmation er en enkel type som viser hvem som har gitt Altinn beskjed
 
 Les om hva du bruker bekreftelsen til, og hvordan du bekrefter mottak, under [Bekrefte at dataene er mottatt](/nb/altinn-studio/v9/receive-data/#bekrefte-mottak).
 
+### Egenskaper
+
+| Navn | Beskrivelse |
+| ---- | ----------- |
+| stakeholderId | Kortnavnet til en tjenesteeier. |
+| confirmedOn | Datoen og klokkeslettet tjenesteeieren bekreftet at de ikke trenger instansen i Altinn lenger. |
+
 ## DataValues
 
 Dataverdier er verdier som er hentet fra dataene i instansen eller fra andre kilder. De blir lagret sammen med instansen, slik at de er lette å få tak i. Du kan for eksempel bruke dem til å rute instansen hos mottakeren.
@@ -72,14 +79,6 @@ Dataverdier er verdier som er hentet fra dataene i instansen eller fra andre kil
 Appen henter automatisk ut datafeltene du har satt opp i [metadataene til appen](/nb/api/models/app-metadata/#datafield). Du kan også legge til verdier selv med metoden UpdateDataValues i grensesnittet IInstance. Du kan kombinere datafelter fra oppsettet med verdier du legger til selv. I begge tilfeller er det UpdateDataValues som blir kalt. UpdateDataValues slår sammen den nye samlingen med det som er lagret fra før. Oppgir du den samme ID-en begge steder, overskriver den ene verdien den andre, og du har ingen garanti for hvilken som blir lagret.
 
 Verdiene du sender til UpdateDataValues, kan komme fra en hvilken som helst kilde og trenger ikke være data som er lagret i appen. Du kan kalle metoden fra hvor som helst, men vi anbefaler at du ikke kaller den oftere enn nødvendig. Et godt sted er å overstyre metoden RunProcessTaskEnd fra AppBase. Da blir metoden kalt når en oppgave er fullført.
-
-
-### Egenskaper
-
-| Navn | Beskrivelse |
-| ---- | ----------- |
-| stakeholderId | Kortnavnet til en tjenesteeier. |
-| confirmedOn | Datoen og klokkeslettet tjenesteeieren bekreftet at de ikke trenger instansen i Altinn lenger. |
 
 ## ProcessState
 
