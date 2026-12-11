@@ -61,7 +61,7 @@ I Designer finner du feltet **Oppgi en ressurs for å sende ut meldinger** bare 
     App/config/process/process.bpmn
     {{< /code-title >}}
 
-    ```xml {hl_lines=[20,21,22,23]}
+    ```xml {hl_lines=[23,24,25,26]}
     <bpmn:task id="SigningTask" name="Signering">
     <bpmn:extensionElements>
         <altinn:taskExtension>
@@ -78,6 +78,9 @@ I Designer finner du feltet **Oppgi en ressurs for å sende ut meldinger** bare 
 
             <!-- Signature-datatypen brukes for å lagre signaturene. -->
             <altinn:signatureDataType>signatures</altinn:signatureDataType>
+
+            <!-- Standardvalidatoren krever minst minCount signaturer på signaturdatatypen. -->
+            <altinn:runDefaultValidator>true</altinn:runDefaultValidator>
 
             <!-- ... ev. annen konfigurasjon knyttet til signering her -->
 

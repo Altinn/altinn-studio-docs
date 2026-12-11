@@ -4,20 +4,22 @@ description: "En datatype for signaturer, signeringsstatus eller betalingsinform
 weight: 116
 ---
 
-Denne diagnostikken melder fra når en signeringsoppgave eller en betalingsoppgave i
-`config/process/process.bpmn` lagrer data i en datatype der `allowedContributors` ikke er
-nøyaktig `["app:owned"]`. Det gjelder datatypene i
+Denne diagnostikken melder fra når en oppgave i `config/process/process.bpmn` lagrer data i en
+datatype der `allowedContributors` ikke er nøyaktig `["app:owned"]`. Det gjelder datatypene i
 
-- `signatureDataType` og `signeeStatesDataTypeId` i `<altinn:signatureConfig>`
-- `paymentDataType` i `<altinn:paymentConfig>`
+- `signatureDataType` i `<altinn:signatureConfig>`, både i signeringsoppgaver og i andre
+  oppgaver som har `<altinn:signatureConfig>`
+- `signeeStatesDataTypeId` i `<altinn:signatureConfig>` i signeringsoppgaver
+- `paymentDataType` i `<altinn:paymentConfig>` i betalingsoppgaver
 
 Meldingen navngir oppgaven og datatypen.
 
-Appen sjekker dette når den starter i Development-miljøet, og starter ikke der. I andre miljøer
+I signeringsoppgaver og betalingsoppgaver sjekker appen dette også når den starter i
+Development-miljøet, og starter ikke der. I andre miljøer
 starter appen, men da kan andre enn appen kanskje endre dataene gjennom API-et til appen: alle
 hvis listen er tom, ellers tjenesteeierne den navngir.
 
-Kategori `Process`, alvorlighetsgrad **advarsel**.
+Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
 
 Sett `allowedContributors` til `["app:owned"]`. Har datatypen også det gamle feltet
 `allowedContributers` med verdier, fjerner du det eller setter det til `["app:owned"]` også.

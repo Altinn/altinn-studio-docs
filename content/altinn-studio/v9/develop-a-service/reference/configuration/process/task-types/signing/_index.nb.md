@@ -37,6 +37,7 @@ App/config/process/process.bpmn
                     <altinn:dataType>Modell</altinn:dataType>
                 </altinn:dataTypesToSign>
                 <altinn:signatureDataType>signatur</altinn:signatureDataType>
+                <altinn:runDefaultValidator>true</altinn:runDefaultValidator>
             </altinn:signatureConfig>
         </altinn:taskExtension>
     </bpmn:extensionElements>
@@ -132,10 +133,12 @@ App/config/applicationmetadata.json
         "application/json"
       ],
       "allowedContributors": ["app:owned"],
+      "actionRequiredToRead": "signature-access",
+      "actionRequiredToWrite": "signature-access",
       "taskIds": ["Task_2"],
       "maxSize": 25,
       "maxCount": 1,
-      "minCount": 0
+      "minCount": 1
     }
   ],
   "partyTypesAllowed": {
@@ -152,13 +155,31 @@ App/config/applicationmetadata.json
 }
 ```
 
+### Krev signatur i oppgaven
+
+Sett `<altinn:runDefaultValidator>` til `true` i `<altinn:signatureConfig>`, som i eksempelet øverst. Da kjører standardvalidatoren. Den kontrollerer at alle som skal signere, har signert, og at antallet signaturer er minst `minCount` på signaturdatatypen. Sett `minCount` til antallet signaturer oppgaven trenger, minst 1. `maxCount` må være 0, som betyr ingen øvre grense, eller minst like høy som `minCount`. Standardvalidatoren krever også at hver signatur har et fødselsnummer eller et organisasjonsnummer. En signatur fra en systembruker har ingen av dem. Skal oppgaven bare kreve et antall signaturer, for eksempel fordi en systembruker signerer, setter du `runDefaultValidator` til `false` og fører i stedet opp oppgaven i `taskIds` på signaturdatatypen. Bruker andre oppgaver samme signaturdatatype, fører du opp dem også. Da gjelder `minCount` i oppgaven uten standardvalidatoren.
+
+Krever ikke oppgaven noen signatur, stopper bygget med feilen [ALTINNAPP1031]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1031" >}}).
+
+### Hold signaturene i appen
+
+Signaturdatatypen må kreve en handling for å lese og skrive. Sett `actionRequiredToRead` og `actionRequiredToWrite` til `signature-access`, som i eksempelet over, og [gi handlingen til tjenesteeieren](#gi-tjenesteeieren-tilgang-til-signaturene) i `App/config/authorization/policy.xml`. Da holder appen signaturene for seg selv. Det samme gjelder datatypen i `<altinn:signeeStatesDataTypeId>`, hvis oppgaven har en.
+
+Brukerne ser likevel hvem som har signert. Komponentene [SigneeList]({{< relref "/altinn-studio/v9/develop-a-service/components/SigneeList" >}}), [SigningActions]({{< relref "/altinn-studio/v9/develop-a-service/components/SigningActions" >}}) og [SigningDocumentList]({{< relref "/altinn-studio/v9/develop-a-service/components/SigningDocumentList" >}}) får dataene fra appen, som leser dem som tjenesteeier.
+
+De lagrede dataene inneholder fødselsnumre. Skal brukere lese selve dataene, for eksempel laste dem ned fra en [AttachmentList]({{< relref "/altinn-studio/v9/develop-a-service/components/AttachmentList" >}}) eller gjennom egen kode, setter du `actionRequiredToRead` til en annen handling. Gi den handlingen til disse brukerne og til tjenesteeieren. `actionRequiredToWrite` skal fortsatt være en handling bare tjenesteeieren har.
+
+Mangler datatypen et av feltene, stopper bygget med feilen [ALTINNAPP1032]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1032" >}}). Datatypen må også ha `allowedContributors` satt til `["app:owned"]`. Ellers stopper bygget med feilen [ALTINNAPP1016]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1016" >}}).
+
+Appen leser og skriver signaturene som tjenesteeier, med [Maskinporten-klienten](/nb/altinn-studio/v9/develop-a-service/integration/maskinporten/) som alle v9-apper har. Den trenger du ikke sette opp selv.
+
 ### Design layout for signeringssteget
 
 Signeringssteget trenger en layout som bestemmer hva som skal vises til brukeren. Du oppretter denne i mappen for prosesssteget Signering (`Task_2` i eksemplet vårt).
 
 Opprett en mappe i `App/ui/` med et navn som er nøyaktig likt prosesstegets ID, for eksempel `Task_2`. I denne mappen oppretter du filen `Settings.json` og en mappe med navn `layouts`. I `Settings.json` setter du `defaultDataType` til datatypen som sidene skal bruke. Uten `defaultDataType` får du feil når appen skal vise signeringssteget.
 
-I `layouts`-mappen oppretter du filene som bestemmer hvordan sidene skal se ut. En signering-layout må ha en komponent som lar brukeren signere: enten `SigningActions`, som viser **Signer**-knappen selv, eller en `ActionButton` med `"action": "sign"`. Med `ActionButton` går prosessen videre med en gang brukeren signerer. Med `SigningActions` signerer brukeren først, og prosessen går videre når noen med `write` klikker på **Send inn skjemaet** etter at alle har signert.
+I `layouts`-mappen oppretter du filene som bestemmer hvordan sidene skal se ut. En signering-layout må ha en komponent som lar brukeren signere: enten `SigningActions`, som viser **Signer**-knappen selv, eller en `ActionButton` med `"action": "sign"`. Med `ActionButton` går prosessen videre med en gang brukeren signerer. Med `SigningActions` signerer brukeren først, og prosessen går videre når noen med `write` klikker på **Send inn skjemaet** etter at alle har signert. Signerer oppgaven skjemadata som hører til oppgaven selv, kan brukeren bare signere med en `ActionButton`, som i [Signer og send inn]({{< relref "/altinn-studio/v9/develop-a-service/process/signing/how-to/sign-and-submit" >}}).
 
 Eksempel på en enkel layout med et read only-tekstfelt og en signeringsknapp kan se sånn her ut:
 
@@ -258,11 +279,19 @@ App/config/authorization/policy.xml
 </xacml:Rule>
 ```
 
+### Gi tjenesteeieren tilgang til signaturene
+
+Gi handlingen `signature-access` til tjenesteeieren, og bare til tjenesteeieren, i `App/config/authorization/policy.xml`. Det er handlingen datatypene for signaturer og signeringsstatus krever for å lese og skrive.
+
+{{% insert "content/altinn-studio/v9/develop-a-service/process/signing/how-to/runtime-delegated-signing/backend-manual/add-process-task-code-04.en.md" %}}
+
 ### Sett opp unike signaturer
 
 Hvis en app har flere signeringstrinn, kan du sørge for at én person ikke kan signere begge trinnene selv om de har nødvendige roller.
 
 For eksempel hvis to styremedlemmer skal signere, men samme person ikke kan utføre begge signeringstrinnene.
+
+Unike signaturer virker sammen med `actionRequiredToRead` på signaturdatatypene fra versjon [[FIX BEFORE MERGE: første versjon av Altinn.App etter 9.0.0-preview.17, med rettelsen fra altinn-studio#22200]] av appen.
 
 For å sette opp dette må du legge til det første signaturdataobjektet i listen `<altinn:uniqueFromSignaturesInDataTypes>` for signeringsoppgave to:
 
@@ -282,9 +311,10 @@ App/config/process/process.bpmn
             </altinn:actions>
             <altinn:signatureConfig>
                 <altinn:dataTypesToSign>
-                    <altinn:dataType>Model</altinn:dataType>
+                    <altinn:dataType>Modell</altinn:dataType>
                 </altinn:dataTypesToSign>
                 <altinn:signatureDataType>signatur</altinn:signatureDataType>
+                <altinn:runDefaultValidator>true</altinn:runDefaultValidator>
             </altinn:signatureConfig>
         </altinn:taskExtension>
     </bpmn:extensionElements>
@@ -300,12 +330,13 @@ App/config/process/process.bpmn
             </altinn:actions>
             <altinn:signatureConfig>
                 <altinn:dataTypesToSign>
-                    <altinn:dataType>Model</altinn:dataType>
+                    <altinn:dataType>Modell</altinn:dataType>
                 </altinn:dataTypesToSign>
                 <altinn:signatureDataType>signatur2</altinn:signatureDataType>
                 <altinn:uniqueFromSignaturesInDataTypes>
                     <altinn:dataType>signatur</altinn:dataType>
                 </altinn:uniqueFromSignaturesInDataTypes>
+                <altinn:runDefaultValidator>true</altinn:runDefaultValidator>
             </altinn:signatureConfig>
         </altinn:taskExtension>
     </bpmn:extensionElements>
@@ -313,6 +344,28 @@ App/config/process/process.bpmn
 ```
 
 I eksempelet blir signaturobjektet for oppgave `Task_2` lagret i datatypen `signatur`, og i `signatur2` for oppgave `Task_3`.
+
+Datatypen `signatur2` trenger du i `App/config/applicationmetadata.json` i tillegg til `signatur`, med de samme innstillingene:
+
+{{< code-title >}}
+App/config/applicationmetadata.json
+{{< /code-title >}}
+
+```json
+{
+  "id": "signatur2",
+  "allowedContentTypes": [
+    "application/json"
+  ],
+  "allowedContributors": ["app:owned"],
+  "actionRequiredToRead": "signature-access",
+  "actionRequiredToWrite": "signature-access",
+  "taskIds": ["Task_3"],
+  "maxSize": 25,
+  "maxCount": 1,
+  "minCount": 1
+}
+```
 
 I tillegg har `Task_3` sitt `<altinn:signatureConfig>` sagt at den skal være unik blant alle signaturobjekter som er lagret i datatypen `signatur`.
 

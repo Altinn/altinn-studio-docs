@@ -112,4 +112,6 @@ Nedenfor finner du et eksempel på en slik policy. For at denne koden skal funge
 
 Gi `signature-access` til tjenesteeier. Dette gjør at appen (via Maskinporten) kan skrive og lese data i signaturdokumentene. Du kan også lese og sjekke signaturer når du måtte ønske det.
 
+{{% insert "content/altinn-studio/v9/develop-a-service/process/signing/how-to/runtime-delegated-signing/backend-manual/add-process-task-code-04.en.md" %}}
+
 [Les om beskyttede data](/nb/altinn-studio/v9/develop-a-service/data/restricted-data/).

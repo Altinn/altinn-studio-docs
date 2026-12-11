@@ -95,6 +95,7 @@ App/config/process/process.bpmn
         <altinn:uniqueFromSignaturesInDataTypes>
             <altinn:dataType>signature1</altinn:dataType>
         </altinn:uniqueFromSignaturesInDataTypes>
+        <altinn:runDefaultValidator>true</altinn:runDefaultValidator>
         </altinn:signatureConfig>
     </altinn:taskExtension>
     </bpmn:extensionElements>

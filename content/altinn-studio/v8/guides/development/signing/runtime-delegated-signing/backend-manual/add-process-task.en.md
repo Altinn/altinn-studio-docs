@@ -103,4 +103,6 @@ Below is an example of a policy rule that accomplishes this. For the code to wor
 #### Access control for service owners
 Give `signature-access` to service owners. This allows bearers of a service owner token to interact with the restricted data in signature objects.
 
+{{% insert "content/altinn-studio/v8/guides/development/signing/runtime-delegated-signing/backend-manual/add-process-task-code-04.en.md" %}}
+
 More information about this concept can be found [here](/en/altinn-studio/v8/concepts/data-model/restricted-data/).
