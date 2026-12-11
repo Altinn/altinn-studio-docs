@@ -20,6 +20,8 @@ Nedenfor ser du et eksempel der appen sender en SMS-varsling når brukeren har b
 
 Prosessen kan kjøre hooken på nytt hvis den feiler. Bruk derfor `context.StepId` som `IdempotencyId`. Id-en er den samme ved hvert forsøk, så Altinn Varslinger oppretter bare én bestilling selv om hooken kjører flere ganger.
 
+Bestiller hooken mer enn ett varsel, gir du hver bestilling sin egen id, for eksempel `$"{context.StepId}-sms"`. Altinn Varslinger svarer med den første bestillingen når den får en id den har sett før. [Gjøre hooken trygg å kjøre om igjen]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks#gjøre-hooken-trygg-å-kjøre-om-igjen" >}}) forklarer nøkkelen.
+
 ```csharp file=SmsOnStart.cs
 using System;
 using System.Threading.Tasks;
@@ -62,7 +64,7 @@ public class SmsOnStart(ILogger<SmsOnStart> logger, INotificationOrderClient not
         {
             var orderResult = await notificationOrderClient.Order(order, context.CancellationToken);
             logger.LogInformation(
-                "Task started, SMS ordered - OrderId={OrderId}, ShipmentId={ShipmentId}",
+                "Task started, SMS ordered - OrderChainId={OrderChainId}, ShipmentId={ShipmentId}",
                 orderResult.OrderChainId,
                 orderResult.Notification.ShipmentId
             );
@@ -100,23 +102,29 @@ void RegisterCustomAppServices(IServiceCollection services, IConfiguration confi
 
 ## Sende til en person eller en virksomhet
 
-Du trenger ikke kjenne telefonnummeret til mottakeren. Oppgir du et fødselsnummer i `RecipientPerson` eller et organisasjonsnummer i `RecipientOrganization`, henter Altinn Varslinger kontaktinformasjonen fra Kontakt- og reservasjonsregisteret eller Enhetsregisteret. Velg kanalen i `ChannelSchema`, og oppgi innholdet i `SmsSettings`.
+Du trenger ikke kjenne telefonnummeret til mottakeren. Oppgir du et fødselsnummer i `RecipientPerson`, henter Altinn Varslinger kontaktinformasjonen fra Kontakt- og reservasjonsregisteret. Oppgir du et organisasjonsnummer i `RecipientOrganization`, henter Altinn Varslinger adressene fra registeret Varslingsadresser for virksomheter. [Adresseoppslag]({{< relref "/notifications/explanation/address-lookup" >}}) forklarer hvordan oppslaget fungerer. Velg kanalen i `ChannelSchema`, og oppgi innholdet i `SmsSettings`.
 
-Dette eksempelet sender SMS til personen som eier instansen:
+Dette eksempelet bestiller SMS til personen som eier instansen. Det er bestillingen fra kodeeksempelet over, med en annen mottaker:
 
 ```csharp
 var instanceOwner = context.InstanceDataMutator.Instance.InstanceOwner;
 
-var recipient = new NotificationRecipient
+var order = new NotificationOrderRequest
 {
-    RecipientPerson = new RecipientPerson
+    IdempotencyId = context.StepId.ToString(),
+    SendersReference = "<min-skjema-ref>",
+    RequestedSendTime = DateTime.UtcNow,
+    Recipient = new NotificationRecipient
     {
-        NationalIdentityNumber = instanceOwner.PersonNumber,
-        ChannelSchema = NotificationChannel.Sms,
-        SmsSettings = new SmsSendingOptions
+        RecipientPerson = new RecipientPerson
         {
-            Sender = "<avsender>",
-            Body = "Du har begynt å fylle ut skjemaet",
+            NationalIdentityNumber = instanceOwner.PersonNumber,
+            ChannelSchema = NotificationChannel.Sms,
+            SmsSettings = new SmsSendingOptions
+            {
+                Sender = "<avsender>",
+                Body = "Du har begynt å fylle ut skjemaet",
+            },
         },
     },
 };

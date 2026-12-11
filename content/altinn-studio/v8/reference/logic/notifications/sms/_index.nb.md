@@ -5,7 +5,7 @@ weight: 400
 ---
 
 {{% notice warning %}}
-`ISmsNotificationClient` er foreldet. Den bruker et endepunkt i Altinn Notifications som blir fjernet. Bruk `INotificationOrderClient` i stedet. Den finnes fra versjon 8.11.0 av `Altinn.App.Core` og bestiller både e-post og SMS. [Dokumentasjonen for v9]({{< relref "/altinn-studio/v9/develop-a-service/integration/notifications/sms" >}}) viser hvordan du bygger bestillingen. Grensesnittet og modellene i eksempelet finnes også i v8.
+`ISmsNotificationClient` er foreldet. Den bruker et endepunkt i Altinn Varslinger som blir fjernet. Bruk `INotificationOrderClient` i stedet. Den finnes fra versjon 8.11.0 av `Altinn.App.Core` og bestiller både e-post og SMS. [Dokumentasjonen for v9]({{< relref "/altinn-studio/v9/develop-a-service/integration/notifications/sms" >}}) viser hvordan du bygger bestillingen. Grensesnittet og modellene i eksempelet finnes også i v8. Hooks i v8 har ikke `context.StepId`, så du bygger `IdempotencyId` av id-en til instansen og det bestillingen gjelder, for eksempel `$"{instance.Id}-skjema-startet"`.
 {{% /notice %}}
 
 ## Aktiver generering av SMS-varslinger i applikasjonen din
