@@ -45,7 +45,8 @@ public class SmsOnStart(ILogger<SmsOnStart> logger, INotificationOrderClient not
             // Samme id ved hvert forsøk, slik at et nytt forsøk ikke sender SMS-en på nytt
             IdempotencyId = context.StepId.ToString(),
             SendersReference = "<min-skjema-ref>",
-            RequestedSendTime = DateTime.UtcNow,
+            // Et tidspunkt som har passert, blir avvist
+            RequestedSendTime = DateTime.UtcNow.AddMinutes(1),
             Recipient = new NotificationRecipient
             {
                 RecipientSms = new RecipientSms
@@ -113,7 +114,7 @@ var order = new NotificationOrderRequest
 {
     IdempotencyId = context.StepId.ToString(),
     SendersReference = "<min-skjema-ref>",
-    RequestedSendTime = DateTime.UtcNow,
+    RequestedSendTime = DateTime.UtcNow.AddMinutes(1),
     Recipient = new NotificationRecipient
     {
         RecipientPerson = new RecipientPerson
