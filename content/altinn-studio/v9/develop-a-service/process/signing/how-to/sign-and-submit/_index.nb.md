@@ -42,7 +42,7 @@ hver for seg.
 4. Klikk på "Utform", og utform visningen slik som du ønsker.
 5. Legg til en **Handlingsknapp** (`ActionButton`) med handlingen *Signer* (`sign`). Brukeren kan ikke signere med komponenten `SigningActions` i denne flyten. Skal flere signere, bruker du en egen signeringsoppgave.
 
-Når brukeren klikker på knappen, rydder appen først i skjemadataene, slik den ellers gjør når oppgaven er ferdig. Den fjerner for eksempel data i skjulte felt. Så signerer brukeren, og signaturen gjelder dataene slik appen lagrer dem. Stopper valideringen innsendingen, er dataene likevel ryddet, og brukeren ser skjemaet igjen med valideringsmeldingene.
+Når brukeren klikker på knappen, rydder appen først i skjemadataene som signeres, slik den ellers gjør når oppgaven er ferdig. Den fjerner for eksempel data i skjulte felt. Så signerer brukeren, og signaturen gjelder dataene slik appen lagrer dem. Stopper valideringen innsendingen, er dataene likevel ryddet, og brukeren ser skjemaet igjen med valideringsmeldingene.
 
 ## 5. Gi tilgang til å signere
 1. Klikk på **Innstillinger** og velg *Tilganger* fra menyen på venstre side.
