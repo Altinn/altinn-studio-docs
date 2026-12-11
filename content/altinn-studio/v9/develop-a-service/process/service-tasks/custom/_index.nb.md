@@ -2,7 +2,7 @@
 title: Lage en egendefinert systemoppgave
 linktitle: Egendefinert
 description: Slik lager du en systemoppgave som kjører egen kode i prosessen
-tags: [altinn-apps, process, bpmn, task, service task, systemoppgave, needsReview]
+tags: [altinn-apps, process, bpmn, task, service task, systemoppgave, Reviewed]
 ---
 
 En egendefinert systemoppgave lar appen gjøre arbeid på serveren midt i prosessen, uten at brukeren gjør noe. Oppgaven består av
@@ -125,15 +125,15 @@ Et forsøk som venter (`Defer`), lagrer ingenting. Endrer oppgaven data og vente
 
 ## Vente på svar fra et annet system
 
-Venter oppgaven på et annet system, har du to mekanismer å velge mellom. Valget kommer an på om det andre systemet kan si fra selv, eller om oppgaven må gå og se etter.
+Venter oppgaven på et annet system, har du to måter å velge mellom. Valget kommer an på om det andre systemet kan si fra selv, eller om oppgaven må gå og se etter.
 
 **Få svaret som en melding.** Oppgaven sender forespørselen med en svaradresse og venter på meldingene som kommer tilbake. Dette passer når det andre systemet kan svare. Prosessen står på steget til oppgaven er ferdig med svarene, eller til fristen går ut, som standard etter 7 døgn. Det krever et eksternt arbeidssteg (`ExternalStage`). Se [Få svaret som en melding]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/flere-steg" >}}#få-svaret-som-en-melding).
 
 **Sjekke selv.** Svar `Defer(delay, reason)`. Prosessen står på steget, og plattformen kjører oppgaven på nytt etter pausen du oppgir, så mange ganger som den trenger. Dette passer når ingenting kan kalle tilbake. `WaitBudget` setter tak på ventetiden til sammen, og steget feiler når taket er nådd. Bruk `context.Wait.IsFinalCheck` til å gi din egen forklaring på hva som aldri kom, i stedet for et generisk tidsavbrudd.
 
-Et forsøk som venter, lagrer ingenting, og oppgaven kjører fra starten hver gang. Det oppgaven må huske mellom sjekkene, først og fremst at forespørselen alt er sendt, hører derfor i et eget arbeidssteg som fullfører. Se [Systemoppgaver med flere steg]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/flere-steg" >}}).
+Et forsøk som venter, lagrer ingenting, og oppgaven kjører fra starten hver gang. Det oppgaven må huske mellom sjekkene, først og fremst at forespørselen alt er sendt, hører derfor hjemme i et eget arbeidssteg som fullfører. Se [Systemoppgaver med flere steg]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/flere-steg" >}}).
 
-eFormidling-oppgaven er det innebygde eksempelet: den sender meldingen i ett arbeidssteg, og venter deretter til integrasjonspunktet bekrefter at meldingen er levert.
+eFormidling-oppgaven er det innebygde eksempelet: Den sender meldingen i ett arbeidssteg, og venter deretter til integrasjonspunktet bekrefter at meldingen er levert.
 
 Uansett hvilken av dem du velger, kan ingen hoppe over ventingen. Brukeren ser lastevisningen eller din egen side, og appen sender brukeren videre av seg selv når oppgaven er ferdig. Se [Hva brukeren ser mens en systemoppgave kjører]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/visning" >}}).
 
@@ -179,7 +179,7 @@ Feltene betyr dette:
 
 Felt du ikke setter, får standardverdien. Har oppgaven flere arbeidssteg, gir du tidsrammene til `Stage` eller `ExternalStage` på samme måte. Hvert steg får bare det du gir det, og arver ingenting fra de andre stegene.
 
-Standardverdiene og grensene ligger i plattformen, og kan avvike mellom miljøene:
+Standardverdiene og grensene ligger i plattformen og kan avvike mellom miljøene:
 
 | Verdi | Standard | Grense |
 | --- | --- | --- |

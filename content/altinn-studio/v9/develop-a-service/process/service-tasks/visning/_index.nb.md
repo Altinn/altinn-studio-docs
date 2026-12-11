@@ -2,7 +2,7 @@
 title: Hva brukeren ser mens en systemoppgave kjører
 linktitle: Hva brukeren ser
 description: Slik styrer du visningen mens appen jobber, venter eller feiler
-tags: [altinn-apps, process, bpmn, task, service task, systemoppgave, needsReview]
+tags: [altinn-apps, process, bpmn, task, service task, systemoppgave, Reviewed]
 ---
 
 En systemoppgave kjører på serveren, men brukeren sitter og venter i nettleseren. Appen har innebygde visninger for alle situasjonene som kan oppstå. Du trenger ikke gjøre noe for å få dem, men du kan bytte ut tekstene, og du kan lage din egen side når oppgaven trenger en forklaring.
@@ -11,7 +11,7 @@ En systemoppgave kjører på serveren, men brukeren sitter og venter i nettleser
 
 | Situasjonen | Dette ser brukeren | Slik kan du endre den |
 | --- | --- | --- |
-| Oppgaven jobber, venter på svar eller prøver på nytt | Den vanlige lastevisningen, uten tekst. Etter åtte sekunder kommer en beskjed om at det tar uvanlig lang tid, og at brukeren trygt kan lukke siden. Feiler et steg mens plattformen prøver på nytt, kommer det i stedet en advarsel om at appen ikke kan behandle skjemaet akkurat nå. | Tekstene i beskjedene. Du kan også lage en egen side som brukeren ser mens oppgaven kjører. |
+| Oppgaven jobber, venter på svar eller prøver på nytt | Den vanlige lastevisningen, med overskriften «Vent litt, vi henter det du trenger». Etter åtte sekunder kommer en beskjed om at det tar uvanlig lang tid, og at brukeren trygt kan lukke siden. Feiler et steg mens plattformen prøver på nytt, kommer det i stedet en advarsel om at appen ikke kan behandle skjemaet akkurat nå. | Tekstene i beskjedene. Du kan også lage en egen side som brukeren ser mens oppgaven kjører. |
 | Oppgaven har gitt opp, og feilen hører til denne oppgaven | Siden «Noe gikk galt», med knappen **Prøv igjen** | Bare tekstene. En egen side for oppgaven kommer ikke frem her. |
 | Noe feilet et sted prosessen ikke kan komme videre fra selv | Siden «Noe gikk galt», med referanser brukeren kan oppgi til brukerservice. Ingen knapper. | Bare tekstene |
 
@@ -25,7 +25,7 @@ Feilsiden har ingen knapp for å gå tilbake. Et steg som har gjort deler av job
 
 ## Bytte ut tekstene
 
-Lastevisningen har ingen tekst. Tekstene du kan bytte ut, er beskjedene som kommer når det tar tid, og feilsidene. Legg nøkkelen inn i tekstfilen din, og appen bruker teksten din i stedet for standardteksten.
+Lastevisningen har bare overskriften «Vent litt, vi henter det du trenger». Den er den samme i alle lastevisningene i appen. Tekstene du kan bytte ut her, er beskjedene som kommer når det tar tid, og feilsidene. Legg nøkkelen inn i tekstfilen din, og appen bruker teksten din i stedet for standardteksten.
 
 Når det tar tid:
 
@@ -91,7 +91,7 @@ App/ui/Task_Arkivering/Settings.json
 
 Har mappen ingen sider i `pages.order`, har oppgaven ingen egen side, og brukeren ser lastevisningen. Det gjelder alle systemoppgaver, også PDF-oppgaven.
 
-Egen side er nyttig når du vil
+En egen side er nyttig når du vil
 
 - fortelle hva oppgaven gjør eller venter på, hentet fra dataene i instansen
 - gi brukeren noe å gjøre i mellomtiden, for eksempel en lenke til en kvittering eller en veiledning

@@ -2,7 +2,7 @@
 title: Systemoppgaver med flere steg
 linktitle: Flere steg
 description: Slik deler du en systemoppgave i flere arbeidssteg, og lar den vente på svar utenfra
-tags: [altinn-apps, process, bpmn, task, service task, systemoppgave, needsReview]
+tags: [altinn-apps, process, bpmn, task, service task, systemoppgave, Reviewed]
 ---
 
 En systemoppgave setter du sammen i `DefineExecute`. En oppgave som gjør én ting, består av ett arbeidssteg: `pipeline.Stage(Execute)`. Se [Lage en egendefinert systemoppgave]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/custom" >}}).
@@ -139,11 +139,11 @@ Tidsavbrudd, nye forsøk og ventefrist gir du steget der du setter det sammen, s
 - Ventetiden til sammen har en frist, `WaitBudget`. Sett fristen på arbeidssteget som venter. Arbeidssteg som ikke får en frist, arver ikke fristen fra andre steg.
 - `context.Wait` forteller hvor langt ventingen er kommet: `DeferCount`, `StartedAt`, `Deadline`, `Remaining` og `IsFinalCheck`. Bruk dem til å spørre ofte i starten og sjeldnere etter hvert, og til å avslutte med en melding som sier hva som aldri kom.
 - Teksten du sender med i `reason`, lagrer plattformen på steget, og den følger med i prosessdataene og driftsverktøyene. Ingen av standardvisningene viser den til brukeren, så skal brukeren se den, må du [lage din egen side]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/visning" >}}). Skriv den likevel for et menneske.
-- Et forsøk som venter, lagrer ingenting, og endrer forsøket data mens det venter, avviser plattformen forsøket. Arbeid som skal etterlate et spor, hører til i sitt eget arbeidssteg foran ventingen.
+- Et forsøk som venter, lagrer ingenting. Endrer forsøket data mens det venter, avviser plattformen forsøket. Arbeid som skal etterlate et spor, hører til i sitt eget arbeidssteg foran ventingen.
 
 ## Få svaret som en melding
 
-Kommer svaret som en melding utenfra i stedet for at appen spør igjen, bruker du et **eksternt arbeidssteg** (`ExternalStage` i koden). Det sender noe til et annet system og venter på svarene som kommer tilbake. Plattformen gir sendingen en **svaradresse** (`ReplyAddress` i koden): en id som er adressen svarene må komme tilbake til, og en frist for hvor lenge den tar imot svar.
+Kommer svaret som en melding utenfra i stedet for at appen spør igjen, bruker du et **eksternt arbeidssteg** (`ExternalStage` i koden). Det sender noe til et annet system og venter på svarene som kommer tilbake. Plattformen gir sendingen en **svaradresse** (`ReplyAddress` i koden): en ID som er adressen svarene må komme tilbake til, og en frist for hvor lenge den tar imot svar.
 
 {{< code-title >}}
 App/logic/ServiceTasks/OrderServiceTask.cs
@@ -191,19 +191,19 @@ private Task<ServiceTaskResult> HandleNoAnswer(StageContext context) =>
 
 Slik henger delene sammen:
 
-- **Sendingen** får svaradressen og må publisere `replyAddress.Id` i det feltet mottakeren svarer tilbake i. Id-en er adressen, og ingenting annet finner veien tilbake. Prøver plattformen sendingen på nytt, får den den samme svaradressen. `Completed()` fra sendingen betyr «sendt, vent på svar».
-- **Kanalen som tar imot svaret** hos dere, for eksempel en lytter på en meldingskø eller et endepunkt, sender meldingen videre med `IServiceTaskReplyForwarder.ForwardReply(replyAddressId, serviceTaskType, payload, idempotencyKey)`, og gjør ikke noe arbeid selv. Bruk avsenderens egen meldings-id som `idempotencyKey`, siden samme melding kan komme flere ganger. Kommer en melding før oppgaven er klar for den, venter meldingen på tur.
+- **Sendingen** får svaradressen og må publisere `replyAddress.Id` i det feltet mottakeren svarer tilbake i. ID-en er adressen, og ingenting annet finner veien tilbake. Prøver plattformen sendingen på nytt, får den den samme svaradressen. `Completed()` fra sendingen betyr «sendt, vent på svar».
+- **Kanalen som tar imot svaret**, for eksempel en lytter på en meldingskø eller et endepunkt, sender meldingen videre med `IServiceTaskReplyForwarder.ForwardReply(replyAddressId, serviceTaskType, payload, idempotencyKey)`, og gjør ikke noe arbeid selv. Bruk avsenderens egen meldings-ID som `idempotencyKey`, siden samme melding kan komme flere ganger. Kommer en melding før oppgaven er klar for den, venter meldingen på tur.
 - **Svarbehandleren**, `HandleAnswer` i eksempelet, kjører som et eget steg for hvert svar, ett svar om gangen og i den rekkefølgen svarene kom. Den kan kjøre flere ganger for det samme svaret, for eksempel etter en feil, så bruk `reply.IdempotencyKey` som nøkkel for arbeid som ikke skal skje to ganger. Den svarer med `ServiceTaskReplyResult`, som har de samme svarene som et arbeidssteg, og i tillegg `AwaitNextReply()`, som betyr «dette svaret er håndtert, vent på neste». `Completed()` betyr at oppgaven er ferdig med svarene og går videre til neste arbeidssteg. Plattformen lukker svaradressen først, slik at ingen senere melding lander etter at oppgaven har gått videre.
 - **Fristen**, `timeout`, løper fra plattformen åpner svaradressen, og ingen melding forlenger den. Oppgir du ingen frist, er den 7 døgn. Plattformen godtar ikke mer enn 21 døgn, og en lengre frist gjør at appen ikke starter. Er arbeidsflytmotoren satt opp med en lavere grense, feiler steget som åpner svaradressen, før sendingen kjører.
 - **Behandleren for tidsavbrudd**, `onTimeout`, kjører når svaradressen er lukket før svarbehandleren er ferdig, fordi fristen gikk ut eller fordi noen lukket den. Der bestemmer du hva som skal skje: `Completed()` går videre uten svaret, og `FailedPermanent` lar oppgaven feile. Uten `onTimeout` feiler oppgaven når fristen går ut.
 - **Feil lukker ikke svaradressen.** Svarer sendingen eller svarbehandleren med en feil, står svaradressen åpen. Når noen har rettet feilen og gjenopptatt oppgaven, kjører steget som feilet på nytt, og svar som har kommet i mellomtiden, venter på tur. Fristen løper videre mens oppgaven står feilet, så rett feilen og gjenoppta oppgaven før fristen går ut.
-- **Id-en er umulig å gjette, men den er ikke en hemmelighet.** Den er en adresse, ikke bevis for hvem som sendte meldingen.
+- **ID-en er umulig å gjette, men den er ikke en hemmelighet.** Den er en adresse, ikke bevis for hvem som sendte meldingen.
 
 Snakker oppgaven med to systemer, setter du sammen to eksterne arbeidssteg. Det andre sender først når det første er ferdig med svarene sine, så fristen til det andre løper ikke mens det første venter.
 
 Arbeidsflytmotoren kaller svaradressen en postkasse (mailbox), så det ordet ser du i logger og i administrasjonspanelet i Altinn Studio.
 
-Fiks Arkiv er det innebygde eksempelet i plattformen: oppgaven sender id-en til svaradressen som `klientKorrelasjonsId`, og lytteren leser den tilbake fra svaret og sender meldingen videre.
+Fiks Arkiv er det innebygde eksempelet i plattformen: oppgaven sender ID-en til svaradressen som `klientKorrelasjonsId`, og lytteren leser den tilbake fra svaret og sender meldingen videre.
 
 ### Avslutte oppgaven fra sendingen
 
@@ -224,7 +224,7 @@ if (!await _partner.RecipientExists(recipient))
 Bruk `EndTask` bare når sendingen alene avgjør saken, for eksempel når mottakeren ikke finnes, slik at det ikke er noe poeng i å vente på et svar som aldri kommer. I to tilfeller skal du ikke avslutte:
 
 - Vet du ikke om sendingen kom frem, for eksempel etter et tidsavbrudd, svarer du `FailedRetryable`. Sendingen kan ha gått, og en avslutning ville lukket svaradressen svaret trenger.
-- Er feilen hos dere, for eksempel avviste påloggingsopplysninger eller feil konfigurasjon, svarer du `FailedPermanent`. Da står svaradressen åpen, og når noen har rettet feilen og gjenopptatt oppgaven, kjører sendingen på nytt.
+- Er feilen på din side, for eksempel avviste påloggingsopplysninger eller feil konfigurasjon, svarer du `FailedPermanent`. Da står svaradressen åpen, og når noen har rettet feilen og gjenopptatt oppgaven, kjører sendingen på nytt.
 
 ## Navn på stegene
 
@@ -232,9 +232,9 @@ Der noen følger med på oppgaven, for eksempel i administrasjonspanelet i Altin
 
 Navnet er bare til visning. Bytter du navn på en metode, endrer det ingenting i hvordan steget kjører, heller ikke for instanser som er underveis, fordi plattformen kjenner igjen stegene på plasseringen i rekken.
 
-## Arbeidssteg når en oppgave starter, avsluttes eller avbrytes
+## Arbeidssteg når en oppgave starter, slutter eller blir avbrutt {#arbeidssteg-når-en-oppgave-starter-avsluttes-eller-avbrytes}
 
-Arbeidet en oppgave gjør når den starter, avsluttes eller avbrytes, setter du sammen på samme måte, av arbeidssteg. Det gjelder alle oppgavetyper: `IProcessTask` har `DefineStart`, `DefineEnd` og `DefineAbandon`, som får en `PipelineBuilder.Lifecycle`. Hvert arbeidssteg får en `StageContext` og svarer med `StageResult`, som har de samme svarene som et arbeidssteg i en systemoppgave, bortsett fra `EndTask`. Stegene kjører inne i prosessovergangen og kan ikke avslutte noen oppgave. Et eksternt arbeidssteg kan du derfor ikke sette sammen her.
+Arbeidet en oppgave gjør når den starter, slutter eller blir avbrutt, setter du sammen på samme måte, av arbeidssteg. Det gjelder alle oppgavetyper: `IProcessTask` har `DefineStart`, `DefineEnd` og `DefineAbandon`, som får en `PipelineBuilder.Lifecycle`. Hvert arbeidssteg får en `StageContext` og svarer med `StageResult`, som har de samme svarene som et arbeidssteg i en systemoppgave, bortsett fra `EndTask`. Stegene kjører inne i prosessovergangen og kan ikke avslutte noen oppgave. Et eksternt arbeidssteg kan du derfor ikke sette sammen her.
 
 {{< code-title >}}
 App/logic/ProcessTasks/CaseProcessTask.cs
@@ -300,8 +300,8 @@ services.AddTransient<IProcessTask, CaseProcessTask>();
 
 ## Endre en oppgave mens instanser er underveis
 
-Plattformen kjenner igjen arbeidsstegene og svarene på et eksternt arbeidssteg på plasseringen i rekken. Det gjelder både dem i `DefineExecute` og arbeidsstegene i `DefineStart`, `DefineEnd` og `DefineAbandon`. Ruller du ut en ny versjon som setter inn, fjerner eller bytter om på arbeidssteg, mister instansene som er underveis sporet. Noen feiler, og andre hopper over arbeid eller gjør det om igjen uten å feile.
+Plattformen kjenner igjen arbeidsstegene og svarene på et eksternt arbeidssteg på plasseringen i rekken. Det gjelder både dem i `DefineExecute` og arbeidsstegene i `DefineStart`, `DefineEnd` og `DefineAbandon`. Publiserer du en ny versjon som setter inn, fjerner eller bytter om på arbeidssteg, mister instansene som er underveis sporet. Noen feiler, og andre hopper over arbeid eller gjør det om igjen uten å feile.
 
-Dette er samme problem som å endre en BPMN-fil mens instanser er i gang, og det er utviklerne som må håndtere det: la instansene som er underveis, bli ferdige på koden de startet på, eller avslutt dem bevisst før utrullingen.
+Dette er samme problem som å endre en BPMN-fil mens instanser er i gang, og det er utviklerne som må håndtere det: la instansene som er underveis, bli ferdige på koden de startet på, eller avslutt dem bevisst før du publiserer.
 
 Bruk derfor den samme rekken av arbeidssteg hver gang, i stedet for å sette sammen ulike rekker ut fra data eller innstillinger. Har et arbeidssteg ingenting å gjøre for en instans, svarer det `Completed()`. Er resten av oppgaven unødvendig, svarer det `EndTask()`.
