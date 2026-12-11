@@ -20,7 +20,7 @@ Subforms are contained in a subform table. Let us go through configuring a subfo
 
    ```json
    {
-     "$schema": "https://altinncdn.no/schemas/json/layout/layoutSettings.schema.v1.json",
+     "$schema": "https://altinn.studio/designer/app-dist/{{< app-dist-version-v9 >}}/schemas/json/layout/layoutSettings.schema.v1.json",
      "defaultDataType": "your-subform-dataType",
      "type": "subform",
      "pages": {
