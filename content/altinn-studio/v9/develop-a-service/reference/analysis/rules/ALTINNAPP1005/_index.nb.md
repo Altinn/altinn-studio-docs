@@ -4,9 +4,8 @@ description: "En eksklusiv gateway lister ikke en sekvensflyt som starter i den,
 weight: 105
 ---
 
-Denne diagnostikken melder fra når `<bpmn:outgoing>` på en eksklusiv gateway i
-`config/process/process.bpmn` ikke stemmer med sekvensflytene som starter i gatewayen. Det
-gjelder når
+Denne meldingen vises når `<bpmn:outgoing>` på en eksklusiv gateway i `config/process/process.bpmn`
+ikke stemmer med sekvensflytene som starter i gatewayen. Det gjelder når
 
 - gatewayen er `sourceRef` for en sekvensflyt, men ikke lister den i `<bpmn:outgoing>`
 - gatewayen lister en sekvensflyt som starter et annet sted, eller som ikke har noen `sourceRef`
@@ -18,7 +17,7 @@ uansett hva `sourceRef` på sekvensflyten sier. En sekvensflyt gatewayen ikke li
 aldri, selv om prosessdiagrammet viser den som en vei ut av gatewayen. Regelen sjekker bare
 gatewayer en instans kan nå.
 
-Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
+Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper bygget.
 
 List nøyaktig de sekvensflytene som starter i gatewayen, i `<bpmn:outgoing>`:
 

@@ -4,9 +4,9 @@ description: "Eksklusive gatewayer i process.bpmn fører tilbake til hverandre u
 weight: 111
 ---
 
-Denne diagnostikken melder fra når en eksklusiv gateway i `config/process/process.bpmn` fører
-tilbake til seg selv, direkte eller gjennom andre eksklusive gatewayer, uten noen oppgave
-imellom. Meldingen navngir gatewayene i løkken.
+Denne meldingen vises når en eksklusiv gateway i `config/process/process.bpmn` fører tilbake til
+seg selv, direkte eller gjennom andre eksklusive gatewayer, uten noen oppgave imellom. Meldingen
+navngir gatewayene i løkken.
 
 Appen går rett fra en gateway videre inn i neste uten å stoppe. Følger en instans løkken, går
 appen i ring til prosessen krasjer. Regelen sjekker bare gatewayer en instans kan nå.
