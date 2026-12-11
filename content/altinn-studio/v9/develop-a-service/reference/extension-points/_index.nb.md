@@ -52,6 +52,8 @@ Hookene kjører i arbeidsflytmotoren, og det samme gjør systemoppgavene. De kan
 | [`IFileAnalyzer`]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/files" >}}) | analysere innholdet i en opplastet fil |
 | [`IFileValidator`]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/files" >}}) | validere en opplastet fil ut fra analysen |
 
+En validator leser instansen og dataene den validerer, fra parameterne den får, ikke fra Storage med `IDataClient` eller `IInstanceClient`. Siden [Lage validatorer i C#]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/csharp" >}}) forklarer hvorfor.
+
 ## Kodelister og datalister
 
 | Grensesnitt | Bruk det til |
