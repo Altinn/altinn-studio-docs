@@ -5,7 +5,7 @@ weight: 400
 ---
 
 {{% notice warning %}}
-`ISmsNotificationClient` is obsolete. It uses an Altinn Notifications endpoint that is being removed. Use `INotificationOrderClient` instead. It is available from version 8.11.0 of `Altinn.App.Core` and orders both email and SMS. The [v9 documentation](/nb/altinn-studio/v9/develop-a-service/integration/notifications/sms/) shows how to build the order. The interface and models in the example are also available in v8. Hooks in v8 have no `context.StepId`, so build the `IdempotencyId` from the instance id and what the order is for, such as `$"{instance.Id}-form-started"`.
+`ISmsNotificationClient` is obsolete. It uses an Altinn Notifications endpoint that is being removed. Use `INotificationOrderClient` instead. It is available from version 8.11.0 of `Altinn.App.Core` and orders both email and SMS. The [v9 documentation](/nb/altinn-studio/v9/develop-a-service/integration/notifications/sms/) shows how to build the order. The interface and models in the example are also available in v8. Hooks in v8 have no `context.StepId`, so build the `IdempotencyId` from the instance id and something that tells the orders apart, such as `$"{instance.Id}-form-started-sms"`. The app then orders once per instance and order, even when the process returns to the task.
 {{% /notice %}}
 
 ## Activate generation of SMS notifications in your application
