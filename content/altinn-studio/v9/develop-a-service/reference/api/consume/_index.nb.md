@@ -309,12 +309,14 @@ public class EnhetDataProsessor(IEnhetsregisterKlient enhetsregisterKlient) : ID
 {
     public async Task ProcessDataRead(Instance instance, Guid? dataId, object data, string? language)
     {
-        if (data is not Skjema skjema || string.IsNullOrWhiteSpace(skjema.Organisasjonsnummer))
+        if (data is not Skjema skjema)
         {
             return;
         }
 
-        Enhet? enhet = await enhetsregisterKlient.HentEnhet(skjema.Organisasjonsnummer.Trim());
+        Enhet? enhet = string.IsNullOrWhiteSpace(skjema.Organisasjonsnummer)
+            ? null
+            : await enhetsregisterKlient.HentEnhet(skjema.Organisasjonsnummer.Trim());
 
         skjema.Organisasjonsform = enhet?.Organisasjonsform?.Beskrivelse;
         skjema.Naeringskode = enhet?.Naeringskode1?.Kode;
