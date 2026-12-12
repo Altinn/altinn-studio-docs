@@ -201,7 +201,11 @@ App/appsettings.json
 }
 ```
 
-Serveren sjekker et skjult felt som om det var tomt. Et felt som datamodellen eller XSD-en krever, for eksempel med `[Required]` eller `minOccurs="1"`, gir derfor en feil når det er skjult. Gjør slike felt valgfrie i datamodellen hvis de kan skjules. Påkrevde felt og validering med uttrykk hopper alltid over skjulte komponenter. [Egne validatorer]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/csharp" >}}) bestemmer selv med `ShouldRunAfterRemovingHiddenData`.
+Serveren sjekker et skjult felt som om det var tomt, og en skjult rad i en repeterende gruppe som om den ikke fantes. Et felt som datamodellen eller XSD-en krever, for eksempel med `[Required]` eller `minOccurs="1"`, gir derfor en feil når det er skjult. Gjør slike felt valgfrie i datamodellen hvis de kan skjules.
+
+En komponent med `removeWhenHidden: false` beholder dataene sine når den er skjult, så serveren sjekker dataene som de er. Brukeren ser ikke feltet, så sørg for at dataene er gyldige også når komponenten er skjult.
+
+Påkrevde felt og validering med uttrykk hopper alltid over skjulte komponenter. [Egne validatorer]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/csharp" >}}) bestemmer selv med `ShouldRunAfterRemovingHiddenData`.
 
 ### Egne validatorer
 
