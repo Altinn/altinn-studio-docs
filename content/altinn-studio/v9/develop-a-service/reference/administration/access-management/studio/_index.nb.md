@@ -33,6 +33,8 @@ Når Digdir oppretter en ny organisasjon i Altinn Studio, får den disse teamene
 | **AccessLists-TT02**       | Administrere tilgangslister i testmiljøet TT02                    |
 | **AccessLists-PROD**       | Administrere tilgangslister i produksjonsmiljøet                  |
 
+Siden [Tilganger for hver oppgave i Altinn Studio]({{< relref "/altinn-studio/v9/develop-a-service/reference/administration/access-management/access-by-task" >}}) viser hvilket team hver oppgave krever.
+
 Listen over standardteam kan endres over tid. Eldre organisasjoner har kanskje bare Owners, Devs, Deploy-TT02 og Deploy-Production. Mangler organisasjonen din et team, kan du som eier opprette det selv med navnet fra tabellen.
 
 ## Team for å administrere organisasjonen
