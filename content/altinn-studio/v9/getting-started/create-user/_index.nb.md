@@ -36,6 +36,8 @@ for organisasjonen din.
 
    ![Ansattporten innlogging](./ansattporten.png "Ansattporten innlogging")
 
+   Ansattporten kan be deg velge hvilke virksomheter du representerer. Du trenger ikke å velge en virksomhet for å lage en bruker eller lage apper. Valget trenger du bare for å legge til Maskinporten-scopes i en app. Da må du velge virksomheten som eier appen. Hvis du vil bytte virksomhet senere, logger du ut og inn igjen. Se [Legge til Maskinporten-scopes]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten/add-scopes" >}}).
+
 4. Når du har logget inn, lager Altinn Studio brukeren din automatisk. Du trenger ikke å fylle ut et skjema eller bekrefte e-postadressen din.
 
 Du kommer rett til dashboardet, og er klar til å lage den første appen din.
