@@ -2,7 +2,7 @@
 title: Endre skjemadata automatisk
 linktitle: Dataprosessering
 description: Slik regner du ut verdier og endrer skjemadata automatisk på serveren
-tags: [needsReview]
+tags: [Reviewed]
 toc: true
 ---
 
@@ -62,7 +62,7 @@ Se [`IDataWriteProcessor` i kildekoden](https://github.com/Altinn/altinn-studio/
 
 Appen kjører `IDataWriteProcessor` når
 
-- brukeren endrer skjemadata mens hen fyller ut skjemaet
+- brukeren endrer skjemadata mens de fyller ut skjemaet
 - brukeren legger til eller sletter en oppføring i et [underskjema]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/subform" >}})
 - brukeren laster opp eller sletter et vedlegg
 - et annet system oppretter en instans og laster opp skjemadata eller vedlegg i samme forespørsel
@@ -200,13 +200,13 @@ Dette bør du vite om `AbandonAllChanges`:
 
 - Du må sende med minst én valideringsfeil. Er listen tom, stopper appen med en feil.
 - Gi hver feil en `Severity` og en `Description` som forklarer brukeren hva som er galt. `Code` er valgfri og gjør feilen lettere å kjenne igjen i koden.
-- Brukeren ser feilene bare når hen laster opp et vedlegg. Stopper du lagringen når brukeren endrer skjemadata, lagrer ikke appen endringene, men brukeren får ingen forklaring. Vil du si fra om feil i skjemadata, bruker du [validering]({{< relref "/altinn-studio/v9/develop-a-service/data/validation" >}}) i stedet.
+- Brukeren ser feilene dine bare når de laster opp et vedlegg. Stopper du lagringen når brukeren endrer skjemadata, lagrer ikke appen endringene, og brukeren ser bare en generell feilside. Vil du si fra om feil i skjemadata, bruker du [validering]({{< relref "/altinn-studio/v9/develop-a-service/data/validation" >}}) i stedet.
 
-Kaster prosessoren et unntak, avbryter appen lagringen uten å forklare brukeren hva som gikk galt. Bruk derfor unntak bare for feil som brukeren ikke kan rette selv.
+Kaster prosessoren et unntak, avbryter appen lagringen, og brukeren ser bare en generell feilmelding. Bruk derfor unntak bare for feil som brukeren ikke kan rette selv.
 
 ## Endre data når appen henter dem
 
-Skal brukeren se oppdaterte data når hen åpner skjemaet, bruker du `IDataProcessor.ProcessDataRead`. Appen kjører metoden hver gang den henter skjemadata for å vise dem, altså når
+Skal brukeren se oppdaterte data når de åpner skjemaet, bruker du `IDataProcessor.ProcessDataRead`. Appen kjører metoden hver gang den henter skjemadata for å vise dem, altså når
 
 - brukeren åpner skjemaet
 - et annet system henter skjemadata gjennom API-et til appen
@@ -215,7 +215,8 @@ Skal brukeren se oppdaterte data når hen åpner skjemaet, bruker du `IDataProce
 
 Endrer metoden dataene, lagrer appen dem. Appen lagrer ikke hvis
 
-- dataelementet er låst
+- datatypen hører til et annet steg i prosessen enn det instansen står i (`taskIds`)
+- dataelementet er låst, og datatypen har ikke `taskIds`
 - brukeren ikke har skrivetilgang
 - prosessen er opptatt, for eksempel på vei til neste steg
 - appen henter dataene for å lage PDF
@@ -294,15 +295,12 @@ Instansen i en stateless app er ikke lagret noe sted. Den har ingen `Id`, bare o
 
 Når brukeren lagrer, kjører appen prosessorene i denne rekkefølgen:
 
-1. Appen kjører `ProcessDataWrite` i alle `IDataProcessor`.
-2. Appen kjører alle `IDataWriteProcessor` som du har laget selv.
-3. Appen regner ut uttrykkene i `calculation.json`.
+1. Appen kjører `ProcessDataWrite` i alle `IDataProcessor`, uansett hvor du har registrert dem.
+2. Appen kjører alle `IDataWriteProcessor` i den rekkefølgen de er registrert i `Program.cs`.
 
-Har du flere prosessorer av samme type, kjører appen dem i den rekkefølgen du registrerte dem i `Program.cs`.
+Kalkulering med uttrykk er selv en `IDataWriteProcessor`. Appen registrerer den i `AddAltinnAppServices`. Registrerer du prosessorene dine i `RegisterCustomAppServices`, slik malen for `Program.cs` legger opp til, kjører de før kalkuleringen. Registrerer du en `IDataWriteProcessor` etter `AddAltinnAppServices`, kjører den etter kalkuleringen.
 
-Rekkefølgen gjelder når du registrerer prosessorene i `RegisterCustomAppServices`, slik malen for `Program.cs` legger opp til. Registrerer du en prosessor etter `AddAltinnAppServices`, kjører den etter kalkuleringen med uttrykk.
-
-Alle prosessorene jobber på det samme modellobjektet. En prosessor ser derfor endringene fra prosessorene som kjørte før den. Registrerer du prosessorene i `RegisterCustomAppServices`, kjører kalkulering med uttrykk sist. Da overskriver kalkuleringen felt som prosessorene dine har satt, hvis feltet også har en regel i `calculation.json`, og prosessorene dine ser verdiene fra forrige utregning, ikke de nye. En prosessor som du registrerer etter `AddAltinnAppServices`, kjører etter kalkuleringen. Den ser de nye verdiene og kan overskrive dem. La derfor bare én regel eller prosessor endre hvert felt.
+Alle prosessorene jobber på det samme modellobjektet. En prosessor ser derfor endringene fra prosessorene som kjørte før den. Kjører kalkuleringen sist, overskriver den felt som prosessorene dine har satt, hvis feltet også har en regel i `calculation.json` og utregningen lykkes. Feiler utregningen, beholder feltet verdien det hadde. Prosessorene dine ser da verdiene fra forrige utregning, ikke de nye. En prosessor som kjører etter kalkuleringen, ser de nye verdiene og kan overskrive dem. La derfor bare én regel eller prosessor endre hvert felt.
 
 ## Slik finner appen endringene dine
 
