@@ -177,6 +177,35 @@ App/appsettings.json
 }
 ```
 
+### Skjulte felt
+
+Når et felt er skjult, for eksempel fordi brukeren svarte «Nei» på spørsmålet før, ser ikke brukeren lenger feil i feltet. Finner serveren likevel en feil i et skjult felt, får ikke brukeren sende inn og kan heller ikke rette feilen. To innstillinger får serveren til å sjekke datamodellen og XSD-en uten data fra skjulte komponenter:
+
+| Innstilling | Data fra skjulte komponenter |
+| --- | --- |
+| `RemoveHiddenData` | Appen fjerner dem når oppgaven er ferdig |
+| `ValidateWithoutHiddenData` | Appen beholder dem, for apper som trenger data fra felt brukeren ikke lenger ser |
+
+`ValidateWithoutHiddenData` finnes fra versjon [[FIX BEFORE MERGE: første 8.x-versjon med ValidateWithoutHiddenData]], og fra samme versjon gjelder `RemoveHiddenData` også XSD-en. Fra versjon 8.12.12 gjelder `RemoveHiddenData` datamodellen.
+
+{{< code-title >}}
+App/appsettings.json
+{{< /code-title >}}
+
+```json
+{
+  "AppSettings": {
+    "ValidateWithoutHiddenData": true
+  }
+}
+```
+
+Serveren sjekker et skjult felt som om det var tomt. Et felt som datamodellen eller XSD-en krever, for eksempel med `[Required]` eller `minOccurs="1"`, gir derfor en feil når det er skjult. Gjør slike felt valgfrie i datamodellen hvis de kan skjules. Påkrevde felt og validering med uttrykk hopper alltid over skjulte komponenter. [Egne validatorer]({{< relref "/altinn-studio/v8/reference/logic/validation/csharp" >}}) bestemmer selv med `ShouldRunAfterRemovingHiddenData`.
+
+{{% notice info %}}
+I v9 er `RemoveHiddenData` slått på som standard.
+{{% /notice %}}
+
 ### Egne validatorer
 
 Trenger du regler som de innebygde valideringene og validering med uttrykk ikke dekker, kan du eller utvikleren din skrive egne validatorer i C#, for eksempel for å
