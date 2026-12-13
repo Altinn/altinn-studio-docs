@@ -633,7 +633,7 @@ div.notices.danger {
     border-left: 4px solid #d0021b;
 }
 code, kbd, pre, samp {
-    font-family: "Consolas", menlo, monospacef;
+    font-family: "Consolas", menlo, monospace;
     font-size: 86%;
     vertical-align: baseline;
 }
