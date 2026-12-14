@@ -13,7 +13,7 @@ Oppgraderingen gjør de fleste endringene på denne siden for deg. Det den ikke 
 
 Noen endringer må du gjøre selv:
 
-- Fjern [tilbakemeldingssteget etter eFormidling eller Fiks Arkiv](#eformidling-og-fiks-arkiv-trenger-ikke-lenger-et-tilbakemeldingssteg) hvis appen har et slikt steg.
+- Fjern [tilbakemeldingssteget etter eFormidling eller Fiks Arkiv](#eformidling-og-fiks-arkiv-trenger-ikke-lenger-et-tilbakemeldingssteg), med mindre det er et eget steg som systemet deres avslutter.
 - Skriv om [egendefinerte systemoppgaver](#egendefinerte-systemoppgaver-trenger-ny-form-og-nye-svarverdier).
 - Skriv om [oppgave-hookene](#oppgave-hookene-har-fått-nye-grensesnitt).
 - Flytt [koden som kjører når prosessen er ferdig](#iprocessend-er-erstattet-av-ionprocessendedhandler).
