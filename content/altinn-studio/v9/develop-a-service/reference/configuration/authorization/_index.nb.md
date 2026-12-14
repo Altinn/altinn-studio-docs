@@ -3,7 +3,9 @@ title: Definere autorisasjonspolicy
 linktitle: Autorisasjon
 description: I Altinn Studio kan apputvikleren definere autorisasjonspolicyen for tjenesten.
 weight: 100
-tags: [needsReview]
+tags: [Reviewed]
+aliases:
+- /nb/altinn-studio/v9/develop-a-service/configuration/authorization/
 ---
 
 Apputvikleren definerer autorisasjonsreglene for en tjeneste i en XACML-policyfil som ligger i app-lageret. XACML-policyen inneholder én eller flere regler som bestemmer hvem som kan utføre forskjellige handlinger på forskjellige ressurser. Du kan redigere XACML-filen i et tekstredigeringsprogram etter eget valg.
@@ -17,6 +19,14 @@ Du kan endre autorisasjonsreglene i `policy.xml`, som ligger i `App/config/autho
 {{%notice warning%}}
 Vær oppmerksom på at endringer i policyfilen er på egen risiko, og at det alltid anbefales å delegere lesetillatelser til enheter med skrivetillatelser.
 {{% /notice%}}
+
+### Tjenesteeieren må ha tilgang
+
+Malen har to regler. Regel 1 gir sluttbrukere med rollene Privatperson (PRIV) og Daglig leder (DAGL) handlingene `read`, `write`, `delete` og `instantiate`. Regel 2 gir tjenesteeieren handlingene `read`, `write`, `instantiate` og `complete`.
+
+Behold regel 2 når du endrer policyen. I v9 leser og skriver appen instansdata som tjenesteeier når den flytter prosessen videre. Tjenesteeieren må derfor alltid ha `read` og `write`. Den trenger også `complete` når `onProcessEnd.confirm` er slått på i `applicationmetadata.json`, og `delete` hvis instansen slettes når prosessen er ferdig.
+
+Mangler noen av handlingene, stopper bygget med feilen [ALTINNAPP0800]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0800" >}}). Oppgraderer du en app fra v8, legger oppgraderingen inn regelen for tjenesteeieren.
 
 ## Ressursattributter
 
@@ -105,7 +115,7 @@ Action-attributtene beskriver hvilken operasjon regelen gjelder for.
 
 | Attributt             | Beskrivelse                                                       |
 | ---------             | ----------------------------------------------------------------- |
-| urn:oasis:names:tc:xacml:1.0:action:action-id  | Handlingen som regelen gjelder for. I [app-lib-dotnet](https://github.com/Altinn/app-lib-dotnet/blob/main/src/Altinn.App.Api/Extensions/ServiceCollectionExtensions.cs#L96) kan dette være read, write, instantiate, complete og delete. Dette utvides når ny funksjonalitet legges til. |
+| urn:oasis:names:tc:xacml:1.0:action:action-id  | Handlingen som regelen gjelder for, for eksempel `read`, `write`, `instantiate`, `complete` og `delete`. Oppgaver i prosessen kan ha egne handlinger, som `confirm`, `sign` og `reject`. |
 
 Eksempel med read-operasjon:
 
