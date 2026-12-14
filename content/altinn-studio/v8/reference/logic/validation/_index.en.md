@@ -202,7 +202,7 @@ App/appsettings.json
 
 The server checks a hidden field as if it were empty. A field that the data model or the XSD requires, for example with `[Required]` or `minOccurs="1"`, therefore gives an error when it is hidden. Make such fields optional in the data model if they can be hidden.
 
-From the same version, a component with `removeWhenHidden: false` keeps its data when it is hidden, so the server checks that data as it is. The user can't see the field, so make sure the data is valid also when the component is hidden.
+The server doesn't check the data of a hidden component with `removeWhenHidden: false` either, even though the app keeps that data when the task ends. In v9, the server checks it.
 
 Required fields and validation using expressions always skip hidden components. [Custom validators]({{< relref "/altinn-studio/v8/reference/logic/validation/csharp" >}}) decide for themselves with `ShouldRunAfterRemovingHiddenData`.
 
