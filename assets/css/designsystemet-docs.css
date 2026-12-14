@@ -33,15 +33,15 @@
   slik at reglene under kan overstyre dem med én klasse.
 */
 /* Temaet setter egne skrifttyper på overskrifter, avsnitt og lenker. Rammen og innholdet bruker skrifttypen til Designsystemet. */
-:where(.docs-layout) :where(h1, h2, h3, h4, h5, h6, p, a, li, td, th, dt, dd, strong, b, em, figcaption, label, summary, button) {
+:where(.docs-layout, .docs-version-banner) :where(h1, h2, h3, h4, h5, h6, p, a, li, td, th, dt, dd, strong, b, em, figcaption, label, summary, button) {
   font-family: inherit;
 }
 /* Temaet lager fet skrift med en egen skrifttype (DIN-bold) og vekt 400. Uten den skrifttypen må fet tekst få vekten tilbake. */
-:where(.docs-layout) :where(strong, b) {
+:where(.docs-layout, .docs-version-banner) :where(strong, b) {
   font-weight: var(--ds-font-weight-semibold);
 }
 /* Temaet gir lenker en strek under med border-bottom. Lenkene i rammen og komponentene har egen understreking. */
-:where(.docs-sidebar, .docs-menu-dialog, .docs-breadcrumbs, .docs-toc, .docs-page-footer, .docs-overview, .docs-content .ds-card) a {
+:where(.docs-version-banner, .docs-sidebar, .docs-menu-dialog, .docs-breadcrumbs, .docs-toc, .docs-page-footer, .docs-overview, .docs-content .ds-card) a {
   border-bottom: 0;
   padding-bottom: 0;
 }
@@ -583,4 +583,23 @@
 .docs-screenshot figcaption {
   margin-block-start: var(--ds-size-2);
   color: var(--ds-color-neutral-text-subtle);
+}
+
+/* Stripen om at versjonen ikke er gjeldende versjon (version-banner.html). Full bredde, og teksten står på linje med .docs-layout. */
+.docs-version-banner {
+  padding: var(--ds-size-3) var(--ds-size-4);
+  background: var(--ds-color-warning-surface-tinted);
+  border-block-end: var(--ds-border-width-default) solid var(--ds-color-warning-border-subtle);
+  color: var(--ds-color-warning-text-default);
+  font-family: var(--ds-font-family), system-ui, sans-serif;
+}
+/* Samme bredde som innholdet i .docs-layout (1920 px minus sidemargen). */
+.docs-version-banner .ds-paragraph {
+  max-width: calc(1920px - 2 * var(--ds-size-8));
+  margin-inline: auto;
+}
+@media (min-width: 64em) {
+  .docs-version-banner {
+    padding-inline: var(--ds-size-8);
+  }
 }
