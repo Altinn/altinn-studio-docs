@@ -177,6 +177,36 @@ App/appsettings.json
 }
 ```
 
+### Skjulte felt
+
+Når et felt er skjult, for eksempel fordi brukeren svarte «Nei» på spørsmålet før, ser ikke brukeren lenger feil i feltet. Finner serveren likevel en feil i et skjult felt, får ikke brukeren sende inn og kan heller ikke rette feilen. To innstillinger får serveren til å sjekke datamodellen og XSD-en uten data fra skjulte komponenter:
+
+| Innstilling | Data fra skjulte komponenter |
+| --- | --- |
+| `RemoveHiddenData` (på som standard) | Appen fjerner dem når oppgaven er ferdig |
+| `ValidateWithoutHiddenData` (av som standard) | Appen beholder dem, for apper som trenger data fra felt brukeren ikke lenger ser |
+
+`ValidateWithoutHiddenData` finnes fra versjon 9.0.0-rc.1. Har du slått av `RemoveHiddenData` fordi appen trenger dataene, slår du på `ValidateWithoutHiddenData`:
+
+{{< code-title >}}
+App/appsettings.json
+{{< /code-title >}}
+
+```json
+{
+  "AppSettings": {
+    "RemoveHiddenData": false,
+    "ValidateWithoutHiddenData": true
+  }
+}
+```
+
+Serveren sjekker et skjult felt som om det var tomt, og en skjult rad i en repeterende gruppe som om den ikke fantes. Et felt som datamodellen eller XSD-en krever, for eksempel med `[Required]` eller `minOccurs="1"`, gir derfor en feil når det er skjult. Gjør slike felt valgfrie i datamodellen hvis de kan skjules.
+
+En komponent med `removeWhenHidden: false` beholder dataene sine når den er skjult, så serveren sjekker dataene som de er. Brukeren ser ikke feltet, så sørg for at dataene er gyldige også når komponenten er skjult.
+
+Påkrevde felt hopper alltid over skjulte komponenter. Validering med uttrykk sjekker alltid dataene uten data fra skjulte komponenter, men med data som beholdes med `removeWhenHidden: false`. [Egne validatorer]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/csharp" >}}) bestemmer selv med `ShouldRunAfterRemovingHiddenData`.
+
 ### Egne validatorer
 
 Trenger du regler som de innebygde valideringene og validering med uttrykk ikke dekker, kan du eller utvikleren din skrive egne validatorer i C#, for eksempel for å
