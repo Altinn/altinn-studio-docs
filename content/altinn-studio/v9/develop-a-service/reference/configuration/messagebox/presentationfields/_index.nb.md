@@ -16,7 +16,7 @@ Du setter opp presentasjonsfelter i listen `presentationFields` i `App/config/ap
 
 | Navn | Beskrivelse |
 | --- | --- |
-| `id` | Navnet på presentasjonsteksten på instansen. Du kan bare bruke hver ID én gang per datatype. Bruker to datatyper samme ID, deler de én presentasjonstekst, og verdien fra datatypen som ble lagret sist, gjelder. Se [ALTINNAPP0900]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0900" >}}). |
+| `id` | Navnet på presentasjonsteksten på instansen. Du kan bare bruke hver ID én gang per datatype. Bruker to datatyper samme ID, deler de én presentasjonstekst, og du kan ikke styre hvilken av verdiene som vises. Skal begge verdiene vises, gir du feltene ulike ID-er. Se [ALTINNAPP0900]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0900" >}}). |
 | `path` | Stien til feltet i datamodellen. Den har samme format som `dataModelBindings` på en komponent. |
 | `dataTypeId` | ID-en til datatypen som verdien skal hentes fra, slik den står i `dataTypes`. |
 

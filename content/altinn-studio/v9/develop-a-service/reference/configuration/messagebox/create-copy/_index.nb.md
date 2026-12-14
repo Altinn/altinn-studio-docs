@@ -145,6 +145,10 @@ App/Program.cs
 {{< /code-title >}}
 
 ```csharp
+using Altinn.App.models;
+
+// ...
+
 void RegisterCustomAppServices(IServiceCollection services, IConfiguration config, IWebHostEnvironment env)
 {
     services.AddTransient<ICopyInstanceValidator, CopyInstanceValidator>();

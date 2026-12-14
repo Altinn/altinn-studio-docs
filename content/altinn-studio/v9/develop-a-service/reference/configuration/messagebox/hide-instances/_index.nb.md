@@ -19,7 +19,7 @@ Du setter opp skjulingen med `messageBoxConfig` og `hideSettings` i `App/config/
 | `hideOnTask` | En liste med oppgaver. Instansen er skjult mens den står i en av dem. |
 | `hideAlways` | Er verdien `true`, er instansen alltid skjult. |
 
-Endrer du innstillingene, gjelder de også instanser som finnes fra før. Det skjer neste gang Altinn synkroniserer instansen med Dialogporten, det vil si neste gang noe på instansen endrer seg.
+Endrer du innstillingene, gjelder de også instanser som finnes fra før. Det skjer neste gang Altinn synkroniserer instansen med Dialogporten, det vil si neste gang noe på instansen endrer seg. Har du slått av synkroniseringen med `disableSync` i [`syncAdapterSettings`]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/messagebox/advanced-sync" >}}), endrer ikke innboksen seg.
 
 Er instansen alltid skjult, viser ikke appen lenken tilbake til innboksen, verken øverst i skjemaet eller på kvitteringen.
 
