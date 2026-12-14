@@ -10,6 +10,8 @@ tags: [betaling, Reviewed]
 Organisasjonen du lager appen for, må ha en Nets Easy-avtale.
 Les hvordan du oppretter avtalen på [nettsidene til Nets](https://payments.nets.eu/nb-NO/checkout).
 
+Appen lagrer ordregrunnlaget og betalingsopplysningene i et eget dataelement, og lager en betalingskvittering som PDF når betalingen er fullført. Du kan laste ned begge deler etter at brukeren har sendt inn. Tjenesteeieren må selv oppbevare betalingsopplysningene slik bokføringsloven krever.
+
 
 <!-- Legg til betalingsoppgave i appens prosess -->
 ## 2. Legge til en betalingsoppgave i appens prosess, med tilhørende konfigurasjon

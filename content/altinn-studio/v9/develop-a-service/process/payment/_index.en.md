@@ -12,6 +12,8 @@ aliases:
 ## 1. Before you begin
 The organisation you are creating the app for must have a Nets Easy agreement. Read how to set one up on [Nets' website](https://payments.nets.eu/nb-NO/checkout).
 
+The app stores the order details and payment information in a separate data element, and creates a payment receipt as a PDF when the payment is complete. You can download both after the user has submitted. The service owner must keep the payment information as the Norwegian Bookkeeping Act (bokføringsloven) requires.
+
 <!-- Legg til betalingsoppgave i appens prosess -->
 ## 2. Add a payment task to the app process, with basic configuration
 
