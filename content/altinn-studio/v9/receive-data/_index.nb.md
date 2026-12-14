@@ -2,7 +2,7 @@
 title: Motta data
 description: Slik tar du imot data fra en Altinn-app, og slik bekrefter du at du har mottatt dem.
 weight: 50
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Når brukerne har sendt inn, ligger dataene i Altinn til du henter dem. Du kan hente dem selv, eller la appen levere dem til fagsystemet ditt:
@@ -26,7 +26,7 @@ Bekreftelsen gjør to ting:
 Henter du dataene selv, kaller du `complete`-endepunktet på appen når du har hentet og kontrollert dataene:
 
 ```http
-POST https://{org}.apps.{host}/api/v1/instances/{instanceOwnerPartyId}/{instanceGuid}/complete
+POST https://{org}.apps.{host}/{org}/{app}/instances/{instanceOwnerPartyId}/{instanceGuid}/complete
 ```
 
 Endepunktet er beskrevet i [appens OpenAPI-spesifikasjon]({{< relref "/altinn-studio/v9/develop-a-service/reference/api" >}}). Du kaller det med et Maskinporten-token for organisasjonen din.
