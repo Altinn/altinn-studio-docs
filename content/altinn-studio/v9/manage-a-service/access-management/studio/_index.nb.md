@@ -23,7 +23,7 @@ Siden [Tilganger for hver oppgave i Altinn Studio]({{< relref "/altinn-studio/v9
 
 ### Tilgang du får gjennom Ansattporten
 
-For å legge til Maskinporten-scopes i en app trenger du i tillegg en rettighet i Altinn for virksomheten. Den får du ikke gjennom et team, men når du logger inn i Altinn Studio med Ansattporten og velger virksomheten. Det er noen i virksomheten som kan delegere rettigheter i Altinn, som gir deg rettigheten, ikke eierne av organisasjonen i Altinn Studio. Se [Legge til Maskinporten-scopes]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten/add-scopes" >}}).
+For å legge til Maskinporten-scopes i en app trenger du i tillegg en rettighet i Altinn for virksomheten. Den får du ikke gjennom et team, men når du logger inn i Altinn Studio med Ansattporten og velger virksomheten. Daglig leder og styrets leder har rettigheten. Andre får den av noen i virksomheten som kan delegere den i Altinn, ikke av eierne av organisasjonen i Altinn Studio. Se [Legge til Maskinporten-scopes]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten/add-scopes" >}}).
 
 ### Legge til en bruker i et team
 

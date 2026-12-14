@@ -22,7 +22,7 @@ For å bygge og publisere apper, bruke administrasjonen, publisere ressurser og 
 | Bygge en ny versjon av appen | Et av Deploy-teamene, eller Owners | Owners |
 | Publisere appen til testmiljøet TT02 | Deploy-TT02 | Owners |
 | Publisere appen til produksjonsmiljøet | Deploy-Production | Owners |
-| Legge til Maskinporten-scopes i appen | Medlem av organisasjonen, og innlogging på vegne av virksomheten med rettigheten **Selvbetjening av klienter i ID-porten/Maskinporten** | Owners gir medlemskapet. Noen i virksomheten som kan delegere rettigheter i Altinn, gir rettigheten |
+| Legge til Maskinporten-scopes i appen | Medlem av organisasjonen, og innlogging på vegne av virksomheten med rettigheten **Selvbetjening av klienter i ID-porten/Maskinporten** | Owners gir medlemskapet. Daglig leder og styrets leder har rettigheten. Andre får den av noen i virksomheten som kan delegere den i Altinn |
 
 Owners kan bygge appen og se siden for publisering, men kan ikke publisere til et miljø uten Deploy-teamet for miljøet.
 
@@ -35,7 +35,6 @@ Siden [Legge til Maskinporten-scopes]({{< relref "/altinn-studio/v9/develop-a-se
 | Se instanser, varsler, målinger og rapporter i TT02 | Admin-TT02 | Owners |
 | Se instanser, varsler, målinger og rapporter i produksjonsmiljøet | Admin-Production | Owners |
 | Slette en instans | Owners, og Admin-teamet for miljøet for å finne instansen | Owners |
-| Se loggen over handlinger i administrasjonen | Owners | Owners |
 
 ## Ressurser og tilgangslister
 
@@ -44,7 +43,9 @@ Siden [Legge til Maskinporten-scopes]({{< relref "/altinn-studio/v9/develop-a-se
 | Lage og endre ressurser | Resources, som har skrivetilgang til repoet `{org}-resources` | Owners |
 | Publisere ressurser til TT02 | Resources-Publish-TT02 | Owners |
 | Publisere ressurser til produksjonsmiljøet | Resources-Publish-PROD | Owners |
-| Velge tilgangslister i policyen til en ressurs | Et av Resources-Publish-teamene | Owners |
+| Velge tilgangslister i en regel i policyen til en ressurs | Et av Resources-Publish-teamene | Owners |
+| Velge hvilke tilgangslister en ressurs bruker i TT02 | AccessLists-TT02 | Owners |
+| Velge hvilke tilgangslister en ressurs bruker i produksjonsmiljøet | AccessLists-PROD | Owners |
 | Lage og endre tilgangslister i TT02 | AccessLists-TT02 | Owners |
 | Lage og endre tilgangslister i produksjonsmiljøet | AccessLists-PROD | Owners |
 
