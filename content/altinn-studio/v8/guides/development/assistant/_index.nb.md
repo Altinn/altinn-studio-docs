@@ -43,22 +43,7 @@ Når **Tillat endringer i appen** er av, fungerer assistenten som en chatbot og 
 
 Når **Tillat endringer i appen** er på, gjør assistenten endringer i appen ut fra instruksjonene dine. Jo tydeligere instruksjonene er, desto bedre blir resultatet.
 
-Assistenten jobber med appen slik du har den i Altinn Studio, også med endringer du ikke har delt. Når assistenten er ferdig, ligger endringene i grenen du står i, men de er ikke delt ennå. Slik ser du over endringene og deler dem:
-
-1. Klikk på **Del dine endringer** i menylinjen.
-2. Klikk på **Se siste endringer** for å se hva assistenten har endret.
-3. Beskriv endringene i tekstboksen og klikk på **Del endringer**.
-
-Når du har delt endringene, viser historikken til appen at assistenten var med på å lage dem.
-
-Står du i en annen gren enn `master`, må du flette grenen inn i `master` før du kan publisere endringene. Les mer om [hvordan du jobber med grener i Altinn Studio]({{< relref "../branching" >}}).
-
-### Når du har endringer du ikke har delt
-
-Har du endringer du ikke har delt når du sender en melding, varsler Altinn Studio deg først. Assistenten bygger videre på endringene dine, og hvis du sletter endringene til assistenten etterpå, sletter du også dine egne. Du kan
-
-- klikke på **Fortsett uten å dele** for å sende meldingen
-- klikke på **Avbryt** og dele endringene dine med **Del dine endringer** før du sender meldingen på nytt
+Assistenten jobber med appen slik du har den i Altinn Studio, også med endringer du ikke har delt. Når assistenten er ferdig, ligger endringene i grenen du står i, men de er ikke delt ennå. Du ser over og deler dem [på samme måte som dine egne endringer]({{< relref "../basic-form#push-changes" >}}). Når du har delt dem, viser historikken til appen at assistenten var med på å lage dem.
 
 ### Når assistenten ikke legger inn endringene
 

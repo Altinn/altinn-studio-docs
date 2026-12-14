@@ -43,22 +43,7 @@ When **Tillat endringer i appen** is off, the assistant works as a chatbot and a
 
 When **Tillat endringer i appen** is on, the assistant makes changes to the app based on your instructions. The clearer your instructions are, the better the result.
 
-The assistant works on the app as you have it in Altinn Studio, including changes you have not shared. When the assistant is done, the changes are in the branch you are on, but they are not shared yet. To review and share the changes:
-
-1. Click **Del dine endringer** in the menu bar.
-2. Click **Se siste endringer** to see what the assistant changed.
-3. Describe the changes in the text box and click **Del endringer**.
-
-When you have shared the changes, the history of the app shows that the assistant helped make them.
-
-If you are on a branch other than `master`, you must merge the branch into `master` before you can publish the changes. Read more about [how to work with branches in Altinn Studio]({{< relref "../branching" >}}).
-
-### When you have changes you have not shared
-
-If you have changes you have not shared when you send a message, Altinn Studio warns you first. The assistant builds on your changes, so if you delete the assistant's changes later, you also delete your own. You can
-
-- click **Fortsett uten å dele** to send the message
-- click **Avbryt** and share your changes with **Del dine endringer** before you send the message again
+The assistant works on the app as you have it in Altinn Studio, including changes you have not shared. When the assistant is done, the changes are in the branch you are on, but they are not shared yet. You review and share them [the same way as your own changes]({{< relref "../basic-form#push-changes" >}}). When you have shared them, the history of the app shows that the assistant helped make them.
 
 ### When the assistant does not add its changes
 
