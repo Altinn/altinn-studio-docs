@@ -44,6 +44,8 @@ Hvis appen bare trenger standardscopene for tjenesteeier, `altinn:serviceowner`,
 
 Når du logger inn i Altinn Studio med Ansattporten, kan du velge hvilke virksomheter du representerer. Studio bruker valget til å avgjøre om du kan se og velge scopes for virksomheten som eier appen. Du trenger ikke å velge en virksomhet for å bruke resten av Altinn Studio.
 
+Velg bare virksomheten som eier appen. Studio sier ikke til Maskinporten hvilken virksomhet du henter scopes for, så hvis du representerer flere virksomheter, er det ikke sikkert at listen gjelder virksomheten som eier appen.
+
 Du kan ikke bytte virksomhet mens du er logget inn. Hvis du valgte feil virksomhet, eller ingen, logger du ut og inn igjen og velger virksomheten som eier appen.
 
 ## Rettigheten du trenger
@@ -72,12 +74,14 @@ Hvis Studio viser meldingen **Du er ikke medlem av organisasjonen**, må du bli 
 
 ## Hvis listen mangler scopet du trenger
 
-Studio viser scopes som er åpne for alle, og scopes som virksomheten har fått godkjent tilgang til i Maskinporten. Hvis scopet appen trenger, ikke står i listen, har virksomheten ikke fått tilgang til det. Hvis Studio ikke finner noen scopes i det hele tatt, viser Studio meldingen **Det finnes ingen scopes for din bruker**.
-
-I begge tilfellene har du tilgang på vegne av virksomheten. Det er virksomheten som mangler tilgang til scopet. Slik løser du det:
+Studio viser scopes som er åpne for alle, og scopes som virksomheten har fått godkjent tilgang til i Maskinporten. Hvis scopet appen trenger, ikke står i listen, har virksomheten ikke fått tilgang til det. Slik løser du det:
 
 1. Finn ut hvem som eier API-et appen skal bruke.
 2. Be eieren av API-et om å gi virksomheten tilgang til scopet i Maskinporten.
 3. Prøv igjen i Altinn Studio når eieren har godkjent tilgangen.
 4. Kontakt Altinn servicedesk hvis virksomheten skal ha tilgang, men Studio fortsatt ikke viser scopet.
 {.floating-bullet-numbers}
+
+## Hvis Studio ikke finner noen scopes
+
+Hvis Studio viser meldingen **Det finnes ingen scopes for din bruker**, fikk ikke Studio hentet scopes fra Maskinporten. Siden Studio alltid viser scopes som er åpne for alle, betyr meldingen som regel at noe gikk galt, ikke at virksomheten mangler tilgang. Prøv igjen senere, og kontakt Altinn servicedesk hvis meldingen ikke forsvinner.
