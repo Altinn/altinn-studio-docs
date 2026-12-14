@@ -13,6 +13,7 @@ Oppgraderingen gjør de fleste endringene på denne siden for deg. Det den ikke 
 
 Noen endringer må du gjøre selv:
 
+- Fjern [tilbakemeldingssteget etter eFormidling eller Fiks Arkiv](#eformidling-og-fiks-arkiv-trenger-ikke-lenger-et-tilbakemeldingssteg), med mindre det er et eget steg som systemet deres avslutter.
 - Skriv om [egendefinerte systemoppgaver](#egendefinerte-systemoppgaver-trenger-ny-form-og-nye-svarverdier).
 - Skriv om [oppgave-hookene](#oppgave-hookene-har-fått-nye-grensesnitt).
 - Flytt [koden som kjører når prosessen er ferdig](#iprocessend-er-erstattet-av-ionprocessendedhandler).
@@ -112,9 +113,17 @@ Dette må du se på selv:
 - **Sendingen kan være slått av.** Var `EnableEFormidling` ikke slått på i noe miljø, sendte appen aldri noe. Den nye oppgaven er da slått av med `<altinn:disabled>`. Fjern elementet når du vil begynne å sende.
 - **`serviceId` forsvinner.** Den har ingen erstatning i v9. eFormidling henter tjenesten fra kapabilitetene til mottakeren.
 - **Kode som bruker de gamle grensesnittene.** Oppgraderingen lister opp kall til `SendEFormidlingShipment(instance)` og kode som leser `EnableEFormidling`, men skriver dem ikke om.
-- **Et tilbakemeldingssteg etter systemoppgaven.** I v8 la noen apper til en `feedback`-oppgave etter eFormidling for å vente på kvitteringen. I v9 venter eFormidling-oppgaven selv på kvitteringen, og ingenting flytter instansen videre fra tilbakemeldingssteget. Oppgraderingen ber deg fjerne slike `feedback`-oppgaver, også etter en Fiks Arkiv-oppgave, men fjerner dem ikke selv. Behold oppgaven bare hvis den er et eget steg som systemet deres avslutter med `process/next`, for eksempel når dere behandler innsendingen. Se også [når du bør publisere den første v9-versjonen]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}#5-publiser-den-første-v9-versjonen).
+- **[Et tilbakemeldingssteg etter systemoppgaven](#eformidling-og-fiks-arkiv-trenger-ikke-lenger-et-tilbakemeldingssteg).** Fjern det, med mindre det er et eget steg som systemet deres avslutter.
 
 Se [veiledningen for eFormidling]({{< relref "/altinn-studio/v9/receive-data/eFormidling" >}}) for hele oppsettet.
+
+### eFormidling og Fiks Arkiv trenger ikke lenger et tilbakemeldingssteg
+
+I v8 la noen apper til et tilbakemeldingssteg (en `feedback`-oppgave) etter eFormidling eller Fiks Arkiv for å vente på kvitteringen. I v9 venter eFormidling- og Fiks Arkiv-oppgaven selv på kvitteringen, og ingenting flytter instansen videre fra tilbakemeldingssteget.
+
+Oppgraderingen ber deg fjerne slike `feedback`-oppgaver, men fjerner dem ikke selv. Behold oppgaven bare hvis den er et eget steg som systemet deres avslutter med `process/next`, for eksempel når dere behandler innsendingen.
+
+En instans som allerede venter i tilbakemeldingssteget når du publiserer den første v9-versjonen, blir stående, også når du har fjernet steget. [Publiser derfor når ingen instanser venter der]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}#5-publiser-den-første-v9-versjonen).
 
 ### Appen bekrefter mottak når prosessen er ferdig
 
