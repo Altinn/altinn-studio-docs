@@ -186,7 +186,7 @@ Når et felt er skjult, for eksempel fordi brukeren svarte «Nei» på spørsmå
 | `RemoveHiddenData` | Appen fjerner dem når oppgaven er ferdig |
 | `ValidateWithoutHiddenData` | Appen beholder dem, for apper som trenger data fra felt brukeren ikke lenger ser |
 
-`ValidateWithoutHiddenData` finnes fra versjon [[FIX BEFORE MERGE: første 8.x-versjon med ValidateWithoutHiddenData]], og fra samme versjon gjelder `RemoveHiddenData` også XSD-en. Fra versjon 8.12.12 gjelder `RemoveHiddenData` datamodellen.
+`ValidateWithoutHiddenData` finnes fra versjon 8.12.20, og fra samme versjon gjelder `RemoveHiddenData` også XSD-en. Fra versjon 8.12.12 gjelder `RemoveHiddenData` datamodellen.
 
 {{< code-title >}}
 App/appsettings.json

@@ -186,7 +186,7 @@ When a field is hidden, for example because the user answered "No" to the questi
 | `RemoveHiddenData` | Removed when the task ends |
 | `ValidateWithoutHiddenData` | Kept, for apps that need data from fields the user can no longer see |
 
-`ValidateWithoutHiddenData` is available from version [[FIX BEFORE MERGE: first 8.x version with ValidateWithoutHiddenData]], which also makes `RemoveHiddenData` apply to the XSD. From version 8.12.12, `RemoveHiddenData` applies to the data model.
+`ValidateWithoutHiddenData` is available from version 8.12.20, which also makes `RemoveHiddenData` apply to the XSD. From version 8.12.12, `RemoveHiddenData` applies to the data model.
 
 {{< code-title >}}
 App/appsettings.json
