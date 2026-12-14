@@ -16,7 +16,7 @@ Du setter opp presentasjonsfelter i listen `presentationFields` i `App/config/ap
 
 | Navn | Beskrivelse |
 | --- | --- |
-| `id` | Navnet på presentasjonsteksten på instansen. Du kan bare bruke hver ID én gang per datatype. |
+| `id` | Navnet på presentasjonsteksten på instansen. Du kan bare bruke hver ID én gang per datatype. Bruker to datatyper samme ID, deler de én presentasjonstekst, og verdien fra datatypen som ble lagret sist, gjelder. Se [ALTINNAPP0900]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0900" >}}). |
 | `path` | Stien til feltet i datamodellen. Den har samme format som `dataModelBindings` på en komponent. |
 | `dataTypeId` | ID-en til datatypen som verdien skal hentes fra, slik den står i `dataTypes`. |
 
@@ -45,4 +45,6 @@ App/config/applicationmetadata.json
 
 I innboksen ser brukeren tittelen på appen, og deretter presentasjonstekstene i en liste skilt med komma. Tomme verdier blir ikke vist. Blir tittelen for lang, kutter Dialogporten den.
 
-![Instanser med presentasjonsfelter i innboksen](./presentationtexts-msgbox.png "Instanser med presentasjonsfelter i innboksen")
+Bildet under er fra den gamle meldingsboksen i Altinn 2, men viser hvordan tekstene havner i tittelen.
+
+![Instanser med presentasjonsfelter i den gamle meldingsboksen](./presentationtexts-msgbox.png "Instanser med presentasjonsfelter i den gamle meldingsboksen i Altinn 2")

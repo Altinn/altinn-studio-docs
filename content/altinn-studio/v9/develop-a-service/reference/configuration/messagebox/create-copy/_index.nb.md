@@ -138,6 +138,19 @@ Vil du begrense når brukerne kan kopiere instanser, for eksempel etter en frist
 
 Returnerer sjekken `Valid = false`, ser brukeren en feilmelding, og appen lager ikke kopien. Vil du ha feilmeldingen på flere språk, bruker du `CustomTextKey` med en tekstnøkkel i stedet for `Message`.
 
+Registrer sjekken i `App/Program.cs`, ellers kjører ikke appen den:
+
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
+
+```csharp
+void RegisterCustomAppServices(IServiceCollection services, IConfiguration config, IWebHostEnvironment env)
+{
+    services.AddTransient<ICopyInstanceValidator, CopyInstanceValidator>();
+}
+```
+
 ### Eksempler
 
 Brukeren kan ikke lage en kopi når det har gått mer enn ti dager siden svarfristen.
@@ -204,7 +217,7 @@ public class CopyInstanceValidator : ICopyInstanceValidator
 }
 ```
 
-Brukeren kan ikke lage en kopi hvis appen har fått en ny versjon siden den gamle instansen ble opprettet.
+Brukeren kan ikke lage en kopi hvis appen har fått en ny versjon siden den gamle instansen ble opprettet. Eksempelet forutsetter at appen selv lagrer versjonen i dataverdien `appVersion` når instansen opprettes. Det gjør ikke appen automatisk. Mangler verdien, lar sjekken kopien gå gjennom. Skal sjekken også gjelde kopier av kopier, legger du `appVersion` til i `includedDataValues`.
 
 ```C# {hl_lines=[12]}
 using System.Linq;

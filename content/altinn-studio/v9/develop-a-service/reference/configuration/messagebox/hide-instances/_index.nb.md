@@ -12,7 +12,7 @@ Innboksen viser ikke skjulte instanser, men dialogen finnes fortsatt i API-et ti
 
 ## Konfigurasjon
 
-Du setter opp skjulingen med `messageBoxConfig` og `hideSettings` i `App/config/applicationmetadata.json`. `hideSettings` har to egenskaper:
+Du setter opp skjulingen med `messageBoxConfig` og `hideSettings` i `App/config/applicationmetadata.json`. `hideSettings` har to egenskaper. Bruk bare én av dem om gangen.
 
 | Navn | Beskrivelse |
 | --- | --- |
