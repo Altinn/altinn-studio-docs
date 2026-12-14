@@ -155,7 +155,7 @@ void RegisterCustomAppServices(IServiceCollection services, IConfiguration confi
 
 ## Stoppe en lagring
 
-Noen ganger vil du at appen ikke skal lagre det brukeren har sendt inn, for eksempel et vedlegg som ikke oppfyller kravene dine. Da kaller du `AbandonAllChanges` med én eller flere valideringsfeil. Appen lagrer ingenting, og brukeren ser feilene ved opplastingen.
+Noen ganger vil du at appen ikke skal lagre et vedlegg brukeren laster opp, for eksempel fordi det ikke oppfyller kravene dine. Da kaller du `AbandonAllChanges` med én eller flere valideringsfeil. Appen lagrer ikke vedlegget, og brukeren ser feilene ved opplastingen.
 
 Eksempelet under avviser vedlegg med filnavn som er lengre enn 100 tegn:
 
@@ -200,9 +200,9 @@ Dette bør du vite om `AbandonAllChanges`:
 
 - Du må sende med minst én valideringsfeil. Er listen tom, stopper appen med en feil.
 - Gi hver feil en `Severity` og en `Description` som forklarer brukeren hva som er galt. `Code` er valgfri og gjør feilen lettere å kjenne igjen i koden.
-- Brukeren ser feilene dine bare når de laster opp et vedlegg. Stopper du lagringen når brukeren endrer skjemadata, lagrer ikke appen endringene, og brukeren ser bare en generell feilside. Vil du si fra om feil i skjemadata, bruker du [validering]({{< relref "/altinn-studio/v9/develop-a-service/data/validation" >}}) i stedet.
+- Bruk `AbandonAllChanges` bare for vedlegg. Stopper du lagringen når brukeren endrer skjemadata, lagrer ikke appen endringen. Brukeren kommer til siden «Ukjent feil» og ser ikke feilene dine. Vil du si fra om feil i skjemadata, bruker du [validering]({{< relref "/altinn-studio/v9/develop-a-service/data/validation" >}}) i stedet.
 
-Kaster prosessoren et unntak, avbryter appen lagringen, og brukeren ser bare en generell feilmelding. Bruk derfor unntak bare for feil som brukeren ikke kan rette selv.
+Kaster prosessoren et unntak, avbryter appen lagringen, og brukeren kommer til siden «Ukjent feil». Bruk derfor unntak bare for feil som brukeren ikke kan rette selv.
 
 ## Endre data når appen henter dem
 
