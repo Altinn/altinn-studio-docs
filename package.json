@@ -12,5 +12,10 @@
   },
   "devDependencies": {
     "@digdir/designsystemet": "1.24.1"
+  },
+  "overrides": {
+    "@bundled-es-modules/glob": {
+      "glob": "^14.0.6"
+    }
   }
 }
