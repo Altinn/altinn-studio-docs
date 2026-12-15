@@ -10,37 +10,31 @@ tags: [needsReview]
 
 ## 1. Implementer dataprosessering
 
-Eksempelet under fyller ut datamodellen `StatelessV1`. Prosessoren arver fra `GenericDataProcessor<TModel>`, som bare kjører metodene for datamodellen du oppgir:
+Eksempel på en kalkulering som populerer datamodellen ved navn `StatelessV1`:
 
 ```c#
-using Altinn.App.Core.Features.DataProcessing;
 using Altinn.App.Models; // Navnerommet til datamodellen din
 using Altinn.Platform.Storage.Interface.Models;
 
 namespace Altinn.App.Logic;
 
-public class StatelessProsessor : GenericDataProcessor<StatelessV1>
+public class StatelessProsessor : IDataProcessor
 {
-    public override Task ProcessDataRead(
-        Instance instance,
-        Guid? dataId,
-        StatelessV1 model,
-        string? language)
+    public Task ProcessDataRead(Instance instance, Guid? dataId, object data, string? language)
     {
-        // Her kan du gjøre det du ønsker, for eksempel et API-kall
-        // hvis tjenesten skal oppføre seg som en innsynstjeneste.
-        model.Fornavn = "Test";
-        model.Etternavn = "Testesten";
+        if (data.GetType() == typeof(StatelessV1))
+        {
+            StatelessV1 form = (StatelessV1) data;
+            // Her kan du gjøre det du ønsker, for eksempel et API-kall
+            // hvis tjenesten skal oppføre seg som en innsynstjeneste.
+            form.Fornavn = "Test";
+            form.Etternavn = "Testesten";
+        }
         return Task.CompletedTask;
     }
 
-    // Kjører aldri i en stateless app, fordi appen ikke lagrer noe.
-    public override Task ProcessDataWrite(
-        Instance instance,
-        Guid? dataId,
-        StatelessV1 model,
-        StatelessV1? previousModel,
-        string? language) => Task.CompletedTask;
+    public Task ProcessDataWrite(Instance instance, Guid? dataId, object data, object? previousData, string? language) =>
+        Task.CompletedTask;
 }
 ```
 
@@ -57,5 +51,3 @@ using Altinn.App.Logic;
 
 services.AddTransient<IDataProcessor, StatelessProsessor>();
 ```
-
-[Dokumentasjonen om dataprosessering]({{< relref "/altinn-studio/v9/develop-a-service/data/dataprocessing" >}}) forklarer `ProcessDataRead` nærmere.
