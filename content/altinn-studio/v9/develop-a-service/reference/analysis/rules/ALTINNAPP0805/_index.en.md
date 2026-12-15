@@ -22,8 +22,8 @@ The rule also looks at the class's constructor and at methods in the same class 
 methods in other classes.
 
 The code runs in a call from the workflow engine, not in the user's request. The HTTP context then holds neither the
-user nor the user's token, so the code finds no user, or fails. A v8 app with such code still compiles unchanged when
-it is upgraded.
+user nor the user's token, so the code finds no user, or fails. Without this rule, a v8 app with such code would still
+build after the upgrade, and the fault would only show when the app runs.
 
 Category `Authorization`, severity **error**.
 

@@ -11,10 +11,12 @@ den til en av disse typene. Det gjelder `is`, `as`, en cast og `switch`-mønstre
 
 I arbeidsflytmotoren er `IAuthenticationContext.Current` alltid `Authenticated.App`. En sjekk på en av de andre typene
 slår derfor aldri til, så koden hopper over det den skulle gjøre uten å si fra. En cast til en av dem feiler.
-Sjekker på `Authenticated.None` og `Authenticated.Unknown` er unntatt, siden de bare fanger opp at kalleren mangler.
+Sjekker på `Authenticated.None` og `Authenticated.Unknown` er unntatt, siden de fanger opp en kaller som mangler
+eller ikke gjenkjennes.
 
 Regelen melder ikke fra om en metode som også sjekker `Authenticated.App`, for eksempel i en `switch` som håndterer
-begge. Da virker koden både i forespørselen fra brukeren og i arbeidsflytmotoren.
+begge. Da kan koden virke både i forespørselen fra brukeren og i arbeidsflytmotoren, så lenge den håndterer alle som
+kan ha startet arbeidet.
 
 Kategori `Authorization`, alvorlighetsgrad **feil**.
 
@@ -29,6 +31,9 @@ switch (authenticationContext.Current)
         break;
     case Authenticated.App { OnBehalfOf: InitiatingClient.User user }:
         // Arbeidsflytmotoren, startet av en bruker
+        break;
+    case Authenticated.App:
+        // Arbeidsflytmotoren, startet av en systembruker eller tjenesteeieren
         break;
 }
 ```

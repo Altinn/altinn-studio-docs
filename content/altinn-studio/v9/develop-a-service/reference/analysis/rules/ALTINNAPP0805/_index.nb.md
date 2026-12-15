@@ -20,8 +20,8 @@ Regelen ser også på konstruktøren til klassen og på metoder i samme klasse s
 metoder i andre klasser.
 
 Koden kjører i et kall fra arbeidsflytmotoren, ikke i forespørselen fra brukeren. HTTP-konteksten har da verken
-brukeren eller brukerens token, så koden finner ingen bruker, eller den feiler. En v8-app med slik kode kompilerer
-likevel uten endringer når den oppgraderes.
+brukeren eller brukerens token, så koden finner ingen bruker, eller den feiler. Uten denne regelen ville en v8-app med
+slik kode bygge uten feil etter oppgraderingen, og feilen ville først vise seg når appen kjører.
 
 Kategori `Authorization`, alvorlighetsgrad **feil**.
 

@@ -12,10 +12,12 @@ the same code as [ALTINNAPP0805]({{< relref "/altinn-studio/v9/develop-a-service
 
 In the workflow engine, `IAuthenticationContext.Current` is always `Authenticated.App`. A check for one of the other
 types is therefore never true, so the code silently skips what it was meant to do. A cast to one of them fails. Checks
-for `Authenticated.None` and `Authenticated.Unknown` are exempt, since they only catch a missing caller.
+for `Authenticated.None` and `Authenticated.Unknown` are exempt, since they catch a caller that is missing or not
+recognised.
 
 The rule does not report a method that also checks for `Authenticated.App`, for example in a `switch` that handles
-both. The code then works both in the user's request and in the workflow engine.
+both. The code can then work both in the user's request and in the workflow engine, as long as it handles everyone who
+can have started the work.
 
 Category `Authorization`, severity **error**.
 
@@ -30,6 +32,9 @@ switch (authenticationContext.Current)
         break;
     case Authenticated.App { OnBehalfOf: InitiatingClient.User user }:
         // The workflow engine, started by a user
+        break;
+    case Authenticated.App:
+        // The workflow engine, started by a system user or the service owner
         break;
 }
 ```
