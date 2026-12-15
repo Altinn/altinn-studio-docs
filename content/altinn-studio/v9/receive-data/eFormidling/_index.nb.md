@@ -1,7 +1,7 @@
 ---
 title: eFormidling
 description: Slik setter du opp eFormidling-integrasjon for appen din.
-tags: [eFormidling, needsReview]
+tags: [eFormidling, Reviewed]
 toc: true
 weight: 50
 ---
@@ -312,7 +312,7 @@ using Altinn.App.Core.EFormidling.Implementation;
 using Altinn.App.Core.EFormidling.Interface;
 using Altinn.App.Core.Features;
 using Altinn.App.Models;
-using Altinn.Common.EFormidlingClient.Models.SBD;
+using Altinn.App.Core.EFormidling.Models.SBD;
 
 namespace Altinn.App.logic.EFormidling;
 

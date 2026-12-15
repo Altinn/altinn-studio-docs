@@ -2,7 +2,7 @@
 title: Fiks Arkiv
 linktitle: Fiks Arkiv
 description: Slik setter du opp Fiks Arkiv som systemoppgave i appen din.
-tags: [fiks-arkiv, fiks, arkiv, systemoppgave, service task, needsReview]
+tags: [fiks-arkiv, fiks, arkiv, systemoppgave, service task, Reviewed]
 toc: true
 weight: 60
 ---

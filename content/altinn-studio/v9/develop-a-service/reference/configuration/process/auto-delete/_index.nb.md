@@ -3,7 +3,7 @@ title: Slette instanser og data automatisk når prosessen er avsluttet
 linktitle: Automatisk sletting
 description: Slik får du appen til å slette instansen eller enkelte datatyper når prosessen er avsluttet, og slik fjerner Altinn dataene etterpå.
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 weight: 70
 ---
 

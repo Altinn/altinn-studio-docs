@@ -2,7 +2,7 @@
 title: Standardteam i Altinn Studio
 linktitle: Studio
 description: Oversikt over standardteamene og tilgangene de gir i Altinn Studio.
-tags: [needsReview, translate]
+tags: [Reviewed, translate]
 toc: true
 weight: 200
 ---
