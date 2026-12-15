@@ -20,7 +20,7 @@ Nedenfor ser du et eksempel der appen sender en e-postvarsling når brukeren har
 
 Prosessen kan kjøre hooken på nytt hvis den feiler. Bruk derfor `context.StepId` som `IdempotencyId`. Id-en er den samme ved hvert forsøk, så Altinn Varslinger oppretter bare én bestilling selv om hooken kjører flere ganger.
 
-Bestiller hooken mer enn ett varsel, gir du hver bestilling sin egen id, for eksempel `$"{context.StepId}-epost"`. Altinn Varslinger svarer med den første bestillingen når den får en id den har sett før. [Gjøre hooken trygg å kjøre om igjen]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks#gjøre-hooken-trygg-å-kjøre-om-igjen" >}}) forklarer nøkkelen.
+Bestiller hooken mer enn ett varsel, gir du hver bestilling sin egen id, for eksempel `$"{context.StepId}-epost"`. Det gjelder også når to klasser for samme hook og oppgave bestiller hvert sitt varsel, for de får samme `StepId`. Altinn Varslinger svarer med den første bestillingen når den får en id den har sett før. [Gjøre hooken trygg å kjøre om igjen]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks#gjøre-hooken-trygg-å-kjøre-om-igjen" >}}) forklarer nøkkelen.
 
 ```csharp file=EmailOnStart.cs
 using System;
