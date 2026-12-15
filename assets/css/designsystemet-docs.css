@@ -588,9 +588,9 @@
 /* Stripen om at versjonen ikke er gjeldende versjon (version-banner.html). Full bredde, og teksten står på linje med .docs-layout. */
 .docs-version-banner {
   padding: var(--ds-size-3) var(--ds-size-4);
-  background: var(--ds-color-warning-surface-tinted);
-  border-block-end: var(--ds-border-width-default) solid var(--ds-color-warning-border-subtle);
-  color: var(--ds-color-warning-text-default);
+  background: var(--ds-color-info-surface-tinted);
+  border-block-end: var(--ds-border-width-default) solid var(--ds-color-info-border-subtle);
+  color: var(--ds-color-info-text-default);
   font-family: var(--ds-font-family), system-ui, sans-serif;
 }
 /* Samme bredde som innholdet i .docs-layout (1920 px minus sidemargen). */
