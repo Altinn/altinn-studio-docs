@@ -74,8 +74,6 @@ Tilgjengelige verdier for forhåndsutfylling inkluderer:
 - Party.Person
 - Party.Organization
 - Party.ChildParties
-- Party.Person.{felt fra listen for Folkeregisteret}, for eksempel Party.Person.SSN
-- Party.Organization.{felt fra listen for Enhetsregisteret}, for eksempel Party.Organization.Name
 - UserType
 - ProfileSettingPreference.Language
 - ProfileSettingPreference.PreSelectedPartyId

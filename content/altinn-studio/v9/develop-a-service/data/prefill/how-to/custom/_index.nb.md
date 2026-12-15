@@ -21,20 +21,6 @@ Klassen må implementere `IInstantiationProcessor`-grensesnittet fra `Altinn.App
 Implementer `DataCreation`-metoden i den nye klassen. I denne metoden setter du opp hvilke felt som skal fylles ut automatisk, og hvilken verdi de skal få.
 Her kan du for eksempel gjøre kall for å hente data fra en ekstern kilde, gjøre beregninger eller annen relevant logikk.
 
-`IInstantiationProcessor` har to varianter av `DataCreation`:
-
-- Den første tar inn instansen (`Instance`). Den må du alltid skrive.
-- Den andre tar inn `IInstanceDataMutator` i stedet for instansen. Bruk den hvis koden din skal legge til dataelementer. Da lagrer appen endringene sammen med resten av dataene. Skriver du ikke denne varianten, kaller appen den første.
-
-Appen kjører ikke bare `DataCreation` når den oppretter instansen. Den kjører metoden
-
-- når en oppgave starter og appen lager skjemadata automatisk for oppgaven, også for den første oppgaven i en ny instans
-- når brukeren legger til en ny oppføring i et underskjema, eller noen lager et nytt dataelement med skjemadata via API-et
-- når noen oppretter en instans og sender med skjemadata i samme forespørsel (multipart)
-- når noen kopierer en instans (bare den første varianten)
-
-Appen kjører metoden for alle datatyper med skjemadata, så sjekk alltid typen til `data` før du fyller ut felter. Parameteren `prefill` har bare verdier når den første oppgaven starter, og bare hvis den som opprettet instansen, sendte med verdier. Ellers er den `null`.
-
 Se under for eksempler.
 
 ## 3. Registrer klassen din
@@ -51,11 +37,9 @@ services.AddTransient<IInstantiationProcessor, MinUtfylling>();
 
 ## Eksempler
 
-Eksemplene under fyller ut felter med faste verdier. Vil du hente data fra Enhetsregisteret eller Folkeregisteret, kan du bruke [forhåndsutfylling med konfigurasjonsfil]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/config" >}}) i stedet.
-
 ### Eksempel: Fyll ut organisasjonsnummer og navn med faste verdier
 
-Dette fyller ut feltene `Organisasjon.OrgNr` og `Organisasjon.Navn` med faste verdier:
+Dette fyller ut feltet `Organisasjon.OrgNr` med et egendefinert organisasjonsnummer:
 
 *Merk at feltnavnene her kun er tenkte eksempler, tilpass til dine behov/data.*
 
@@ -88,7 +72,7 @@ public class MinUtfylling : IInstantiationProcessor
 
 ### Eksempel: Fyll ut personnummer og navn med faste verdier
 
-Dette fyller ut feltene `Person.Personnr` og `Person.Navn` med faste verdier:
+Dette fyller ut feltet `Person.Personnr` med personnummer og feltet `Person.Navn` med navn.
 
 *Merk at feltnavnene her kun er tenkte eksempler, tilpass til dine behov/data.*
 

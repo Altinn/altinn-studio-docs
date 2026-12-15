@@ -24,10 +24,4 @@ forhåndsutfylles med DSF-data får kun en verdi hvis du starter appen på vegne
 
 ## `UserProfile`
 `UserProfile` - her legger du inn felter fra datamodellen som skal forhåndsutfylles med data fra brukerens profil i 
- Altinn. Merk at det er den innloggede brukeren som starter appen, som du henter ut data for. Hvis ingen bruker er logget inn, for eksempel når en systembruker eller tjenesteeieren oppretter instansen, hopper appen over feltene fra UserProfile og skriver en feilmelding i loggen.
-
-## `QueryParameters`
-`QueryParameters` - her legger du inn spørringsparametere fra lenken som skal fylle ut felter i datamodellen. Navnet på
-spørringsparameteren er nøkkelen, og feltet i datamodellen er verdien. Dette fungerer bare for apper som starter med et
-skjema før det finnes en instans (stateless).
-[Slik forhåndsutfyller du data med spørringsparametere]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/query-params" >}}).
+ Altinn. Merk at det er den innloggede brukeren som starter appen, som du henter ut data for.
