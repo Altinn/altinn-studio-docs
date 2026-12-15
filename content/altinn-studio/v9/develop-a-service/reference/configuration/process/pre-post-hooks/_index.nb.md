@@ -130,8 +130,10 @@ Feiler hooken, er prosessen likevel avsluttet. Instansen blir værende under beh
 Svarer flere klasser for samme hook `true` fra `ShouldRunForTask` for en oppgave, kjører appen alle. Registrerer du flere `IOnProcessEndedHandler`, kjører alle når prosessen er avsluttet. Klassene kjører i den rekkefølgen du registrerer dem i `Program.cs`, i det samme steget:
 
 - En klasse ser endringene i skjemadata fra klassene som kjørte før den. Appen lagrer alle endringene samlet når den siste klassen er ferdig uten feil.
-- Feiler en klasse, kjører ikke klassene etter den, og appen lagrer ingen av endringene. Et nytt forsøk kjører alle klassene på nytt, fra den første.
+- Feiler en klasse, kjører ikke klassene etter den, og appen lagrer ingen av endringene. Feilmeldingen på steget starter med navnet på klassen som feilet. Et nytt forsøk kjører alle klassene på nytt, fra den første.
 - Alle klassene får samme `StepId`. Kaller to av dem det samme systemet, kan de ikke begge bruke `StepId` alene som nøkkel. Se [Gjøre hooken trygg å kjøre om igjen](#gjøre-hooken-trygg-å-kjøre-om-igjen).
+
+Registrer hver klasse bare én gang for samme hook. Står den samme klassen på to linjer, for eksempel `services.AddTransient<IOnTaskEndingHandler, MyTaskEndHandler>();` to ganger, starter ikke appen.
 
 ## Gjøre hooken trygg å kjøre om igjen
 
