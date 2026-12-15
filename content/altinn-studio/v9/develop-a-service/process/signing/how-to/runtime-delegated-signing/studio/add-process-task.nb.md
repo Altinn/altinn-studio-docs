@@ -20,5 +20,5 @@ Når du legger til oppgaven, sørger Designer for å
 
 Dette må du fortsatt gjøre selv, som beskrevet i fanen **Manuelt oppsett**:
 
-- Sett `actionRequiredToRead` og `actionRequiredToWrite` på datatypene for signaturene og statusen til de som skal signere. Designer setter bare `allowedContributors`.
+- Sett `actionRequiredToRead` og `actionRequiredToWrite` på datatypene for signaturene og statusen til de som skal signere. Designer setter dem ikke.
 - Sett opp tilgangsstyringen for brukere, for appen og for tjenesteeieren.

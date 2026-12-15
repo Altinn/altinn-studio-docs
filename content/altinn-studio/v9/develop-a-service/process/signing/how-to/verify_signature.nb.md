@@ -40,7 +40,8 @@ Objektet `signeeInfo` inneholder informasjonen om hvem som utførte signeringen.
 ## 2. Sjekk hash-koden for å oppdage endringer
 
 {{% notice warning %}}
-Kvitteringen brukeren får, inneholder ikke hash-koden. Du sammenligner hash-koden i signaturobjektet med en hash-kode du regner ut selv fra filen.
+OBS! For at dette skal fungere, må både du og sluttbruker ha en kopi av hash-koden slik at de kan sammenlignes. 
+Sluttbruker får hash-koden på sin kvittering.
 {{% /notice %}}
 
 Hvis noen endrer de signerte dataene i ettertid, kan du oppdage det ved å sjekke hash-koden. Hvis hash-koden ikke stemmer, betyr det at noen har endret dataene etter at de ble signert.
