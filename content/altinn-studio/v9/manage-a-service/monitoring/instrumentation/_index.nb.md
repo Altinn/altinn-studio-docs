@@ -7,8 +7,8 @@ tags: [needsReview]
 ---
 
 {{% notice info %}}
-Denne siden refererer til konfigurasjon når [OpenTelemetry (OTel)](https://opentelemetry.io/) er i bruk i appen fra v8 og nyere.
-Det eksisterende Application Insights SDK-oppsettet er utgått, og vil bli fjernet i neste hovedversjon av Altinn.App-bibliotekene.
+Denne siden gjelder apper som bruker [OpenTelemetry (OTel)](https://opentelemetry.io/).
+I v9 bruker appen fortsatt Application Insights SDK som standard. Du slår på OpenTelemetry ved å sette `UseOpenTelemetry` til `true`, som beskrevet i [Sette opp overvåking](/nb/altinn-studio/v9/manage-a-service/monitoring/configuration/).
 {{% /notice %}}
 
 ## Hva er instrumentering?
@@ -47,6 +47,8 @@ Denne instrumenteringen følger [OpenTelemetry sine semantiske konvensjoner](htt
 
 Altinn.App.Core-biblioteket har mekanismer for manuell instrumentering med standarder for attributtnavn og verdier
 for Altinn-spesifikke data og identifikatorer. Dette gjøres via *Altinn.App.Core.Features.Telemetry*-klassen og extension-metoder på *System.Diagnostics.Activity*.
+
+Appen registrerer bare `Telemetry`-klassen når OpenTelemetry er slått på. Hvis `UseOpenTelemetry` ikke er `true`, får appen en feil når den skal lage en tjeneste som ber om `Telemetry`, som `BringClient` i eksemplene under.
 
 ## Distribuert sporing (distributed tracing)
 
@@ -242,7 +244,7 @@ og instrumenterer slik at vi får målinger for hvor ofte cachen blir benyttet. 
 - **Singleton:** En tjeneste som bare opprettes én gang og gjenbrukes
 - **Cache:** Et midlertidig lager som husker resultater for å unngå å gjøre samme oppslag flere ganger
 
-{{< highlight csharp "linenos=false,hl_lines=5 12 22-24 35-49 62" >}}
+{{< highlight csharp "linenos=false,hl_lines=5 12 22-24 35-41 54" >}}
 internal static class BringClientDI
 {
     public static IServiceCollection AddBringClient(this IServiceCollection services)
@@ -277,21 +279,13 @@ internal sealed class BringClient(
         if (postalCode is < 1000 or > 9999)
             throw new ArgumentOutOfRangeException(nameof(postalCode), "Must be a valid postal code");
 
-        KeyValuePair<string, object?> tag; // Dette vil la oss beregne treffraten
-        if (_cache.TryGetValue(key, out PostalCodeLookupResult? result))
-        {
-            if (result is null)
-                throw new Exception("Null value was cached");
-            tag = new KeyValuePair<string, object?>("cache.hit", "true");
-            return result;
-        }
-        else
-        {
-            tag = new KeyValuePair<string, object?>("cache.hit", "false");
-        }
-
+        var cacheHit = _cache.TryGetValue(key, out PostalCodeLookupResult? result);
+        var tag = new KeyValuePair<string, object?>("cache.hit", cacheHit ? "true" : "false"); // Dette vil la oss beregne treffraten
         activity?.SetTag(tag.Key, tag.Value);
-        _counter.Add(1, tag);
+        _counter.Add(1, tag); // Vi teller både treff og bom før vi returnerer
+
+        if (cacheHit)
+            return result ?? throw new Exception("Null value was cached");
 
         using var client = httpClientFactory.CreateClient();
 
