@@ -5,10 +5,14 @@ description: Slik setter du opp betaling med Nets Easy i appen din.
 tags: [betaling, Reviewed]
 ---
 
+Appen har innebygd støtte for betaling med Nets Easy. Den lagrer ordregrunnlaget og betalingsopplysningene i et eget dataelement, og lager en betalingskvittering som PDF når betalingen er fullført. Du kan laste ned begge deler gjennom API-et etter at brukeren har sendt inn. Tjenesteeieren må selv oppbevare betalingsopplysningene slik bokføringsloven krever.
+
 <!-- Før du starter -->
 ## 1. Før du starter
-Organisasjonen du lager appen for, må ha en Nets Easy-avtale.
+Hvis appen skal bruke Nets Easy, må organisasjonen du lager appen for, ha en avtale med Nets.
 Les hvordan du oppretter avtalen på [nettsidene til Nets](https://payments.nets.eu/nb-NO/checkout).
+
+Vil du bruke en annen betalingsleverandør, eller flere side om side i samme tjeneste, må utviklerne lage en egen integrasjon. Se fanen **Manuelt oppsett** under [Beregne hva som skal betales](#5-beregne-hva-som-skal-betales).
 
 
 <!-- Legg til betalingsoppgave i appens prosess -->
