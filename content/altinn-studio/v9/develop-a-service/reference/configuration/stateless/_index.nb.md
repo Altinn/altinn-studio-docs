@@ -156,25 +156,53 @@ Første gang frontend henter data (GET), skjer dette i to steg:
 1. [Forhåndsutfylling]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill" >}})
 2. [Dataprosessering](/nb/altinn-studio/v9/develop-a-service/data/dataprocessing/)
 
-På påfølgende oppdateringer av samme skjemadata (POST) kjøres ikke forhåndsutfyllingen på nytt, men kalkuleringen trigges. Dette gjør det mulig å endre dataene basert på det brukeren skriver inn, selv i en stateless tilstand.
+Når brukeren endrer noe i skjemaet, sender frontend alle dataene til appen (POST). Appen kjører forhåndsutfyllingen på nytt og deretter dataprosesseringen (`ProcessDataRead`), og sender de oppdaterte dataene tilbake uten å lagre dem. Dermed kan du endre dataene ut fra det brukeren skriver inn. Tillater appen anonyme brukere, kjører den bare dataprosesseringen, både første gang den henter data og ved senere oppdateringer.
 
-Eksempel på en kalkulering som fyller ut datamodellen nevnt i eksempelet over:
+Eksempelet under fyller ut datamodellen `StatelessV1` fra eksempelet over. Prosessoren arver fra `GenericDataProcessor<TModel>`, som bare kjører metodene for datamodellen du oppgir:
 
 ```c#
-public async Task<bool> ProcessDataRead(Instance instance, Guid? dataId, object data)
+using Altinn.App.Core.Features.DataProcessing;
+using Altinn.App.Models; // Navnerommet til datamodellen din
+using Altinn.Platform.Storage.Interface.Models;
+
+namespace Altinn.App.Logic;
+
+public class StatelessProsessor : GenericDataProcessor<StatelessV1>
 {
-    if (data.GetType() == typeof(StatelessV1))
+    public override Task ProcessDataRead(
+        Instance instance,
+        Guid? dataId,
+        StatelessV1 model,
+        string? language)
     {
-        StatelessV1 form = (StatelessV1) data;
         // Her kan du gjøre det du ønsker, for eksempel et API-kall
         // hvis tjenesten skal oppføre seg som en innsynstjeneste.
-        form.Fornavn = "Test";
-        form.Etternavn = "Testesten";
-        return true
+        model.Fornavn = "Test";
+        model.Etternavn = "Testesten";
+        return Task.CompletedTask;
     }
-    return false;
+
+    // Kjører aldri i en stateless app, fordi appen ikke lagrer noe.
+    public override Task ProcessDataWrite(
+        Instance instance,
+        Guid? dataId,
+        StatelessV1 model,
+        StatelessV1? previousModel,
+        string? language) => Task.CompletedTask;
 }
 ```
+
+Registrer prosessoren i `RegisterCustomAppServices` i `App/Program.cs`:
+
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
+
+```c#
+services.AddTransient<IDataProcessor, StatelessProsessor>();
+```
+
+[Dokumentasjonen om dataprosessering]({{< relref "/altinn-studio/v9/develop-a-service/data/dataprocessing" >}}) forklarer `ProcessDataRead` nærmere.
 
 ## Autorisasjon med tredjepartsløsninger
 
@@ -309,12 +337,12 @@ Videre i eksempelet vil betegnelsen *bruker* være synonymt med en virksomhet re
     ```
 5. **Legg til autorisasjonslogikk**
 
-    All behandling av data for stateless apper ligger i filen `App/logic/DataProcessing/DataProcessingHandler.cs`, og det er her autorisasjonslogikken skal plasseres.
+    Autorisasjonslogikken legger du i en klasse som implementerer `IDataProcessor`, for eksempel i mappen `App/logic`. Malen for nye apper har ingen slik klasse, så du lager den selv og registrerer den i `App/Program.cs`, slik eksempelet i [Fylle ut data](#fylle-ut-data) viser. Klassen må også ha metoden `ProcessDataWrite`, men den kjører aldri i en stateless app og kan stå tom.
 
     Logikk for å slå opp data og autorisere brukeren ligger i metoden `ProcessDataRead`. Denne kalles hver gang en bruker åpner appen eller sender inn input-data.
 
     ```cs
-     public async Task<bool> ProcessDataRead(Instance instance, Guid? dataId, object data)
+     public async Task ProcessDataRead(Instance instance, Guid? dataId, object data, string? language)
      {
          lookup lookup = (lookup)data;
          
@@ -325,17 +353,14 @@ Videre i eksempelet vil betegnelsen *bruker* være synonymt med en virksomhet re
          {
              lookup.userAuthorized = false;
              lookup.errorMessage = $"{party.Name}";
-             return true;
+             return;
          }         
           
          // logic for looking up data
          if (!string.IsNullOrEmpty(lookup.searchString))
          {
              lookup.result = $"You typed \"{lookup.searchString}\". This is the result.";
-             return true;
          }
-
-         return false;
      }
     ```
 
@@ -355,7 +380,7 @@ Videre i eksempelet vil betegnelsen *bruker* være synonymt med en virksomhet re
     {
         lookup.userAuthorized = false;
         lookup.errorMessage = $"{party.Name}";
-        return true;
+        return;
     }
     ```
 
@@ -373,12 +398,12 @@ Videre i eksempelet vil betegnelsen *bruker* være synonymt med en virksomhet re
     - en indikator på at brukeren ikke er autorisert
     - en feilmelding, her kun navnet til brukeren
 
-    og metoden returnerer `true` for å indikere at dataverdiene er oppdatert.
+    og så stopper metoden. Appen sender de endrede dataene tilbake til brukeren.
 
     ```cs
     lookup.userAuthorized = false;
     lookup.errorMessage = $"{party.Name}";
-    return true;
+    return;
     ```
 
     Helt til slutt kommer logikken for å vise et resultat basert på søkestrengen.
@@ -388,13 +413,10 @@ Videre i eksempelet vil betegnelsen *bruker* være synonymt med en virksomhet re
     if (!string.IsNullOrEmpty(lookup.searchString))
     {
         lookup.result = $"You typed \"{lookup.searchString}\". This is the result.";
-        return true;
     }
-
-    return false;
     ```
 
-    `lookup.result` fylles med verdien av oppslaget. I dette tilfellet skriver vi bare søkestrengen tilbake til brukeren. Igjen returnerer metoden `true` for å indikere at en dataverdi er endret, og `false` hvis dette ikke er tilfellet.
+    `lookup.result` fylles med verdien av oppslaget. I dette tilfellet skriver vi bare søkestrengen tilbake til brukeren. Metoden trenger ikke å si fra om at den har endret dataene. Appen sender alltid tilbake dataene slik de er når metoden er ferdig.
 
 ## Starte instans fra et stateless skjema
 
@@ -445,7 +467,9 @@ Når brukeren velger å starte en instans, henter app-frontend ut feltene `some.
 
 Hvis nøklene i `queryParameters` er stier til felt i datamodellen til innsendingsdelen, for eksempel `"Sender.Name"`, fyller appen ut feltene automatisk når instansen starter. Da trenger du ikke å skrive kode.
 
-Hvis du trenger mer kontroll, kan du bruke verdiene for forhåndsutfylling i metoden `DataCreation` i en klasse som implementerer `IInstantiationProcessor`. Der fyller du ut feltene du trenger i datamodellen til innsendingsdelen av appen. Eksempel:
+Hvis du trenger mer kontroll, kan du bruke verdiene for forhåndsutfylling i metoden `DataCreation` i en klasse som implementerer `IInstantiationProcessor`. Der fyller du ut feltene du trenger i datamodellen til innsendingsdelen av appen.
+
+Bruk varianten av `DataCreation` som tar inn `IInstanceDataMutator`. Grensesnittet krever at klassen også har den eldre varianten, som tar inn `Instance`. Appen kaller den eldre varianten bare når den kopierer en instans, og da uten verdier for forhåndsutfylling. Derfor kan den stå tom. Eksempel:
 
 ```c#
 using Altinn.App.Core.Features;
@@ -456,7 +480,10 @@ namespace Altinn.App.Logic;
 
 public class InstantiationProcessor : IInstantiationProcessor
 {
-    public async Task DataCreation(Instance instance, object data, Dictionary<string, string>? prefill)
+    public Task DataCreation(
+        IInstanceDataMutator instanceDataMutator,
+        object data,
+        Dictionary<string, string>? prefill)
     {
         if (data is MessageV1 skjema && prefill is not null)
         {
@@ -469,8 +496,12 @@ public class InstantiationProcessor : IInstantiationProcessor
                 skjema.Reference = id;
             }
         }
-        await Task.CompletedTask;
+        return Task.CompletedTask;
     }
+
+    // Grensesnittet krever denne varianten. Appen kaller denne bare når den kopierer en instans.
+    public Task DataCreation(Instance instance, object data, Dictionary<string, string>? prefill) =>
+        Task.CompletedTask;
 }
 ```
 

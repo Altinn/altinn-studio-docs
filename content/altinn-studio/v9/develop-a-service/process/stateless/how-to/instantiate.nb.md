@@ -54,7 +54,9 @@ Når brukeren velger å starte en instans, henter app-frontend ut feltene `some.
 
 Hvis nøklene i `queryParameters` er stier til felt i datamodellen til innsendingsdelen, for eksempel `"Sender.Name"`, fyller appen ut feltene automatisk når instansen starter. Da trenger du ikke å skrive kode.
 
-Hvis du trenger mer kontroll, kan du bruke verdiene for forhåndsutfylling i metoden `DataCreation` i en klasse som implementerer `IInstantiationProcessor`. Der fyller du ut feltene du trenger i datamodellen til innsendingsdelen av appen. Eksempel:
+Hvis du trenger mer kontroll, kan du bruke verdiene for forhåndsutfylling i metoden `DataCreation` i en klasse som implementerer `IInstantiationProcessor`. Der fyller du ut feltene du trenger i datamodellen til innsendingsdelen av appen.
+
+Bruk varianten av `DataCreation` som tar inn `IInstanceDataMutator`. Grensesnittet krever at klassen også har den eldre varianten, som tar inn `Instance`. Appen kaller den eldre varianten bare når den kopierer en instans, og da uten verdier for forhåndsutfylling. Derfor kan den stå tom. Eksempel:
 
 ```c#
 using Altinn.App.Core.Features;
@@ -65,7 +67,10 @@ namespace Altinn.App.Logic;
 
 public class InstantiationProcessor : IInstantiationProcessor
 {
-    public async Task DataCreation(Instance instance, object data, Dictionary<string, string>? prefill)
+    public Task DataCreation(
+        IInstanceDataMutator instanceDataMutator,
+        object data,
+        Dictionary<string, string>? prefill)
     {
         if (data is MessageV1 skjema && prefill is not null)
         {
@@ -78,8 +83,12 @@ public class InstantiationProcessor : IInstantiationProcessor
                 skjema.Reference = id;
             }
         }
-        await Task.CompletedTask;
+        return Task.CompletedTask;
     }
+
+    // Grensesnittet krever denne varianten. Appen kaller denne bare når den kopierer en instans.
+    public Task DataCreation(Instance instance, object data, Dictionary<string, string>? prefill) =>
+        Task.CompletedTask;
 }
 ```
 
