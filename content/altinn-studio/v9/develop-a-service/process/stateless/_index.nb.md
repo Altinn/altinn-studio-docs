@@ -32,7 +32,7 @@ Datapopuleringen skjer i to steg på det første kallet fra frontend (GET):
 1. [Forhåndsutfylling](/nb/altinn-studio/v9/develop-a-service/data/prefill/)
 2. [Dataprosessering](/nb/altinn-studio/v9/develop-a-service/data/dataprocessing/)
 
-Når brukeren endrer noe i skjemaet, sender frontend alle dataene til appen (POST). Appen kjører forhåndsutfyllingen på nytt og deretter dataprosesseringen (`ProcessDataRead`), og sender de oppdaterte dataene tilbake uten å lagre dem. Dermed kan du endre dataene ut fra det brukeren skriver inn.
+Når brukeren endrer noe i skjemaet, sender frontend alle dataene til appen (POST). Appen kjører forhåndsutfyllingen på nytt og deretter dataprosesseringen (`ProcessDataRead`), og sender de oppdaterte dataene tilbake uten å lagre dem. Tillater appen anonyme brukere, kjører appen bare dataprosesseringen ved disse oppdateringene, ikke forhåndsutfyllingen. Dermed kan du endre dataene ut fra det brukeren skriver inn.
 
 ### Tilgang uten innlogging
 En stateless app kan settes opp til å tillate bruk helt uten innlogging. 

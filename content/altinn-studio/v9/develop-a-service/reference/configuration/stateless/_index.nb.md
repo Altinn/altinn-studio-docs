@@ -156,7 +156,7 @@ Første gang frontend henter data (GET), skjer dette i to steg:
 1. [Forhåndsutfylling]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill" >}})
 2. [Dataprosessering](/nb/altinn-studio/v9/develop-a-service/data/dataprocessing/)
 
-Når brukeren endrer noe i skjemaet, sender frontend alle dataene til appen (POST). Appen kjører forhåndsutfyllingen på nytt og deretter dataprosesseringen (`ProcessDataRead`), og sender de oppdaterte dataene tilbake uten å lagre dem. Dermed kan du endre dataene ut fra det brukeren skriver inn.
+Når brukeren endrer noe i skjemaet, sender frontend alle dataene til appen (POST). Appen kjører forhåndsutfyllingen på nytt og deretter dataprosesseringen (`ProcessDataRead`), og sender de oppdaterte dataene tilbake uten å lagre dem. Tillater appen anonyme brukere, kjører appen bare dataprosesseringen ved disse oppdateringene, ikke forhåndsutfyllingen. Dermed kan du endre dataene ut fra det brukeren skriver inn.
 
 Eksempelet under fyller ut datamodellen `StatelessV1` fra eksempelet over. Prosessoren arver fra `GenericDataProcessor<TModel>`, som bare kjører metodene for datamodellen du oppgir:
 
