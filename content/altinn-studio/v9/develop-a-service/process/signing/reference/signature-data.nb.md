@@ -14,7 +14,6 @@ Når brukeren utfører signeringen, lagrer systemet et signeringobjekt i datatyp
     "signedTime": "2023-06-16T12:16:36.6250698Z",
     "signeeInfo": {
         "userId": "1337",
-        "systemUserId": null,
         "personNumber": "01039012345",
         "organisationNumber": null
     },
@@ -37,7 +36,7 @@ Hvis flere dataelementer er signert, legger systemet dem til i listen `dataEleme
 Feltet `sha256Hash` inneholder en heksadesimal-kodet SHA256 hash generert fra dataene som er lagret i Altinn på tidspunktet for signeringen.
 
 #### `signeeInfo`
-Objektet `signeeInfo` inneholder informasjonen om hvem som utførte signeringen. Hvis en systembruker signerte, står ID-en til systembrukeren i `systemUserId`.
+Objektet `signeeInfo` inneholder informasjonen om hvem som utførte signeringen.
 
 ## Du kan laste ned data når prosessen er ferdig
 

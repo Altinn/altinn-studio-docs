@@ -4,5 +4,5 @@ hidden: true
 tags: [needsReview]
 ---
 
-> Dette steget kan du ikke gjøre i Altinn Studio Designer.
+> Dette steget må du gjøre manuelt. Støtte for konfigurasjon i Altinn Studio kommer senere.
 > Se fanen **Manuelt oppsett** for veiledning.
