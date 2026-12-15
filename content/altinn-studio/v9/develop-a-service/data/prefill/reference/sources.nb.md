@@ -52,7 +52,7 @@ Tilgjengelige verdier for forhåndsutfylling inkluderer:
 
 Brukerprofilen som eksponeres tilhører den som starter tjenesten. Hvis Ola Nordmann starter et skjema på vegne av Kari Nordmann, hentes data om Ola.
 
-Objektene Party.Organization og Party.Person inneholder de samme feltene som ER og DSF-forhåndsutfylling. Party.Organization er null hvis brukeren er logget inn som privatperson.
+Objektene Party.Organization og Party.Person inneholder de samme feltene som ER og DSF-forhåndsutfylling. Du bruker feltene enkeltvis, for eksempel `Party.Person.SSN` eller `Party.Organization.Name`. Du kan ikke forhåndsutfylle med hele objektet, for eksempel `Party.Person`. Party.Organization er null hvis brukeren er logget inn som privatperson.
 
 Forhåndsutfyllingen feiler hvis objektet du bruker ikke finnes. Hvis du vil forhåndsutfylle dynamisk basert på disse verdiene, må du sette opp [egendefinert forhåndsutfylling]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/custom" >}}).
 
@@ -71,9 +71,8 @@ Tilgjengelige verdier for forhåndsutfylling inkluderer:
 - Party.Name
 - Party.IsDeleted
 - Party.OnlyHierarchyElementWithNoAccess
-- Party.Person
-- Party.Organization
-- Party.ChildParties
+- Party.Person.{felt fra listen for Folkeregisteret}, for eksempel Party.Person.SSN
+- Party.Organization.{felt fra listen for Enhetsregisteret}, for eksempel Party.Organization.Name
 - UserType
 - ProfileSettingPreference.Language
 - ProfileSettingPreference.PreSelectedPartyId
