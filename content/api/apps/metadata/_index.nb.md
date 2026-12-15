@@ -1,38 +1,38 @@
 ---
-title: App metadata
+title: App-metadata
 linktitle: Metadata
-description: App API for å få metadata informasjon for appen.
+description: API-et i appen for å hente metadata om appen.
 toc: true
-tags: [api, translate-to-norwegian]
+tags: [api]
 weight: 30
 ---
 
-## Overview
+## Oversikt
 
-The endpoints documented here are all for accessing metadata on the app itself and the data types that are allowed in an instance of the app. Additional endpoints provides access to text resources.
+Endepunktene på denne siden gir tilgang til metadata om selve appen og om datatypene som er tillatt i en instans av appen. Andre endepunkter gir tilgang til tekstressurser.
 
-## Get app metadata
+## Hente app-metadata
 
-Endpoint for downloading a copy of the [application metadata](/nb/api/models/app-metadata/) document.
+Endepunktet laster ned en kopi av dokumentet med [metadataene til appen](/nb/api/models/app-metadata/).
 
 ```http
 GET {basePath}/api/v1/applicationmetadata
 ```
 
-## Get Application texts
+## Hente tekstene til appen
 
-Get text resources for the application for a specific language code. If the requested language isn't available, norsk bokmål (nb) will be returned as default. 
-The **langaugeCode** URL path element should follow the [ISO 639-1 standard](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)
+Endepunktet henter tekstressursene til appen for en bestemt språkkode. Finnes ikke språket du ber om, får du norsk bokmål (nb).
+Stielementet **languageCode** i URL-en skal følge [ISO 639-1-standarden](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).
 
 ```http
 GET {basePath}/api/v1/texts/{languageCode}
 ```
 
-Note that the texts are cached in Platform Storage for 60 minutes before being retrieved from the database again.
+Tekstene ligger mellomlagret i Platform Storage i 60 minutter før de blir hentet fra databasen på nytt.
 
-## Get model JSON schema
+## Hente JSON-skjemaet til en modell
 
-Download the JSON schema for a specific model. The **id** parameter must have the name of a JSON Schema in the app. This is usually a generated name based on values in the original XSD uploaded on the app. E.g: *Kursdomene_BliTjenesteeier_M_2020-05-25_5703_34553_SERES*
+Endepunktet laster ned JSON-skjemaet for en bestemt modell. Parameteren **id** må være navnet på et JSON-skjema i appen. Navnet er som regel generert ut fra verdier i den opprinnelige XSD-en som ble lastet opp til appen, for eksempel *Kursdomene_BliTjenesteeier_M_2020-05-25_5703_34553_SERES*.
 
 ```http
 GET {basePath}/api/jsonschema/{id}

@@ -66,6 +66,13 @@ The CompleteConfirmation model is a simple type for holding information about wh
 
 See [Bekrefte at dataene er mottatt](/nb/altinn-studio/v9/receive-data/#bekrefte-mottak) (in Norwegian) for what the confirmation is used for and how to confirm receipt.
 
+### Properties
+
+| Name          | Description                                                                                                               |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| stakeholderId | The short name of an application owner.                                                                                   |
+| confirmedOn   | The date and time for when the application owner confirmed that they consider the instance as no longer needed in Altinn. |
+
 ## DataValues
 
 Data values are values either extracted from the instance data or other sources. The values are stored with the instance for easy access and can be used for example in routing logic on the receiving end.
@@ -73,14 +80,6 @@ Data values are values either extracted from the instance data or other sources.
 While data fields configured in the [app metadata file](/en/api/models/app-metadata/#datafield) will be extracted and automatically picked up by the application, there is also the option of adding values manually by using the UpdateDataValues method from the IInstance interface. You can mix and match data fields from configuration and by manually adding. It's the UpdateDataValues method that is called under the hood in both cases. UpdateDataValues merges the incoming collection with what's already stored. However if yo specify the same id it will be overwritten by one or the other and you have no guaranties on which is stored.
 
 Values passed in to the UpdateDataValues can have any source and is not restricted to data stored in the application. It can be called from any place but it's recommended to not call it more than strictly required. A good place is to override the RunProcessTaskEnd method from AppBase causing the method to be called when a task is completed.
-
-
-### Properties
-
-| Name          | Description                                                                                                               |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| stakeholderId | The short name of an application owner.                                                                                   |
-| confirmedOn   | The date and time for when the application owner confirmed that they consider the instance as no longer needed in Altinn. |
 
 ## ProcessState
 
