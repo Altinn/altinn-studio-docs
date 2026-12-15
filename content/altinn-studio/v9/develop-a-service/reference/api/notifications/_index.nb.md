@@ -161,7 +161,7 @@ Egendefinerte tekster støtter følgende tokens som erstattes dynamisk:
 
 | Token | Beskrivelse |
 |---|---|
-| `$appName$` | Appens navn, fra app-ID-en (`{org}/{app}`) |
+| `$appName$` | Tittelen på appen fra `title` i `applicationmetadata.json`, på språket i varselet. Mangler tittelen på det språket, bruker appen navnet fra app-ID-en (`{org}/{app}`). |
 | `$instanceOwnerName$` | Navn på instanseier |
 | `$serviceOwnerName$` | Navn på tjenesteeier fra Altinn CDN |
 | `$orgNumber$` | Organisasjonsnummer (hvis instanseier er org) |
