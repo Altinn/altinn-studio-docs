@@ -27,10 +27,6 @@ Eksempel på et substatus-objekt:
 }
 ```
 
-Du setter substatus ved å sende objektet i et `PUT`-kall til appen. Bare tjenesteeieren som eier appen, kan sette substatus, og `label` må ha en verdi.
-
-`HTTP PUT https://{org}.apps.altinn.no/{org}/{app}/instances/{instanceOwner.partyId}/{instanceGuid}/substatus`
-
 Under ser du eksempel på hvordan substatus ser ut i meldingsboksen og i kvitteringen, når du setter opp substatusen slik:
 ```json
 {

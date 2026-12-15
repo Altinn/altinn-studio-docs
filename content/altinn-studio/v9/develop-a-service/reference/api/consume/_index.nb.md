@@ -291,8 +291,6 @@ void RegisterCustomAppServices(IServiceCollection services, IConfiguration confi
 ## Bruke klient i app-logikk
 
 For å berike skjemadata lager du en klasse som implementerer `IDataProcessor`-grensesnittet.
-Eksempelet bruker `IDataProcessor` fordi appen skal berike dataene både når den henter dem og når den lagrer dem.
-Skal appen bare endre dataene når brukeren lagrer, anbefaler vi `IDataWriteProcessor`. Se [hvordan du endrer skjemadata automatisk]({{< relref "/altinn-studio/v9/develop-a-service/data/dataprocessing" >}}).
 
 Opprett filen _App/logic/DataProcessing/CountryDataProcessor.cs_:
 
