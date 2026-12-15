@@ -44,13 +44,17 @@ public class StatelessProsessor : GenericDataProcessor<StatelessV1>
 }
 ```
 
-Registrer prosessoren i `RegisterCustomAppServices` i `App/Program.cs`:
+Registrer prosessoren i `RegisterCustomAppServices` i `App/Program.cs`, og legg til `using` for navnerommet til klassen øverst i filen:
 
 {{< code-title >}}
 App/Program.cs
 {{< /code-title >}}
 
 ```c#
+using Altinn.App.Logic;
+
+// ...
+
 services.AddTransient<IDataProcessor, StatelessProsessor>();
 ```
 
