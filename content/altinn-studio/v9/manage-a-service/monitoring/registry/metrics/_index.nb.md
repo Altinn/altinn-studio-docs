@@ -8,7 +8,7 @@ tags: [needsReview]
 
 {{% notice info %}}
 Denne siden gjelder apper som bruker [OpenTelemetry (OTel)](https://opentelemetry.io/).
-I v9 bruker appen fortsatt Application Insights SDK som standard. Du slår på OpenTelemetry ved å sette `UseOpenTelemetry` til `true`, som beskrevet i [Sette opp overvåking](/nb/altinn-studio/v9/manage-a-service/monitoring/configuration/).
+I v9 bruker appen fortsatt Application Insights SDK som standard. Du slår på OpenTelemetry ved å sette `UseOpenTelemetry` til `true`, som beskrevet i [Sette opp overvåking]({{< relref "/altinn-studio/v9/manage-a-service/monitoring/configuration" >}}).
 {{% /notice %}}
 
 ## Hva er målinger (metrics)?
