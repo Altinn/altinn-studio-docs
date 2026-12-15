@@ -24,13 +24,13 @@ Her kan du for eksempel gjøre kall for å hente data fra en ekstern kilde, gjø
 `IInstantiationProcessor` har to varianter av `DataCreation`:
 
 - Den første tar inn instansen (`Instance`). Den må du alltid skrive.
-- Den andre tar inn `IInstanceDataMutator` i stedet for instansen. Bruk den hvis koden din skal legge til dataelementer eller endre instansen. Da lagrer appen endringene sammen med resten av dataene. Skriver du ikke denne varianten, kaller appen den første.
+- Den andre tar inn `IInstanceDataMutator` i stedet for instansen. Bruk den hvis koden din skal legge til dataelementer. Da lagrer appen endringene sammen med resten av dataene. Skriver du ikke denne varianten, kaller appen den første.
 
-Appen kjører `DataCreation` hver gang den lager et nytt dataelement med skjemadata, ikke bare når den oppretter instansen. Det skjer
+Appen kjører ikke bare `DataCreation` når den oppretter instansen. Den kjører metoden
 
 - når en oppgave starter og appen lager skjemadata automatisk for oppgaven, også for den første oppgaven i en ny instans
 - når brukeren legger til en ny oppføring i et underskjema, eller noen lager et nytt dataelement med skjemadata via API-et
-- når et system oppretter en instans og sender med skjemadata i samme forespørsel (multipart)
+- når noen oppretter en instans og sender med skjemadata i samme forespørsel (multipart)
 - når noen kopierer en instans (bare den første varianten)
 
 Appen kjører metoden for alle datatyper med skjemadata, så sjekk alltid typen til `data` før du fyller ut felter. Parameteren `prefill` har bare verdier når den første oppgaven starter, og bare hvis den som opprettet instansen, sendte med verdier. Ellers er den `null`.
