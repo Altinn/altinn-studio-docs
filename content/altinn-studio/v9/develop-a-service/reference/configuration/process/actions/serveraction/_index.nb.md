@@ -163,7 +163,7 @@ void RegisterCustomAppServices(IServiceCollection services, IConfiguration confi
 
 ### 5. Legg til en knapp i skjemaet
 
-Bruk komponenten [CustomButton]({{< relref "/altinn-studio/v9/develop-a-service/components/CustomButton" >}}), og sett `id` til navnet på handlingen. Knappen er bare aktiv når handlingen står på oppgaven i prosessen og brukeren har rett til å utføre den.
+Bruk komponenten [CustomButton]({{< relref "/altinn-studio/v9/develop-a-service/components/CustomButton" >}}), og sett `id` i `actions` til navnet på handlingen. Knappen er bare aktiv når handlingen står på oppgaven i prosessen og brukeren har rett til å utføre den.
 
 {{< code-title >}}
 App/ui/{taskId}/layouts/{page}.json

@@ -9,7 +9,7 @@ aliases:
   - /altinn-studio/v9/develop-a-service/reference/process/actions/process-actions/
 ---
 
-En prosesshandling flytter prosessen videre til neste oppgave når den lykkes. Du kan kjøre egen kode før prosessen flytter seg, og styre hvem som kan utføre hver handling.
+En prosesshandling flytter vanligvis prosessen videre til neste oppgave når den lykkes. Unntaket er `pay`, som bare starter betalingen. Du kan kjøre egen kode før prosessen flytter seg, og styre hvem som kan utføre hver handling.
 
 ## Ferdig definerte handlinger
 
@@ -23,7 +23,7 @@ Brukeren bekrefter i en bekreftelsesoppgave.
 Brukeren signerer. Appen lager et signaturobjekt ut fra oppsettet av oppgaven. Se [Signering]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}).
 
 ### pay
-Brukeren betaler i en betalingsoppgave. Se [Betaling]({{< relref "/altinn-studio/v9/develop-a-service/process/payment" >}}).
+Starter betalingen i en betalingsoppgave, men flytter ikke prosessen. Når betalingen er fullført, flytter `confirm` prosessen videre. Se [Betaling]({{< relref "/altinn-studio/v9/develop-a-service/process/payment" >}}).
 
 ### reject
 Brukeren avviser og forlater oppgaven, for eksempel for å gå tilbake til utfyllingen. Appen validerer ikke dataene, og den kjører ikke en `IUserAction` for denne handlingen. `reject` må stå på oppgaven i `process.bpmn`, og du må bruke en gateway til å styre hvor prosessen skal gå. Se [hvordan du styrer flyten med brukerhandlingen]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol" >}}).
