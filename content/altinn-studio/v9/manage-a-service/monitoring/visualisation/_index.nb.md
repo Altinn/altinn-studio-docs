@@ -7,7 +7,7 @@ tags: [needsReview]
 ---
 
 {{% notice info %}}
-Denne siden gjelder apper som bruker [OpenTelemetry (OTel)](https://opentelemetry.io/).
+Denne siden refererer til konfigurasjon når [OpenTelemetry (OTel)](https://opentelemetry.io/) er i bruk i appen fra v8 og nyere.
 I v9 bruker appen fortsatt Application Insights SDK som standard. Du slår på OpenTelemetry ved å sette `UseOpenTelemetry` til `true`, som beskrevet i [Sette opp overvåking]({{< relref "/altinn-studio/v9/manage-a-service/monitoring/configuration" >}}).
 {{% /notice %}}
 
@@ -88,14 +88,6 @@ Grafana er nytt i Altinn. I fremtiden vil tjenesteeiere få følgende ut av boks
 Et forhåndsvisning av Altinn app-dashbord og ASP.NET Core-dashbord er tilgjengelig i local-test.
 
 **Forklaring:** Local-test er det lokale utviklingsmiljøet der du kan teste appen din på egen maskin før du publiserer den.
-
-Grafana og resten av overvåkingsoppsettet starter bare når du starter local-test med `--monitoring`:
-
-```bash
-studioctl env up --monitoring
-```
-
-Når du deretter kjører appen med `studioctl run`, slår studioctl på OpenTelemetry i appen og sender telemetrien til overvåkingsoppsettet, slik at du ser den i Grafana.
 
 ![Altinn app-dashbord i Grafana](grafana-app-dashboard.png "Altinn app-dashbord i Grafana")
 
