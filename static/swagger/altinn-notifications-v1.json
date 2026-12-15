@@ -33,14 +33,8 @@
           }
         },
         "responses": {
-          "401": {
-            "description": "Caller is unauthorized"
-          },
-          "403": {
-            "description": "Caller is not authorized to access the requested resource"
-          },
-          "201": {
-            "description": "The notification order was created.",
+          "200": {
+            "description": "The notification order was created previously.",
             "content": {
               "application/json": {
                 "schema": {
@@ -49,8 +43,8 @@
               }
             }
           },
-          "200": {
-            "description": "The notification order was created previously.",
+          "201": {
+            "description": "The notification order was created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -69,6 +63,12 @@
               }
             }
           },
+          "401": {
+            "description": "Caller is unauthorized"
+          },
+          "403": {
+            "description": "Caller is not authorized to access the requested resource"
+          },
           "499": {
             "description": "Request terminated - The client disconnected or cancelled the request before the server could complete processing",
             "content": {
@@ -79,12 +79,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        }
       }
     },
     "/orders/email": {
@@ -104,12 +99,6 @@
           }
         },
         "responses": {
-          "401": {
-            "description": "Indicates a missing, invalid or expired authorization header."
-          },
-          "403": {
-            "description": "Indicates missing or invalid scope or Platform Access Token."
-          },
           "202": {
             "description": "The request was accepted and a notification order has been successfully generated.",
             "headers": {
@@ -139,14 +128,15 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Indicates a missing, invalid or expired authorization header."
+          },
+          "403": {
+            "description": "Indicates missing or invalid scope or Platform Access Token."
           }
         },
-        "deprecated": true,
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        "deprecated": true
       }
     },
     "/orders/{id}/notifications/email": {
@@ -169,12 +159,6 @@
           }
         ],
         "responses": {
-          "401": {
-            "description": "Indicates a missing, invalid or expired authorization header."
-          },
-          "403": {
-            "description": "Indicates missing or invalid scope or Platform Access Token."
-          },
           "200": {
             "description": "The email notifications were successfully retrieved.",
             "content": {
@@ -185,16 +169,17 @@
               }
             }
           },
+          "401": {
+            "description": "Indicates a missing, invalid or expired authorization header."
+          },
+          "403": {
+            "description": "Indicates missing or invalid scope or Platform Access Token."
+          },
           "404": {
             "description": "No order matching the provided ID was found."
           }
         },
-        "deprecated": true,
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        "deprecated": true
       }
     },
     "/future/orders": {
@@ -215,14 +200,8 @@
           }
         },
         "responses": {
-          "401": {
-            "description": "Caller is unauthorized"
-          },
-          "403": {
-            "description": "Caller is not authorized to access the requested resource"
-          },
-          "201": {
-            "description": "The notification order was created.",
+          "200": {
+            "description": "The notification order was created previously.",
             "content": {
               "application/json": {
                 "schema": {
@@ -231,8 +210,8 @@
               }
             }
           },
-          "200": {
-            "description": "The notification order was created previously.",
+          "201": {
+            "description": "The notification order was created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -250,6 +229,12 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Caller is unauthorized"
+          },
+          "403": {
+            "description": "Caller is not authorized to access the requested resource"
           },
           "422": {
             "description": "Missing contact information for one or more recipients",
@@ -271,12 +256,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        }
       }
     },
     "/future/orders/instant": {
@@ -296,14 +276,8 @@
           }
         },
         "responses": {
-          "401": {
-            "description": "Caller is unauthorized"
-          },
-          "403": {
-            "description": "Caller is not authorized to access the requested resource"
-          },
-          "201": {
-            "description": "The instant notification was created.",
+          "200": {
+            "description": "The notification order was created previously.",
             "content": {
               "application/json": {
                 "schema": {
@@ -312,8 +286,8 @@
               }
             }
           },
-          "200": {
-            "description": "The notification order was created previously.",
+          "201": {
+            "description": "The instant notification was created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -332,6 +306,12 @@
               }
             }
           },
+          "401": {
+            "description": "Caller is unauthorized"
+          },
+          "403": {
+            "description": "Caller is not authorized to access the requested resource"
+          },
           "499": {
             "description": "Request terminated - The client disconnected or cancelled the request before the server could complete processing",
             "content": {
@@ -343,12 +323,7 @@
             }
           }
         },
-        "deprecated": true,
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        "deprecated": true
       }
     },
     "/future/orders/instant/sms": {
@@ -368,14 +343,8 @@
           }
         },
         "responses": {
-          "401": {
-            "description": "Caller is unauthorized"
-          },
-          "403": {
-            "description": "Caller is not authorized to access the requested resource"
-          },
-          "201": {
-            "description": "The instant SMS notification was created.",
+          "200": {
+            "description": "The SMS notification order was created previously.",
             "content": {
               "application/json": {
                 "schema": {
@@ -384,8 +353,8 @@
               }
             }
           },
-          "200": {
-            "description": "The SMS notification order was created previously.",
+          "201": {
+            "description": "The instant SMS notification was created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -404,6 +373,12 @@
               }
             }
           },
+          "401": {
+            "description": "Caller is unauthorized"
+          },
+          "403": {
+            "description": "Caller is not authorized to access the requested resource"
+          },
           "499": {
             "description": "Request terminated - The client disconnected or cancelled the request before the server could complete processing",
             "content": {
@@ -414,12 +389,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        }
       }
     },
     "/future/orders/instant/email": {
@@ -439,14 +409,8 @@
           }
         },
         "responses": {
-          "401": {
-            "description": "Caller is unauthorized"
-          },
-          "403": {
-            "description": "Caller is not authorized to access the requested resource"
-          },
-          "201": {
-            "description": "The instant email notification was created.",
+          "200": {
+            "description": "The email notification order was created previously.",
             "content": {
               "application/json": {
                 "schema": {
@@ -455,8 +419,8 @@
               }
             }
           },
-          "200": {
-            "description": "The email notification order was created previously.",
+          "201": {
+            "description": "The instant email notification was created.",
             "content": {
               "application/json": {
                 "schema": {
@@ -475,6 +439,12 @@
               }
             }
           },
+          "401": {
+            "description": "Caller is unauthorized"
+          },
+          "403": {
+            "description": "Caller is not authorized to access the requested resource"
+          },
           "499": {
             "description": "Request terminated - The client disconnected or cancelled the request before the server could complete processing",
             "content": {
@@ -485,12 +455,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        }
       }
     },
     "/future/log": {
@@ -521,12 +486,6 @@
           }
         ],
         "responses": {
-          "401": {
-            "description": "Caller is unauthorized"
-          },
-          "403": {
-            "description": "Caller is not authorized to access the requested resource"
-          },
           "200": {
             "description": "Notification log entries matching the provided identifiers were retrieved successfully",
             "content": {
@@ -550,6 +509,12 @@
               }
             }
           },
+          "401": {
+            "description": "Caller is unauthorized"
+          },
+          "403": {
+            "description": "Caller is not authorized to access the requested resource"
+          },
           "499": {
             "description": "Request terminated - The client disconnected or cancelled the request",
             "content": {
@@ -561,12 +526,7 @@
             }
           }
         },
-        "deprecated": true,
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        "deprecated": true
       }
     },
     "/future/enduser/log": {
@@ -598,12 +558,6 @@
           }
         ],
         "responses": {
-          "401": {
-            "description": "Caller is unauthorized"
-          },
-          "403": {
-            "description": "Caller is not authorized to access the requested resource"
-          },
           "200": {
             "description": "Notification log entries matching the provided identifiers were retrieved successfully",
             "content": {
@@ -627,6 +581,12 @@
               }
             }
           },
+          "401": {
+            "description": "Caller is unauthorized"
+          },
+          "403": {
+            "description": "Caller is not authorized to access the requested resource"
+          },
           "499": {
             "description": "Request terminated - The client disconnected or cancelled the request",
             "content": {
@@ -637,12 +597,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        }
       }
     },
     "/orders/{id}": {
@@ -665,12 +620,6 @@
           }
         ],
         "responses": {
-          "401": {
-            "description": "Indicates a missing, invalid or expired authorization header."
-          },
-          "403": {
-            "description": "Indicates missing or invalid scope or Platform Access Token."
-          },
           "200": {
             "description": "The details of the notification order were successfully retrieved.",
             "content": {
@@ -681,16 +630,17 @@
               }
             }
           },
+          "401": {
+            "description": "Indicates a missing, invalid or expired authorization header."
+          },
+          "403": {
+            "description": "Indicates missing or invalid scope or Platform Access Token."
+          },
           "404": {
             "description": "No order matching the provided ID was found."
           }
         },
-        "deprecated": true,
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        "deprecated": true
       }
     },
     "/orders": {
@@ -711,12 +661,6 @@
           }
         ],
         "responses": {
-          "401": {
-            "description": "Caller is unauthorized"
-          },
-          "403": {
-            "description": "Caller is not authorized to access the requested resource"
-          },
           "200": {
             "description": "The list of notification orders matching the provided senders ref was retrieved successfully",
             "content": {
@@ -726,14 +670,15 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Caller is unauthorized"
+          },
+          "403": {
+            "description": "Caller is not authorized to access the requested resource"
           }
         },
-        "deprecated": true,
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        "deprecated": true
       },
       "post": {
         "tags": [
@@ -751,12 +696,6 @@
           }
         },
         "responses": {
-          "401": {
-            "description": "Indicates a missing, invalid or expired authorization header."
-          },
-          "403": {
-            "description": "Indicates missing or invalid scope or Platform Access Token."
-          },
           "202": {
             "description": "The request was accepted and a notification order has been successfully generated.",
             "headers": {
@@ -786,14 +725,15 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Indicates a missing, invalid or expired authorization header."
+          },
+          "403": {
+            "description": "Indicates missing or invalid scope or Platform Access Token."
           }
         },
-        "deprecated": true,
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        "deprecated": true
       }
     },
     "/orders/{id}/status": {
@@ -816,12 +756,6 @@
           }
         ],
         "responses": {
-          "401": {
-            "description": "Indicates a missing, invalid or expired authorization header."
-          },
-          "403": {
-            "description": "Indicates missing or invalid scope or Platform Access Token."
-          },
           "200": {
             "description": "The status of the notification order was successfully retrieved.",
             "content": {
@@ -832,16 +766,17 @@
               }
             }
           },
+          "401": {
+            "description": "Indicates a missing, invalid or expired authorization header."
+          },
+          "403": {
+            "description": "Indicates missing or invalid scope or Platform Access Token."
+          },
           "404": {
             "description": "No order matching the provided ID was found."
           }
         },
-        "deprecated": true,
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        "deprecated": true
       }
     },
     "/orders/{id}/cancel": {
@@ -864,12 +799,6 @@
           }
         ],
         "responses": {
-          "401": {
-            "description": "Indicates a missing, invalid or expired authorization header."
-          },
-          "403": {
-            "description": "Indicates missing or invalid scope or Platform Access Token."
-          },
           "200": {
             "description": "The notification order was cancelled. No notifications will be sent.",
             "content": {
@@ -880,6 +809,12 @@
               }
             }
           },
+          "401": {
+            "description": "Indicates a missing, invalid or expired authorization header."
+          },
+          "403": {
+            "description": "Indicates missing or invalid scope or Platform Access Token."
+          },
           "404": {
             "description": "No order matching the provided ID was found."
           },
@@ -887,12 +822,7 @@
             "description": "The order cannot be cancelled due to current processing status."
           }
         },
-        "deprecated": true,
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        "deprecated": true
       }
     },
     "/future/shipment/{id}": {
@@ -914,6 +844,16 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "The shipment matching the provided identifier was retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationDeliveryManifestExt"
+                }
+              }
+            }
+          },
           "401": {
             "description": "Caller is unauthorized"
           },
@@ -930,16 +870,6 @@
               }
             }
           },
-          "200": {
-            "description": "The shipment matching the provided identifier was retrieved successfully",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/NotificationDeliveryManifestExt"
-                }
-              }
-            }
-          },
           "499": {
             "description": "Request terminated - The client disconnected or cancelled the request",
             "content": {
@@ -950,12 +880,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        }
       }
     },
     "/orders/sms": {
@@ -975,12 +900,6 @@
           }
         },
         "responses": {
-          "401": {
-            "description": "Indicates a missing, invalid or expired authorization header."
-          },
-          "403": {
-            "description": "Indicates missing or invalid scope or Platform Access Token."
-          },
           "202": {
             "description": "The request was accepted and a notification order has been successfully generated.",
             "headers": {
@@ -1010,14 +929,15 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "Indicates a missing, invalid or expired authorization header."
+          },
+          "403": {
+            "description": "Indicates missing or invalid scope or Platform Access Token."
           }
         },
-        "deprecated": true,
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        "deprecated": true
       }
     },
     "/orders/{id}/notifications/sms": {
@@ -1040,12 +960,6 @@
           }
         ],
         "responses": {
-          "401": {
-            "description": "Indicates a missing, invalid or expired authorization header."
-          },
-          "403": {
-            "description": "Indicates missing or invalid scope or Platform Access Token."
-          },
           "200": {
             "description": "The SMS notifications were successfully retrieved.",
             "content": {
@@ -1056,16 +970,17 @@
               }
             }
           },
+          "401": {
+            "description": "Indicates a missing, invalid or expired authorization header."
+          },
+          "403": {
+            "description": "Indicates missing or invalid scope or Platform Access Token."
+          },
           "404": {
             "description": "No order matching the provided ID was found."
           }
         },
-        "deprecated": true,
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        "deprecated": true
       }
     },
     "/future/shipment/feed": {
@@ -1110,12 +1025,6 @@
           }
         ],
         "responses": {
-          "401": {
-            "description": "Caller is unauthorized"
-          },
-          "403": {
-            "description": "Caller is not authorized to access the requested resource"
-          },
           "200": {
             "description": "Successfully retrieved status feed entries",
             "content": {
@@ -1129,6 +1038,12 @@
               }
             }
           },
+          "401": {
+            "description": "Caller is unauthorized"
+          },
+          "403": {
+            "description": "Caller is not authorized to access the requested resource"
+          },
           "499": {
             "description": "Request terminated - The client disconnected or cancelled the request",
             "content": {
@@ -1139,12 +1054,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        }
       }
     }
   },
@@ -1556,6 +1466,7 @@
               "SMS_Failed_Rejected",
               "SMS_Failed_TTL",
               "SMS_Failed_ContentTooLarge",
+              "SMS_SendConditionNotMet",
               "Email_New",
               "Email_Sending",
               "Email_Succeeded",
@@ -1572,7 +1483,8 @@
               "Email_Failed_TTL",
               "Email_Failed_InvalidSasUrl",
               "Email_Failed_PayloadTooLarge",
-              "Email_Failed_ContentTooLarge"
+              "Email_Failed_ContentTooLarge",
+              "Email_SendConditionNotMet"
             ],
             "type": "string",
             "description": "Gets the current lifecycle status of the entity.",
@@ -1799,6 +1711,7 @@
               "SMS_Failed_Rejected",
               "SMS_Failed_TTL",
               "SMS_Failed_ContentTooLarge",
+              "SMS_SendConditionNotMet",
               "Email_New",
               "Email_Sending",
               "Email_Succeeded",
@@ -1815,7 +1728,8 @@
               "Email_Failed_TTL",
               "Email_Failed_InvalidSasUrl",
               "Email_Failed_PayloadTooLarge",
-              "Email_Failed_ContentTooLarge"
+              "Email_Failed_ContentTooLarge",
+              "Email_SendConditionNotMet"
             ],
             "type": "string",
             "description": "Represents the lifecycle status of orders and individual notifications."
@@ -2958,6 +2872,7 @@
               "SMS_Failed_Rejected",
               "SMS_Failed_TTL",
               "SMS_Failed_ContentTooLarge",
+              "SMS_SendConditionNotMet",
               "Email_New",
               "Email_Sending",
               "Email_Succeeded",
@@ -2974,7 +2889,8 @@
               "Email_Failed_TTL",
               "Email_Failed_InvalidSasUrl",
               "Email_Failed_PayloadTooLarge",
-              "Email_Failed_ContentTooLarge"
+              "Email_Failed_ContentTooLarge",
+              "Email_SendConditionNotMet"
             ],
             "type": "string",
             "description": "Gets the current lifecycle status of the order."
@@ -3031,6 +2947,7 @@
               "SMS_Failed_Rejected",
               "SMS_Failed_TTL",
               "SMS_Failed_ContentTooLarge",
+              "SMS_SendConditionNotMet",
               "Email_New",
               "Email_Sending",
               "Email_Succeeded",
@@ -3047,7 +2964,8 @@
               "Email_Failed_TTL",
               "Email_Failed_InvalidSasUrl",
               "Email_Failed_PayloadTooLarge",
-              "Email_Failed_ContentTooLarge"
+              "Email_Failed_ContentTooLarge",
+              "Email_SendConditionNotMet"
             ],
             "type": "string",
             "description": "Gets the current status of the processing lifecycle."
@@ -3097,14 +3015,6 @@
           }
         },
         "additionalProperties": {}
-      }
-    },
-    "securitySchemes": {
-      "bearerAuth": {
-        "type": "http",
-        "description": "JWT Authorization header using the Bearer scheme.",
-        "scheme": "bearer",
-        "bearerFormat": "JWT"
       }
     }
   },
