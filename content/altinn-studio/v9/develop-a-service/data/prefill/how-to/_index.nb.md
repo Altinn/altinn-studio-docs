@@ -1,8 +1,8 @@
 ---
 title: Forhåndsutfylling - guider
 linktitle: Guider
-description: Hvordan sette opp forhåndsutfylling
-tags: [needsReview]
+description: Slik setter du opp forhåndsutfylling
+tags: [Reviewed]
 
 ---
 
