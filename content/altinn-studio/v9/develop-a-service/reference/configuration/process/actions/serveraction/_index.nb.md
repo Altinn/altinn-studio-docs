@@ -3,7 +3,7 @@ title: Serverhandlinger
 linktitle: Serverhandlinger
 description: Slik skriver du egendefinerte serverhandlinger som kan utføres av en API-bruker eller via en generisk knapp.
 toc: true
-tags: [Reviewed]
+tags: [needsReview]
 weight: 20
 aliases:
   - /altinn-studio/v9/develop-a-service/reference/process/actions/serveraction/

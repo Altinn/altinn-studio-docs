@@ -1,7 +1,7 @@
 ---
 title: eFormidling
 description: Slik setter du opp eFormidling-integrasjon for appen din.
-tags: [eFormidling, Reviewed]
+tags: [eFormidling, needsReview]
 toc: true
 weight: 50
 ---
