@@ -37,7 +37,7 @@ services.AddTransient<IInstantiationProcessor, MinUtfylling>();
 
 ## Eksempler
 
-### Eksempel: Fyll ut organisasjonsnummer og navn med faste verdier
+### Eksempel: Hent organisasjonsnummer og navn fra Enhetsregisteret
 
 Dette fyller ut feltet `Organisasjon.OrgNr` med et egendefinert organisasjonsnummer:
 
@@ -60,8 +60,8 @@ public class MinUtfylling : IInstantiationProcessor
         {
             skjema.Organisasjon = new Organisasjon
             {
-                OrgNr = "987654321",
-                Navn = "TestOrganisasjon"
+                OrgNr = "987654321", // Hent fra Enhetsregisteret, for eksempel med et API-kall
+                Navn = "TestOrganisasjon" // Hent fra Enhetsregisteret
             };
         }
 
@@ -70,7 +70,7 @@ public class MinUtfylling : IInstantiationProcessor
 }
 ```
 
-### Eksempel: Fyll ut personnummer og navn med faste verdier
+### Eksempel: Hent personnummer og navn fra Folkeregisteret
 
 Dette fyller ut feltet `Person.Personnr` med personnummer og feltet `Person.Navn` med navn.
 
@@ -93,8 +93,8 @@ public class MinUtfylling : IInstantiationProcessor
         {
             skjema.Person = new Person
             {
-                Personnr = "11223345678",
-                Navn = "Test Testesen"
+                Personnr = "11223345678", // Hent fra Folkeregisteret, for eksempel med et API-kall
+                Navn = "Test Testesen" // Hent fra Folkeregisteret
             };
         }
 
