@@ -1,24 +1,25 @@
 ---
-title: "ALTINNAPP0806: kode som kjører i arbeidsflytmotoren, forventer at kalleren er en bruker"
-description: "Kode som appen kjører i arbeidsflytmotoren, sjekker om kalleren er Authenticated.User uten å håndtere Authenticated.App"
+title: "ALTINNAPP0806: kode som kjører i arbeidsflytmotoren, forventer en annen kaller enn appen"
+description: "Kode som appen kjører i arbeidsflytmotoren, sjekker om kalleren for eksempel er Authenticated.User, uten å håndtere Authenticated.App"
 weight: 86
 ---
 
 Denne feilen stopper bygget når kode som appen kjører i arbeidsflytmotoren, sjekker om kalleren er
-`Authenticated.User`, eller caster den til denne typen. Det gjelder `is`, `as`, en cast og `switch`-mønstre. Regelen
-ser på den samme koden som
+`Authenticated.User`, `Authenticated.SystemUser`, `Authenticated.Org` eller `Authenticated.ServiceOwner`, eller caster
+den til en av disse typene. Det gjelder `is`, `as`, en cast og `switch`-mønstre. Regelen ser på den samme koden som
 [ALTINNAPP0805]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0805" >}}).
 
-I arbeidsflytmotoren er `IAuthenticationContext.Current` alltid `Authenticated.App`, aldri `Authenticated.User`. En
-sjekk på brukeren slår derfor aldri til, så koden hopper over det den skulle gjøre uten å si fra. En cast til
-`Authenticated.User` feiler.
+I arbeidsflytmotoren er `IAuthenticationContext.Current` alltid `Authenticated.App`. En sjekk på en av de andre typene
+slår derfor aldri til, så koden hopper over det den skulle gjøre uten å si fra. En cast til en av dem feiler.
+Sjekker på `Authenticated.None` og `Authenticated.Unknown` er unntatt, siden de bare fanger opp at kalleren mangler.
 
 Regelen melder ikke fra om en metode som også sjekker `Authenticated.App`, for eksempel i en `switch` som håndterer
 begge. Da virker koden både i forespørselen fra brukeren og i arbeidsflytmotoren.
 
 Kategori `Authorization`, alvorlighetsgrad **feil**.
 
-Håndter også `Authenticated.App`, og hent brukeren fra `OnBehalfOf`:
+Håndter også `Authenticated.App`, og hent den som startet arbeidet, fra `OnBehalfOf`. Det er en
+`InitiatingClient.User`, en `InitiatingClient.SystemUser` eller en `InitiatingClient.ServiceOwner`:
 
 ```csharp
 switch (authenticationContext.Current)
