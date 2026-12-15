@@ -38,11 +38,11 @@ Assistenten er skjult bak et funksjonsflagg mens den er i lukket beta. Slik slå
 
 ## Stille spørsmål
 
-Når **Tillat endringer i appen** er av, fungerer assistenten som en chatbot og svarer ut fra Altinn-dokumentasjonen.
+Når **Tillat endringer** er av, fungerer assistenten som en chatbot og svarer ut fra Altinn-dokumentasjonen.
 
 ## Endre appen
 
-Når **Tillat endringer i appen** er på, gjør assistenten endringer i appen ut fra instruksjonene dine. Jo tydeligere instruksjonene er, desto bedre blir resultatet.
+Når **Tillat endringer** er på, gjør assistenten endringer i appen ut fra instruksjonene dine. Jo tydeligere instruksjonene er, desto bedre blir resultatet.
 
 Assistenten lagrer alle endringene i en egen gren. Du må flette grenen inn i `master`-grenen før du kan publisere endringene. Les mer om [hvordan du jobber med grener i Altinn Studio](/nb/altinn-studio/v8/guides/development/branching/).
 
