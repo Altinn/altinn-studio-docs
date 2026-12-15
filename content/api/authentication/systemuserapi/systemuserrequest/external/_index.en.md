@@ -231,7 +231,7 @@ The unique external reference of the request provided by the vendor
 
 ## Get all system user requests for a vendor
 
-Returns apaginated list of requests
+Returns a paginated list of requests. If there are more than 50 requests, the link to the next page of requests can be found in `links.next`.
 
 ### Endpoint
 
@@ -255,7 +255,9 @@ The id of the system that the vendor is requesting a list for
 
 ```
 {
-    "links": {},
+    "links": {
+        "next": "https://platform.tt02.altinn.no/authentication/api/v1/systemuser/request/vendor/bysystem/991825827_smartcloud?token=Ijc1N2YxZWYwLTU4NGItNGQ5OC05YTZjLTgxZjEyZTM3NGIwOSI"
+    },
     "data": [
         {
             "id": "774a4a2e-0e6a-4fd4-8540-0aebd7239acb",
@@ -558,7 +560,7 @@ The unique external reference of the request provided by the vendor
 
 ## Get All Agent System User Requests For A Vendor
 
-Returns a paginated list of agent requests
+Returns a paginated list of agent requests. If there are more than 50 requests, the link to the next page of requests can be found in `links.next`.
 
 ### Endpoint
 
@@ -582,7 +584,9 @@ The id of the system that the vendor is requesting a list for
 
 ```
 {
-    "links": {},
+    "links": {
+        "next": "https://platform.tt02.altinn.no/authentication/api/v1/systemuser/request/vendor/agent/bysystem/991825827_dhana_ap?token=Ijc1N2YxZWYwLTU4NGItNGQ5OC05YTZjLTgxZjEyZTM3NGIwOSI"
+    },
     "data": [
         {
             "id": "b5abe2d4-e226-4f14-9805-fd04999967d7",
