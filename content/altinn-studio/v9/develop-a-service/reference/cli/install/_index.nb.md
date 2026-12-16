@@ -19,7 +19,8 @@ Kjør denne kommandoen i en terminal på Mac og Linux:
 curl -sSL https://altinn.studio/designer/api/v1/studioctl/install.sh | sh
 ```
 
-På Windows kjører du denne kommandoen i PowerShell:
+På Windows kan du [kontrollere signaturen før du kjører installasjonsskriptet]({{< relref "/altinn-studio/v9/develop-a-service/reference/cli/windows-signature" >}}).
+Kommandoen nedenfor laster ned og kjører skriptet i PowerShell uten at du får kontrollert signaturen først.
 
 ```powershell
 iwr https://altinn.studio/designer/api/v1/studioctl/install.ps1 -useb | iex
