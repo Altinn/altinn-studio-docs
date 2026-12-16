@@ -79,7 +79,8 @@ Available values for prefill includes:
 ### User profile (UserProfile)
 
 If Ola signs in and creates a form on behalf of Kari, `UserProfile.Email` gives you Ola's email address.
-Setting `instanceOwner.partyId` to Kari's party ID does not select her profile.
+If the service owner creates the form for Kari via Maskinporten, `UserProfile` provides no values.
+`instanceOwner.partyId` identifies the instance owner. The app does not use this ID to look up a user profile.
 
 `Party.Organization` and `Party.Person` have the same fields as `ER` and `DSF`, respectively.
 For an individual user, `Party.Organization` is `null`. For a business user, `Party.Person` is `null`.

@@ -78,7 +78,8 @@ Tilgjengelige verdier for prefill inkluderer:
 ### Brukerprofil (UserProfile)
 
 Hvis Ola logger inn og oppretter et skjema på vegne av Kari, gir `UserProfile.Email` deg e-postadressen til Ola.
-Selv om du oppgir parts-ID-en til Kari i `instanceOwner.partyId`, henter ikke appen profilen hennes.
+Hvis tjenesteeieren oppretter skjemaet for Kari via Maskinporten, har `UserProfile` ingen verdier.
+`instanceOwner.partyId` angir hvem som eier instansen. Appen bruker ikke denne ID-en til å slå opp en brukerprofil.
 
 `Party.Organization` og `Party.Person` har de samme feltene som henholdsvis `ER` og `DSF`.
 For en privatperson er `Party.Organization` lik `null`. For en virksomhetsbruker er `Party.Person` lik `null`.

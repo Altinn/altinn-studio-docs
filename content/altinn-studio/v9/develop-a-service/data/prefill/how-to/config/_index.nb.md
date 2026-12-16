@@ -124,12 +124,21 @@ App/models/appModel.prefill.json
 }
 ```
 
-### Når tjenesteeieren oppretter skjemaet
+### Hvilken profil bruker appen?
 
-Når tjenesteeieren oppretter et skjema for en person via Maskinporten, er det tjenesteeieren som starter handlingen.
-Appen kan hente personens navn og adresse fra `DSF`, men tjenesteeieren har ingen brukerprofil.
-Derfor får appen ingen verdier fra `UserProfile.Email` eller `UserProfile.PhoneNumber`.
-Appen kjører ikke forhåndsutfyllingen på nytt når personen åpner skjemaet.
+Kari eier instansen i alle tre eksemplene. Hvem som oppretter skjemaet, avgjør hvilken profil appen kan hente.
 
-Trenger du personens kontaktopplysninger, kan du [sende dem med når du oppretter instansen]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/instantiation" >}})
+| Hvem oppretter skjemaet? | Navn og adresse fra `DSF` | E-post og mobilnummer fra `UserProfile` |
+| --- | --- | --- |
+| Kari selv | Fra Kari | Fra Kari |
+| Ola på vegne av Kari | Fra Kari | Fra Ola |
+| Tjenesteeieren på vegne av Kari via Maskinporten | Fra Kari | Ingen |
+
+Når tjenesteeieren oppretter skjemaet med et tjenesteeiertoken, får appen ingen verdier fra `UserProfile.Email` eller `UserProfile.PhoneNumber`.
+Appen kjører ikke forhåndsutfyllingen på nytt når Kari åpner skjemaet.
+
+Fra `9.0.0-preview.17` kan appen se hvem som startet handlingen når arbeidsflytmotoren kaller appen.
+I det siste eksempelet viser `Authenticated.App.OnBehalfOf` til tjenesteeieren. Appen henter derfor ikke profilen til Kari.
+
+Trenger du kontaktopplysningene til instanseieren, kan du [sende dem med når du oppretter instansen]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/instantiation" >}})
 eller [skrive egen kode]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/custom" >}}) i `IInstantiationProcessor.DataCreation` for å hente dem fra en kilde du har tilgang til.

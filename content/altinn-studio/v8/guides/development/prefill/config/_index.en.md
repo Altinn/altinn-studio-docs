@@ -12,7 +12,8 @@ Your Altinn app can automatically fill in parts of the form before the user begi
 - The Population Register (for personal info)  
 - The user's Altinn profile.  
 
-The app prefills the fields when it creates the form, using the data available at that point.
+`UserProfile` reads the profile of the user who creates the form.
+When a service owner creates a form on someone's behalf, `UserProfile` does not retrieve that person's profile.
 
 ## When should I use this?
 If you plan on using data from the sources listed above. There is a limited set of fields available. 
@@ -102,12 +103,18 @@ The app fills in `User.Email` with the email address of the signed-in user who c
 }
 ```
 
-### When a service owner creates the form
+### Whose profile does the app use?
 
-When an organisation creates a form for someone through Maskinporten, the service owner token identifies the organisation.
-There is no signed-in user whose profile the app can use.
-The app can still retrieve the person's name and address from `DSF`, but `UserProfile.Email` and `UserProfile.PhoneNumber` have no values.
+Kari owns the instance in all three examples. Which profile the app can retrieve depends on who creates the form.
+
+| Who creates the form? | Name and address from `DSF` | Email and mobile number from `UserProfile` |
+| --- | --- | --- |
+| Kari | From Kari | From Kari |
+| Ola on behalf of Kari | From Kari | From Ola |
+| The service owner on behalf of Kari via Maskinporten | From Kari | None |
+
+When the service owner creates the form with a service owner token, the app gets no values from `UserProfile.Email` or `UserProfile.PhoneNumber`.
 Opening the form later does not trigger prefill again.
 
-If you need the person's contact details, you can [send them when you create the instance]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}})
+If you need the instance owner's contact details, you can [send them when you create the instance]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}})
 or [use custom code]({{< relref "/altinn-studio/v8/guides/development/prefill/custom" >}}) in `IInstantiationProcessor.DataCreation` to retrieve them from a source you have access to.

@@ -12,7 +12,8 @@ Altinn-appen din kan automatisk fylle ut deler av skjemaet før brukeren begynne
 - Folkeregisteret (for personinfo)
 - Brukerens Altinn-profil.
 
-Når appen oppretter skjemaet, fyller den ut feltene med opplysningene som er tilgjengelige.
+`UserProfile` henter opplysninger om brukeren som oppretter skjemaet.
+Når tjenesteeieren oppretter skjemaet på vegne av en person, henter ikke `UserProfile` profilen til personen.
 
 ## Når bør jeg bruke dette?
 Hvis du skal forhåndsutfylle data fra en av kildene listet over. Det er et begrenset sett med felter som er tilgjengelige,
@@ -102,12 +103,18 @@ Appen fyller ut `Bruker.Epost` med e-postadressen til den innloggede brukeren so
 }
 ```
 
-### Når tjenesteeieren oppretter skjemaet
+### Hvilken profil bruker appen?
 
-Når en virksomhet oppretter et skjema for en person via Maskinporten, identifiserer tjenesteeiertokenet virksomheten.
-Ingen person er logget inn når appen fyller ut skjemaet.
-Appen kan fortsatt hente personens navn og adresse fra `DSF`, men `UserProfile.Email` og `UserProfile.PhoneNumber` mangler verdier.
-Appen kjører ikke forhåndsutfyllingen på nytt når personen åpner skjemaet.
+Kari eier instansen i alle tre eksemplene. Hvem som oppretter skjemaet, avgjør hvilken profil appen kan hente.
 
-Trenger du personens kontaktopplysninger, kan du [sende dem med når du oppretter instansen]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}})
+| Hvem oppretter skjemaet? | Navn og adresse fra `DSF` | E-post og mobilnummer fra `UserProfile` |
+| --- | --- | --- |
+| Kari selv | Fra Kari | Fra Kari |
+| Ola på vegne av Kari | Fra Kari | Fra Ola |
+| Tjenesteeieren på vegne av Kari via Maskinporten | Fra Kari | Ingen |
+
+Når tjenesteeieren oppretter skjemaet med et tjenesteeiertoken, får appen ingen verdier fra `UserProfile.Email` eller `UserProfile.PhoneNumber`.
+Appen kjører ikke forhåndsutfyllingen på nytt når Kari åpner skjemaet.
+
+Trenger du kontaktopplysningene til instanseieren, kan du [sende dem med når du oppretter instansen]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}})
 eller [skrive egen kode]({{< relref "/altinn-studio/v8/guides/development/prefill/custom" >}}) i `IInstantiationProcessor.DataCreation` for å hente dem fra en kilde du har tilgang til.
