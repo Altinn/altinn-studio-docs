@@ -55,7 +55,7 @@ namespace Altinn.App.Logic.Instantiation;
 
 public class MinUtfylling : IInstantiationProcessor
 {
-    public async Task DataCreation(Instance instance, object data, Dictionary<string, string> prefill)
+    public async Task DataCreation(Instance instance, object data, Dictionary<string, string>? prefill)
     {
         if (data is Datamodell skjema)
         {
@@ -88,7 +88,7 @@ namespace Altinn.App.Logic.Instantiation;
 
 public class MinUtfylling : IInstantiationProcessor
 {
-    public async Task DataCreation(Instance instance, object data, Dictionary<string, string> prefill)
+    public async Task DataCreation(Instance instance, object data, Dictionary<string, string>? prefill)
     {
         if (data is Datamodell skjema)
         {
