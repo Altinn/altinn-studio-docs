@@ -7,8 +7,8 @@ tags: [needsReview]
 ---
 
 {{% notice info %}}
-Denne siden refererer til konfigurasjon når [OpenTelemetry (OTel)](https://opentelemetry.io/) er i bruk i appen fra v8 og nyere.
-I v9 bruker appen fortsatt Application Insights SDK som standard. Du slår på OpenTelemetry ved å sette `UseOpenTelemetry` til `true`, som beskrevet under.
+Denne siden gjelder apper som bruker [OpenTelemetry (OTel)](https://opentelemetry.io/).
+Appen bruker Application Insights SDK som standard. Du slår på OpenTelemetry ved å sette `UseOpenTelemetry` til `true`, som beskrevet under.
 {{% /notice %}}
 
 ## Aktivere OpenTelemetry
