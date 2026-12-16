@@ -12,7 +12,7 @@ build:
 
 ## Vedtak og videre avklaringer
 
-Oppdatert 8. desember 2026. Vedtakene fra møtet 16. oktober er supplert med senere avklaringer.
+Oppdatert 11. desember 2026. Vedtakene fra møtet 16. oktober er supplert med senere avklaringer.
 
 Én forespørsel for egen virksomhet og klienter. Tilgangsstyring på de vanlige bruker- og klientflatene.
 
@@ -133,10 +133,10 @@ Aksept krever alltid at den som godkjenner er tilgangsstyrer, uansett flagg. Ful
 - Med `vendorLocked=false` får systembrukeren alltid begge.
 - Med `vendorLocked=true` gir lister for egen virksomhet Rightholder, også med bare enkeltrettigheter, og fullmaktssett gir Agent.
 - Senere gir det første settet Agent, og den første fullmakten fra en endringsforespørsel gir Rightholder. Fjerner leverandøren låsen, får systembrukeren den som mangler.
-- Ingen kan fjerne Rightholder eller Agent fra en systembruker. De forsvinner bare når systembrukeren slettes, og blir stående når den siste fullmakten, klienten eller det siste settet er borte. UX ønsker ingen funksjon for å legge til systembrukere i GUI, så Altinn avviser kall som fjerner dem.
+- Klientadministratoren kan fjerne Agent, med alle klientene, og legge den til igjen. Tilgangsstyreren kan fjerne Rightholder og legge den til igjen, men bare med `vendorLocked=false`. Med `vendorLocked=true` kan ingen fjerne Rightholder. Forholdene blir stående når den siste fullmakten, klienten eller det siste settet er borte (vedtatt 11. desember 2026, erstatter vedtaket 8. desember om at ingen kan fjerne dem).
 - Rightholder eller Agent gir **Brukere**, og Agent gir Klientadministrasjon.
 - Overgangen gir Rightholder til systembrukere med bare enkeltrettigheter, og Agent til agent-systembrukere uten klienter.
-- Siden ingen kan legge til en systembruker, kan en underenhet ikke få andre fullmakter enn hovedenheten gjennom systembrukeren til hovedenheten. Fullmakter gitt på hovedenheten gjelder alle underenhetene. Trenger en underenhet egne fullmakter, må leverandøren sende en egen forespørsel for underenheten, så den får sin egen systembruker.
+- Kunden kan ikke legge en systembruker til en underenhet, så en underenhet kan ikke få andre fullmakter enn hovedenheten gjennom systembrukeren til hovedenheten. Fullmakter gitt på hovedenheten gjelder alle underenhetene. Trenger en underenhet egne fullmakter, må leverandøren sende en egen forespørsel for underenheten, så den får sin egen systembruker.
 
 ---
 ## Vedtatt: Fullmakter når klienten knyttes til
@@ -201,7 +201,7 @@ På **Brukere** står systembrukere i samme liste som personer og virksomheter, 
 - Siden for et sett heter system + `name` på settet.
 - En åpnet rad viser bare det settet, med én **Legg til alle**.
 - Virksomheten kan knytte samme klient til flere rader. Systembrukeren får summen.
-- **Slett systembruker** sletter hele systembrukeren.
+- **Slett systembruker** sletter hele systembrukeren. En annen knapp fjerner den bare fra Klientadministrasjon, med alle klientene.
 - Altinn vurderer «komplett» per rad, og flaten viser alltid fullmakter systembrukeren har fra klienten utenfor settet.
 
 ---
@@ -241,6 +241,22 @@ Når virksomheten bestemmer, har systembrukeren ingen fullmaktssett, og flaten t
 <div style="display:flex;gap:16px;align-items:flex-start"><a href="/images/authorization/systemuser/2026-11-09/ux-havbris.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-havbris.png" alt="Raden Personalportalen – Registrert regnskapsfører åpnet: Eksempelklient AS under Har disse klientene, Fjellvik Bygg AS under Mangler noe av alternativet med linjen Personalportalen har 2 av 3 fullmakter. Mangler Regnskapsfører lønn, og seks klienter under Du mangler fullmakter fra disse klientene, for eksempel Nordavind Bygg AS med linjen Mangler Regnskapsfører lønn. Kan legges til i «Uten regnskapsførerrolle»."></a><a href="/images/authorization/systemuser/2026-11-09/ux-nordavind.png" title="Åpne skissen i full størrelse" style="flex:1 1 0;min-width:0"><img src="/images/authorization/systemuser/2026-11-09/ux-nordavind.png" alt="Fjellvik Bygg AS åpen under Mangler noe av alternativet i raden for «Registrert regnskapsfører», med linjen Personalportalen har 2 av 3 fullmakter og knappen Legg klienten til. Regnskapsfører lønn har stiplet kant, fordi byrået har den, men ikke har gitt den til Personalportalen. De to pakkene med særlig kategori har heltrukken kant, fordi Personalportalen har dem gjennom «Uten regnskapsførerrolle»"></a></div>
 
 *Konseptskisser, ikke designforslag. Klikk på et bilde for full størrelse.*
+
+---
+## Vedtatt: Fjerne og slette systembrukere
+
+**Begge sidene har to knapper: én som fjerner systembrukeren fra listen, og én som sletter den.** Vedtatt 11. desember 2026.
+
+| Side | Systembrukeren har | Hvem kan slette |
+|---|---|---|
+| **Brukere** | Ikke Agent | Tilgangsstyrer |
+| **Brukere** | Agent | Hovedadministrator |
+| Klientadministrasjon | Ikke Rightholder | Klientadministrator |
+| Klientadministrasjon | Rightholder | Hovedadministrator |
+
+- Har brukeren ikke lov, er knappen for sletting slått av, med en forklaring.
+- På **Brukere** finnes knappen som fjerner fra listen, bare med `vendorLocked=false`.
+- Authentication sletter først. Deretter fjerner GUI-et forholdet, så raden forsvinner med en gang. Resten fjerner Altinn noen minutter senere.
 
 ---
 ## Vedtatt: Forhåndsdefinerte fullmakter på brukersiden

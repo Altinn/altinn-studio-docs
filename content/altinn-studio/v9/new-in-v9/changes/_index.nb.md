@@ -13,6 +13,7 @@ Oppgraderingen gjør de fleste endringene på denne siden for deg. Det den ikke 
 
 Noen endringer må du gjøre selv:
 
+- Fjern [tilbakemeldingssteget etter eFormidling eller Fiks Arkiv](#eformidling-og-fiks-arkiv-trenger-ikke-lenger-et-tilbakemeldingssteg), med mindre det er et eget steg som systemet deres avslutter.
 - Skriv om [egendefinerte systemoppgaver](#egendefinerte-systemoppgaver-trenger-ny-form-og-nye-svarverdier).
 - Skriv om [oppgave-hookene](#oppgave-hookene-har-fått-nye-grensesnitt).
 - Flytt [koden som kjører når prosessen er ferdig](#iprocessend-er-erstattet-av-ionprocessendedhandler).
@@ -125,9 +126,17 @@ Dette må du se på selv:
 - **Sendingen kan være slått av.** Var `EnableEFormidling` ikke slått på i noe miljø, sendte appen aldri noe. Den nye oppgaven er da slått av med `<altinn:disabled>`. Fjern elementet når du vil begynne å sende.
 - **`serviceId` forsvinner.** Den har ingen erstatning i v9. eFormidling henter tjenesten fra kapabilitetene til mottakeren.
 - **Kode som bruker de gamle grensesnittene.** Oppgraderingen lister opp kall til `SendEFormidlingShipment(instance)` og kode som leser `EnableEFormidling`, men skriver dem ikke om.
-- **Et tilbakemeldingssteg etter systemoppgaven.** I v8 la noen apper til en `feedback`-oppgave etter eFormidling for å vente på kvitteringen. I v9 venter eFormidling-oppgaven selv på kvitteringen, og ingenting flytter instansen videre fra tilbakemeldingssteget. Oppgraderingen ber deg fjerne slike `feedback`-oppgaver, også etter en Fiks Arkiv-oppgave, men fjerner dem ikke selv. Behold oppgaven bare hvis den er et eget steg som systemet deres avslutter med `process/next`, for eksempel når dere behandler innsendingen. Se også [når du bør publisere den første v9-versjonen]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}#5-publiser-den-første-v9-versjonen).
+- **[Et tilbakemeldingssteg etter systemoppgaven](#eformidling-og-fiks-arkiv-trenger-ikke-lenger-et-tilbakemeldingssteg).** Fjern det, med mindre det er et eget steg som systemet deres avslutter.
 
 Se [veiledningen for eFormidling]({{< relref "/altinn-studio/v9/receive-data/eFormidling" >}}) for hele oppsettet.
+
+### eFormidling og Fiks Arkiv trenger ikke lenger et tilbakemeldingssteg
+
+I v8 la noen apper til et tilbakemeldingssteg (en `feedback`-oppgave) etter eFormidling eller Fiks Arkiv for å vente på kvitteringen. I v9 venter eFormidling- og Fiks Arkiv-oppgaven selv på kvitteringen, og ingenting flytter instansen videre fra tilbakemeldingssteget.
+
+Oppgraderingen ber deg fjerne slike `feedback`-oppgaver, men fjerner dem ikke selv. Behold oppgaven bare hvis den er et eget steg som systemet deres avslutter med `process/next`, for eksempel når dere behandler innsendingen.
+
+En instans som allerede venter i tilbakemeldingssteget når du publiserer den første v9-versjonen, blir stående, også når du har fjernet steget. [Publiser derfor når ingen instanser venter der]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}#5-publiser-den-første-v9-versjonen).
 
 ### Appen bekrefter mottak når prosessen er ferdig
 
@@ -197,14 +206,12 @@ Bruk de nye grensesnittene i `Altinn.App.Core.Features.Process` i stedet:
 
 Utover navnet er det fire forskjeller du må ta hensyn til:
 
-- **Hooken bestemmer selv hvilken oppgave den gjelder for.** Før kjørte hver registrerte handler for *alle* oppgaver i prosessen, og koden måtte selv sjekke `taskId`. Nå implementerer hooken `ShouldRunForTask(string taskId)`, og bare handleren som svarer `true` for oppgaven, kjører.
+- **Hooken bestemmer selv hvilken oppgave den gjelder for.** Før kjørte hver registrerte handler for *alle* oppgaver i prosessen, og koden måtte selv sjekke `taskId`. Nå implementerer hooken `ShouldRunForTask(string taskId)`, og bare handlerne som svarer `true` for oppgaven, kjører.
 - **Hooken kjører som et steg i prosessmotoren**, akkurat som systemoppgavene. Prosessmotoren prøver steget på nytt av seg selv når det feiler, så koden må tåle å kjøre mer enn én gang. `context.StepId` er den samme i alle forsøkene, og systemer hooken kaller, kan bruke den til å kjenne igjen et kall de allerede har fått. I stedet for å kaste unntak returnerer hooken et `HandlerResult`: `HandlerResult.Success()`, `HandlerResult.FailedRetryable("melding")` for en feil som kan gå over av seg selv, eller `HandlerResult.FailedPermanent("melding")` for en feil som noen må rette.
 - **Hooken leser og endrer instansdata gjennom `IInstanceDataMutator`** i stedet for et `Instance`-objekt. Kontekstobjektet hooken får, for eksempel `OnTaskStartingContext`, gir deg oppgave-ID-en og mutatoren. Instansen finner du i `context.InstanceDataMutator.Instance`. Endringer du gjør gjennom mutatoren, lagrer appen når hooken er ferdig uten feil.
 - **Start-hooken får ikke lenger `prefill`.** Har du brukt prefill-data i `IProcessTaskStart.Start`, flytter du den koden til `IInstantiationProcessor.DataCreation`, som fortsatt får prefill-dataene.
 
-{{% notice warning %}}
-Bare én handler av hver type kan kjøre for en oppgave. Svarer to registrerte handlere av samme type `true` for den samme oppgaven i `process.bpmn`, starter ikke appen. Det gjelder for eksempel to `IOnTaskStartingHandler`. Hadde du flere handlere for ulike oppgaver, må du passe på at `ShouldRunForTask` i dem ikke overlapper. Virket to av de gamle handlerne på samme oppgave, slår du dem sammen til én.
-{{% /notice %}}
+Du kan beholde flere handlere for samme oppgave. Svarer flere handlere av samme type `true` for oppgaven, kjører de i den rekkefølgen du registrerer dem, i det samme steget. Se [Registrere flere klasser for samme hook]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks#registrere-flere-klasser-for-samme-hook" >}}).
 
 ```csharp
 // Før (v8)
@@ -258,7 +265,7 @@ Når du flytter koden fra `IProcessEnd`, må du ta hensyn til dette:
 
 - `Execute` får et kontekstobjekt i stedet for `Instance` og listen med hendelser. Du leser og endrer data gjennom `context.InstanceDataMutator` i stedet for `IDataClient` eller `IInstanceClient`.
 - Koden kjører i prosessmotoren, ikke i forespørselen fra brukeren, så `HttpContext` gir deg ikke brukerens språk eller pålogging.
-- Du kan bare registrere én `IOnProcessEndedHandler`. Med flere starter ikke appen.
+- Du kan registrere flere `IOnProcessEndedHandler`. De kjører i den rekkefølgen du registrerer dem, i det samme steget.
 
 Se [Prosess-hooks]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}) for detaljene.
 

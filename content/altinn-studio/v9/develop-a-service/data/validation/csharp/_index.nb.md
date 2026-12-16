@@ -61,7 +61,9 @@ Appen har også eldre grensesnitt som fortsatt virker. Se [Eldre valideringsgren
 
 ## Bruke IValidator
 
-`IValidator` får tilgang til alle dataene i instansen gjennom `dataAccessor`.
+`IValidator` får tilgang til alle dataene i instansen gjennom `dataAccessor`. Les instansen og dataene du validerer, bare fra `dataAccessor`, for eksempel med `dataAccessor.Instance`, `GetFormData` og `GetBinaryData`. Ikke hent dem fra Storage med `IDataClient` eller `IInstanceClient`.
+
+`dataAccessor` gir deg dataene slik appen validerer dem, og de er ikke alltid de samme som i Storage. Når `ShouldRunAfterRemovingHiddenData` er `true`, har appen for eksempel fjernet skjulte felt i `dataAccessor`, men ikke i Storage. Data fra andre instanser eller andre systemer kan validatoren hente selv, for eksempel med `IDataClient`.
 
 Eksempelet under sjekker at summen i budsjettet ikke er høyere enn beløpet brukeren søker om. Budsjettet og søknaden er to datatyper i samme oppgave:
 
@@ -320,9 +322,11 @@ Appen støtter fortsatt grensesnittene `IDataElementValidator` og `ITaskValidato
 
 | Grensesnitt | Får | Slik gjør du det samme med `IValidator` |
 | --- | --- | --- |
-| `IDataElementValidator` | Ett dataelement om gangen, med metadata som filnavn, filtype og merker | Gå gjennom dataelementene i `dataAccessor.Instance.Data` |
+| `IDataElementValidator` | Ett dataelement om gangen, med metadata som filnavn, filtype og merker | Gå gjennom dataelementene i `dataAccessor.Instance.Data`, og les innholdet med `dataAccessor.GetBinaryData` |
 | `ITaskValidator` | Instansen, uten skjemadata | Returner meldinger uten `Field` |
 | `IFormDataValidator` | Én datamodell som `object` | Bruk `GenericFormDataValidator<T>`, eller hent dataene med `dataAccessor` |
+
+`ITaskValidator` og `IDataElementValidator` får ikke innholdet i dataelementene. Trenger validatoren innholdet, bruker du `IValidator` i stedet for å hente det med `IDataClient`.
 
 Du registrerer dem på samme måte som andre validatorer, med grensesnittet som type, for eksempel `services.AddTransient<ITaskValidator, FristValidator>();`. Appen setter `DataElementId` for deg i `IDataElementValidator` og `IFormDataValidator`, men ikke i `IValidator`.
 

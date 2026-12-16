@@ -7,7 +7,7 @@ hidden: true
 App/logic/RestrictedDataHelper.cs
 {{< /code-title >}}
 
-{{< highlight csharp "linenos=false, hl_lines=79 95 116" >}}
+{{< highlight csharp "linenos=false, hl_lines=55 67 75" >}}
 /// <summary>
 /// Note: The logic in this service assumes a single data element of a given data type.
 /// </summary>
@@ -22,14 +22,13 @@ public class RestrictedDataHelper(IDataClient dataClient)
   )
     where T : class, new()
   {
-    var (instanceId, appId) = GetIdentifiers(instance);
     var dataElement = instance.Data.FirstOrDefault(x => x.DataType == dataTypeName);
 
     // Create a new data element
     if (dataElement is null)
     {
       var newData = new T();
-      dataElement = await CreateDataElement(newData, dataTypeName, instanceId, appId);
+      dataElement = await CreateDataElement(newData, dataTypeName, instance);
 
       // Track the newly created data element with the instance
       instance.Data.Add(dataElement);
@@ -38,7 +37,7 @@ public class RestrictedDataHelper(IDataClient dataClient)
     }
 
     // Data element already exists, retrieve it
-    var existingData = await GetModelData<T>(dataElement, instanceId, appId);
+    var existingData = await GetModelData<T>(dataElement, instance);
 
     return (existingData, dataElement);
   }
@@ -46,20 +45,15 @@ public class RestrictedDataHelper(IDataClient dataClient)
   /// <summary>
   /// Updates an existing data element of the specified type or creates a new one if it doesn't exist.
   /// </summary>
-  public async Task<DataElement> UpdateOrCreateData<T>(
-    T data,
-    string dataTypeName,
-    Instance instance
-  )
+  public async Task<DataElement> UpdateOrCreateData<T>(T data, string dataTypeName, Instance instance)
     where T : class, new()
   {
-    var (instanceId, appId) = GetIdentifiers(instance);
     var dataElement = instance.Data.FirstOrDefault(x => x.DataType == dataTypeName);
 
     // Create a new data element
     if (dataElement is null)
     {
-      dataElement = await CreateDataElement(data, dataTypeName, instanceId, appId);
+      dataElement = await CreateDataElement(data, dataTypeName, instance);
 
       // Track the newly created data element with the instance
       instance.Data.Add(dataElement);
@@ -68,66 +62,28 @@ public class RestrictedDataHelper(IDataClient dataClient)
     }
 
     // Data element already exists, update it
-    return await UpdateModelData(data, dataElement, instanceId, appId);
+    return await dataClient.UpdateFormData(instance, data, dataElement, StorageAuthenticationMethod.ServiceOwner());
   }
 
-  private async Task<DataElement> CreateDataElement<T>(
-    T data,
+  private Task<DataElement> CreateDataElement(
+    object data,
     string dataTypeName,
-    InstanceIdentifier instanceId,
-    AppIdentifier appId
-  )
-    where T : class =>
-    await dataClient.InsertFormData(
-      data,
-      instanceId.InstanceGuid,
-      typeof(T),
-      appId.Org,
-      appId.App,
-      instanceId.InstanceOwnerPartyId,
+    Instance instance
+  ) =>
+    dataClient.InsertFormData(
+      instance,
       dataTypeName,
-      authenticationMethod: StorageAuthenticationMethod.ServiceOwner()
+      data,
+      StorageAuthenticationMethod.ServiceOwner()
     );
 
-  private async Task<T> GetModelData<T>(
-    DataElement dataElement,
-    InstanceIdentifier instanceId,
-    AppIdentifier appId
-  )
+  private async Task<T> GetModelData<T>(DataElement dataElement, Instance instance)
     where T : class =>
     await dataClient.GetFormData(
-      instanceId.InstanceGuid,
-      typeof(T),
-      appId.Org,
-      appId.App,
-      instanceId.InstanceOwnerPartyId,
-      Guid.Parse(dataElement.Id),
-      authenticationMethod: StorageAuthenticationMethod.ServiceOwner()
+      instance,
+      dataElement,
+      StorageAuthenticationMethod.ServiceOwner()
     ) as T
-    ?? throw new InvalidCastException(
-      $"Data element {dataElement.Id} is not of type {typeof(T)}"
-    );
-
-  private async Task<DataElement> UpdateModelData<T>(
-    T data,
-    DataElement dataElement,
-    InstanceIdentifier instanceId,
-    AppIdentifier appId
-  )
-    where T : class =>
-    await dataClient.UpdateData(
-      data,
-      instanceId.InstanceGuid,
-      typeof(T),
-      appId.Org,
-      appId.App,
-      instanceId.InstanceOwnerPartyId,
-      Guid.Parse(dataElement.Id),
-      authenticationMethod: StorageAuthenticationMethod.ServiceOwner()
-    );
-
-  private static (InstanceIdentifier instanceId, AppIdentifier appId) GetIdentifiers(
-    Instance instance
-  ) => (new InstanceIdentifier(instance), new AppIdentifier(instance));
+    ?? throw new InvalidCastException($"Data element {dataElement.Id} is not of type {typeof(T)}");
 }
 {{< /highlight >}}

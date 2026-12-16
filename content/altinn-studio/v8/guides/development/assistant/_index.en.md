@@ -37,11 +37,11 @@ The assistant is hidden behind a feature flag while it is in closed beta. To tur
 
 ## Asking questions
 
-When **Tillat endringer i appen** is off, the assistant works as a chatbot and answers based on the Altinn documentation.
+When **Tillat endringer** is off, the assistant works as a chatbot and answers based on the Altinn documentation.
 
 ## Changing the app
 
-When **Tillat endringer i appen** is on, the assistant makes changes to the app based on your instructions. The clearer your instructions are, the better the result.
+When **Tillat endringer** is on, the assistant makes changes to the app based on your instructions. The clearer your instructions are, the better the result.
 
 The assistant saves all changes to a separate branch. You must merge the branch into the `master` branch before you can publish the changes. Read more about [how to work with branches in Altinn Studio]({{< relref "../branching" >}}).
 
