@@ -3,7 +3,6 @@ title: Innstillinger for publisering
 linktitle: Publisering
 description: Oversikt over innstillingene i deployment/values.yaml som styrer hvordan appen kjører etter publisering
 toc: true
-weight: 600
 tags: [needsReview]
 ---
 

@@ -2,7 +2,6 @@
 title: Definere prosessen i appen
 linktitle: Prosess
 description: Slik definerer du prosessen i appen.
-weight: 200
 tags: [Reviewed]
 aliases:
   - /altinn-studio/v9/develop-a-service/reference/process/

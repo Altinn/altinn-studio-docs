@@ -3,7 +3,6 @@ title: Tilganger for hver oppgave i Altinn Studio
 linktitle: Tilganger per oppgave
 description: Oversikt over hvilke team og rettigheter du trenger for hver oppgave i Altinn Studio, og hvem som gir dem.
 toc: true
-weight: 100
 ---
 
 Altinn Studio bruker to slags tilgang:
