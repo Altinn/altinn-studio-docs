@@ -51,7 +51,11 @@ Tilgjengelige verdier for forhåndsutfylling inkluderer:
 
 Hvis Ola logger inn og oppretter et skjema på vegne av Kari, gir `UserProfile.Email` deg e-postadressen til Ola.
 Selv om du oppgir parts-ID-en til Kari i `instanceOwner.partyId`, henter ikke appen profilen hennes.
-Med et tjenesteeiertoken er ingen bruker logget inn, og `UserProfile` har ingen verdier.
+
+Fra `9.0.0-preview.17` kan appen også hente profilen til brukeren som startet handlingen når arbeidsflytmotoren kaller appen.
+Appen bruker et tjenesteeiertoken til selve profiloppslaget.
+`Authenticated.App.OnBehalfOf` viser hvem som startet handlingen.
+Hvis det var tjenesteeieren eller en systembruker, har `UserProfile` ingen verdier.
 
 Objektene Party.Organization og Party.Person inneholder de samme feltene som ER og DSF-forhåndsutfylling. Party.Organization er null hvis brukeren er logget inn som privatperson.
 
