@@ -4,7 +4,6 @@ linktitle: Studio
 description: Oversikt over standardteamene og tilgangene de gir i Altinn Studio.
 tags: [needsReview, translate]
 toc: true
-weight: 200
 ---
 
 ## Tilgangsstyring for organisasjonen

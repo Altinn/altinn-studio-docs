@@ -1,7 +1,6 @@
 ---
 title: Meldingsboks
 description: Slik styrer du hvordan innboksen i Altinn viser instansene av appen
-weight: 40
 tags: [Reviewed]
 ---
 

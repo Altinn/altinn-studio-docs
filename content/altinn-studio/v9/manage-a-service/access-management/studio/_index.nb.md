@@ -4,7 +4,6 @@ linktitle: Studio
 description: Slik styrer du hvem som har tilgang til organisasjonen og appene i Altinn Studio.
 tags: [Reviewed]
 toc: true
-weight: 200
 aliases:
   - /nb/altinn-studio/guides/administration/access-management/studio/
 ---
