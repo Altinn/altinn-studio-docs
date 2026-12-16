@@ -23,8 +23,8 @@ Har man ikke en organisasjon tilgjengelig, hopper appen over ER-feltene og skriv
 Feltet som preutfylles med DSF-data vil kun få en verdi dersom man instansierer på vegne av en person.
 Har man ikke en person tilgjengelig, hopper appen over DSF-feltene og skriver en feil i loggen.
 
-- **UserProfile** her legger man inn felter fra datamodellen som skal preutfylles med data fra brukerens profil i Altinn.
-Merk at det er den innloggede brukeren som instansierer man henter ut data for.
+- **UserProfile** henter opplysninger fra Altinn-profilen til den innloggede brukeren som oppretter skjemaet.
+  Hvis du har valgt felt fra `UserProfile` og bruker et tjenesteeiertoken, hopper appen over disse feltene og logger en feil.
 
 
 ## Tilgjengelige felter for forhåndsutfylling
@@ -35,17 +35,15 @@ kan validere og tilby intellisense for raskere editering.
 
 ### Folkeregisteret (DSF)
 
-Persondata som eksponeres er tilknyttet personen som skjemaet instansieres på vegne av. Dersom Ola Nordman instansierer et skjema på vegne av 
-Kari Nordmann vil det være Kari sine data som eksponeres.
-Tilgjengelige verdier for prefill inkluderer:
+`DSF` henter opplysninger om personen som eier instansen.
+Hvis Ola oppretter et skjema på vegne av Kari, henter `DSF` navnet og adressen til Kari.
+Altinn Register fyller ikke ut `DSF.TelephoneNumber` eller `DSF.MobileNumber` for personer.
 
 - SSN
 - Name
 - FirstName
 - MiddleName
 - LastName
-- TelephoneNumber
-- MobileNumber
 - MailingAddress
 - MailingPostalCode
 - MailingPostalCity
@@ -79,13 +77,15 @@ Tilgjengelige verdier for prefill inkluderer:
 
 ### Brukerprofil (UserProfile)
 
-Brukerprofilen som eksponeres er profilen til den som instansierer tjenesten. Dersom Ola Nordmann instansierer et skjema på vegne av Kari Nordmann 
-vil data som hentes ut herfra være knyttet til Ola. For objektene Party.Organization og Party.Person vil man finne igjen 
-samme feltene som man ser i ER og DSF-prefill. Merk at Party.Organization vil være null om brukeren er logget inn som en 
-privatperson, og tilsvarende for Party.Person om man er logget inn med en virksomhetsbruker. Preutfyllingen vil feile 
-om objektet man preutfyller fra ikke finnes. Om man ønsker å dynamisk preutfylle basert på disse verdiene må dette settes 
-opp som [egendefinert prefill](/nb/altinn-studio/v8/guides/development/prefill/custom/).
-Tilgjengelige verdier for prefill inkluderer:
+Hvis Ola logger inn og oppretter et skjema på vegne av Kari, gir `UserProfile.Email` deg e-postadressen til Ola.
+Selv om du oppgir parts-ID-en til Kari i `instanceOwner.partyId`, henter ikke appen profilen hennes.
+
+`Party.Organization` og `Party.Person` har de samme feltene som henholdsvis `ER` og `DSF`.
+For en privatperson er `Party.Organization` lik `null`. For en virksomhetsbruker er `Party.Person` lik `null`.
+Hvis du velger et felt i et objekt som er `null`, kan forhåndsutfyllingen feile.
+Bruk [egen kode]({{< relref "/altinn-studio/v8/guides/development/prefill/custom" >}}) hvis appen må sjekke hvilket objekt som finnes.
+
+Tilgjengelige felt
 
 - UserId
 - UserName

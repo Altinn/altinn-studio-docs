@@ -12,7 +12,7 @@ Your Altinn app can automatically fill in parts of the form before the user begi
 - The Population Register (for personal info)  
 - The user's Altinn profile.  
 
-When someone starts the form, the fields you select will be automatically populated with the correct data.
+The app prefills the fields when it creates the form, using the data available at that point.
 
 ## When should I use this?
 If you plan on using data from the sources listed above. There is a limited set of fields available. 
@@ -94,10 +94,20 @@ This will fill the `Person.PersonNr` field with the personal number from the Pop
 
 ### Example: Retrieve email from the user's Altinn profile
 
-This will fill the `User.Email` field with the email retrieved from the user's Altinn profile.
+The app fills in `User.Email` with the email address of the signed-in user who creates the form.
 
 ```json
 "UserProfile": {
   "Email": "User.Email"
 }
 ```
+
+### When a service owner creates the form
+
+When an organisation creates a form for someone through Maskinporten, the service owner token identifies the organisation.
+There is no signed-in user whose profile the app can use.
+The app can still retrieve the person's name and address from `DSF`, but `UserProfile.Email` and `UserProfile.PhoneNumber` have no values.
+Opening the form later does not trigger prefill again.
+
+If you need the person's contact details, you can [send them when you create the instance]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}})
+or [use custom code]({{< relref "/altinn-studio/v8/guides/development/prefill/custom" >}}) in `IInstantiationProcessor.DataCreation` to retrieve them from a source you have access to.

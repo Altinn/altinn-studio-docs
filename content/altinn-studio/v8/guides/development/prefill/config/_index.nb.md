@@ -12,7 +12,7 @@ Altinn-appen din kan automatisk fylle ut deler av skjemaet før brukeren begynne
 - Folkeregisteret (for personinfo)
 - Brukerens Altinn-profil.
 
-Når noen starter skjemaet, blir feltene du velger fylt ut automatisk med riktige data.
+Når appen oppretter skjemaet, fyller den ut feltene med opplysningene som er tilgjengelige.
 
 ## Når bør jeg bruke dette?
 Hvis du skal forhåndsutfylle data fra en av kildene listet over. Det er et begrenset sett med felter som er tilgjengelige,
@@ -94,10 +94,20 @@ Dette fyller ut feltet `Person.Personnr` med personnummer fra Folkeregistret.
 
 ### Eksempel: Hent e-post fra brukerens Altinn-profil
 
-Dette fyller ut feltet `Bruker.Epost` med e-post hentet fra brukerens Altinn-profil.
+Appen fyller ut `Bruker.Epost` med e-postadressen til den innloggede brukeren som oppretter skjemaet.
 
 ```json
 "UserProfile": {
   "Email": "Bruker.Epost"
 }
 ```
+
+### Når tjenesteeieren oppretter skjemaet
+
+Når en virksomhet oppretter et skjema for en person via Maskinporten, identifiserer tjenesteeiertokenet virksomheten.
+Ingen person er logget inn når appen fyller ut skjemaet.
+Appen kan fortsatt hente personens navn og adresse fra `DSF`, men `UserProfile.Email` og `UserProfile.PhoneNumber` mangler verdier.
+Appen kjører ikke forhåndsutfyllingen på nytt når personen åpner skjemaet.
+
+Trenger du personens kontaktopplysninger, kan du [sende dem med når du oppretter instansen]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}})
+eller [skrive egen kode]({{< relref "/altinn-studio/v8/guides/development/prefill/custom" >}}) i `IInstantiationProcessor.DataCreation` for å hente dem fra en kilde du har tilgang til.
