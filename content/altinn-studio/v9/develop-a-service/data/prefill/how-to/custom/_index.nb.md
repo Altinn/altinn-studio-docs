@@ -36,7 +36,7 @@ services.AddTransient<IInstantiationProcessor, MinUtfylling>();
 
 ## Eksempler
 
-Eksemplene bruker faste verdier for å vise hvordan du fyller ut feltene. I din egen kode bytter du dem ut med verdier du henter eller beregner. Skal du bare hente data fra Enhetsregisteret eller Folkeregisteret, trenger du ikke kode. Da kan du bruke [konfigurasjonsbasert oppsett]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/config" >}}). Unntaket er felt i lister, for eksempel i en repeterende gruppe. De må du fylle ut med kode.
+Eksemplene bruker faste verdier for å vise hvordan du fyller ut feltene. I din egen kode bytter du dem ut med verdier du henter eller beregner. Skal du bare hente data fra Enhetsregisteret eller Folkeregisteret om organisasjonen eller personen brukeren starter appen på vegne av, trenger du ikke kode. Da kan du bruke [konfigurasjonsbasert oppsett]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/config" >}}). Du må bruke kode for å hente data om andre, for eksempel ut fra et organisasjonsnummer brukeren skriver inn, og for å fylle ut felt i lister, for eksempel i en repeterende gruppe.
 
 ### Eksempel: Fyll ut organisasjonsnummer og navn
 
