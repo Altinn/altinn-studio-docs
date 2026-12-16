@@ -26,7 +26,8 @@ Base the content on the form data or the process instead, or leave the component
 `components.excludeFromPdf` in its UI folder.
 
 In the automatic PDF, this does not work on a top-level `Subform` component: the PDF shows its entries anyway. Leave out
-the component in the subform's own UI folder when the expression is there, and change `entryDisplayName` when it is
-there. Or create the PDF from a page with `pdfLayoutName`, and leave out every table column that uses it.
+the component in the subform's own UI folder when the expression is there. When the expression is on the `Subform`
+component itself, such as in `entryDisplayName` or `hidden`, change it there. Or create the PDF from a page with
+`pdfLayoutName`, and leave out every table column that uses it.
 
 See [The app creates the PDF as the service owner]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#the-app-creates-the-pdf-as-the-service-owner).
