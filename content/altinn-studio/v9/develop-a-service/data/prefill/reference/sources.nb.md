@@ -49,15 +49,11 @@ Tilgjengelige verdier for forhåndsutfylling inkluderer:
 
 ## Brukerprofil (UserProfile)
 
-Hvis Ola logger inn og oppretter et skjema på vegne av Kari, gir `UserProfile.Email` deg e-postadressen til Ola.
-Hvis tjenesteeieren oppretter skjemaet for Kari via Maskinporten, har `UserProfile` ingen verdier.
-`instanceOwner.partyId` angir hvem som eier instansen. Appen bruker ikke denne ID-en til å slå opp en brukerprofil.
+`UserProfile` henter opplysninger fra Altinn-profilen til den innloggede brukeren.
+Hvis Ola oppretter et skjema på vegne av Kari, henter appen kontaktopplysningene til Ola.
 
-Fra `9.0.0-preview.17` kan appen hente brukerprofilen også når arbeidsflytmotoren kaller appen ved oppgavestart.
-Appen bruker et tjenesteeiertoken til selve oppslaget. Hvem som startet handlingen, avgjør om appen har en profil å hente.
-
-- Hvis `Authenticated.App.OnBehalfOf` er `InitiatingClient.User`, henter appen profilen til denne brukeren.
-- Hvis `OnBehalfOf` er `InitiatingClient.ServiceOwner` eller `InitiatingClient.SystemUser`, hopper appen over feltene i `UserProfile`.
+Når tjenesteeieren oppretter en instans på vegne av en person via Maskinporten, er det ingen innlogget bruker.
+Appen kan derfor ikke forhåndsutfylle felt fra `UserProfile`.
 
 Objektene Party.Organization og Party.Person inneholder de samme feltene som ER og DSF-forhåndsutfylling. Party.Organization er null hvis brukeren er logget inn som privatperson.
 

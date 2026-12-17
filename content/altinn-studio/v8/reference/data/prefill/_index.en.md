@@ -78,9 +78,11 @@ Available values for prefill includes:
 
 ### User profile (UserProfile)
 
-If Ola signs in and creates a form on behalf of Kari, `UserProfile.Email` gives you Ola's email address.
-If the service owner creates the form for Kari via Maskinporten, `UserProfile` provides no values.
-`instanceOwner.partyId` identifies the instance owner. The app does not use this ID to look up a user profile.
+`UserProfile` retrieves information from the signed-in user's Altinn profile.
+If Ola creates a form on behalf of Kari, the app retrieves Ola's contact details.
+
+When the service owner creates an instance on someone's behalf through Maskinporten, no user is signed in.
+The app therefore cannot prefill fields from `UserProfile`.
 
 `Party.Organization` and `Party.Person` have the same fields as `ER` and `DSF`, respectively.
 For an individual user, `Party.Organization` is `null`. For a business user, `Party.Person` is `null`.

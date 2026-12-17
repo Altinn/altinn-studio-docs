@@ -77,9 +77,11 @@ Tilgjengelige verdier for prefill inkluderer:
 
 ### Brukerprofil (UserProfile)
 
-Hvis Ola logger inn og oppretter et skjema på vegne av Kari, gir `UserProfile.Email` deg e-postadressen til Ola.
-Hvis tjenesteeieren oppretter skjemaet for Kari via Maskinporten, har `UserProfile` ingen verdier.
-`instanceOwner.partyId` angir hvem som eier instansen. Appen bruker ikke denne ID-en til å slå opp en brukerprofil.
+`UserProfile` henter opplysninger fra Altinn-profilen til den innloggede brukeren.
+Hvis Ola oppretter et skjema på vegne av Kari, henter appen kontaktopplysningene til Ola.
+
+Når tjenesteeieren oppretter en instans på vegne av en person via Maskinporten, er det ingen innlogget bruker.
+Appen kan derfor ikke forhåndsutfylle felt fra `UserProfile`.
 
 `Party.Organization` og `Party.Person` har de samme feltene som henholdsvis `ER` og `DSF`.
 For en privatperson er `Party.Organization` lik `null`. For en virksomhetsbruker er `Party.Person` lik `null`.
