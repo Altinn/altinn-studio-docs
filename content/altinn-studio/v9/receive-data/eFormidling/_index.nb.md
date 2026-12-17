@@ -312,7 +312,7 @@ using Altinn.App.Core.EFormidling.Implementation;
 using Altinn.App.Core.EFormidling.Interface;
 using Altinn.App.Core.Features;
 using Altinn.App.Models;
-using Altinn.Common.EFormidlingClient.Models.SBD;
+using Altinn.App.Core.EFormidling.Models.SBD;
 
 namespace Altinn.App.logic.EFormidling;
 

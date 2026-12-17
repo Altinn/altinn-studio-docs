@@ -16,11 +16,9 @@ Assistenten er en KI-agent som kan hjelpe deg med å bygge apper i Altinn Studio
 - sette opp dynamisk visning av elementer
 - finne og rette opp feil i appen
 
-Assistenten har tilgang til Studio-dokumentasjonen og kan også svare på spørsmål om skjemaoppsett, tilgangsstyring og andre funksjoner i verktøyet.
+Den har tilgang til Studio-dokumentasjonen og kan også svare på spørsmål om skjemaoppsett, tilgangsstyring og andre funksjoner i verktøyet.
 
-{{% notice warning %}}
 Assistenten er spesielt tilpasset Altinn og apputvikling, og egner seg ikke for andre bruksområder. Den kan gi svar som ikke alltid er helt presise, så kontroller alltid endringene før du publiserer appen.
-{{% /notice %}}
 
 ## Tilgang
 
@@ -62,11 +60,13 @@ Tråder lar deg opprette nye samtaler uten kontekst fra gamle meldinger. Vi anbe
 
 ## Personvern
 
-Ikke send personopplysninger eller sensitiv informasjon til assistenten. Vi lagrer meldingene dine i 90 dager. Vi bruker dataene til å feilsøke og forbedre assistenten, og også til fakturering. Vi bruker dem ikke til å trene KI-modeller.
+Ikke send personopplysninger eller sensitiv informasjon til assistenten. Det gjelder også vedlegg og innholdet i appen.
 
-## Data og KI-modeller
+Vi lagrer meldinger i 90 dager, og bruker dataene til å feilsøke og forbedre assistenten. Vi bruker dem også til fakturering, men ikke til å trene KI-modeller.
 
-Assistenten bruker språkmodeller gjennom Microsoft Azure. I betaen kan vi behandle dataene dine utenfor EU. Vi skal gå over til å behandle alt kun i EU før betaperioden slutter.
+## KI-modeller
+
+Assistenten bruker OpenAI-modeller som kjører på Microsofts infrastruktur i EØS.
 
 ## Kostnad
 

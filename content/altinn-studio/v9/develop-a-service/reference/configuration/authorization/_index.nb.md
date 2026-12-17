@@ -2,7 +2,6 @@
 title: Definere autorisasjonspolicy
 linktitle: Autorisasjon
 description: I Altinn Studio kan apputvikleren definere autorisasjonspolicyen for tjenesten.
-weight: 100
 tags: [Reviewed]
 aliases:
 - /nb/altinn-studio/v9/develop-a-service/configuration/authorization/
