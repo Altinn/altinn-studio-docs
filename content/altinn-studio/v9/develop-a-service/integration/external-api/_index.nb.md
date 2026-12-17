@@ -239,8 +239,6 @@ void RegisterCustomAppServices(
 
 Den siste linjen gjør at appen bruker den samme klienten, med HTTP-klienten og Maskinporten-tokenet, når den henter data fra det eksterne API-et.
 
-Henter du radene til en `List`, registrerer du datalisten på samme måte, med `DokumentDataListProvider` og `IInstanceDataListProvider` i stedet for `DokumentApiClient` og `IExternalApiClient`.
-
 {{< code-title >}}
 App/logic/DokumentApiClient.cs
 {{< /code-title >}}
@@ -260,6 +258,39 @@ public class DokumentApiClient(HttpClient httpClient) : IExternalApiClient
     )
     {
         return await httpClient.GetFromJsonAsync<DokumentListe>("dokumenter");
+    }
+}
+```
+
+Henter du radene til en `List`, gjør du det samme i datalisten. Registrer den som over, med `DokumentDataListProvider` og `IInstanceDataListProvider` i stedet for `DokumentApiClient` og `IExternalApiClient`:
+
+{{< code-title >}}
+App/logic/DataLists/DokumentDataListProvider.cs
+{{< /code-title >}}
+
+```csharp
+using System.Net.Http.Json;
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Models;
+
+public class DokumentDataListProvider(HttpClient httpClient) : IInstanceDataListProvider
+{
+    public string Id => "dokumentliste";
+
+    public async Task<DataList> GetInstanceDataList(
+        InstanceIdentifier instanceIdentifier,
+        string? language,
+        Dictionary<string, string> keyValuePairs
+    )
+    {
+        var svar = await httpClient.GetFromJsonAsync<DokumentListe>("dokumenter");
+        List<object> dokumenter = [.. svar?.Dokumenter ?? []];
+
+        return new DataList
+        {
+            ListItems = dokumenter,
+            _metaData = new DataListMetadata { TotaltItemsCount = dokumenter.Count },
+        };
     }
 }
 ```
