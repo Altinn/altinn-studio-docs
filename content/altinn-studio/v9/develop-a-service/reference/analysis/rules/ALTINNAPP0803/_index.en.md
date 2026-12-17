@@ -13,8 +13,9 @@ PDFs as the service owner, so in a PDF the expression answers for the service ow
 process on. A component that only the user should see can be missing from the PDF, and a component for the service
 owner can be included.
 
-The PDF preview in the form is created for the user who opens it. There the expression answers for that user, so
-the preview can differ from the PDF the app stores.
+The preview of a form task is created for the user who opens it. There the expression answers for that user, so the
+preview can differ from the PDF the app stores. When you preview the PDF task, the expression answers for the service
+owner, if you are allowed to read the instance's PDFs.
 
 The rule looks at the same pages and components as
 [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), the

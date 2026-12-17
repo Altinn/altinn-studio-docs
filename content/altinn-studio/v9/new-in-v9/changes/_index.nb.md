@@ -67,7 +67,7 @@ I v8 laget appen PDF-en med rettighetene til den som flyttet prosessen videre, s
 - **`authContext` i uttrykk.** I PDF-en svarer `["authContext", ...]` for tjenesteeieren, ikke for brukeren.
 - **Kode som krever en innlogget bruker.** Krever `ProcessDataRead` eller en options-provider en bruker, feiler PDF-oppgaven. Advarselen fra bygget ser bare på selve metoden, så sjekk også metodene den kaller.
 
-Forhåndsvisningen av PDF-en i skjemaet, og skjemaet åpnet med `pdf=1`, lages fortsatt med rettighetene til brukeren som åpner dem. Vil du se hva appen lagrer, åpner du PDF-en som PDF-oppgaven laget på instansen.
+Forhåndsviser du en PDF-oppgave, ser du også det tjenesteeieren kan se, hvis du har lov til å lese PDF-ene på instansen. Forhåndsvisningen av en skjemaoppgave, og skjemaet åpnet med `pdf=1`, lages fortsatt med rettighetene til brukeren som åpner dem.
 
 Bygget gir advarslene [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), [ALTINNAPP0803]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0803" >}}) og [ALTINNAPP0804]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0804" >}}) for disse tilfellene. Se [Appen lager PDF-en som tjenesteeier]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#appen-lager-pdf-en-som-tjenesteeier) for hva du gjør med dem.
 

@@ -42,7 +42,9 @@ For most forms, the PDF matches what the user saw. Three things can still change
 - **`authContext` in expressions.** In a PDF, `["authContext", ...]` answers for the service owner, not for the user. Base the content on the form data or the process instead.
 - **Code that requires a logged-in user.** The app runs `ProcessDataRead` and options providers also when it creates the PDF. Code that requires a user, such as `UserHelper.GetUserContext`, then fails, and the PDF task fails with it. Check the caller first, also in the methods this code calls. The build warning looks only at the method itself.
 
-The PDF preview in the form, and the form opened with `pdf=1`, are created with the rights of the user who opens them. They can show content the stored PDF does not, and miss content or errors that come from the service owner's rights. To see what the app stores, open the PDF the PDF task created on the instance.
+When you preview a PDF task, the app creates the preview as the service owner, as it does with the PDF it stores. Choose the PDF task under **Forhåndsvis PDF** in the developer tools (`Ctrl + Shift + K`, or `Cmd + Shift + K` on Mac). If you are not allowed to read the instance's PDFs (`ref-data-as-pdf`), the preview is created with your own rights.
+
+The preview of a form task, such as with `PDFPreviewButton`, and the form opened with `pdf=1`, are always created with the rights of the user who opens them. They can show content the stored PDF does not, and miss content or errors that come from the service owner's rights.
 
 The build warns about each of these: [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), [ALTINNAPP0803]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0803" >}}) and [ALTINNAPP0804]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0804" >}}).
 

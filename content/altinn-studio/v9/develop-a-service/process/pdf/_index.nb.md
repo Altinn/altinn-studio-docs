@@ -37,7 +37,9 @@ For de fleste skjemaer blir PDF-en lik det brukeren så. Tre ting kan likevel gi
 - **`authContext` i uttrykk.** I en PDF svarer `["authContext", ...]` for tjenesteeieren, ikke for brukeren. Styr innholdet med data fra skjemaet eller prosessen i stedet.
 - **Kode som krever en innlogget bruker.** Appen kjører `ProcessDataRead` og options-providere også når den lager PDF-en. Kode som krever en bruker, for eksempel `UserHelper.GetUserContext`, feiler da, og PDF-oppgaven feiler med den. Sjekk kalleren først, også i metodene koden kaller. Advarselen fra bygget ser bare på selve metoden.
 
-Forhåndsvisningen av PDF-en i skjemaet, og skjemaet åpnet med `pdf=1`, lages med rettighetene til brukeren som åpner dem. De kan vise innhold som den lagrede PDF-en ikke viser, og mangle innhold eller feil som kommer av rettighetene til tjenesteeieren. Vil du se hva appen lagrer, åpner du PDF-en som PDF-oppgaven laget på instansen.
+Forhåndsviser du en PDF-oppgave, lager appen forhåndsvisningen som tjenesteeier, slik den lager PDF-en den lagrer. Du velger PDF-oppgaven under **Forhåndsvis PDF** i utviklerverktøyene (`Ctrl + Shift + K`, eller `Cmd + Shift + K` på Mac). Har du ikke lov til å lese PDF-ene på instansen (`ref-data-as-pdf`), lages forhåndsvisningen med dine egne rettigheter.
+
+Forhåndsvisningen av en skjemaoppgave, for eksempel med `PDFPreviewButton`, og skjemaet åpnet med `pdf=1`, lages alltid med rettighetene til brukeren som åpner dem. De kan vise innhold som den lagrede PDF-en ikke viser, og mangle innhold eller feil som kommer av rettighetene til tjenesteeieren.
 
 Bygget gir en advarsel for hver av disse: [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), [ALTINNAPP0803]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0803" >}}) og [ALTINNAPP0804]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0804" >}}).
 

@@ -11,8 +11,9 @@ eller i `hideAppNameInPdf` i `Settings.json` for PDF-oppgaven eller i `ui/Settin
 PDF-er som tjenesteeier. I en PDF svarer uttrykket derfor for tjenesteeieren, ikke for brukeren som flyttet prosessen
 videre. En komponent som bare brukeren skal se, kan mangle i PDF-en, og en komponent for tjenesteeieren kan komme med.
 
-Forhåndsvisningen av PDF-en i skjemaet lages for brukeren som åpner den. Der svarer uttrykket for den brukeren, så
-forhåndsvisningen kan avvike fra PDF-en appen lagrer.
+Forhåndsvisningen av en skjemaoppgave lages for brukeren som åpner den. Der svarer uttrykket for den brukeren, så
+forhåndsvisningen kan avvike fra PDF-en appen lagrer. Forhåndsviser du PDF-oppgaven, svarer uttrykket for
+tjenesteeieren, hvis du har lov til å lese PDF-ene på instansen.
 
 Regelen ser på de samme sidene og komponentene som
 [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), også
