@@ -43,13 +43,9 @@ $sig.SignerCertificate.Subject
 
 Check that the status is `Valid` and the publisher matches the installer.
 
-## Allow studioctl on managed Windows devices
+## Windows file properties
 
-If you manage Windows devices, you can set rules that let developers update studioctl without your approval for each new version. Use a signed release your organisation has approved as the reference for your rules.
-
-### Scope the rules to studioctl
-
-A publisher-only rule can also allow other software from Digitaliseringsdirektoratet. Use the properties in the table to narrow the rules.
+Digitaliseringsdirektoratet signs the installation script (`install.ps1`) and both executables. The executables have the following properties in Windows.
 
 | Property | Value |
 | --- | --- |
@@ -57,15 +53,4 @@ A publisher-only rule can also allow other software from Digitaliseringsdirektor
 | Product name (`ProductName`) | `Altinn Studio` |
 | Original file name (`OriginalFilename`) | `studioctl.exe` and `studioctl-server.exe` |
 
-- In **App Control for Business**, create a [FilePublisher rule](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create) for each executable. Select the original file name and the lowest file version your organisation accepts.
-- In **AppLocker**, scope [publisher rules](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/understanding-the-publisher-rule-condition-in-applocker) by product name, file name and version.
-
-Use the file version shown in Windows file properties. For example, `0.1.0-preview.37` has file version `0.1.0.37`. The stable release `0.1.0` has file version `0.1.0.65535` so it sorts after every preview of that release.
-
-Avoid pinning a rule to a single certificate thumbprint. [Microsoft renews the certificates daily](https://learn.microsoft.com/en-us/azure/artifact-signing/concept-certificate-management).
-
-### Test the rules before rollout
-
-Try the rules in audit mode on a developer device with your organisation's usual configuration. If you use `install.ps1`, also review your PowerShell script policy. The installer runs `studioctl.exe` from a temporary folder during installation.
-
-Install studioctl, start an app locally and try `studioctl self update` if developers will manage their own updates. Check the event logs for files Windows would have blocked before enforcing the rules.
+The product name and original file names stay the same when you update studioctl. The file version (`FileVersion`) and product version (`ProductVersion`) change with each release.

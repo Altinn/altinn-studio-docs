@@ -43,13 +43,9 @@ $sig.SignerCertificate.Subject
 
 Sjekk at statusen er `Valid` og at utgiveren er den samme som for installasjonsskriptet.
 
-## Tillate studioctl på administrerte Windows-maskiner
+## Filegenskaper i Windows
 
-Hvis du administrerer Windows-maskiner, kan du lage regler som lar utviklere oppdatere studioctl uten at du må godkjenne hver ny versjon. Ta utgangspunkt i en signert versjon som virksomheten har godkjent.
-
-### Avgrense reglene til studioctl
-
-En regel som bare sjekker utgiveren, kan også tillate andre programmer fra Digitaliseringsdirektoratet. Du kan avgrense reglene med opplysningene i tabellen.
+Digitaliseringsdirektoratet signerer både installasjonsskriptet (`install.ps1`) og de to programfilene. Programfilene har disse egenskapene i Windows.
 
 | Egenskap | Verdi |
 | --- | --- |
@@ -57,15 +53,4 @@ En regel som bare sjekker utgiveren, kan også tillate andre programmer fra Digi
 | Produktnavn (`ProductName`) | `Altinn Studio` |
 | Opprinnelig filnavn (`OriginalFilename`) | `studioctl.exe` og `studioctl-server.exe` |
 
-- I **App Control for Business** kan du lage en [FilePublisher-regel](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create) for hver av de to filene. Velg opprinnelig filnavn og den laveste filversjonen virksomheten godtar.
-- I **AppLocker** kan du lage [utgiverregler](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/understanding-the-publisher-rule-condition-in-applocker) for bestemte produktnavn, filnavn og versjoner.
-
-Bruk filversjonen fra egenskapene til filen i Windows. For eksempel har `0.1.0-preview.37` filversjon `0.1.0.37`. Den stabile utgaven `0.1.0` har filversjon `0.1.0.65535`, slik at den kommer etter alle forhåndsversjonene av samme utgave.
-
-Unngå å bruke sertifikatets fingeravtrykk i regelen. [Microsoft fornyer sertifikatene daglig](https://learn.microsoft.com/en-us/azure/artifact-signing/concept-certificate-management).
-
-### Teste reglene før utrulling
-
-Prøv reglene i revisjonsmodus på en utviklermaskin med virksomhetens vanlige oppsett. Hvis du bruker `install.ps1`, må du også sjekke om reglene for PowerShell tillater skriptet. Skriptet starter `studioctl.exe` fra en midlertidig mappe under installasjonen.
-
-Installer studioctl, start en app lokalt og prøv `studioctl self update` hvis utviklerne skal kunne oppdatere selv. Før du tar reglene i bruk, kan du se i hendelsesloggen hvilke filer Windows ville ha blokkert.
+Produktnavnet og de opprinnelige filnavnene er de samme når du oppdaterer studioctl. Filversjonen (`FileVersion`) og produktversjonen (`ProductVersion`) endres for hver utgivelse.
