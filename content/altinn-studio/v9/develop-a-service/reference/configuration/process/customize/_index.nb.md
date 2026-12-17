@@ -3,21 +3,21 @@ title: Tilpasse visninger av steg
 linktitle: Tilpasse visninger
 description: Slik tilpasser du visninger i forskjellige steg av en prosess.
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 weight: 50
 ---
 
-En applikasjon har en prosess som brukeren følger. Avhengig av hvilken type steg brukeren er i, viser applikasjonen forskjellige ting. Denne siden forklarer hvordan du kan tilpasse visningen til de forskjellige stegene.
+En app har en prosess som brukeren følger. Hva appen viser, avhenger av steget brukeren er i. Her ser du hvordan du tilpasser visningen i hvert steg.
 
-## Data (tilsvarer utfyllingssteg i Altinn II)
+## Data
 
-I denne oppgavetypen viser appen et skjema som kan fylles ut. Du kan redigere skjemaet i Altinn Studio Designer eller ved å endre layoutfilene i `App/ui/{oppgave-ID}/layouts/` direkte.
+I denne oppgavetypen viser appen et skjema som brukeren fyller ut. Du kan redigere skjemaet i Altinn Studio Designer eller ved å endre layoutfilene i `App/ui/{oppgave-ID}/layouts/` direkte.
 
 ## Bekreftelse
 
-I denne oppgavetypen viser applikasjonen noen standardtekster, og brukeren kan velge å _bekrefte_ for å gå videre.
+I denne oppgavetypen viser appen noen standardtekster, og brukeren kan velge å _bekrefte_ for å gå videre.
 
-Du kan overstyre tekstene ved å legge inn tekstnøkkel som hører til hver tekst i språkfilene for appen. [Les mer om hvordan du legger inn tekster i språkfilene]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}). Se under for oversikt over de forskjellige tekstnøklene du kan overstyre.
+Du kan overstyre tekstene ved å legge inn tekstnøkkelen som hører til hver tekst i språkfilene for appen. [Slik legger du inn tekster i språkfilene]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}). Se under for oversikt over de forskjellige tekstnøklene du kan overstyre.
 
 ![Bekreftelsesvisningen](confirm-step.png "Tekster du kan endre/overstyre i bekreftelsesvisningen")
 
@@ -31,6 +31,8 @@ Du kan overstyre tekstene ved å legge inn tekstnøkkel som hører til hver teks
 | 4                         | confirm.answers     |
 | 5                         | confirm.attachments |
 | 6                         | confirm.button_text |
+
+Appen viser overskriften `confirm.answers` bare når den har laget en PDF av svarene før bekreftelsen. Vil du vise PDF-en her, plasserer du systemoppgaven **Lag PDF** foran bekreftelsen i prosessen. Se [PDF]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}).
 
 Eksempel på overstyrte tekster i filen `resource.nb.json`:
 
@@ -57,20 +59,20 @@ App/config/texts/resource.nb.json
 }
 ```
 
-Merk at i eksempelet over har vi brukt html-taggen `<br/>` for å lage linjeskift.
+Merk at i eksempelet over har vi brukt HTML-taggen `<br/>` for å lage linjeskift.
 For lenke og utheving, [bruk markdown]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/formatere" >}}).
 
-Dette resulterer i følgende visning:
+Slik ser visningen ut:
 
 ![Bekreftelsesvisningen](confirm-step-custom.png "Bekreftelsesvisningen med overstyrte tekster")
 
 ### Egendefinert bekreftelse
 
-For bekreftelsessteget kan du som apputvikler definere egne layouts og andre konfigurasjonsfiler som hører til datasteget.
+For bekreftelsessteget kan du som app-utvikler definere egne layouts og andre konfigurasjonsfiler som hører til datasteget.
 
 Dette gjør det mulig å styre innholdet på bekreftelsessiden helt fritt, og du kan bruke komponentene du ellers har tilgjengelig i Altinn Studio.
 
-Siden bekreftelsessteget ikke er ment brukt når du skal skrive data, anbefaler vi å bruke statiske komponenter (`Heading`, `Paragraph`) og sette komponenter utover dette som `readOnly`.
+Brukeren skal ikke fylle ut data i bekreftelsessteget. Derfor anbefaler vi å bruke statiske komponenter (`Heading`, `Paragraph`) og sette andre komponenter som `readOnly`.
 
 Opprett mappen `App/ui/Task_2` for bekreftelsessteget. Mappen må ha samme navn som ID-en til oppgaven i `process.bpmn`. Legg til `Settings.json`, og bruk datatypen fra datasteget som `defaultDataType`:
 
@@ -90,7 +92,7 @@ App/ui/Task_2/Settings.json
 
 Legg merke til at `Settings.json` for `Task_2` refererer til datatypen til `Task_1`.
 
-Eksempel `formLayout.json` som presenterer data som brukeren fylte ut i data-steget.
+Eksempel `formLayout.json` som presenterer data som brukeren fylte ut i datasteget.
 
 {{< code-title >}}
 App/ui/Task_2/layouts/formLayout.json
@@ -117,7 +119,6 @@ App/ui/Task_2/layouts/formLayout.json
         "dataModelBindings": {
           "simpleBinding": "Felt1"
         },
-        "required": true,
         "readOnly": true
       },
       {
@@ -129,13 +130,21 @@ App/ui/Task_2/layouts/formLayout.json
         "dataModelBindings": {
           "simpleBinding": "Felt2"
         },
-        "required": true,
         "readOnly": true
+      },
+      {
+        "id": "confirm-button",
+        "type": "Button",
+        "textResourceBindings": {
+          "title": "confirm.button_text"
+        }
       }
     ]
   }
 }
 ```
+
+Siden må ha en knapp (`Button`), ellers kommer ikke brukeren videre i prosessen. Ikke sett `required` på felter som er `readOnly`. Er et slikt felt tomt, kan brukeren verken fylle det ut eller bekrefte.
 
 Dette vil gi følgende app-struktur:
 
@@ -157,13 +166,13 @@ Sluttresultatet i appen:
 
 ![Egendefinert bekreftelsesvisning](custom_confirm_nb.png "Egendefinert bekreftelsesvisning")
 
-For et komplett oppsett av denne muligheten kan du se vår [eksempelapp](https://altinn.studio/repos/ttd/custom-view-confirm).
+For et komplett oppsett av denne muligheten kan du se [eksempelappen vår](https://altinn.studio/repos/ttd/custom-view-confirm).
 
 ## Tilbakemelding {#feedback}
 
-Dette er et prosesssteg hvor applikasjonseieren sjekker utfylte data for å generere en tilbakemelding før alle data kan arkiveres.
+Dette er et prosessteg der app-eieren sjekker utfylte data for å generere en tilbakemelding før alle data kan arkiveres.
 
-Du kan overstyre tekstene på siden ved å legge inn tekstnøkler som hører til hver tekst i språkfilene for appen. [Les mer om hvordan du legger inn tekster i språkfilene]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}). Se under for oversikt over de forskjellige tekstnøklene du kan overstyre.
+Du kan overstyre tekstene på siden ved å legge inn tekstnøkler som hører til hver tekst i språkfilene for appen. [Slik legger du inn tekster i språkfilene]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}). Se under for oversikt over de forskjellige tekstnøklene du kan overstyre.
 
 ![Tilbakemeldingsvisningen](feedback-default.png "Tekster du kan endre/overstyre i tilbakemeldingsvisningen")
 
@@ -183,7 +192,7 @@ App/config/texts/resource.nb.json
 ```json
 {
   "id": "feedback.title",
-  "value": "Vent på at tjenesteeier sjekker data"
+  "value": "## Vent på at tjenesteeier sjekker data"
 },
 {
   "id": "feedback.body",
@@ -191,13 +200,15 @@ App/config/texts/resource.nb.json
 }
 ```
 
+Start teksten i `feedback.title` med `## `, slik standardteksten gjør. Uten dette viser appen teksten som et vanlig avsnitt, ikke som en overskrift.
+
 ## Kvittering
 
-I denne oppgavetypen er prosessen ferdig og applikasjonen viser noen standardtekster.
+I denne oppgavetypen er prosessen ferdig og appen viser noen standardtekster.
 
-Du kan overstyre tekstene ved å legge inn tekstnøkkel som hører til hver tekst i språkfilene for appen. [Les mer om hvordan du legger inn tekster i språkfilene]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}).
+Du kan overstyre tekstene ved å legge inn tekstnøkkelen som hører til hver tekst i språkfilene for appen. [Slik legger du inn tekster i språkfilene]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}).
 
-Hvis den reelle mottakeren av skjemaet er en annen organisasjon enn organisasjonen som eier appen, bør kvitteringen tydeliggjøre dette i `Mottaker`-feltet. Du kan gjøre dette ved å sette tekstresursen `appReceiver` til navnet på den reelle mottakeren.
+Hvis den egentlige mottakeren av skjemaet er en annen organisasjon enn organisasjonen som eier appen, bør kvitteringen tydeliggjøre dette i `Mottaker`-feltet. Du kan gjøre dette ved å sette tekstressursen `appReceiver` til navnet på den egentlige mottakeren.
 
 ### Overstyre tekster
 
@@ -210,6 +221,7 @@ Hvis den reelle mottakeren av skjemaet er en annen organisasjon enn organisasjon
 | 3                         | receipt.subtitle        |
 | 4                         | receipt.body            |
 | 5                         | receipt.title_submitted |
+| 6                         | receipt.attachments     |
 
 Eksempel på overstyrte tekster i filen `resource.nb.json`:
 
@@ -242,7 +254,7 @@ App/config/texts/resource.nb.json
 
 Merk at hvis du endrer verdien til tekstnøkkelen `receipt.subtitle`, vil lenken uansett peke til Altinn Innboks.
 
-Dette resulterer i følgende visning:
+Slik ser visningen ut:
 
 ![Kvitteringsvisningen](receipt-step-custom.png "Kvitteringsvisningen med overstyrte tekster")
 
@@ -301,7 +313,9 @@ Du ser ikke disse tekstendringene når du tester appen lokalt, bare i et testmil
 
 Du lager en egendefinert kvittering på samme måte som andre skjemasider.
 
-Opprett mappen `App/ui/CustomReceipt`. Mappenavnet er fast og forteller appen at layoutene skal brukes som kvittering. Opprett en `layouts`-mappe og legg til sidene som skal inngå i kvitteringen. Du kan bruke flere sider.
+Du kan også opprette kvitteringen i Altinn Studio. Gå til **Prosess**, klikk på slutthendelsen og velg **Kvittering** og deretter **Opprett din egen kvittering**. Velg datamodellen under **Datamodellfelt**, og klikk på **Opprett**.
+
+Opprett mappen `App/ui/CustomReceipt`. Mappenavnet er fast og forteller appen at den skal bruke layoutene som kvittering. Opprett en `layouts`-mappe og legg til sidene som skal inngå i kvitteringen. Du kan bruke flere sider. Legg i så fall til komponenten `NavigationButtons` på sidene, slik at brukeren kan bla mellom dem.
 
 Legg til `Settings.json` i `CustomReceipt`. Sett `defaultDataType` til datamodellen som skal være tilgjengelig i kvitteringen, og oppgi sidene i `pages.order`.
 
@@ -371,7 +385,7 @@ App/ui/CustomReceipt/layouts/side1.json
         },
         "image": {
           "src": {
-            "nb": "https://docs.altinn.studio/altinn-studio/getting-started/app-dev-course/modul2/kommune-logo.png"
+            "nb": "https://docs.altinn.studio/nb/altinn-studio/v8/getting-started/app-dev-course/case/kommune-logo.png"
           },
           "width": "100%",
           "align": "flex-start"
@@ -420,21 +434,21 @@ App/ui/CustomReceipt/layouts/side1.json
 
 Sluttresultatet i appen:
 
-![Custom kvitteringsvisning](custom-receipt.png "Custom kvitteringsvisning")
+![Egendefinert kvitteringsvisning](custom-receipt.png "Egendefinert kvitteringsvisning")
 
-### Tilpasse tekster for enkel kvittering (Simple Receipt)
+### Tilpasse tekster for enkel kvittering
 
-Simple receipt er et konsept som er relevant for de applikasjonene som har aktivert `AutoDeleteOnProcessEnd: True` i `applicationmetadata.json`-filen. For mer informasjon om hva dette innebærer, [les her](../auto-delete/).
+Appen viser en enkel kvittering når den har `"autoDeleteOnProcessEnd": true` på øverste nivå i `App/config/applicationmetadata.json`. Setter du flagget bare på en datatype, viser appen den vanlige kvitteringen. [Slik fungerer automatisk sletting]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/auto-delete" >}}).
 
-Du kan også overstyre tekstene i denne kvitteringen ved å manuelt legge til hver definerte tekstnøkkel i appens tekstressursfil. [Les mer om hvordan du legger inn tekster i språkfilene]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}). Følgende avsnitt viser en oversikt over hvilke tekster du kan tilpasse.
+Du kan også overstyre tekstene i denne kvitteringen ved å manuelt legge til hver definerte tekstnøkkel i appens tekstressursfil. [Slik legger du inn tekster i språkfilene]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}). Følgende avsnitt viser en oversikt over hvilke tekster du kan tilpasse.
 
-![Enkel kvitteringsvisning](simple-receipt-step.png "Tekster som kan endres/overstyres i kvitteringsvisningen")
+![Enkel kvitteringsvisning](simple-receipt-step.png "Tekster du kan endre/overstyre i den enkle kvitteringsvisningen")
 
-| Tekst # (se bilde over) | Tekstnøkkel         |
-| ----------------------- | ------------------- |
-| 1                       | receipt.receipt     |
-| 2                       | receipt.title       |
-| 3                       | receipt.body_simple |
+| Tekst nr. (se bilde over) | Tekstnøkkel         |
+| ------------------------- | ------------------- |
+| 1                         | receipt.receipt     |
+| 2                         | receipt.title       |
+| 3                         | receipt.body_simple |
 
 Eksempel på overstyrte tekster i filen `resource.nb.json`:
 
@@ -457,6 +471,6 @@ App/config/texts/resource.nb.json
 }
 ```
 
-Dette resulterer i følgende visning:
+Slik ser visningen ut:
 
-![Enkel kvitteringsvisning](simple-receipt-step-custom.png "Overstyrte tekster på enkel kvitteringsvisningen")
+![Enkel kvitteringsvisning](simple-receipt-step-custom.png "Den enkle kvitteringsvisningen med overstyrte tekster")
