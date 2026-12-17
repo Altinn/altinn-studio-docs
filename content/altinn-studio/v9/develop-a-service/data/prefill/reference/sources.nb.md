@@ -32,7 +32,7 @@ Du kan bruke disse feltene:
 
 ## Enhetsregisteret (ER)
 
-Dataene gjelder organisasjonen som brukeren starter appen på vegne av.
+Dataene gjelder organisasjonen som eier instansen.
 
 Du kan bruke disse feltene:
 
