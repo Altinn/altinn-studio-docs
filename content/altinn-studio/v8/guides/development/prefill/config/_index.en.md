@@ -12,7 +12,9 @@ Your Altinn app can automatically fill in parts of the form before the user begi
 - The Population Register (for personal info)  
 - The user's Altinn profile.  
 
-`UserProfile` reads the profile of the user who creates the form.
+`UserProfile` reads the Altinn profile of the user who started the action.
+When the app prefills data at the start of a new task, that user may differ from the person who created the instance.
+
 When a service owner creates a form on someone's behalf, `UserProfile` does not retrieve that person's profile.
 
 ## When should I use this?
@@ -95,7 +97,7 @@ This will fill the `Person.PersonNr` field with the personal number from the Pop
 
 ### Example: Retrieve email from the user's Altinn profile
 
-The app fills in `User.Email` with the email address of the signed-in user who creates the form.
+The app fills in `User.Email` with the email address of the signed-in user.
 
 ```json
 "UserProfile": {
@@ -105,7 +107,8 @@ The app fills in `User.Email` with the email address of the signed-in user who c
 
 ### Whose profile does the app use?
 
-Kari owns the instance in all three examples. Which profile the app can retrieve depends on who creates the form.
+`UserProfile` uses the profile of the user who started the action.
+The table shows what the app prefills when someone creates the form. Kari owns the instance in all three examples.
 
 | Who creates the form? | Name and address from `DSF` | Email and mobile number from `UserProfile` |
 | --- | --- | --- |

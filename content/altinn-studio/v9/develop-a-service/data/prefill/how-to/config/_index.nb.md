@@ -126,7 +126,8 @@ App/models/appModel.prefill.json
 
 ### Hvilken profil bruker appen?
 
-Kari eier instansen i alle tre eksemplene. Hvem som oppretter skjemaet, avgjør hvilken profil appen kan hente.
+`UserProfile` bruker profilen til den som startet handlingen.
+Tabellen viser hva appen fyller ut når noen oppretter skjemaet. Kari eier instansen i alle tre eksemplene.
 
 | Hvem oppretter skjemaet? | Navn og adresse fra `DSF` | E-post og mobilnummer fra `UserProfile` |
 | --- | --- | --- |

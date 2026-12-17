@@ -23,7 +23,7 @@ If no organization is available, the app skips the ER fields and logs an error.
   The field that is prefilled with DSF-data will only have a value if you instantiate on behalf of a person.
   If no person is available, the app skips the DSF fields and logs an error.
 
-- **UserProfile** uses the Altinn profile of the signed-in user who creates the form.
+- **UserProfile** uses the Altinn profile of the signed-in user who started the action.
   With a service owner token, the app skips the configured `UserProfile` fields and logs an error.
 
 - **QueryParameters** here you can define fields from the datamodel that can be prefilled based on query parameters from the url. Note that this requires custom setup to work, see instructions [here](/en/altinn-studio/v8/guides/development/prefill/config/). 

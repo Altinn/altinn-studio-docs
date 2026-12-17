@@ -12,7 +12,9 @@ Altinn-appen din kan automatisk fylle ut deler av skjemaet før brukeren begynne
 - Folkeregisteret (for personinfo)
 - Brukerens Altinn-profil.
 
-`UserProfile` henter opplysninger om brukeren som oppretter skjemaet.
+`UserProfile` henter opplysninger fra Altinn-profilen til brukeren som startet handlingen.
+Når appen forhåndsutfyller data ved starten av en ny oppgave, kan det være en annen bruker enn den som opprettet instansen.
+
 Når tjenesteeieren oppretter skjemaet på vegne av en person, henter ikke `UserProfile` profilen til personen.
 
 ## Når bør jeg bruke dette?
@@ -95,7 +97,7 @@ Dette fyller ut feltet `Person.Personnr` med personnummer fra Folkeregistret.
 
 ### Eksempel: Hent e-post fra brukerens Altinn-profil
 
-Appen fyller ut `Bruker.Epost` med e-postadressen til den innloggede brukeren som oppretter skjemaet.
+Appen fyller ut `Bruker.Epost` med e-postadressen til den innloggede brukeren.
 
 ```json
 "UserProfile": {
@@ -105,7 +107,8 @@ Appen fyller ut `Bruker.Epost` med e-postadressen til den innloggede brukeren so
 
 ### Hvilken profil bruker appen?
 
-Kari eier instansen i alle tre eksemplene. Hvem som oppretter skjemaet, avgjør hvilken profil appen kan hente.
+`UserProfile` bruker profilen til den som startet handlingen.
+Tabellen viser hva appen fyller ut når noen oppretter skjemaet. Kari eier instansen i alle tre eksemplene.
 
 | Hvem oppretter skjemaet? | Navn og adresse fra `DSF` | E-post og mobilnummer fra `UserProfile` |
 | --- | --- | --- |

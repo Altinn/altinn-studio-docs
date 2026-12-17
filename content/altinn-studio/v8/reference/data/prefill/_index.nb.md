@@ -23,7 +23,7 @@ Har man ikke en organisasjon tilgjengelig, hopper appen over ER-feltene og skriv
 Feltet som preutfylles med DSF-data vil kun få en verdi dersom man instansierer på vegne av en person.
 Har man ikke en person tilgjengelig, hopper appen over DSF-feltene og skriver en feil i loggen.
 
-- **UserProfile** henter opplysninger fra Altinn-profilen til den innloggede brukeren som oppretter skjemaet.
+- **UserProfile** henter opplysninger fra Altinn-profilen til den innloggede brukeren som startet handlingen.
   Hvis du har valgt felt fra `UserProfile` og bruker et tjenesteeiertoken, hopper appen over disse feltene og logger en feil.
 
 
