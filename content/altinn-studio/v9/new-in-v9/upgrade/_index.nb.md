@@ -39,7 +39,9 @@ Slik gjør du appen klar før du oppgraderer:
 
 ## 3. Kjør oppgraderingen
 
-Gå til rotmappen til appen og kjør:
+Gå til rotmappen til appen. Kjør `studioctl app upgrade --dry-run` for å se hvilke endringer verktøyet foreslår. Filene blir liggende urørt.
+
+Kjør kommandoen uten `--dry-run` for å oppgradere appen.
 
 ```bash
 studioctl app upgrade
@@ -47,9 +49,13 @@ studioctl app upgrade
 
 `studioctl` leser filene i appen og velger én oppgradering. Bruker appen v8 og frontend 4, oppgraderer verktøyet appen til v9. Bruker appen frontend 3, oppgraderer verktøyet først frontenden til versjon 4. Kontroller og commit endringene før du kjører kommandoen på nytt for å oppgradere til v9.
 
-Du kan også velge oppgraderingen selv med `studioctl app upgrade v9`. Når du går fra v8 til v9, bytter verktøyet ut `Altinn.App.Api.Experimental` og `Altinn.App.Core.Experimental` med de vanlige pakkene `Altinn.App.Api` og `Altinn.App.Core` hvis appen bruker dem.
+Bruk `studioctl app upgrade v9` bare hvis appen allerede bruker frontend 4. Da velger du oppgraderingen til v9 direkte.
 
-Du kan følge arbeidet i terminalen. Verktøyet planlegger endringene før det skriver dem til filene. Les sluttrapporten for å se hva du må ordne selv. [Dette endrer oppgraderingen i appen din]({{< relref "/altinn-studio/v9/new-in-v9/changes" >}}) forklarer endringene og hva du må gjøre selv.
+Når du går fra v8 til v9, bytter verktøyet ut `Altinn.App.Api.Experimental` og `Altinn.App.Core.Experimental` med de vanlige pakkene `Altinn.App.Api` og `Altinn.App.Core` hvis appen bruker dem.
+
+I terminalen ser du hva `studioctl` jobber med. Sluttrapporten viser hva du må gjøre selv, og samler endringene for hver fil på én linje. Bruk `--verbose` for å se alle filene og detaljene fra hvert trinn. I skript kan du bruke `--json --summary` for å få rapporten og resultatkoden uten hele loggen.
+
+[Dette endrer oppgraderingen i appen din]({{< relref "/altinn-studio/v9/new-in-v9/changes" >}}) forklarer endringene og hva du må gjøre selv.
 
 ## 4. Kontroller at appen fungerer
 
