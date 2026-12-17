@@ -137,5 +137,5 @@ Kari eier instansen i alle tre eksemplene. Hvem som oppretter skjemaet, avgjør 
 Når tjenesteeieren oppretter skjemaet med et tjenesteeiertoken, får appen ingen verdier fra `UserProfile.Email` eller `UserProfile.PhoneNumber`.
 Appen kjører ikke forhåndsutfyllingen på nytt når Kari åpner skjemaet.
 
-Trenger du kontaktopplysningene til instanseieren, kan du [sende dem med når du oppretter instansen]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/instantiation" >}})
-eller [skrive egen kode]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/custom" >}}) i `IInstantiationProcessor.DataCreation` for å hente dem fra en kilde du har tilgang til.
+Du kan [sende med kontaktopplysningene når du oppretter instansen]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/instantiation" >}})
+eller [hente dem fra instanseierens profil i appen]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/custom#instanseierens-profil" >}}).

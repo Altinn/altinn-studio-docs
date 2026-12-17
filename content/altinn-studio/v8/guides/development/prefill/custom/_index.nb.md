@@ -44,7 +44,7 @@ Se under for eksempler.
 Åpne `Program.cs` og legg til denne linjen:
 
 ```csharp
-services.AddTransient<IInstantiationProcessor, MinUtfylling>();
+services.AddTransient<IInstantiationProcessor, InstantiationProcessor>();
 ```
 
 {{</content-version-container>}}
@@ -70,6 +70,65 @@ Se under for eksempler.
 
 ## Eksempler
 
+### Fyll ut e-postadresse og mobilnummer {#instanseierens-profil}
+
+Appen henter kontaktopplysningene til den innloggede brukeren, også når brukeren oppretter skjemaet på vegne av andre.
+Når tjenesteeieren oppretter skjemaet, bruker appen fødselsnummeret fra instansen til å hente instanseierens profil.
+
+Har du allerede satt opp `UserProfile` for begge feltene i `*.prefill.json`, trenger du bare koden for tjenesteeieren.
+Appen kjører den JSON-baserte forhåndsutfyllingen før `DataCreation`.
+
+Eksempelet fyller bare ut felt som er `null`. Bytt ut `Datamodell`, `Epost` og `Mobilnummer` med navnene i datamodellen din.
+
+I v8 bruker `IProfileClient` tjenesteeiertokenet fra forespørselen som oppretter instansen.
+
+{{< code-title >}}
+App/logic/InstantiationProcessor.cs
+{{< /code-title >}}
+
+```csharp
+public class InstantiationProcessor(
+    IAuthenticationContext auth,
+    IProfileClient profiles
+) : IInstantiationProcessor
+{
+    public async Task DataCreation(
+        Instance instance,
+        object data,
+        Dictionary<string, string>? prefill)
+    {
+        if (data is not Datamodell form)
+            return;
+
+        if (form.Epost is not null && form.Mobilnummer is not null)
+            return;
+
+        UserProfile? profile;
+        switch (auth.Current)
+        {
+            // Du trenger ikke denne grenen dersom UserProfile i *.prefill.json fyller ut begge feltene.
+            case Authenticated.User user:
+                profile = await user.LookupProfile();
+                break;
+
+            case Authenticated.ServiceOwner owner when owner.Name == instance.Org:
+                var ssn = instance.InstanceOwner?.PersonNumber;
+                if (string.IsNullOrWhiteSpace(ssn))
+                    return;
+
+                profile = await profiles.GetUserProfile(ssn);
+                break;
+
+            default:
+                return;
+        }
+
+        form.Epost ??= profile?.Email;
+        form.Mobilnummer ??= profile?.PhoneNumber;
+    }
+}
+```
+
 {{<content-version-selector classes="border-box">}}
 
 {{<content-version-container version-label="v7, v8">}}
@@ -89,7 +148,7 @@ using Altinn.Platform.Storage.Interface.Models;
 
 namespace Altinn.App.Logic.Instantiation;
 
-public class MinUtfylling : IInstantiationProcessor
+public class InstantiationProcessor : IInstantiationProcessor
 {
     public async Task DataCreation(Instance instance, object data, Dictionary<string, string> prefill)
     {
@@ -122,7 +181,7 @@ using Altinn.Platform.Storage.Interface.Models;
 
 namespace Altinn.App.Logic.Instantiation;
 
-public class MinUtfylling : IInstantiationProcessor
+public class InstantiationProcessor : IInstantiationProcessor
 {
     public async Task DataCreation(Instance instance, object data, Dictionary<string, string> prefill)
     {

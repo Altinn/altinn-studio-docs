@@ -116,5 +116,5 @@ Kari owns the instance in all three examples. Which profile the app can retrieve
 When the service owner creates the form with a service owner token, the app gets no values from `UserProfile.Email` or `UserProfile.PhoneNumber`.
 Opening the form later does not trigger prefill again.
 
-If you need the instance owner's contact details, you can [send them when you create the instance]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}})
-or [use custom code]({{< relref "/altinn-studio/v8/guides/development/prefill/custom" >}}) in `IInstantiationProcessor.DataCreation` to retrieve them from a source you have access to.
+You can [send the contact details when you create the instance]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}})
+or [retrieve them from the instance owner's profile in the app]({{< relref "/altinn-studio/v8/guides/development/prefill/custom#instance-owner-profile" >}}).

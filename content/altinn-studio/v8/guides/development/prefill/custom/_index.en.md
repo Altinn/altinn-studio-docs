@@ -44,7 +44,7 @@ See below for examples.
 Open `Program.cs` and add this line:
 
 ```csharp
-services.AddTransient<IInstantiationProcessor, MyFilling>();
+services.AddTransient<IInstantiationProcessor, InstantiationProcessor>();
 ```
 
 {{</content-version-container>}}
@@ -70,6 +70,65 @@ See below for examples.
 
 ## Examples
 
+### Prefill the email address and mobile number {#instance-owner-profile}
+
+The app retrieves the signed-in user's contact details, even when they create the form on someone else's behalf.
+When the service owner creates the form, the app looks up the instance owner's profile using their national identity number.
+
+If you already use `UserProfile` in `*.prefill.json` for both fields, you only need the service owner lookup.
+The app applies the JSON configuration before it runs `DataCreation`.
+
+The example only fills in fields that are `null`. Replace `DataModel`, `Email` and `MobileNumber` with the names in your model.
+
+In v8, `IProfileClient` uses the service owner token from the request that creates the instance.
+
+{{< code-title >}}
+App/logic/InstantiationProcessor.cs
+{{< /code-title >}}
+
+```csharp
+public class InstantiationProcessor(
+    IAuthenticationContext auth,
+    IProfileClient profiles
+) : IInstantiationProcessor
+{
+    public async Task DataCreation(
+        Instance instance,
+        object data,
+        Dictionary<string, string>? prefill)
+    {
+        if (data is not DataModel form)
+            return;
+
+        if (form.Email is not null && form.MobileNumber is not null)
+            return;
+
+        UserProfile? profile;
+        switch (auth.Current)
+        {
+            // You don't need this case if UserProfile in *.prefill.json fills in both fields.
+            case Authenticated.User user:
+                profile = await user.LookupProfile();
+                break;
+
+            case Authenticated.ServiceOwner owner when owner.Name == instance.Org:
+                var ssn = instance.InstanceOwner?.PersonNumber;
+                if (string.IsNullOrWhiteSpace(ssn))
+                    return;
+
+                profile = await profiles.GetUserProfile(ssn);
+                break;
+
+            default:
+                return;
+        }
+
+        form.Email ??= profile?.Email;
+        form.MobileNumber ??= profile?.PhoneNumber;
+    }
+}
+```
+
 {{<content-version-selector classes="border-box">}}
 
 {{<content-version-container version-label="v7, v8">}}
@@ -89,7 +148,7 @@ using Altinn.Platform.Storage.Interface.Models;
 
 namespace Altinn.App.Logic.Instantiation;
 
-public class MyFilling : IInstantiationProcessor
+public class InstantiationProcessor : IInstantiationProcessor
 {
     public async Task DataCreation(Instance instance, object data, Dictionary<string, string> prefill)
     {
@@ -122,7 +181,7 @@ using Altinn.Platform.Storage.Interface.Models;
 
 namespace Altinn.App.Logic.Instantiation;
 
-public class MyFilling : IInstantiationProcessor
+public class InstantiationProcessor : IInstantiationProcessor
 {
     public async Task DataCreation(Instance instance, object data, Dictionary<string, string> prefill)
     {
