@@ -30,7 +30,7 @@ Brukeren avviser og forlater oppgaven, for eksempel for å gå tilbake til utfyl
 
 ## Lage en egendefinert handling
 
-Eksemplene viser hvordan du lager handlingen `custom` i oppgaven `Task_1`. Bruk det samme navnet i prosessen, i policyen og i koden.
+Eksemplene viser hvordan du lager handlingen `myProcessAction` i oppgaven `Task_1`. Bruk det samme navnet i prosessen, i policyen og i koden.
 
 ### 1. Legg til handlingen i prosessen
 
@@ -48,7 +48,7 @@ App/config/process/process.bpmn
     <altinn:taskExtension>
       <altinn:taskType>data</altinn:taskType>
       <altinn:actions>
-        <altinn:action>custom</altinn:action>
+        <altinn:action>myProcessAction</altinn:action>
       </altinn:actions>
     </altinn:taskExtension>
   </bpmn:extensionElements>
@@ -59,9 +59,9 @@ App/config/process/process.bpmn
 
 ### 2. Gi brukerne rett til å utføre handlingen
 
-Brukeren må ha rett til både handlingen din og handlingen som hører til oppgavetypen. I en dataoppgave må brukeren altså ha både `custom` og `write`. I en bekreftelsesoppgave er det `custom` og `confirm`.
+Brukeren må ha rett til både handlingen din og handlingen som hører til oppgavetypen. I en dataoppgave må brukeren altså ha både `myProcessAction` og `write`. I en bekreftelsesoppgave er det `myProcessAction` og `confirm`.
 
-Regelen nedenfor gir brukere med rollen `DAGL` rett til å utføre `custom` i `Task_1`:
+Regelen nedenfor gir brukere med rollen `DAGL` rett til å utføre `myProcessAction` i `Task_1`:
 
 {{< code-title >}}
 App/config/authorization/policy.xml
@@ -70,7 +70,7 @@ App/config/authorization/policy.xml
 ```xml
 <!-- Beginning of policy.xml definition omitted for brevity -->
     <xacml:Rule RuleId="urn:altinn:example:ruleid:2" Effect="Permit">
-        <xacml:Description>Rule that defines that user with role DAGL can execute custom for
+        <xacml:Description>Rule that defines that user with role DAGL can execute myProcessAction for
             [ORG]/[APP] when it is in Task_1
         </xacml:Description>
         <xacml:Target>
@@ -113,7 +113,7 @@ App/config/authorization/policy.xml
             <xacml:AnyOf>
                 <xacml:AllOf>
                     <xacml:Match MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
-                        <xacml:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">custom</xacml:AttributeValue>
+                        <xacml:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">myProcessAction</xacml:AttributeValue>
                         <xacml:AttributeDesignator AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
                                                    Category="urn:oasis:names:tc:xacml:3.0:attribute-category:action"
                                                    DataType="http://www.w3.org/2001/XMLSchema#string"
@@ -131,7 +131,7 @@ App/config/authorization/policy.xml
 Lag en klasse som implementerer `Altinn.App.Core.Features.IUserAction`. `Id` må være det samme som navnet på handlingen i prosessen. Dette eksempelet logger bruker-ID-en og instans-ID-en:
 
 {{< code-title >}}
-App/logic/MyCustomAction.cs
+App/logic/MyProcessAction.cs
 {{< /code-title >}}
 
 ```csharp
@@ -142,9 +142,9 @@ using Microsoft.Extensions.Logging;
 
 namespace Altinn.App.Logic;
 
-public class MyCustomAction(ILogger<MyCustomAction> logger) : IUserAction
+public class MyProcessAction(ILogger<MyProcessAction> logger) : IUserAction
 {
-    public string Id => "custom";
+    public string Id => "myProcessAction";
 
     public Task<UserActionResult> HandleAction(UserActionContext context)
     {
@@ -172,7 +172,7 @@ using Altinn.App.Logic;
 
 void RegisterCustomAppServices(IServiceCollection services, IConfiguration config, IWebHostEnvironment env)
 {
-    services.AddTransient<IUserAction, MyCustomAction>();
+    services.AddTransient<IUserAction, MyProcessAction>();
 }
 ```
 
@@ -187,7 +187,7 @@ PUT {org}/{app}/instances/{instanceOwnerPartyId}/{instanceGuid}/process/next
 Content-Type: application/json
 
 {
-  "action": "custom"
+  "action": "myProcessAction"
 }
 ```
 
