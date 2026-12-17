@@ -126,7 +126,7 @@ App/models/appModel.prefill.json
 
 ### Hvilken profil bruker appen?
 
-`UserProfile` bruker profilen til den som er innlogget når appen forhåndsutfyller skjemaet.
+`UserProfile` henter opplysninger fra Altinn-profilen til brukeren som startet handlingen.
 Tabellen viser hva appen fyller ut når noen oppretter skjemaet. Kari eier instansen i alle tre eksemplene.
 
 | Hvem oppretter skjemaet? | Navn og adresse fra `DSF` | E-post og mobilnummer fra `UserProfile` |

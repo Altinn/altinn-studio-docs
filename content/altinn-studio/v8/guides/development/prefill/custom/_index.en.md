@@ -41,7 +41,10 @@ See below for examples.
 
 ### 3. Register your class
 
-Open `Program.cs` and add this line:
+Add `using Altinn.App.Core.Features;` at the top of `Program.cs`.
+If you defined the class in a namespace, import that namespace too.
+
+Register the class in `RegisterCustomAppServices`.
 
 ```csharp
 services.AddTransient<IInstantiationProcessor, InstantiationProcessor>();
@@ -90,6 +93,10 @@ Excerpt from App/logic/InstantiationProcessor.cs
 {{< /code-title >}}
 
 ```csharp
+#nullable enable
+
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using Altinn.App.Core.Features;
 using Altinn.App.Core.Features.Auth;
 using Altinn.App.Core.Internal.Profile;

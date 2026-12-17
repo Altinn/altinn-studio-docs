@@ -77,7 +77,7 @@ See below for examples.
 
 ### Prefill the email address and mobile number {#instance-owner-profile}
 
-The app retrieves the signed-in user's contact details, even when they create the form on someone else's behalf.
+The app retrieves the contact details of the user who started the action, even when they act on someone else's behalf.
 When the service owner creates the form, the app looks up the instance owner's profile using their national identity number.
 
 If you already use `UserProfile` in `*.prefill.json` for both fields, you only need the service owner lookup.

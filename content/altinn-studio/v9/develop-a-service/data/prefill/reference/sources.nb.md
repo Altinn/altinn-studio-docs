@@ -51,7 +51,7 @@ Tilgjengelige verdier for forhåndsutfylling inkluderer:
 
 ## Brukerprofil (UserProfile)
 
-`UserProfile` henter opplysninger fra Altinn-profilen til den innloggede brukeren.
+`UserProfile` henter opplysninger fra Altinn-profilen til brukeren som startet handlingen.
 Hvis Ola oppretter et skjema på vegne av Kari, henter appen kontaktopplysningene til Ola.
 
 Når tjenesteeieren oppretter en instans på vegne av en person via Maskinporten, er det ingen innlogget bruker.

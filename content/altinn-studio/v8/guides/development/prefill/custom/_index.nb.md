@@ -41,7 +41,10 @@ Se under for eksempler.
 
 ### 3. Registrer klassen din
 
-Åpne `Program.cs` og legg til denne linjen:
+Legg til `using Altinn.App.Core.Features;` øverst i `Program.cs`.
+Hvis du har lagt klassen i et eget navnerom, må du også importere det.
+
+Registrer klassen i `RegisterCustomAppServices`.
 
 ```csharp
 services.AddTransient<IInstantiationProcessor, InstantiationProcessor>();
@@ -90,6 +93,10 @@ Utdrag fra App/logic/InstantiationProcessor.cs
 {{< /code-title >}}
 
 ```csharp
+#nullable enable
+
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using Altinn.App.Core.Features;
 using Altinn.App.Core.Features.Auth;
 using Altinn.App.Core.Internal.Profile;

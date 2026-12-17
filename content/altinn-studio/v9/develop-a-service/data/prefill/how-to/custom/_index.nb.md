@@ -39,7 +39,7 @@ services.AddTransient<IInstantiationProcessor, InstantiationProcessor>();
 
 ### Fyll ut e-postadresse og mobilnummer {#instanseierens-profil}
 
-Appen henter kontaktopplysningene til den innloggede brukeren, også når brukeren oppretter skjemaet på vegne av andre.
+Appen henter kontaktopplysningene til brukeren som startet handlingen, også når brukeren opptrer på vegne av andre.
 Når tjenesteeieren oppretter skjemaet, bruker appen fødselsnummeret fra instansen til å hente instanseierens profil.
 
 Har du allerede satt opp `UserProfile` for begge feltene i `*.prefill.json`, trenger du bare koden for tjenesteeieren.
