@@ -3,11 +3,11 @@ title: Slette instanser og data automatisk når prosessen er avsluttet
 linktitle: Automatisk sletting
 description: Slik får du appen til å slette instansen eller enkelte datatyper når prosessen er avsluttet, og slik fjerner Altinn dataene etterpå.
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 weight: 70
 ---
 
-Vil du begrense hva brukeren har tilgang til etter innsending, kan du la appen slette instansen eller dataene automatisk. Tjenesteeieren har fremdeles tilgang i tråd med tjenestens autorisasjonsregler, helt til Altinn fjerner dataene fra databasen.
+Vil du begrense hva brukeren har tilgang til etter innsending, kan du la appen slette instansen eller dataene automatisk. Sletter appen hele instansen, har tjenesteeieren fremdeles tilgang i tråd med tjenestens autorisasjonsregler, helt til Altinn fjerner dataene fra databasen. Sletter appen bare en datatype, er dataene borte med en gang, også for tjenesteeieren.
 
 Du konfigurerer automatisk sletting i `applicationmetadata.json` med flagget `"autoDeleteOnProcessEnd": true`. Hva flagget gjør, avhenger av om du setter det på instansen eller på en datatype.
 
@@ -15,16 +15,16 @@ Du konfigurerer automatisk sletting i `applicationmetadata.json` med flagget `"a
 |---|---|---|
 | Hvor du slår det på | `"autoDeleteOnProcessEnd": true` på øverste nivå | `"autoDeleteOnProcessEnd": true` under `appLogic` for datatypen |
 | Hva appen sletter | Instansen med alle dataelementer og hendelser | Dataelementene av denne datatypen. Instansen og andre data blir værende. |
-| Brukeren | Ser ikke instansen i innboksen eller i lister. Etter en periode får brukeren `404 - Not found`, også med direkte lenke | Får `404 - Not found` på dataelementene, også med direkte lenke |
-| Tjenesteeieren | Har tilgang helt til Altinn fjerner instansen | Har tilgang helt til Altinn fjerner dataene |
-| Når Altinn fjerner dataene | Tidligst sju dager etter slettingen og sju dager etter at tjenesteeieren har bekreftet mottak | Som for hele instansen |
+| Brukeren | Ser ikke instansen i innboksen eller i lister. Rett etter slettingen har brukeren fortsatt tilgang, slik at appen kan vise kvitteringen | Får `404 - Not found` på dataelementene, også med direkte lenke |
+| Tjenesteeieren | Har tilgang helt til Altinn fjerner instansen | Får `404 - Not found` på dataelementene |
+| Når Altinn fjerner dataene | Tidligst sju dager etter slettingen og sju dager etter at tjenesteeieren har bekreftet mottak | Med en gang prosessen er avsluttet |
 
 ## Slik virker de to nivåene
 
 **På instansen** (øverste nivå i `applicationmetadata.json`) markerer appen instansen som slettet når prosessen er avsluttet. Da skjer dette:
 
 - Instansen forsvinner fra innboksen og fra lister i API-et. Brukeren kan ikke gjenopprette den.
-- Brukeren har tilgang til instansen og dataene for en periode etter slettingen, slik at appen kan vise kvitteringen. Etter det får brukeren `404 - Not found`, også med direkte lenke.
+- Rett etter slettingen har brukeren fortsatt tilgang til instansen og dataene, slik at appen kan vise kvitteringen.
 - Kvitteringssiden viser en kort tekst om at innholdet ikke er tilgjengelig i Altinn etterpå, uten lenke til innboksen. Se [Tilpasse tekster for enkel kvittering]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/customize" >}}#tilpasse-tekster-for-enkel-kvittering).
 - Tjenesteeieren ser fortsatt instansen. Vil du bare finne slettede instanser når du søker i Storage, bruker du `status.isHardDeleted=true`.
 
@@ -33,7 +33,11 @@ Du konfigurerer automatisk sletting i `applicationmetadata.json` med flagget `"a
 - Brukeren får `404 - Not found` hvis de prøver å hente et slettet dataelement, også med direkte lenke.
 - Brukeren ser ikke lenger dataelementet i instansen.
 - Instansen er fortsatt synlig i innboksen, med mindre du også setter flagget på instansen.
-- Tjenesteeieren kan fortsatt hente dataelementet.
+- Tjenesteeieren kan heller ikke hente dataelementet.
+
+{{% notice warning %}}
+Trenger du dataene, må du hente eller levere dem før prosessen er avsluttet. Etterpå kan du ikke hente dem fra Altinn.
+{{% /notice %}}
 
 Skal instansen bli værende i innboksen mens brukeren mister tilgangen til enkelte data, setter du flagget bare på de datatypene du vil skjule.
 
@@ -43,7 +47,7 @@ Sletter du alle datatypene, også `ref-data-as-pdf` og vedlegg, har kvitteringss
 
 ## Når Altinn fjerner dataene
 
-Markeringen fjerner ikke dataene fra databasen med en gang. Altinn fjerner instansen og dataelementene først når alle disse punktene er oppfylt:
+Dette gjelder når appen sletter hele instansen. Da markerer appen instansen som slettet, men dataene blir ikke fjernet fra databasen med en gang. Altinn fjerner instansen og dataelementene først når alle disse punktene er oppfylt:
 
 - Tjenesteeieren har bekreftet at instansen er mottatt (*complete confirmation*). Se [Bekrefte at dataene er mottatt]({{< relref "/altinn-studio/v9/receive-data" >}}#bekrefte-mottak) for hvordan du bekrefter.
 - Det har gått minst sju dager siden bekreftelsen.
