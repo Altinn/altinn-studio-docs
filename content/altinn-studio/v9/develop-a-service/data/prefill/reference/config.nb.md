@@ -23,5 +23,6 @@ forhåndsutfylles med ER-data får kun en verdi hvis du starter appen på vegne 
 forhåndsutfylles med DSF-data får kun en verdi hvis du starter appen på vegne av en person. Starter du appen på vegne av en organisasjon, hopper appen over feltene fra DSF og skriver en feilmelding i loggen.
 
 ## `UserProfile`
-`UserProfile` - her legger du inn felter fra datamodellen som skal forhåndsutfylles med data fra brukerens profil i 
- Altinn. Merk at det er den innloggede brukeren som starter appen, som du henter ut data for.
+
+`UserProfile` henter opplysninger fra Altinn-profilen til brukeren som startet handlingen.
+Hvis tjenesteeieren eller en systembruker oppretter skjemaet eller starter en ny oppgave, hopper appen over feltene du har valgt fra `UserProfile` og logger en feil.

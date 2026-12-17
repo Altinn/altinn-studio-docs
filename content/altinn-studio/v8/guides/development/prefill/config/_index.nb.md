@@ -12,7 +12,10 @@ Altinn-appen din kan automatisk fylle ut deler av skjemaet før brukeren begynne
 - Folkeregisteret (for personinfo)
 - Brukerens Altinn-profil.
 
-Når noen starter skjemaet, blir feltene du velger fylt ut automatisk med riktige data.
+`UserProfile` henter opplysninger fra Altinn-profilen til brukeren som er innlogget når appen forhåndsutfyller skjemaet.
+Når appen forhåndsutfyller data ved starten av en ny oppgave, kan det være en annen bruker enn den som opprettet instansen.
+
+Når tjenesteeieren oppretter skjemaet på vegne av en person, henter ikke `UserProfile` profilen til personen.
 
 ## Når bør jeg bruke dette?
 Hvis du skal forhåndsutfylle data fra en av kildene listet over. Det er et begrenset sett med felter som er tilgjengelige,
@@ -94,10 +97,27 @@ Dette fyller ut feltet `Person.Personnr` med personnummer fra Folkeregistret.
 
 ### Eksempel: Hent e-post fra brukerens Altinn-profil
 
-Dette fyller ut feltet `Bruker.Epost` med e-post hentet fra brukerens Altinn-profil.
+Appen fyller ut `Bruker.Epost` med e-postadressen til den innloggede brukeren.
 
 ```json
 "UserProfile": {
   "Email": "Bruker.Epost"
 }
 ```
+
+### Hvilken profil bruker appen?
+
+`UserProfile` bruker profilen til den som er innlogget når appen forhåndsutfyller skjemaet.
+Tabellen viser hva appen fyller ut når noen oppretter skjemaet. Kari eier instansen i alle tre eksemplene.
+
+| Hvem oppretter skjemaet? | Navn og adresse fra `DSF` | E-post og mobilnummer fra `UserProfile` |
+| --- | --- | --- |
+| Kari selv | Fra Kari | Fra Kari |
+| Ola på vegne av Kari | Fra Kari | Fra Ola |
+| Tjenesteeieren på vegne av Kari via Maskinporten | Fra Kari | Ingen |
+
+Når tjenesteeieren oppretter skjemaet med et tjenesteeiertoken, får appen ingen verdier fra `UserProfile.Email` eller `UserProfile.PhoneNumber`.
+Appen kjører ikke forhåndsutfyllingen på nytt når Kari åpner skjemaet.
+
+Tjenesteeieren kan [sende med kontaktopplysningene når den oppretter instansen]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}})
+eller [la appen hente dem fra instanseierens profil]({{< relref "/altinn-studio/v8/guides/development/prefill/custom#instanseierens-profil" >}}).

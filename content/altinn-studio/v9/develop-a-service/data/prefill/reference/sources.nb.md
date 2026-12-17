@@ -7,16 +7,17 @@ tags: [needsReview]
 
 ## Folkeregisteret (DSF)
 
-Persondata som eksponeres er tilknyttet personen som appen startes på vegne av. Hvis Ola Nordmann starter en app på 
-vegne av Kari Nordmann, vil det være Karis data som eksponeres. Tilgjengelige verdier for forhåndsutfylling inkluderer:
+`DSF` henter opplysninger om personen som eier instansen.
+Hvis Ola oppretter et skjema på vegne av Kari, henter `DSF` navnet og adressen til Kari.
+Altinn Register fyller ikke ut `DSF.TelephoneNumber` eller `DSF.MobileNumber` for personer.
+
+Tilgjengelige verdier for forhåndsutfylling inkluderer:
 
 - SSN
 - Name
 - FirstName
 - MiddleName
 - LastName
-- TelephoneNumber
-- MobileNumber
 - MailingAddress
 - MailingPostalCode
 - MailingPostalCity
@@ -50,7 +51,11 @@ Tilgjengelige verdier for forhåndsutfylling inkluderer:
 
 ## Brukerprofil (UserProfile)
 
-Brukerprofilen som eksponeres tilhører den som starter tjenesten. Hvis Ola Nordmann starter et skjema på vegne av Kari Nordmann, hentes data om Ola.
+`UserProfile` henter opplysninger fra Altinn-profilen til brukeren som startet handlingen.
+Hvis Ola oppretter et skjema på vegne av Kari, henter appen kontaktopplysningene til Ola.
+
+Når tjenesteeieren oppretter en instans på vegne av en person via Maskinporten, er det ingen innlogget bruker.
+Appen kan derfor ikke forhåndsutfylle felt fra `UserProfile`.
 
 Objektene Party.Organization og Party.Person inneholder de samme feltene som ER og DSF-forhåndsutfylling. Party.Organization er null hvis brukeren er logget inn som privatperson.
 

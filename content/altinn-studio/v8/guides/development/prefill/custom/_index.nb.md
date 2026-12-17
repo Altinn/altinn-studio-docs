@@ -41,10 +41,13 @@ Se under for eksempler.
 
 ### 3. Registrer klassen din
 
-Åpne `Program.cs` og legg til denne linjen:
+Legg til `using Altinn.App.Core.Features;` øverst i `Program.cs`.
+Hvis du har lagt klassen i et eget navnerom, må du også importere det.
+
+Registrer klassen i `RegisterCustomAppServices`.
 
 ```csharp
-services.AddTransient<IInstantiationProcessor, MinUtfylling>();
+services.AddTransient<IInstantiationProcessor, InstantiationProcessor>();
 ```
 
 {{</content-version-container>}}
@@ -70,6 +73,79 @@ Se under for eksempler.
 
 ## Eksempler
 
+### Fyll ut e-postadresse og mobilnummer {#instanseierens-profil}
+
+Appen henter kontaktopplysningene til den innloggede brukeren, også når brukeren oppretter skjemaet på vegne av andre.
+Når tjenesteeieren oppretter skjemaet, bruker appen fødselsnummeret fra instansen til å hente instanseierens profil.
+
+Har du allerede satt opp `UserProfile` for begge feltene i `*.prefill.json`, trenger du bare koden for tjenesteeieren.
+Appen kjører den JSON-baserte forhåndsutfyllingen før `DataCreation`.
+
+Eksempelet fyller bare ut felt som er `null`. Bytt ut `Datamodell`, `Epost` og `Mobilnummer` med navnene i datamodellen din.
+
+Eksempelet bruker `IAuthenticationContext`, som krever `Altinn.App.Core` 8.6.0 eller nyere.
+I eldre versjoner kan tjenesteeieren [sende med kontaktopplysningene i forespørselen som oppretter instansen]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}}).
+
+`IProfileClient` bruker tjenesteeiertokenet fra forespørselen som oppretter instansen.
+
+{{< code-title >}}
+Utdrag fra App/logic/InstantiationProcessor.cs
+{{< /code-title >}}
+
+```csharp
+#nullable enable
+
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Features.Auth;
+using Altinn.App.Core.Internal.Profile;
+using Altinn.App.Models;
+using Altinn.Platform.Profile.Models;
+using Altinn.Platform.Storage.Interface.Models;
+
+public class InstantiationProcessor(
+    IAuthenticationContext auth,
+    IProfileClient profiles
+) : IInstantiationProcessor
+{
+    public async Task DataCreation(
+        Instance instance,
+        object data,
+        Dictionary<string, string>? prefill)
+    {
+        if (data is not Datamodell form)
+            return;
+
+        if (form.Epost is not null && form.Mobilnummer is not null)
+            return;
+
+        UserProfile? profile;
+        switch (auth.Current)
+        {
+            // Du trenger ikke denne grenen dersom UserProfile i *.prefill.json fyller ut begge feltene.
+            case Authenticated.User user:
+                profile = await user.LookupProfile();
+                break;
+
+            case Authenticated.ServiceOwner owner when owner.Name == instance.Org:
+                var ssn = instance.InstanceOwner?.PersonNumber;
+                if (string.IsNullOrWhiteSpace(ssn))
+                    return;
+
+                profile = await profiles.GetUserProfile(ssn);
+                break;
+
+            default:
+                return;
+        }
+
+        form.Epost ??= profile?.Email;
+        form.Mobilnummer ??= profile?.PhoneNumber;
+    }
+}
+```
+
 {{<content-version-selector classes="border-box">}}
 
 {{<content-version-container version-label="v7, v8">}}
@@ -89,7 +165,7 @@ using Altinn.Platform.Storage.Interface.Models;
 
 namespace Altinn.App.Logic.Instantiation;
 
-public class MinUtfylling : IInstantiationProcessor
+public class InstantiationProcessor : IInstantiationProcessor
 {
     public async Task DataCreation(Instance instance, object data, Dictionary<string, string> prefill)
     {
@@ -122,7 +198,7 @@ using Altinn.Platform.Storage.Interface.Models;
 
 namespace Altinn.App.Logic.Instantiation;
 
-public class MinUtfylling : IInstantiationProcessor
+public class InstantiationProcessor : IInstantiationProcessor
 {
     public async Task DataCreation(Instance instance, object data, Dictionary<string, string> prefill)
     {

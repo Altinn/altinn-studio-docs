@@ -32,10 +32,81 @@ App/Program.cs
 {{< /code-title >}}
 
 ```csharp
-services.AddTransient<IInstantiationProcessor, MinUtfylling>();
+services.AddTransient<IInstantiationProcessor, InstantiationProcessor>();
 ```
 
 ## Eksempler
+
+### Fyll ut e-postadresse og mobilnummer {#instanseierens-profil}
+
+Appen henter kontaktopplysningene til brukeren som startet handlingen, også når brukeren opptrer på vegne av andre.
+Når tjenesteeieren oppretter skjemaet, bruker appen fødselsnummeret fra instansen til å hente instanseierens profil.
+
+Har du allerede satt opp `UserProfile` for begge feltene i `*.prefill.json`, trenger du bare koden for tjenesteeieren.
+Appen kjører den JSON-baserte forhåndsutfyllingen før `DataCreation`.
+
+Eksempelet fyller bare ut felt som er `null`. Bytt ut `Datamodell`, `Epost` og `Mobilnummer` med navnene i datamodellen din.
+
+Når arbeidsflytmotoren kaller appen, viser `OnBehalfOf` hvem som startet handlingen. Bruk `StorageAuthenticationMethod.ServiceOwner()` for å hente profilen med et tjenesteeiertoken.
+
+{{< code-title >}}
+Utdrag fra App/logic/InstantiationProcessor.cs
+{{< /code-title >}}
+
+```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Features.Auth;
+using Altinn.App.Core.Internal.Profile;
+using Altinn.App.Models;
+using Altinn.Platform.Profile.Models;
+using Altinn.Platform.Storage.Interface.Models;
+
+public class InstantiationProcessor(
+    IAuthenticationContext auth,
+    IProfileClient profiles
+) : IInstantiationProcessor
+{
+    public async Task DataCreation(
+        Instance instance,
+        object data,
+        Dictionary<string, string>? prefill)
+    {
+        if (data is not Datamodell form)
+            return;
+
+        if (form.Epost is not null && form.Mobilnummer is not null)
+            return;
+
+        UserProfile? profile;
+        switch (auth.Current)
+        {
+            // Du trenger ikke disse to grenene dersom UserProfile i *.prefill.json fyller ut begge feltene.
+            case Authenticated.User user:
+                profile = await user.LookupProfile();
+                break;
+            case Authenticated.App { OnBehalfOf: InitiatingClient.User initiator }:
+                profile = await initiator.LookupProfile();
+                break;
+
+            case Authenticated.ServiceOwner owner when owner.Name == instance.Org:
+            case Authenticated.App { OnBehalfOf: InitiatingClient.ServiceOwner caller }
+                when caller.Name == instance.Org:
+                var ssn = instance.InstanceOwner?.PersonNumber;
+                if (string.IsNullOrWhiteSpace(ssn))
+                    return;
+
+                profile = await profiles.GetUserProfile(ssn, StorageAuthenticationMethod.ServiceOwner());
+                break;
+
+            default:
+                return;
+        }
+
+        form.Epost ??= profile?.Email;
+        form.Mobilnummer ??= profile?.PhoneNumber;
+    }
+}
+```
 
 ### Eksempel: Hent organisasjonsnummer og navn fra Enhetsregisteret
 
@@ -52,7 +123,7 @@ using Altinn.Platform.Storage.Interface.Models;
 
 namespace Altinn.App.Logic.Instantiation;
 
-public class MinUtfylling : IInstantiationProcessor
+public class InstantiationProcessor : IInstantiationProcessor
 {
     public async Task DataCreation(Instance instance, object data, Dictionary<string, string> prefill)
     {
@@ -85,7 +156,7 @@ using Altinn.Platform.Storage.Interface.Models;
 
 namespace Altinn.App.Logic.Instantiation;
 
-public class MinUtfylling : IInstantiationProcessor
+public class InstantiationProcessor : IInstantiationProcessor
 {
     public async Task DataCreation(Instance instance, object data, Dictionary<string, string> prefill)
     {
