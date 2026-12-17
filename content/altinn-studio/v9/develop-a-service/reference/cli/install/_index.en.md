@@ -1,4 +1,5 @@
 ---
+draft: true
 title: Install studioctl
 linktitle: Installation
 description: How to install, check, update and uninstall studioctl, the command-line tool for Altinn Studio.

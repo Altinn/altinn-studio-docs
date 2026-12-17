@@ -1,4 +1,5 @@
 ---
+draft: true
 title: Check the studioctl signature on Windows
 linktitle: Windows signature
 description: How to check whether Digitaliseringsdirektoratet signed the studioctl installer and executable on Windows.
