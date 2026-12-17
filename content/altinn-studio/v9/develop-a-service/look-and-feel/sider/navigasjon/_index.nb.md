@@ -331,7 +331,7 @@ App/ui/Settings.json, App/ui/{taskId}/Settings.json eller App/ui/{taskId}/layout
 | --- | --- |
 | `"Required"` | Påkrevde felter som ikke er fylt ut. |
 | `"Schema"` | JSON Schema-feil på feltverdier. |
-| `"Invalid"` | Verdier som appen ikke kan lagre, for eksempel tekst i et tallfelt. Bruker du denne i `App/ui/Settings.json` (globalt nivå), får du feil når appen starter. |
+| `"Invalid"` | Verdier som appen ikke kan lagre, for eksempel tekst i et tallfelt. |
 | `"Component"` | Komponentspesifikk validering (for eksempel ugyldig format). |
 | `"Expression"` | Valideringsuttrykk du har laget selv. |
 | `"CustomBackend"` | Backend-valideringer du har laget selv. |
