@@ -84,7 +84,7 @@ Du kan bruke disse feltene:
 
 ### Felt fra Party.Person og Party.Organization
 
-`Party` er brukerens egen aktør, ikke den brukeren starter appen på vegne av. Du kan også hente enkeltfelt fra objektene under `Party`:
+`Party` gjelder alltid brukeren selv, ikke den som eier instansen. Du kan også hente enkeltfelt fra objektene under `Party`:
 
 - `Party.Person` har de samme feltene som [Folkeregisteret (DSF)](#folkeregisteret-dsf), for eksempel `Party.Person.FirstName`.
 - `Party.Organization` har de samme feltene som [Enhetsregisteret (ER)](#enhetsregisteret-er), for eksempel `Party.Organization.Name`.
