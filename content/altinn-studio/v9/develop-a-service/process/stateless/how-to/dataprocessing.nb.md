@@ -13,17 +13,41 @@ tags: [needsReview]
 Eksempel på en kalkulering som populerer datamodellen ved navn `StatelessV1`:
 
 ```c#
-public async Task<bool> ProcessDataRead(Instance instance, Guid? dataId, object data)
+using Altinn.App.Models; // Navnerommet til datamodellen din
+using Altinn.Platform.Storage.Interface.Models;
+
+namespace Altinn.App.Logic;
+
+public class StatelessProsessor : IDataProcessor
 {
-    if (data.GetType() == typeof(StatelessV1))
+    public Task ProcessDataRead(Instance instance, Guid? dataId, object data, string? language)
     {
-        StatelessV1 form = (StatelessV1) data;
-        // Her kan du gjøre det du ønsker, for eksempel et API-kall
-        // hvis tjenesten skal oppføre seg som en innsynstjeneste.
-        form.Fornavn = "Test";
-        form.Etternavn = "Testesten";
-        return true;
+        if (data.GetType() == typeof(StatelessV1))
+        {
+            StatelessV1 form = (StatelessV1) data;
+            // Her kan du gjøre det du ønsker, for eksempel et API-kall
+            // hvis tjenesten skal oppføre seg som en innsynstjeneste.
+            form.Fornavn = "Test";
+            form.Etternavn = "Testesten";
+        }
+        return Task.CompletedTask;
     }
-    return false;
+
+    public Task ProcessDataWrite(Instance instance, Guid? dataId, object data, object? previousData, string? language) =>
+        Task.CompletedTask;
 }
+```
+
+Registrer prosessoren i `RegisterCustomAppServices` i `App/Program.cs`, og legg til `using` for navnerommet til klassen øverst i filen:
+
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
+
+```c#
+using Altinn.App.Logic;
+
+// ...
+
+services.AddTransient<IDataProcessor, StatelessProsessor>();
 ```

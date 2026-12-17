@@ -12,7 +12,10 @@ Your Altinn app can automatically fill in parts of the form before the user begi
 - The Population Register (for personal info)  
 - The user's Altinn profile.  
 
-When someone starts the form, the fields you select will be automatically populated with the correct data.
+`UserProfile` reads the Altinn profile of the user who is signed in when the app prefills the form.
+When the app prefills data at the start of a new task, that user may differ from the person who created the instance.
+
+When a service owner creates a form on someone's behalf, `UserProfile` does not retrieve that person's profile.
 
 ## When should I use this?
 If you plan on using data from the sources listed above. There is a limited set of fields available. 
@@ -94,10 +97,27 @@ This will fill the `Person.PersonNr` field with the personal number from the Pop
 
 ### Example: Retrieve email from the user's Altinn profile
 
-This will fill the `User.Email` field with the email retrieved from the user's Altinn profile.
+The app fills in `User.Email` with the email address of the signed-in user.
 
 ```json
 "UserProfile": {
   "Email": "User.Email"
 }
 ```
+
+### Whose profile does the app use?
+
+`UserProfile` uses the profile of the user who is signed in when the app prefills the form.
+The table shows what the app prefills when someone creates the form. Kari owns the instance in all three examples.
+
+| Who creates the form? | Name and address from `DSF` | Email and mobile number from `UserProfile` |
+| --- | --- | --- |
+| Kari | From Kari | From Kari |
+| Ola on behalf of Kari | From Kari | From Ola |
+| The service owner on behalf of Kari via Maskinporten | From Kari | None |
+
+When the service owner creates the form with a service owner token, the app gets no values from `UserProfile.Email` or `UserProfile.PhoneNumber`.
+Opening the form later does not trigger prefill again.
+
+The service owner can [send the contact details when creating the instance]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}})
+or [let the app retrieve them from the instance owner's profile]({{< relref "/altinn-studio/v8/guides/development/prefill/custom#instance-owner-profile" >}}).

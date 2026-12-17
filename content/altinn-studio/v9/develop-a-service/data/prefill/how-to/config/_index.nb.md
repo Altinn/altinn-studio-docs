@@ -112,7 +112,7 @@ Dette fyller ut feltet `Person.Personnr` med personnummeret fra Folkeregisteret.
 
 ### Eksempel: Hent e-post fra brukerens Altinn-profil
 
-Dette fyller ut feltet `Bruker.Epost` med e-postadressen fra brukerens Altinn-profil.
+Når en bruker oppretter skjemaet, fyller appen ut `Bruker.Epost` med brukerens e-postadresse.
 
 {{< code-title >}}
 App/models/appModel.prefill.json
@@ -123,3 +123,20 @@ App/models/appModel.prefill.json
   "Email": "Bruker.Epost"
 }
 ```
+
+### Hvilken profil bruker appen?
+
+`UserProfile` henter opplysninger fra Altinn-profilen til brukeren som startet handlingen.
+Tabellen viser hva appen fyller ut når noen oppretter skjemaet. Kari eier instansen i alle tre eksemplene.
+
+| Hvem oppretter skjemaet? | Navn og adresse fra `DSF` | E-post og mobilnummer fra `UserProfile` |
+| --- | --- | --- |
+| Kari selv | Fra Kari | Fra Kari |
+| Ola på vegne av Kari | Fra Kari | Fra Ola |
+| Tjenesteeieren på vegne av Kari via Maskinporten | Fra Kari | Ingen |
+
+Når tjenesteeieren oppretter skjemaet med et tjenesteeiertoken, får appen ingen verdier fra `UserProfile.Email` eller `UserProfile.PhoneNumber`.
+Appen kjører ikke forhåndsutfyllingen på nytt når Kari åpner skjemaet.
+
+Tjenesteeieren kan [sende med kontaktopplysningene når den oppretter instansen]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/instantiation" >}})
+eller [la appen hente dem fra instanseierens profil]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/custom#instanseierens-profil" >}}).

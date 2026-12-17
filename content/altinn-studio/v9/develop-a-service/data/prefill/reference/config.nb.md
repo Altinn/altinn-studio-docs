@@ -42,7 +42,7 @@ Her legger du inn felt som appen skal fylle ut med data fra Enhetsregisteret. Fe
 Her legger du inn felt som appen skal fylle ut med data fra Folkeregisteret. Feltene får bare en verdi når brukeren starter appen på vegne av en person. Starter brukeren appen på vegne av en organisasjon, hopper appen over feltene og skriver en feilmelding i loggen.
 
 ## `UserProfile`
-Her legger du inn felt som appen skal fylle ut med data fra profilen til brukeren som er logget inn. Er ingen bruker logget inn, for eksempel når et fagsystem starter instansen, hopper appen over feltene og skriver en feilmelding i loggen.
+Her legger du inn felt som appen skal fylle ut med data fra Altinn-profilen til brukeren som startet handlingen. Hvis tjenesteeieren eller en systembruker oppretter skjemaet eller starter en ny oppgave, hopper appen over feltene og skriver en feilmelding i loggen.
 
 ## `QueryParameters`
 Her legger du inn felt som appen skal fylle ut med verdier fra lenken brukeren åpner appen med. Navnet på parameteren bestemmer du selv. Dette virker bare i stateless apper. Se [veiledningen om spørringsparametere]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/query-params" >}}).

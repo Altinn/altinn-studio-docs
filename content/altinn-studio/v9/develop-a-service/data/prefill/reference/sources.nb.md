@@ -9,7 +9,7 @@ Skriv feltnavnene nøyaktig slik de står her, også med store og små bokstaver
 
 ## Folkeregisteret (DSF)
 
-Dataene gjelder personen som brukeren starter appen på vegne av. Hvis Ola Nordmann starter en app på vegne av Kari Nordmann, henter appen dataene til Kari.
+Dataene gjelder personen som eier instansen. Hvis Ola Nordmann oppretter skjemaet på vegne av Kari Nordmann, henter appen navnet og adressen til Kari. Altinn Register fyller ikke ut `TelephoneNumber` eller `MobileNumber` for personer.
 
 Du kan bruke disse feltene:
 
@@ -18,8 +18,6 @@ Du kan bruke disse feltene:
 - FirstName
 - MiddleName
 - LastName
-- TelephoneNumber
-- MobileNumber
 - MailingAddress
 - MailingPostalCode
 - MailingPostalCity
@@ -54,7 +52,9 @@ Du kan bruke disse feltene:
 
 ## Brukerprofil (UserProfile)
 
-Dataene gjelder brukeren som er logget inn og starter appen. Hvis Ola Nordmann starter en app på vegne av Kari Nordmann, henter appen dataene til Ola.
+Dataene gjelder brukeren som startet handlingen. Hvis Ola Nordmann oppretter skjemaet på vegne av Kari Nordmann, henter appen kontaktopplysningene til Ola.
+
+Når tjenesteeieren oppretter skjemaet på vegne av en person via Maskinporten, er ingen bruker logget inn. Da kan ikke appen fylle ut felt fra `UserProfile`.
 
 Du kan bruke disse feltene:
 

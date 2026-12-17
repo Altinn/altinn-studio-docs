@@ -2,7 +2,6 @@
 title: Konfigurere autentisering
 linktitle: Autentisering
 description: Slik konfigurerer du autentisering.
-weight: 800
 tags: [needsReview]
 ---
 

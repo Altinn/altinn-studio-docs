@@ -193,14 +193,12 @@ Bruk de nye grensesnittene i `Altinn.App.Core.Features.Process` i stedet:
 
 Utover navnet er det fire forskjeller du må ta hensyn til:
 
-- **Hooken bestemmer selv hvilken oppgave den gjelder for.** Før kjørte hver registrerte handler for *alle* oppgaver i prosessen, og koden måtte selv sjekke `taskId`. Nå implementerer hooken `ShouldRunForTask(string taskId)`, og bare handleren som svarer `true` for oppgaven, kjører.
+- **Hooken bestemmer selv hvilken oppgave den gjelder for.** Før kjørte hver registrerte handler for *alle* oppgaver i prosessen, og koden måtte selv sjekke `taskId`. Nå implementerer hooken `ShouldRunForTask(string taskId)`, og bare handlerne som svarer `true` for oppgaven, kjører.
 - **Hooken kjører som et steg i prosessmotoren**, akkurat som systemoppgavene. Prosessmotoren prøver steget på nytt av seg selv når det feiler, så koden må tåle å kjøre mer enn én gang. `context.StepId` er den samme i alle forsøkene, og systemer hooken kaller, kan bruke den til å kjenne igjen et kall de allerede har fått. I stedet for å kaste unntak returnerer hooken et `HandlerResult`: `HandlerResult.Success()`, `HandlerResult.FailedRetryable("melding")` for en feil som kan gå over av seg selv, eller `HandlerResult.FailedPermanent("melding")` for en feil som noen må rette.
 - **Hooken leser og endrer instansdata gjennom `IInstanceDataMutator`** i stedet for et `Instance`-objekt. Kontekstobjektet hooken får, for eksempel `OnTaskStartingContext`, gir deg oppgave-ID-en og mutatoren. Instansen finner du i `context.InstanceDataMutator.Instance`. Endringer du gjør gjennom mutatoren, lagrer appen når hooken er ferdig uten feil.
 - **Start-hooken får ikke lenger `prefill`.** Har du brukt prefill-data i `IProcessTaskStart.Start`, flytter du den koden til `IInstantiationProcessor.DataCreation`, som fortsatt får prefill-dataene.
 
-{{% notice warning %}}
-Bare én handler av hver type kan kjøre for en oppgave. Svarer to registrerte handlere av samme type `true` for den samme oppgaven i `process.bpmn`, starter ikke appen. Det gjelder for eksempel to `IOnTaskStartingHandler`. Hadde du flere handlere for ulike oppgaver, må du passe på at `ShouldRunForTask` i dem ikke overlapper. Virket to av de gamle handlerne på samme oppgave, slår du dem sammen til én.
-{{% /notice %}}
+Du kan beholde flere handlere for samme oppgave. Svarer flere handlere av samme type `true` for oppgaven, kjører de i den rekkefølgen du registrerer dem, i det samme steget. Se [Registrere flere klasser for samme hook]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks#registrere-flere-klasser-for-samme-hook" >}}).
 
 ```csharp
 // Før (v8)
@@ -254,7 +252,7 @@ Når du flytter koden fra `IProcessEnd`, må du ta hensyn til dette:
 
 - `Execute` får et kontekstobjekt i stedet for `Instance` og listen med hendelser. Du leser og endrer data gjennom `context.InstanceDataMutator` i stedet for `IDataClient` eller `IInstanceClient`.
 - Koden kjører i prosessmotoren, ikke i forespørselen fra brukeren, så `HttpContext` gir deg ikke brukerens språk eller pålogging.
-- Du kan bare registrere én `IOnProcessEndedHandler`. Med flere starter ikke appen.
+- Du kan registrere flere `IOnProcessEndedHandler`. De kjører i den rekkefølgen du registrerer dem, i det samme steget.
 
 Se [Prosess-hooks]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}) for detaljene.
 

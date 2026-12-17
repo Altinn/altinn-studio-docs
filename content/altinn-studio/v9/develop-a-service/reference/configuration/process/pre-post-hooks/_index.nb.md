@@ -63,11 +63,7 @@ public class MyTaskStartHandler : IOnTaskStartingHandler
 services.AddTransient<IOnTaskStartingHandler, MyTaskStartHandler>();
 ```
 
-Du kan registrere flere klasser for samme hook, så lenge de gjelder for ulike oppgaver.
-
-{{% notice warning %}}
-Bare én hook av hver type kan gjelde for samme oppgave. Svarer to registrerte `IOnTaskStartingHandler` `true` for samme oppgave i `process.bpmn`, starter ikke appen. Det samme gjelder `IOnTaskEndingHandler` og `IOnTaskAbandoningHandler`.
-{{% /notice %}}
+Du kan registrere flere klasser for samme hook, også for samme oppgave. Se [Registrere flere klasser for samme hook](#registrere-flere-klasser-for-samme-hook).
 
 [Se grensesnittet IOnTaskStartingHandler på GitHub](https://github.com/Altinn/altinn-studio/blob/main/src/App/backend/src/Altinn.App.Core/Features/Process/IOnTaskStartingHandler.cs)
 
@@ -115,7 +111,7 @@ public class MyProcessEndedHandler : IOnProcessEndedHandler
 services.AddTransient<IOnProcessEndedHandler, MyProcessEndedHandler>();
 ```
 
-Du kan bare registrere én `IOnProcessEndedHandler`. Med flere starter ikke appen. Hooken har ingen `ShouldRunForTask`, og konteksten har ingen oppgave-ID. Hvilken sluttilstand prosessen nådde, finner du i `context.InstanceDataMutator.Instance.Process.EndEvent`.
+Du kan registrere flere klasser. Se [Registrere flere klasser for samme hook](#registrere-flere-klasser-for-samme-hook). Hooken har ingen `ShouldRunForTask`, og konteksten har ingen oppgave-ID. Hvilken sluttilstand prosessen nådde, finner du i `context.InstanceDataMutator.Instance.Process.EndEvent`.
 
 Hooken kjører før datatyper med `autoDeleteOnProcessEnd` blir slettet, så den ser alle dataene. Er `autoDeleteOnProcessEnd` slått på for hele appen, blir instansen slettet etter at hooken er ferdig.
 
@@ -128,6 +124,16 @@ Feiler hooken, er prosessen likevel avsluttet. Instansen blir værende under beh
 {{% notice info %}}
 `IProcessEnd` fra v8 finnes ikke i v9. Flytt koden til `IOnProcessEndedHandler`, eller til en `IOnTaskEndingHandler` for den siste oppgaven hvis den skal kjøre før avslutningen er lagret. `studioctl app upgrade v9` viser hvilke klasser og registreringer du må flytte.
 {{% /notice %}}
+
+## Registrere flere klasser for samme hook
+
+Svarer flere klasser for samme hook `true` fra `ShouldRunForTask` for en oppgave, kjører appen alle. Registrerer du flere `IOnProcessEndedHandler`, kjører alle når prosessen er avsluttet. Klassene kjører i den rekkefølgen du registrerer dem i `Program.cs`, i det samme steget:
+
+- En klasse ser endringene i skjemadata fra klassene som kjørte før den. Appen lagrer alle endringene samlet når den siste klassen er ferdig uten feil.
+- Feiler en klasse, kjører ikke klassene etter den, og appen lagrer ingen av endringene. Feilmeldingen på steget starter med navnet på klassen som feilet. Et nytt forsøk kjører alle klassene på nytt, fra den første.
+- Alle klassene får samme `StepId`. Kaller to av dem det samme systemet, kan de ikke begge bruke `StepId` alene som nøkkel. Se [Gjøre hooken trygg å kjøre om igjen](#gjøre-hooken-trygg-å-kjøre-om-igjen).
+
+Registrer hver klasse bare én gang for samme hook. Står den samme klassen på to linjer, for eksempel `services.AddTransient<IOnTaskEndingHandler, MyTaskEndHandler>();` to ganger, starter ikke appen.
 
 ## Gjøre hooken trygg å kjøre om igjen
 
@@ -155,7 +161,7 @@ public class CreateCaseOnTaskEnd : IOnTaskEndingHandler
 
 Dette bør du vite om nøkkelen:
 
-- **Hele hooken er ett steg.** Et nytt forsøk kjører hele hooken på nytt, også kallene som lyktes før det som feilet. Gjør hooken flere kall, lager du én nøkkel for hvert kall, for eksempel av `StepId` og et navn på kallet. Da kan mottakerne skille kallene fra hverandre.
+- **Hele hooken er ett steg, også når du har registrert flere klasser for den.** Et nytt forsøk kjører hele steget på nytt, også kallene som lyktes før det som feilet. Gjør steget flere kall, fra én klasse eller flere, lager du én nøkkel for hvert kall, for eksempel av `StepId` og et navn på kallet. Da kan mottakerne skille kallene fra hverandre.
 - **`WorkflowId` er ikke en nøkkel.** Alle stegene i den samme prosessovergangen har samme `WorkflowId`, så verdien skiller ikke ett kall fra et annet.
 - **Et nytt besøk i oppgaven gir en ny `StepId`.** Nøkkelen hindrer bare at det samme steget gjentar kallet. Om kallet skal gå ut på nytt når prosessen kommer tilbake til oppgaven, er en faglig avgjørelse. Skal det ikke det, lagrer hooken i instansdataene at kallet er gjort, gjennom `context.InstanceDataMutator`, og sjekker det før den kaller.
 
@@ -201,5 +207,7 @@ public class MyTaskStartHandler : IOnTaskStartingHandler
 - `RetryStrategy` styrer hvor mange nye forsøk plattformen gjør, og hvor lang pausen mellom dem er. Du kan velge `Exponential`, `Linear` eller `Constant`. `ProcessStepRetryStrategy.None()` slår av nye forsøk.
 
 Felt du ikke setter, får standardverdien.
+
+Kjører flere klasser i det samme steget, bruker steget `StepOptions` fra den første av dem som setter egenskapen, og ser bort fra det de andre setter. `MaxExecutionTime` gjelder da for alle klassene til sammen.
 
 Systemoppgaver har ikke `StepOptions`. I en systemoppgave gir du `ProcessStepOptions` til hvert steg når du setter sammen oppgaven, og standard tidsavbrudd er lengre. Se [Lage en egendefinert systemoppgave]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/custom" >}}#styre-tidsbruk-og-nye-forsøk).
