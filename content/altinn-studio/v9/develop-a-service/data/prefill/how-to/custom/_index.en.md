@@ -88,7 +88,7 @@ The example only fills in fields that are `null`. Replace `DataModel`, `Email` a
 When the workflow engine calls the app, `OnBehalfOf` identifies who started the action. Use `StorageAuthenticationMethod.ServiceOwner()` to look up the profile with a service owner token.
 
 {{< code-title >}}
-App/logic/InstantiationProcessor.cs
+Excerpt from App/logic/InstantiationProcessor.cs
 {{< /code-title >}}
 
 ```csharp

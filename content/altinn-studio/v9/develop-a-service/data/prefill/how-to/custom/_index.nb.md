@@ -50,7 +50,7 @@ Eksempelet fyller bare ut felt som er `null`. Bytt ut `Datamodell`, `Epost` og `
 Når arbeidsflytmotoren kaller appen, viser `OnBehalfOf` hvem som startet handlingen. Bruk `StorageAuthenticationMethod.ServiceOwner()` for å hente profilen med et tjenesteeiertoken.
 
 {{< code-title >}}
-App/logic/InstantiationProcessor.cs
+Utdrag fra App/logic/InstantiationProcessor.cs
 {{< /code-title >}}
 
 ```csharp

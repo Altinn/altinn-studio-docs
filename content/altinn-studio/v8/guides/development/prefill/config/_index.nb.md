@@ -119,5 +119,5 @@ Tabellen viser hva appen fyller ut når noen oppretter skjemaet. Kari eier insta
 Når tjenesteeieren oppretter skjemaet med et tjenesteeiertoken, får appen ingen verdier fra `UserProfile.Email` eller `UserProfile.PhoneNumber`.
 Appen kjører ikke forhåndsutfyllingen på nytt når Kari åpner skjemaet.
 
-Du kan [sende med kontaktopplysningene når du oppretter instansen]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}})
-eller [hente dem fra instanseierens profil i appen]({{< relref "/altinn-studio/v8/guides/development/prefill/custom#instanseierens-profil" >}}).
+Tjenesteeieren kan [sende med kontaktopplysningene når den oppretter instansen]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}})
+eller [la appen hente dem fra instanseierens profil]({{< relref "/altinn-studio/v8/guides/development/prefill/custom#instanseierens-profil" >}}).

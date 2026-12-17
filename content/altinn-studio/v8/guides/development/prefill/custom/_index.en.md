@@ -80,10 +80,13 @@ The app applies the JSON configuration before it runs `DataCreation`.
 
 The example only fills in fields that are `null`. Replace `DataModel`, `Email` and `MobileNumber` with the names in your model.
 
-In v8, `IProfileClient` uses the service owner token from the request that creates the instance.
+This example requires `Altinn.App.Core` 8.6.0 or later for `IAuthenticationContext`.
+In earlier versions, the service owner can [send the contact details when creating the instance]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}}).
+
+`IProfileClient` uses the service owner token from the request that creates the instance.
 
 {{< code-title >}}
-App/logic/InstantiationProcessor.cs
+Excerpt from App/logic/InstantiationProcessor.cs
 {{< /code-title >}}
 
 ```csharp

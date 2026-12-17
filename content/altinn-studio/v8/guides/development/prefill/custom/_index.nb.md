@@ -80,10 +80,13 @@ Appen kjører den JSON-baserte forhåndsutfyllingen før `DataCreation`.
 
 Eksempelet fyller bare ut felt som er `null`. Bytt ut `Datamodell`, `Epost` og `Mobilnummer` med navnene i datamodellen din.
 
-I v8 bruker `IProfileClient` tjenesteeiertokenet fra forespørselen som oppretter instansen.
+Eksempelet bruker `IAuthenticationContext`, som krever `Altinn.App.Core` 8.6.0 eller nyere.
+I eldre versjoner kan tjenesteeieren [sende med kontaktopplysningene i forespørselen som oppretter instansen]({{< relref "/altinn-studio/v8/guides/development/prefill/instantiation" >}}).
+
+`IProfileClient` bruker tjenesteeiertokenet fra forespørselen som oppretter instansen.
 
 {{< code-title >}}
-App/logic/InstantiationProcessor.cs
+Utdrag fra App/logic/InstantiationProcessor.cs
 {{< /code-title >}}
 
 ```csharp
