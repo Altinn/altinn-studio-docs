@@ -79,7 +79,7 @@ Du kan endre miljøene senere ved å klikke på blyantikonet på raden for bot-k
 Når bot-kontoen er klar, lager du en API-nøkkel til den.
 
 1. Klikk på pilen foran bot-kontoen i listen, og klikk på **Legg til ny API-nøkkel**.
-2. Fyll inn
+2. Fyll ut
    - **Navn**: et navn som viser hva nøkkelen er til, for eksempel `deploy api key`
    - **Utløpsdato**: datoen nøkkelen slutter å virke, høyst ett år frem i tid
 3. Klikk på **Legg til**.
@@ -93,7 +93,7 @@ Når bot-kontoen er klar, lager du en API-nøkkel til den.
 {{% notice warning %}}
 Altinn Studio viser nøkkelen bare én gang, fordi Studio ikke lagrer selve nøkkelen. Hvis du lukker vinduet uten å kopiere den, må du slette nøkkelen og lage en ny.
 
-Behandle nøkkelen som et passord. Ikke lim den inn i kode, e-post eller chat. Lagre den som en secret i systemet som skal bruke den.
+Behandle nøkkelen som et passord. Ikke lim den inn i kode, e-post eller chat. Lagre den som en hemmelighet (secret) i systemet som skal bruke den.
 {{% /notice %}}
 
 ## Bruke API-nøkkelen i Gitea Actions
@@ -114,7 +114,7 @@ Du kan lagre nøkkelen på to nivåer:
 - **Organisasjonen**: Alle repositoriene i organisasjonen kan bruke nøkkelen.
 
 {{% notice warning %}}
-Alle som kan endre en arbeidsflyt, kan også bruke secretene arbeidsflyten har tilgang til. Lagrer du nøkkelen i organisasjonen, kan derfor alle med skrivetilgang til et hvilket som helst repositorium i organisasjonen bruke nøkkelen med alle tilgangene til bot-kontoen, for eksempel til å publisere apper til produksjon. Velg organisasjonen bare hvis alle disse skal ha den tilgangen.
+Alle som kan endre en arbeidsflyt, kan også bruke de hemmelighetene som arbeidsflyten har tilgang til. Lagrer du nøkkelen i organisasjonen, kan derfor alle med skrivetilgang til et hvilket som helst repositorium i organisasjonen bruke nøkkelen med alle tilgangene til bot-kontoen. De kan for eksempel publisere apper til produksjon. Velg organisasjonen bare hvis alle disse skal ha den tilgangen.
 {{% /notice %}}
 
 Eksemplene under bruker navnet `ALTINN_STUDIO_API_KEY`. Du kan velge et annet navn, men da må du bruke samme navn i arbeidsflyten.
@@ -125,7 +125,7 @@ Slik lagrer du nøkkelen i repositoriet:
 2. Klikk på **Settings** → **Actions** → **Secrets**.
 3. Klikk på **Add Secret**.
 4. Skriv `ALTINN_STUDIO_API_KEY` som navn, og lim inn API-nøkkelen som verdi.
-5. Lagre secreten.
+5. Lagre hemmeligheten.
 
 Skal hele organisasjonen bruke nøkkelen, gjør du det samme fra innstillingene til organisasjonen i Gitea.
 
@@ -207,7 +207,7 @@ Når arbeidsflyten har publisert appen, viser Altinn Studio bot-kontoen som den 
 
 Nøkkelen slutter å virke på utløpsdatoen. Altinn Studio varsler ikke før det skjer. Lag en ny nøkkel før den gamle går ut, og bytt verdien i secreten i Gitea. Sett gjerne av en påminnelse i kalenderen når du lager nøkkelen.
 
-Når nøkkelen har gått ut, feiler arbeidsflyten, og ingenting blir bygget eller publisert. Versjonen som allerede ligger i miljøet, virker som før, så brukerne merker ingenting. Du ser at arbeidsflyten har feilet, i fanen **Actions** i app-repoet. Dit bør du gå først hvis en ny versjon ikke dukker opp i miljøet.
+Når nøkkelen har gått ut, feiler arbeidsflyten, og ingenting blir bygget eller publisert. Versjonen som allerede ligger i miljøet, virker som før, så brukerne merker ingenting. Du ser at arbeidsflyten har feilet, i fanen **Actions** i app-repoet. Sjekk denne fanen først hvis en ny versjon ikke dukker opp i miljøet.
 
 Hvis du tror at noen uvedkommende har fått tak i nøkkelen, sletter du den med en gang og lager en ny.
 
