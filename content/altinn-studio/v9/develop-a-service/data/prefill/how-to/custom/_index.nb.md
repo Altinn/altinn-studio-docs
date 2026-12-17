@@ -115,7 +115,7 @@ Dette fyller ut feltene `Organisasjon.OrgNr` og `Organisasjon.Navn`.
 
 *Merk at feltnavnene her kun er tenkte eksempler, tilpass til dine behov/data.*
 
-```csharp {hl_lines=[17,18]}
+```csharp {hl_lines=[17,18,19]}
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Altinn.App.Core.Features;
@@ -130,11 +130,9 @@ public class InstantiationProcessor : IInstantiationProcessor
     {
         if (data is Datamodell skjema)
         {
-            skjema.Organisasjon = new Organisasjon
-            {
-                OrgNr = "987654321",
-                Navn = "TestOrganisasjon"
-            };
+            skjema.Organisasjon ??= new Organisasjon();
+            skjema.Organisasjon.OrgNr = "987654321";
+            skjema.Organisasjon.Navn = "TestOrganisasjon";
         }
 
         await Task.CompletedTask;
@@ -148,7 +146,7 @@ Dette fyller ut feltene `Person.Personnr` og `Person.Navn`.
 
 *Merk at feltnavnene her kun er tenkte eksempler, tilpass til dine behov/data.*
 
-```csharp {hl_lines=[17,18]}
+```csharp {hl_lines=[17,18,19]}
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Altinn.App.Core.Features;
@@ -163,11 +161,9 @@ public class InstantiationProcessor : IInstantiationProcessor
     {
         if (data is Datamodell skjema)
         {
-            skjema.Person = new Person
-            {
-                Personnr = "11223345678",
-                Navn = "Test Testesen"
-            };
+            skjema.Person ??= new Person();
+            skjema.Person.Personnr = "11223345678";
+            skjema.Person.Navn = "Test Testesen";
         }
 
         await Task.CompletedTask;

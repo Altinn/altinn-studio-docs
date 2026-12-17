@@ -83,7 +83,7 @@ Alle eksemplene tar utgangspunkt i datamodellen nedenfor:
 
 ### Eksempel: Hent organisasjonsnummer fra Enhetsregisteret (ER)
 
-Dette fyller ut feltet `Organisasjon.Orgnr` med organisasjonsnummeret fra 
+Dette fyller ut feltet `Organisasjon.OrgNr` med organisasjonsnummeret fra 
 Enhetsregisteret:
 
 {{< code-title >}}
@@ -92,7 +92,7 @@ App/models/appModel.prefill.json
 
 ```json
 "ER": {
-  "OrgNumber": "Organisasjon.Orgnr"
+  "OrgNumber": "Organisasjon.OrgNr"
 }
 ```
 

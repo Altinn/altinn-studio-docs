@@ -16,8 +16,8 @@ I begge eksemplene starter du en instans for aktøren med `partyId` 12345. Du ka
 
 Send dataene som en egen del i en `multipart/form-data`-forespørsel:
 
-- Den første delen heter `instance` og sier hvem instansen er for.
-- Den neste delen har samme navn som datatypen, altså `id` i `applicationmetadata.json`. Her heter datatypen `appModel`.
+- Delen som heter `instance`, sier hvem instansen er for.
+- Delen med dataene har samme navn som datatypen, altså `id` i `applicationmetadata.json`. Her heter datatypen `appModel`.
 - Innholdet må følge datamodellen i appen, og rotelementet i XML-en må ha samme navn som i modellen.
 - Innholdstypen må stå i `allowedContentTypes` for datatypen. I nye apper er det `application/xml`.
 

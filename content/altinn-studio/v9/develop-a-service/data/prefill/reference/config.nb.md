@@ -25,7 +25,7 @@ App/models/{datatype-ID}.prefill.json
   "$schema": "https://altinncdn.no/schemas/json/prefill/prefill.schema.v1.json",
   "allowOverwrite": false,
   "ER": {
-    "OrgNumber": "Organisasjon.Orgnr"
+    "OrgNumber": "Organisasjon.OrgNr"
   }
 }
 ```

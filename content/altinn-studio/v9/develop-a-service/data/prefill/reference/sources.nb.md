@@ -28,6 +28,7 @@ Du kan bruke disse feltene:
 - AddressHouseLetter
 - AddressPostalCode
 - AddressCity
+- DateOfDeath
 
 ## Enhetsregisteret (ER)
 
@@ -49,6 +50,7 @@ Du kan bruke disse feltene:
 - BusinessAddress
 - BusinessPostalCode
 - BusinessPostalCity
+- UnitStatus
 
 ## Brukerprofil (UserProfile)
 
@@ -59,7 +61,10 @@ Når tjenesteeieren oppretter skjemaet på vegne av en person via Maskinporten, 
 Du kan bruke disse feltene:
 
 - UserId
+- UserUuid
 - UserName
+- ExternalIdentity
+- IsReserved
 - PhoneNumber
 - Email
 - PartyId
