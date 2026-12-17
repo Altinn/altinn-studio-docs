@@ -28,7 +28,7 @@ CN=Digitaliseringsdirektoratet, O=Digitaliseringsdirektoratet, L=Oslo, C=NO
 ```
 
 Hvis begge deler stemmer, kan du kjøre `.\install.ps1` i samme mappe.
-Hvis du får `NotSigned`, mangler filen en signatur. Ikke kjør skriptet hvis signaturen mangler, er ugyldig eller viser en annen utgiver. Kontakt IT-avdelingen hvis du er usikker.
+Hvis du får `NotSigned`, mangler filen en signatur. Ikke kjør skriptet hvis signaturen mangler, er ugyldig eller viser en annen utgiver.
 
 ## Kontrollere studioctl etter installasjonen
 
@@ -45,7 +45,7 @@ Sjekk at statusen er `Valid` og at utgiveren er den samme som for installasjonss
 
 ## Tillate studioctl på administrerte Windows-maskiner
 
-IT-avdelingen kan tillate at utviklerne oppdaterer studioctl uten å måtte godkjenne hver ny versjon manuelt. Ta utgangspunkt i en signert versjon som virksomheten har godkjent.
+Hvis du administrerer Windows-maskiner, kan du lage regler som lar utviklere oppdatere studioctl uten at du må godkjenne hver ny versjon. Ta utgangspunkt i en signert versjon som virksomheten har godkjent.
 
 ### Avgrense reglene til studioctl
 
@@ -66,6 +66,6 @@ Unngå å bruke sertifikatets fingeravtrykk i regelen. [Microsoft fornyer sertif
 
 ### Teste reglene før utrulling
 
-Prøv reglene i revisjonsmodus på en utviklermaskin med virksomhetens vanlige oppsett. Hvis dere bruker `install.ps1`, må dere også sjekke om reglene for PowerShell tillater skriptet. Skriptet starter `studioctl.exe` fra en midlertidig mappe under installasjonen.
+Prøv reglene i revisjonsmodus på en utviklermaskin med virksomhetens vanlige oppsett. Hvis du bruker `install.ps1`, må du også sjekke om reglene for PowerShell tillater skriptet. Skriptet starter `studioctl.exe` fra en midlertidig mappe under installasjonen.
 
-Installer studioctl, start en app lokalt og prøv `studioctl self update` hvis utviklerne skal kunne oppdatere selv. Før dere tar reglene i bruk, kan dere se i hendelsesloggen hvilke filer Windows ville ha blokkert.
+Installer studioctl, start en app lokalt og prøv `studioctl self update` hvis utviklerne skal kunne oppdatere selv. Før du tar reglene i bruk, kan du se i hendelsesloggen hvilke filer Windows ville ha blokkert.

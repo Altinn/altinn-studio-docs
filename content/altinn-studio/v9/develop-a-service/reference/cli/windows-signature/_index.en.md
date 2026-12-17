@@ -28,7 +28,7 @@ CN=Digitaliseringsdirektoratet, O=Digitaliseringsdirektoratet, L=Oslo, C=NO
 ```
 
 If both checks pass, you can run `.\install.ps1` in the same folder.
-The status `NotSigned` means the file has no signature. Do not run the script if the signature is missing, invalid or from a different publisher. Contact your IT department if you are unsure.
+The status `NotSigned` means the file has no signature. Do not run the script if the signature is missing, invalid or from a different publisher.
 
 ## Check studioctl after installation
 
@@ -45,7 +45,7 @@ Check that the status is `Valid` and the publisher matches the installer.
 
 ## Allow studioctl on managed Windows devices
 
-If you manage software for your organisation, you can let developers update studioctl without approving each new file. Use a signed release your organisation has approved as the reference for your rules.
+If you manage Windows devices, you can set rules that let developers update studioctl without your approval for each new version. Use a signed release your organisation has approved as the reference for your rules.
 
 ### Scope the rules to studioctl
 
