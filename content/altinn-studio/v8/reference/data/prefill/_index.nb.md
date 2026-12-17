@@ -23,7 +23,7 @@ Har man ikke en organisasjon tilgjengelig, hopper appen over ER-feltene og skriv
 Feltet som preutfylles med DSF-data vil kun få en verdi dersom man instansierer på vegne av en person.
 Har man ikke en person tilgjengelig, hopper appen over DSF-feltene og skriver en feil i loggen.
 
-- **UserProfile** henter opplysninger fra Altinn-profilen til den innloggede brukeren som startet handlingen.
+- **UserProfile** henter opplysninger fra Altinn-profilen til brukeren som er innlogget når appen forhåndsutfyller skjemaet.
   Hvis du har valgt felt fra `UserProfile` og bruker et tjenesteeiertoken, hopper appen over disse feltene og logger en feil.
 
 
@@ -38,6 +38,8 @@ kan validere og tilby intellisense for raskere editering.
 `DSF` henter opplysninger om personen som eier instansen.
 Hvis Ola oppretter et skjema på vegne av Kari, henter `DSF` navnet og adressen til Kari.
 Altinn Register fyller ikke ut `DSF.TelephoneNumber` eller `DSF.MobileNumber` for personer.
+
+Tilgjengelige verdier for forhåndsutfylling inkluderer:
 
 - SSN
 - Name
@@ -88,7 +90,7 @@ For en privatperson er `Party.Organization` lik `null`. For en virksomhetsbruker
 Hvis du velger et felt i et objekt som er `null`, kan forhåndsutfyllingen feile.
 Bruk [egen kode]({{< relref "/altinn-studio/v8/guides/development/prefill/custom" >}}) hvis appen må sjekke hvilket objekt som finnes.
 
-Tilgjengelige felt
+Tilgjengelige verdier for forhåndsutfylling inkluderer:
 
 - UserId
 - UserName

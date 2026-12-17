@@ -11,6 +11,8 @@ tags: [needsReview]
 Hvis Ola oppretter et skjema på vegne av Kari, henter `DSF` navnet og adressen til Kari.
 Altinn Register fyller ikke ut `DSF.TelephoneNumber` eller `DSF.MobileNumber` for personer.
 
+Tilgjengelige verdier for forhåndsutfylling inkluderer:
+
 - SSN
 - Name
 - FirstName

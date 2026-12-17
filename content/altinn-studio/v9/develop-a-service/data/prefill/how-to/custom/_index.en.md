@@ -92,6 +92,13 @@ Excerpt from App/logic/InstantiationProcessor.cs
 {{< /code-title >}}
 
 ```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Features.Auth;
+using Altinn.App.Core.Internal.Profile;
+using Altinn.App.Models;
+using Altinn.Platform.Profile.Models;
+using Altinn.Platform.Storage.Interface.Models;
+
 public class InstantiationProcessor(
     IAuthenticationContext auth,
     IProfileClient profiles

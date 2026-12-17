@@ -23,7 +23,7 @@ If no organization is available, the app skips the ER fields and logs an error.
   The field that is prefilled with DSF-data will only have a value if you instantiate on behalf of a person.
   If no person is available, the app skips the DSF fields and logs an error.
 
-- **UserProfile** uses the Altinn profile of the signed-in user who started the action.
+- **UserProfile** uses the Altinn profile of the user who is signed in when the app prefills the form.
   With a service owner token, the app skips the configured `UserProfile` fields and logs an error.
 
 - **QueryParameters** here you can define fields from the datamodel that can be prefilled based on query parameters from the url. Note that this requires custom setup to work, see instructions [here](/en/altinn-studio/v8/guides/development/prefill/config/). 
@@ -39,6 +39,8 @@ to validate and offer intellisense for faster editing.
 `DSF` uses the details of the person who owns the instance.
 If Ola creates a form on behalf of Kari, `DSF` provides Kari's name and address.
 Altinn Register does not supply phone numbers for people through `DSF.TelephoneNumber` or `DSF.MobileNumber`.
+
+Available values for prefill include:
 
 - SSN
 - Name
@@ -89,7 +91,7 @@ For an individual user, `Party.Organization` is `null`. For a business user, `Pa
 Prefill can fail if you select a field in an object that is `null`.
 Use [custom code]({{< relref "/altinn-studio/v8/guides/development/prefill/custom" >}}) if the app needs to check which object is available.
 
-Available fields
+Available values for prefill include:
 
 - UserId
 - UserName

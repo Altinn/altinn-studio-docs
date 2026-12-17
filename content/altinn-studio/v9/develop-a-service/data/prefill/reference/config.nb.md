@@ -24,5 +24,5 @@ forhåndsutfylles med DSF-data får kun en verdi hvis du starter appen på vegne
 
 ## `UserProfile`
 
-`UserProfile` henter opplysninger fra Altinn-profilen til brukeren som startet handlingen.
-Hvis tjenesteeieren eller en systembruker startet handlingen, hopper appen over feltene du har valgt fra `UserProfile` og logger en feil.
+`UserProfile` henter opplysninger fra Altinn-profilen til brukeren som er innlogget når appen forhåndsutfyller skjemaet.
+Hvis tjenesteeieren eller en systembruker oppretter skjemaet eller starter en ny oppgave, hopper appen over feltene du har valgt fra `UserProfile` og logger en feil.
