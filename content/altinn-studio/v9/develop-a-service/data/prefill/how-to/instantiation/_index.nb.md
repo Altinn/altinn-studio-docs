@@ -71,8 +71,10 @@ Content-Type: application/json
 
 Appen hopper over felt som ikke finnes i datamodellen, uten å gi en feilmelding. Kontroller derfor at stiene er riktige.
 
+Du kan ikke fylle ut felt i lister på denne måten, for eksempel `Items[0].Name`. Send i stedet hele skjemaet, eller bruk [egendefinert kode]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/custom" >}}).
+
 ## Bruke HTTP POST sammen med annen forhåndsutfylling
 
-Appen legger først inn dataene du sender. Deretter kjører den forhåndsutfyllingen fra `prefill.json` og til slutt den egendefinerte koden din. Dataene du har sendt, blir stående hvis `allowOverwrite` ikke er `true` i `prefill.json`, og koden din ikke endrer dem.
+Appen legger først inn dataene du sender. Deretter kjører den forhåndsutfyllingen fra `prefill.json` og til slutt den egendefinerte koden din. Dataene du har sendt, blir stående hvis `allowOverwrite` ikke er `true` i `prefill.json`, og koden din ikke endrer dem. Har appen flere `prefill.json`-filer, bør du sette `allowOverwrite` i alle. Se [referansen for prefill.json]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/reference/config" >}}).
 
 Les mer om [å opprette instanser med app-API-et](/nb/api/apps/instances/#create-instance).
