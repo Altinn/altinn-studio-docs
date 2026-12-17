@@ -313,7 +313,7 @@ Du ser ikke disse tekstendringene når du tester appen lokalt, bare i et testmil
 
 Du lager en egendefinert kvittering på samme måte som andre skjemasider.
 
-Du kan også opprette kvitteringen i Altinn Studio. Gå til **Prosess**, klikk på slutthendelsen og velg **Kvittering** og deretter **Opprett din egen kvittering**.
+Du kan også opprette kvitteringen i Altinn Studio. Gå til **Prosess**, klikk på slutthendelsen og velg **Kvittering** og deretter **Opprett din egen kvittering**. Velg datamodellen under **Datamodellfelt**, og klikk på **Opprett**.
 
 Opprett mappen `App/ui/CustomReceipt`. Mappenavnet er fast og forteller appen at den skal bruke layoutene som kvittering. Opprett en `layouts`-mappe og legg til sidene som skal inngå i kvitteringen. Du kan bruke flere sider. Legg i så fall til komponenten `NavigationButtons` på sidene, slik at brukeren kan bla mellom dem.
 
