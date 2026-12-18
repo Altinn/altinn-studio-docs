@@ -353,6 +353,15 @@ namespace Altinn.App.AppLogic.DataProcessing
                         skjema.hovedstad = string.Join(",", country.Capital);
                         skjema.region = country.Region;
                     }
+                    else
+                    {
+                        skjema.hovedstad = skjema.region = string.Empty;
+                    }
+                }
+                else
+                {
+                    skjema.hovedstad = string.Empty;
+                    skjema.region = string.Empty;
                 }
             }
         }
