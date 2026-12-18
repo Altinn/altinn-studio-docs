@@ -23,33 +23,31 @@ Legg til `altinn-appsettings-secret` under b√•de `volumeMounts` og `volumes`. N√
 deployment/values.yaml
 {{< /code-title >}}
 
-```yaml {hl_lines=[8,9,18,19,20]}
-deployment:
+```yaml {hl_lines=[6,7,16,17,18]}
+volumeMounts:
+  - name: datakeys
+    mountPath: /mnt/keys
+  - name: accesstoken
+    mountPath: "/accesstoken"
+  - name: altinn-appsettings-secret
+    mountPath: "/altinn-appsettings-secret"
 
-  volumeMounts:
-    - name: datakeys
-      mountPath: /mnt/keys
-    - name: accesstoken
-      mountPath: "/accesstoken"
-    - name: altinn-appsettings-secret
-      mountPath: "/altinn-appsettings-secret"
+volumes:
+  - name : datakeys
+    persistentVolumeClaim:
+      claimName: keys
+  - name: accesstoken
+    secret:
+      secretName: accesstoken
+  - name: altinn-appsettings-secret
+    secret:
+      secretName: altinn-appsettings-secret
 
-  volumes:
-    - name : datakeys
-      persistentVolumeClaim:
-        claimName: keys
-    - name: accesstoken
-      secret:
-        secretName: accesstoken
-    - name: altinn-appsettings-secret
-      secret:
-        secretName: altinn-appsettings-secret
+readiness:
+  enabled: true
 
-  readiness:
-    enabled: true
-
-  liveness:
-    enabled: true
+liveness:
+  enabled: true
 ```
 
 {{% notice warning %}}
