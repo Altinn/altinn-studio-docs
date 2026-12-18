@@ -48,7 +48,7 @@ Denne instrumenteringen følger [OpenTelemetry sine semantiske konvensjoner](htt
 Altinn.App.Core-biblioteket har mekanismer for manuell instrumentering med standarder for attributtnavn og verdier
 for Altinn-spesifikke data og identifikatorer. Dette gjøres via *Altinn.App.Core.Features.Telemetry*-klassen og extension-metoder på *System.Diagnostics.Activity*.
 
-Appen registrerer bare `Telemetry`-klassen når OpenTelemetry er slått på. Hvis `UseOpenTelemetry` ikke er `true`, får appen en feil når den skal lage en tjeneste som ber om `Telemetry`, som `BringClient` i eksemplene under.
+Appen registrerer bare `Telemetry`-klassen når OpenTelemetry er slått på. Hvis `UseOpenTelemetry` ikke er `true`, får appen en feil når den skal lage en tjeneste som ber om `Telemetry`, for eksempel `BringClient` i eksemplene under.
 
 ## Distribuert sporing (distributed tracing)
 

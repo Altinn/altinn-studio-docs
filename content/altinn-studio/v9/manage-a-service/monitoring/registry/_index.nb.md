@@ -13,7 +13,7 @@ Appen bruker Application Insights SDK som standard. Du slår på OpenTelemetry v
 
 ## Hva er telemetri-registeret?
 
-Dette registeret viser hvilken telemetri (målinger, sporing og logger) som automatisk følger med en Altinn-app. Du trenger ikke å skrive kode for å få tilgang til disse dataene. Når `UseOpenTelemetry` er `true`, samler appen dem inn automatisk mens den kjører.
+Dette registeret viser hvilken telemetri (målinger, sporing og logger) som automatisk følger med en Altinn-app. Du trenger ikke å skrive kode for å få tilgang til disse dataene. Når `UseOpenTelemetry` er `true`, samler appen dem inn mens den kjører.
 
 **Eksempel:** Du kan se hvor mange skjemaer som er sendt inn, hvor lang tid det tok å behandle dem, og om noen feilet underveis – alt uten å måtte legge til ekstra kode.
 
