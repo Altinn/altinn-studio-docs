@@ -1,468 +1,441 @@
 ---
 title: Konsumere API-er i en app
 linktitle: Konsumere
-description: Slik bruker appen API-er som er tilgjengelige via internett
+description: Slik henter appen data fra API-er på internett
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
-ASP.NET Core har gode muligheter til å konsumere API-er.
+Appen kan hente data fra andre API-er, både organisasjonens egne og eksterne. Det er nyttig når skjemaet trenger opplysninger som brukeren ikke skal måtte fylle ut selv.
 
-Dette er nyttig hvis du vil eksponere organisasjonens egne API-er via appen, eller trenger data fra eksterne API-er i appen.
+På denne siden går du gjennom et eksempel der appen henter opplysninger om en virksomhet fra Enhetsregisteret og fyller dem inn i skjemaet.
+Brukeren skriver inn et organisasjonsnummer, og appen fyller ut organisasjonsformen og næringskoden.
+Den samme fremgangsmåten fungerer for andre API-er.
 
-På denne siden går du gjennom et eksempel der du bruker et eksternt, åpent API til å berike skjemadata.
-[Du kan se eksempelappen i sin helhet i Altinn Studio](https://altinn.studio/repos/ttd/consume-api-example).
+{{% notice info %}}
+Skal brukeren bare slå opp en virksomhet og få navnet, trenger du ikke skrive kode.
+Bruk i stedet komponenten [Finn virksomhet (OrganizationLookup)]({{< relref "/altinn-studio/v9/develop-a-service/components/OrganizationLookup" >}}),
+eller [forhåndsutfylling]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill" >}}) hvis du vil hente opplysninger om virksomheten som fyller ut skjemaet.
+Du kan også kombinere dem: Komponenten lagrer organisasjonsnummeret, og koden på denne siden henter resten.
+{{% /notice %}}
 
-Eksempelet bruker [RestCountries v3](https://restcountries.com/#api-endpoints-v3), og det er
-endepunktet `https://restcountries.com/v3.1/name/{country}` som er interessant.
-Dette returnerer et sett med detaljer om landet som er oppgitt.
+## API-et i eksempelet
 
-Du kan studere responsen ved å kalle API-et fra nettleseren: [https://restcountries.com/v3.1/name/Norway](https://restcountries.com/v3.1/name/Norway).
+Eksempelet bruker det åpne API-et til [Enhetsregisteret](https://data.brreg.no/enhetsregisteret/api/dokumentasjon/no/index.html) hos Brønnøysundregistrene.
+API-et krever ingen nøkkel, og endepunktet `https://data.brreg.no/enhetsregisteret/api/enheter/{organisasjonsnummer}` returnerer opplysninger om én virksomhet.
 
-I dette eksempelet skal du berike skjemaet med detaljer om et land som sluttbrukeren har fylt inn.
+Du kan se hva API-et svarer, ved å åpne adressen i nettleseren:
+[https://data.brreg.no/enhetsregisteret/api/enheter/974760673](https://data.brreg.no/enhetsregisteret/api/enheter/974760673).
 
-## Opprette API-modeller
+API-et svarer med statuskode
 
-Hvis API-et du skal bruke er dokumentert med Swagger eller OpenAPI, kan du enkelt generere C#-klasser basert på datamodellen.
-Dette kan du gjøre manuelt eller ved hjelp av verktøy som tilbyr slik generering.
+- `200` og opplysninger om virksomheten når den finnes
+- `404` når ingen virksomhet har organisasjonsnummeret
+- `400` når organisasjonsnummeret ikke har nøyaktig ni siffer
 
-I dette eksempelet er responsobjektet stort, og inneholder langt mer data enn det du trenger.
+Krever API-et ditt en nøkkel eller et token, skal du ikke lagre det i koden.
+Les hvordan du gir appen tilgang til [hemmeligheter]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/secrets" >}}),
+eller hvordan du [integrerer appen med Maskinporten]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten" >}}) hvis API-et krever det.
 
-Her er et lite utsnitt av responsobjektet for Norge.
-```json {linenos=false,hl_lines=[9,10,11,13]}
-[
-	{
-		"name": {
-			"common": "Norway",
-			"official": "Kingdom of Norway",
-			"nativeName": {}
-		},
-		"idd": {},
-		"capital": [
-			"Oslo"
-		],
-		"altSpellings": [],
-		"region": "Europe",
-		"subregion": "Northern Europe",
-		"languages": {},
-		"translations": {},
-		"latlng": [
-			62,
-			10
-		],
-		"landlocked": false,
-		"borders": [],
-		"area": 323802,
-		"demonyms": {},
-		"flag": "🇳🇴",
-		"maps": {},
-		"population": 5379475,
-		"postalCode": {
-			"format": "###",
-			"regex": "^(\\d{4})$"
-		}
-	}
-]
-```
+## Lage API-modeller
 
-I appen ønsker du kun å ta med deg dataene fra de markerte linjene, altså hovedstad og region.
-Du lager et enkelt responsobjekt som kun inneholder de feltene du er interessert i.
+Er API-et dokumentert med OpenAPI (Swagger), kan du generere C#-klasser med et verktøy.
 
-I mappen _App/models_ oppretter du filen `Country.cs`.
+Svaret fra API-et inneholder mye mer enn du trenger. Her er et utdrag av svaret for Brønnøysundregistrene:
 
-```C#
-using System.Collections.Generic;
-
-namespace Altinn.App.models
+```json {linenos=false,hl_lines=[6,10]}
 {
-    public class Country
-    {
-        public List<string> Capital { get; set; }
-        public string Region { get; set; }
-    }
+	"organisasjonsnummer": "974760673",
+	"navn": "REGISTERENHETEN I BRØNNØYSUND",
+	"organisasjonsform": {
+		"kode": "ORGL",
+		"beskrivelse": "Organisasjonsledd",
+		"_links": {}
+	},
+	"naeringskode1": {
+		"kode": "84.110",
+		"beskrivelse": "Generell offentlig administrasjon"
+	},
+	"antallAnsatte": 488,
+	"forretningsadresse": {},
+	"postadresse": {},
+	"hjemmeside": "www.brreg.no",
+	"konkurs": false,
+	"underAvvikling": false,
+	"_links": {}
 }
 ```
 
-`Country`-objektet består av feltene `Capital` og `Region`.
-`Capital` er en liste med strenger, da et land kan ha flere hovedsteder.
+Appen trenger bare dataene på de markerte linjene, altså beskrivelsen av organisasjonsformen og næringskoden.
+Du lager derfor en enkel modell med bare disse feltene.
 
-I dette eksempelet krever ikke API-et et komplekst request-objekt, så du trenger bare den ene modellen.
-Skulle du trenge et request-objekt, kan du opprette dette på samme måte.
+I mappen `App/models` lager du filen `Enhet.cs`:
 
-## Sette opp grensesnitt for klienten
+{{< code-title >}}
+App/models/Enhet.cs
+{{< /code-title >}}
 
-Du bør definere et grensesnitt for klienten som skal kalle API-et.
-Det gjør at du kan bruke styrkene til .NET med dependency injection og håndtere HTTP-klienter effektivt.
+```csharp
+namespace Altinn.App.Models;
 
-I app-repoet oppretter du mappen _App/clients_,
-og i den nye mappen oppretter du filen `ICountryClient.cs`.
-
-Grensesnittet består av én metode `GetCountry` som tar inn en streng og returnerer et _Country_-objekt.
-
-Definer grensesnittet som vist nedenfor.
-
-```C#
-using System.Threading.Tasks;
-
-using Altinn.App.models;
-
-namespace Altinn.App.clients
+public class Enhet
 {
-    public interface ICountryClient
-    {
-        /// <summary>
-        /// Retrieves metadata about the provided country.
-        /// </summary>
-        /// <param name="country">The name of the country</param>
-        /// <returns>A country object</returns>
-        public Task<Country> GetCountry(string country);
-    }
+    public KodeOgBeskrivelse? Organisasjonsform { get; set; }
+    public KodeOgBeskrivelse? Naeringskode1 { get; set; }
+}
+
+public class KodeOgBeskrivelse
+{
+    public string? Kode { get; set; }
+    public string? Beskrivelse { get; set; }
 }
 ```
 
-Returobjektet er omkranset av `Task<...>`. Dette viser at kallet som skal gjøres er asynkront.
+- `Naeringskode1` er merket med `?`, fordi API-et ikke lover at næringskode alltid er med i svaret. Svaret for slettede enheter kan for eksempel mangle næringskode.
+- `Organisasjonsform` er alltid med, men `?` gjør at koden tåler at feltet mangler.
 
-## Implementere klienten
+## Lage et grensesnitt for klienten
 
-Klienten inneholder koden som gjør kallet mot API-et og omformer resultatet til `Country`-modellen
-som funksjonene forventer i retur når de kaller klienten.
+Klienten er klassen som kaller API-et. Et grensesnitt er en fast oppskrift på hvilke metoder klassen skal ha.
+Når klienten har et grensesnitt, kan du registrere den i appen og ta den inn der du trenger den (dependency injection).
+Da tar .NET seg også av HTTP-klientene for deg.
 
-Her ser du hele _Country_-klienten.
+Lag mappen `App/clients`, og legg filen `IEnhetsregisterKlient.cs` i den:
 
-```C#
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http;
+{{< code-title >}}
+App/clients/IEnhetsregisterKlient.cs
+{{< /code-title >}}
+
+```csharp
+using Altinn.App.Models;
+
+namespace Altinn.App.Clients;
+
+public interface IEnhetsregisterKlient
+{
+    /// <summary>
+    /// Henter opplysninger om en virksomhet fra Enhetsregisteret.
+    /// </summary>
+    /// <param name="organisasjonsnummer">Organisasjonsnummeret til virksomheten</param>
+    /// <returns>Virksomheten, eller null hvis den ikke finnes</returns>
+    Task<Enhet?> HentEnhet(string organisasjonsnummer);
+}
+```
+
+Grensesnittet har én metode, `HentEnhet`, som tar inn et organisasjonsnummer og returnerer et `Enhet`-objekt.
+
+- `Task<...>` betyr at kallet er asynkront.
+- Spørsmålstegnet i `Enhet?` betyr at metoden kan returnere `null`, for eksempel hvis ingen virksomhet har organisasjonsnummeret.
+
+## Lage klienten
+
+Klienten kaller API-et og gjør om svaret til en `Enhet`-modell. Her er hele klienten:
+
+{{< code-title >}}
+App/clients/EnhetsregisterKlient.cs
+{{< /code-title >}}
+
+```csharp
+using System.Net;
 using System.Text.Json;
-using System.Threading.Tasks;
-
-using Altinn.App.models;
-
+using Altinn.App.Models;
 using Microsoft.Extensions.Logging;
 
-namespace Altinn.App.clients
+namespace Altinn.App.Clients;
+
+public class EnhetsregisterKlient : IEnhetsregisterKlient
 {
-    public class CountryClient : ICountryClient
+    private readonly HttpClient _client;
+    private readonly ILogger<EnhetsregisterKlient> _logger;
+    private readonly JsonSerializerOptions _serializerOptions;
+
+    public EnhetsregisterKlient(HttpClient client, ILogger<EnhetsregisterKlient> logger)
     {
-        private readonly HttpClient _client;
-        private readonly ILogger<ICountryClient> _logger;
-        private readonly JsonSerializerOptions _serializerOptions;
+        _logger = logger;
 
-        public CountryClient(HttpClient client, ILogger<ICountryClient> logger)
+        _client = client;
+        _client.BaseAddress = new Uri("https://data.brreg.no/enhetsregisteret/api/");
+
+        _serializerOptions = new()
         {
-            _logger = logger;
-
-            _client = client;
-            _client.BaseAddress = new Uri("https://restcountries.com/v3.1");
-
-            _serializerOptions = new()
-            {
-                PropertyNameCaseInsensitive = true
-            };
-        }
-
-        public async Task<Country> GetCountry(string country)
-        {
-            string query = $"name/{country}";
-
-            HttpResponseMessage res = await _client.GetAsync(query);
-
-            if (res.IsSuccessStatusCode)
-            {
-                string resString = await res.Content.ReadAsStringAsync();
-
-                List<Country> countryResponse = JsonSerializer.Deserialize<List<Country>>(resString, _serializerOptions);
-
-                return countryResponse.Any() ? countryResponse.First() : null;
-            }
-            else
-            {
-                _logger.LogError("Retrieving country {country} failed with status code {statusCode}", country, res.StatusCode);
-                return null;
-            }
-        }
+            PropertyNameCaseInsensitive = true
+        };
     }
-}
 
-```
-
-Øverst i filen finner du referanser til alle navneområder som klassen er avhengig av.
-
-```cs
-using System;
-using System.Linq;
-using System.Net.Http;
-using System.Text.Json;
-using System.Threading.Tasks;
-
-using Altinn.App.models;
-
-using Microsoft.Extensions.Logging;
-```
-
-Deretter defineres klassen og hvilket grensesnitt den arver fra.
-
-```cs
-public class CountryClient : ICountryClient
-```
-
-I klassen er det tre private objekter `_client`, `_logger` og `_serializerOptions`.
-
-```cs
-private readonly HttpClient _client;
-private readonly ILogger<ICountryClient> _logger;
-private readonly JsonSerializerOptions _serializerOptions;
-```
-
-Understrek foran navnet er kun en navnekonvensjon og har ingen effekt.
-- `_client` får en HTTP-klient i konstruktøren
-- `_logger` får en logger i konstruktøren slik at du kan logge feilmeldinger og annet i klassen
-- `_serializerOptions` opprettes og konfigureres i konstruktøren for å kunne deserialisere responsen fra API-et
-
-Neste steg er å definere konstruktøren.
-
-```cs
-public CountryClient(HttpClient client, ILogger<ICountryClient> logger)
-{
-      _logger = logger;
-      _client = client;
-      _client.BaseAddress = new Uri("https://restcountries.com/v3.1");
-
-      _serializerOptions = new()
-      {
-          PropertyNameCaseInsensitive = true
-      };
-}
-```
-
-Objekter som kommer inn i konstruktøren får sine verdier, og andre objekter opprettes.
-Skulle du ha behov for å bruke en av de andre tjenestene som er registrert i appen, sender du den
-inn i konstruktøren og oppretter et privat objekt for å kunne ta det i bruk i klassen, slik som gjort
-med `_logger` eller `_client`.
-
-Lenger ned i klassen finner du metoden `GetCountry`.
-
-```cs
-public async Task<Country> GetCountry(string country)
-{
-    string query = $"name/{country}";
-    HttpResponseMessage res = await _client.GetAsync(query);
-
-    if (res.IsSuccessStatusCode)
+    public async Task<Enhet?> HentEnhet(string organisasjonsnummer)
     {
+        // API-et godtar bare organisasjonsnumre med nøyaktig ni siffer
+        if (organisasjonsnummer.Length != 9 || !organisasjonsnummer.All(char.IsAsciiDigit))
+        {
+            return null;
+        }
+
+        HttpResponseMessage res = await _client.GetAsync($"enheter/{organisasjonsnummer}");
+
+        if (res.StatusCode == HttpStatusCode.NotFound)
+        {
+            return null;
+        }
+
+        if (!res.IsSuccessStatusCode)
+        {
+            _logger.LogError(
+                "Henting av enhet {Organisasjonsnummer} feilet med statuskode {StatusCode}",
+                organisasjonsnummer,
+                res.StatusCode);
+            return null;
+        }
+
         string resString = await res.Content.ReadAsStringAsync();
+        Enhet? enhet = JsonSerializer.Deserialize<Enhet>(resString, _serializerOptions);
 
-        List<Country> countryResponse = JsonSerializer.Deserialize<List<Country>>(resString, _serializerOptions);
-
-        return countryResponse.Any() ? countryResponse.First() : null;
-    }
-    else
-    {
-        _logger.LogError("Retrieving country {country} failed with status code {statusCode}", country, res.StatusCode);
-        return null;
+        return enhet;
     }
 }
 ```
 
-Her sjekker du om statuskoden på API-kallet er en suksess-kode, før du deserialiserer og returnerer objektet.
-Hvis det ikke er en suksess-statuskode, logger du en feil og returnerer null.
+Slik fungerer klienten:
 
-## Registrere klienten i appen
+- Konstruktøren får en `HttpClient` og en logger fra appen. Den setter grunnadressen til API-et og sier at feltnavnene i JSON-svaret ikke skiller mellom store og små bokstaver.
+- Grunnadressen må slutte med `/`. Uten skråstreken bytter `enheter/...` ut den siste delen av adressen, og appen kaller `https://data.brreg.no/enhetsregisteret/enheter/...` i stedet for `https://data.brreg.no/enhetsregisteret/api/enheter/...`.
+- `HentEnhet` kaller ikke API-et hvis organisasjonsnummeret ikke har ni siffer. Brukeren kan ha skrevet bare en del av nummeret.
+- Finner ikke API-et virksomheten, returnerer klienten `null`.
+- Svarer API-et med en annen feil, logger klienten feilen og returnerer `null`.
 
-Når grensesnitt og klient er implementert, kan du registrere den i _App/Program.cs_ (.NET&nbsp;6) eller i _App/Startup.cs_ (.NET&nbsp;5) for bruk i appen.
+Trenger klienten andre tjenester som er registrert i appen, tar du dem inn i konstruktøren på samme måte som loggeren.
 
-I `Program.cs`-klassen legger du til kodelinjen nedenfor.
-I tillegg må du legge til `using Altinn.App.clients;` og `using Altinn.App.AppLogic.DataProcessing;` øverst i filen.
+## Bruke klienten når brukeren lagrer
+
+Appen skal fylle ut organisasjonsform og næringskode når brukeren har skrevet inn et organisasjonsnummer.
+Det gjør du med en klasse som tar i bruk grensesnittet `IDataWriteProcessor`. Appen kaller klassen hver gang den lagrer skjemadata.
+Les mer om når appen kaller klassen, på siden
+[Endre skjemadata automatisk]({{< relref "/altinn-studio/v9/develop-a-service/data/dataprocessing" >}}).
+
+I eksempelet heter datamodellen `Skjema` og har feltene `Organisasjonsnummer`, `Organisasjonsform` og `Naeringskode`.
+Bytt ut navnene med klassen og feltene i din egen datamodell.
+
+{{< code-title >}}
+App/logic/EnhetProsessor.cs
+{{< /code-title >}}
+
+```csharp
+using Altinn.App.Clients;
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Models;
+using Altinn.App.Models;
+using Altinn.App.Models.Skjema; // Navnerommet til datamodellen din
+
+namespace Altinn.App.Logic;
+
+public class EnhetProsessor(IEnhetsregisterKlient enhetsregisterKlient) : IDataWriteProcessor
+{
+    public async Task ProcessDataWrite(
+        IInstanceDataMutator instanceDataMutator,
+        string taskId,
+        DataElementChanges changes,
+        string? language)
+    {
+        foreach (FormDataChange change in changes.FormDataChanges)
+        {
+            if (change.Type == ChangeType.Deleted
+                || change.CurrentFormData is not Skjema skjema)
+            {
+                continue;
+            }
+
+            // Slå bare opp når brukeren har endret organisasjonsnummeret
+            if (change.PreviousFormData is Skjema forrige
+                && skjema.Organisasjonsnummer == forrige.Organisasjonsnummer)
+            {
+                continue;
+            }
+
+            Enhet? enhet = string.IsNullOrWhiteSpace(skjema.Organisasjonsnummer)
+                ? null
+                : await enhetsregisterKlient.HentEnhet(skjema.Organisasjonsnummer.Trim());
+
+            skjema.Organisasjonsform = enhet?.Organisasjonsform?.Beskrivelse;
+            skjema.Naeringskode = enhet?.Naeringskode1?.Kode;
+        }
+    }
+}
+```
+
+Appen kaller prosessoren hver gang brukeren endrer et felt i skjemaet.
+Derfor sammenligner prosessoren `CurrentFormData` med `PreviousFormData` og kaller bare API-et når brukeren faktisk har endret organisasjonsnummeret.
+Finner ikke appen virksomheten, tømmer prosessoren feltene, slik at brukeren ikke ser opplysninger om en annen virksomhet.
+
+Du endrer modellobjektet direkte. Metoden returnerer ingenting, og appen finner selv ut hva du har endret.
+
+## Registrere klienten og prosessoren
+
+Registrer klienten og prosessoren i `RegisterCustomAppServices` i `App/Program.cs`.
+Legg også til `using Altinn.App.Clients;` og `using Altinn.App.Logic;` øverst i filen.
 
 {{< code-title >}}
 App/Program.cs
 {{< /code-title >}}
 
-```C#
+```csharp
 void RegisterCustomAppServices(IServiceCollection services, IConfiguration config, IWebHostEnvironment env)
 {
-    services.AddHttpClient<ICountryClient, CountryClient>();
-    services.AddTransient<IDataProcessor, CountryDataProcessor>();
-    // Register your apps custom service implementations here.
+    services.AddHttpClient<IEnhetsregisterKlient, EnhetsregisterKlient>();
+    services.AddTransient<IDataWriteProcessor, EnhetProsessor>();
 }
 ```
 
-## Bruke klient i app-logikk
+`AddHttpClient` registrerer klienten og gir den en `HttpClient` som .NET styrer.
+Fordi både klienten og prosessoren er registrert i appen, får `EnhetProsessor` en `IEnhetsregisterKlient` i konstruktøren uten at du lager den selv.
 
-For å berike skjemadata lager du en klasse som implementerer `IDataProcessor`-grensesnittet.
+## Hente data i en stateless app
 
-Opprett filen _App/logic/DataProcessing/CountryDataProcessor.cs_:
+En stateless app lagrer ikke data, så appen kaller ikke `IDataWriteProcessor`.
+Bruk i stedet `ProcessDataRead` i grensesnittet `IDataProcessor`. Appen kjører metoden hver gang den henter skjemadata, også når brukeren endrer noe i skjemaet.
 
-```cs
-using System;
-using System.Threading.Tasks;
-using Altinn.App.clients;
-using Altinn.App.models;
+{{< code-title >}}
+App/logic/EnhetDataProsessor.cs
+{{< /code-title >}}
+
+```csharp
+using Altinn.App.Clients;
+using Altinn.App.Core.Features;
+using Altinn.App.Models;
+using Altinn.App.Models.Skjema; // Navnerommet til datamodellen din
 using Altinn.Platform.Storage.Interface.Models;
 
-namespace Altinn.App.AppLogic.DataProcessing
+namespace Altinn.App.Logic;
+
+public class EnhetDataProsessor(IEnhetsregisterKlient enhetsregisterKlient) : IDataProcessor
 {
-    public class CountryDataProcessor : IDataProcessor
+    public async Task ProcessDataRead(Instance instance, Guid? dataId, object data, string? language)
     {
-        private readonly ICountryClient _countryClient;
-
-        public CountryDataProcessor(ICountryClient countryClient)
+        if (data is not Skjema skjema)
         {
-            _countryClient = countryClient;
+            return;
         }
 
-        public async Task<bool> ProcessDataWrite(Instance instance, Guid? dataId, object data)
-        {
-            if (data.GetType() == typeof(skjema))
-            {
-                skjema skjema = (skjema)data;
-                if (!string.IsNullOrEmpty(skjema.land))
-                {
-                    Country country = await _countryClient.GetCountry(skjema.land.Trim());
+        Enhet? enhet = string.IsNullOrWhiteSpace(skjema.Organisasjonsnummer)
+            ? null
+            : await enhetsregisterKlient.HentEnhet(skjema.Organisasjonsnummer.Trim());
 
-                    if (country != null)
-                    {
-                        skjema.hovedstad = string.Join(",", country.Capital);
-                        skjema.region = country.Region;
-                    }
-                    else
-                    {
-                        skjema.hovedstad = skjema.region = string.Empty;
-                    }
+        skjema.Organisasjonsform = enhet?.Organisasjonsform?.Beskrivelse;
+        skjema.Naeringskode = enhet?.Naeringskode1?.Kode;
+    }
 
-                    return true;
-                }
-                else
-                {
-                    skjema.hovedstad = string.Empty;
-                    skjema.region = string.Empty;
-                }
-            }
-            return await Task.FromResult(false);
-        }
-
-        public async Task<bool> ProcessDataRead(Instance instance, Guid? dataId, object data)
-        {
-            if (data.GetType() == typeof(skjema))
-            {
-                skjema skjema = (skjema)data;
-                if (!string.IsNullOrEmpty(skjema.land))
-                {
-                    Country country = await _countryClient.GetCountry(skjema.land.Trim());
-
-                    if (country != null)
-                    {
-                        skjema.hovedstad = string.Join(",", country.Capital);
-                        skjema.region = country.Region;
-                    }
-
-                    return true;
-                }
-            }
-            return await Task.FromResult(false);
-        }
+    public Task ProcessDataWrite(Instance instance, Guid? dataId, object data, object? previousData, string? language)
+    {
+        return Task.CompletedTask;
     }
 }
 ```
 
-{{%notice warning%}}
-**MERK**: Stateless apps kaller ikke på ProcessDataWrite. Bruk ProcessDataRead for stateless apps.
-{{%/notice%}}
+Registrer prosessoren i `App/Program.cs` sammen med klienten:
 
-Merk at `ICountryClient` sendes inn i konstruktøren til `CountryDataProcessor`. Dette fungerer fordi begge er registrert i dependency injection-systemet i Program.cs.
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
 
-## Mellomlagre responsdata
+```csharp
+void RegisterCustomAppServices(IServiceCollection services, IConfiguration config, IWebHostEnvironment env)
+{
+    services.AddHttpClient<IEnhetsregisterKlient, EnhetsregisterKlient>();
+    services.AddTransient<IDataProcessor, EnhetDataProsessor>();
+}
+```
 
-En ulempe med eksempelet slik det står nå, er at appen gjør et kall mot endepunktet for å hente ut data
-hver gang skjemaet blir lagret.
+## Mellomlagre svarene
 
-Et lands hovedstad og region endrer seg sjelden. Har du hentet informasjon om Norge, kan du mellomlagre denne i appen
-i en periode, så slipper du å gjøre kallet igjen.
+Organisasjonsform og næringskode endrer seg sjelden, så appen kan ta vare på svaret en stund i stedet for å kalle API-et hver gang.
 
-Her ser du hele koden. Du trenger bare å endre i _CountryClient.cs_.
+Appen har allerede en minnebuffer (`IMemoryCache`), så du trenger ikke registrere noe nytt. Du endrer bare `EnhetsregisterKlient.cs`:
 
-```cs
-using Altinn.App.models;
+{{< code-title >}}
+App/clients/EnhetsregisterKlient.cs
+{{< /code-title >}}
 
+```csharp
+using System.Net;
+using System.Text.Json;
+using Altinn.App.Models;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http;
-using System.Text.Json;
-using System.Threading.Tasks;
+namespace Altinn.App.Clients;
 
-namespace Altinn.App.clients
+public class EnhetsregisterKlient : IEnhetsregisterKlient
 {
-    public class CountryClient : ICountryClient
+    private readonly HttpClient _client;
+    private readonly ILogger<EnhetsregisterKlient> _logger;
+    private readonly JsonSerializerOptions _serializerOptions;
+    private readonly IMemoryCache _memoryCache;
+    private readonly MemoryCacheEntryOptions _cacheOptions;
+
+    public EnhetsregisterKlient(HttpClient client, ILogger<EnhetsregisterKlient> logger, IMemoryCache memoryCache)
     {
-        private readonly HttpClient _client;
-        private readonly ILogger<ICountryClient> _logger;
-        private readonly JsonSerializerOptions _serializerOptions;
-        private readonly IMemoryCache _memoryCache;
-        private readonly MemoryCacheEntryOptions _cacheOptions;
+        _logger = logger;
 
-        public CountryClient(HttpClient client, ILogger<ICountryClient> logger, IMemoryCache memoryCache)
+        _client = client;
+        _client.BaseAddress = new Uri("https://data.brreg.no/enhetsregisteret/api/");
+
+        _serializerOptions = new()
         {
-            _logger = logger;
+            PropertyNameCaseInsensitive = true
+        };
 
-            _client = client;
-            _client.BaseAddress = new Uri("https://restcountries.com/v3.1/");
+        _memoryCache = memoryCache;
+        _cacheOptions = new()
+        {
+            AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(24)
+        };
+    }
 
-            _serializerOptions = new()
-            {
-                PropertyNameCaseInsensitive = true
-            };
-
-            _memoryCache = memoryCache;
-            _cacheOptions = new()
-            {
-                AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(24)
-            };
+    public async Task<Enhet?> HentEnhet(string organisasjonsnummer)
+    {
+        // API-et godtar bare organisasjonsnumre med nøyaktig ni siffer
+        if (organisasjonsnummer.Length != 9 || !organisasjonsnummer.All(char.IsAsciiDigit))
+        {
+            return null;
         }
 
-        public async Task<Country> GetCountry(string country)
+        string cacheKey = "Enhet_" + organisasjonsnummer;
+
+        // Returner virksomheten fra minnebufferen hvis den finnes der
+        if (_memoryCache.TryGetValue(cacheKey, out Enhet? lagretEnhet))
         {
-            string uniqueCacheKey = "Country_" + country;
-
-            // Check if country is present in cache, if so return from cache
-            if (_memoryCache.TryGetValue(uniqueCacheKey, out Country outputCountry))
-            {
-                return outputCountry;
-            }
-
-            string query = $"name/{country}";
-
-            HttpResponseMessage res = await _client.GetAsync(query);
-
-            if (res.IsSuccessStatusCode)
-            {
-                string resString = await res.Content.ReadAsStringAsync();
-
-                List<Country> countryResponse = JsonSerializer.Deserialize<List<Country>>(resString, _serializerOptions);
-
-                if (countryResponse.Any())
-                {
-                    outputCountry = countryResponse.First();
-
-                    // Add response country to cache
-                    _memoryCache.Set(uniqueCacheKey, outputCountry, _cacheOptions);
-                    return outputCountry;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-            else
-            {
-                _logger.LogError("Retrieving country {country} failed with status code {statusCode}", country, res.StatusCode);
-                return null;
-            }
+            return lagretEnhet;
         }
+
+        HttpResponseMessage res = await _client.GetAsync($"enheter/{organisasjonsnummer}");
+
+        if (res.StatusCode == HttpStatusCode.NotFound)
+        {
+            return null;
+        }
+
+        if (!res.IsSuccessStatusCode)
+        {
+            _logger.LogError(
+                "Henting av enhet {Organisasjonsnummer} feilet med statuskode {StatusCode}",
+                organisasjonsnummer,
+                res.StatusCode);
+            return null;
+        }
+
+        string resString = await res.Content.ReadAsStringAsync();
+        Enhet? enhet = JsonSerializer.Deserialize<Enhet>(resString, _serializerOptions);
+
+        if (enhet is not null)
+        {
+            // Ta vare på virksomheten i minnebufferen i 24 timer
+            _memoryCache.Set(cacheKey, enhet, _cacheOptions);
+        }
+
+        return enhet;
     }
 }
 ```
+
+Klienten ser først etter virksomheten i minnebufferen. Finner den den ikke, kaller den API-et og tar vare på svaret i 24 timer.
+Velg en tid som passer for dataene du henter. Jo lenger appen tar vare på svaret, jo større er sjansen for at brukeren ser utdaterte opplysninger.
+
+Minnebufferen ligger i minnet til appen. Starter appen på nytt, tømmer den bufferen. Kjører appen i flere kopier, har hver kopi sin egen buffer.
