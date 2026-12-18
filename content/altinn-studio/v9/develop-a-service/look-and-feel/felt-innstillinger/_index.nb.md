@@ -1,13 +1,12 @@
 ---
 title: Innstillinger for felt
-linktitle: Innstillinger
-description: Slik skjuler du etiketten for valgfrie felt, setter en tegngrense og tilpasser automatisk lagring
+description: Slik velger du hvordan appen markerer påkrevde og valgfrie felt, setter en tegngrense og tilpasser automatisk lagring
 tags: [Reviewed]
 ---
 
-Du kan sette disse innstillingene i Altinn Studio Designer, under **Innhold** i innstillingene for komponenten, eller direkte i layoutfilen. Eksemplene under viser layoutfilen.
+Innstillingene på komponentene kan du sette i Altinn Studio Designer, under **Innhold** i innstillingene for komponenten, eller direkte i layoutfilen. Eksemplene under viser layoutfilen. Hvordan appen markerer påkrevde felt, velger du i `Settings.json`.
 
-## Skjule etiketten for valgfrie felt
+## Slik markerer appen påkrevde og valgfrie felt
 
 Appen merker alle felt som enten påkrevde eller valgfrie, slik at det er tydelig for brukerne hva de må fylle ut og hva de kan hoppe over:
 
@@ -18,6 +17,10 @@ Appen merker alle felt som enten påkrevde eller valgfrie, slik at det er tydeli
 ![Fødselsnummer med etiketten Må fylles ut](./required.png "Påkrevd felt")
 
 ![Fødselsnummer med etiketten Valgfritt](./optional-default.png "Valgfritt felt")
+
+Vi anbefaler at du beholder denne markeringen. Når hvert felt sier om det må fylles ut eller er valgfritt, er det ingen tvil for brukerne om hva de må svare på.
+
+## Skjule etiketten for valgfrie felt
 
 Vil du skjule etiketten **Valgfritt** på et felt, setter du `optionalIndicator` til `false` i `labelSettings` på komponenten i layoutfilen:
 
@@ -37,9 +40,39 @@ App/ui/{taskId}/layouts/{page}.json
 
 ![Fødselsnummer uten etikett](./optional-hidden.png "Valgfritt felt der etiketten er skjult")
 
-Vil du skjule etiketten i hele appen eller i en hel oppgave, kan du [sette `hideOptionalIndicator` i `Settings.json`]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings#skjule-etiketten-for-valgfrie-felt" >}}). Innstillingen på komponenten gjelder fortsatt foran denne.
+Vil du skjule etiketten i hele appen eller i en hel oppgave, setter du `hideOptionalIndicator` til `true` i `Settings.json`. Eksempelet under gjelder for hele appen:
 
-Du kan ikke skjule **Må fylles ut** på et påkrevd felt.
+{{< code-title >}}
+App/ui/Settings.json
+{{< /code-title >}}
+
+```json
+{
+  "hideOptionalIndicator": true
+}
+```
+
+Skal innstillingen bare gjelde én oppgave eller ett underskjema, legger du den under `pages` i `Settings.json` i mappen til oppgaven eller underskjemaet. [Slik overstyrer du innstillinger for en oppgave]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings#overstyr-innstillinger-for-en-oppgave" >}}). Innstillingen på komponenten gjelder foran `hideOptionalIndicator`.
+
+## Markere påkrevde felt med stjerne
+
+Du kan ikke skjule at et felt er påkrevd, men du kan bytte ut etiketten med en stjerne. Som standard får påkrevde felt etiketten **Må fylles ut**. Det tilsvarer `requiredIndicatorStyle` med verdien `tag`. Vil du heller markere dem med `*` etter ledeteksten, setter du `requiredIndicatorStyle` til `asterisk` i `Settings.json`. Da viser appen også et banner øverst på hver side som har påkrevde felt: «Felter som må fylles ut, er markert med *».
+
+Du kan velge markeringen for hele appen eller for en oppgave, men ikke for enkeltfelt. Eksempelet under gjelder for hele appen:
+
+{{< code-title >}}
+App/ui/Settings.json
+{{< /code-title >}}
+
+```json
+{
+  "requiredIndicatorStyle": "asterisk"
+}
+```
+
+Skal innstillingen bare gjelde én oppgave eller ett underskjema, legger du den under `pages` i `Settings.json` i mappen til oppgaven eller underskjemaet. [Slik overstyrer du innstillinger for en oppgave]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings#overstyr-innstillinger-for-en-oppgave" >}}).
+
+Vil du bruke en annen tekst i banneret, legger du inn tekstnøkkelen `form_filler.required_description` med en egen tekst i tekstfilene til appen.
 
 ## Aktivere tegngrense
 

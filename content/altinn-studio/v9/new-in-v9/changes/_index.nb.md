@@ -346,12 +346,12 @@ Oppgraderingen gjør disse endringene for deg:
 - Knappetekstene i `RepeatingGroup` har fått nye navn i camelCase under `textResourceBindings`, for eksempel `addButton` i stedet for `add_button`. Det gjelder `addButton`, `addButtonFull`, `saveButton`, `saveAndNextButton`, `editButtonOpen`, `editButtonClose`, `paginationNextButton`, `paginationBackButton`, `multipageNextButton` og `multipageBackButton`.
 - Datamodellkoblingene i `PersonLookup` og `OrganizationLookup` har fått nye navn i camelCase, uten prefiksene `person_lookup_`, `organization_lookup_` og `organisation_lookup_`. I `PersonLookup` heter de nå `ssn`, `fullName`, `firstName`, `middleName` og `lastName`. Legg merke til at `person_lookup_name` har blitt til `fullName`. I `OrganizationLookup` heter de `orgnr` og `name`.
 - Appen merker nå alle felt som enten påkrevde eller valgfrie og viser **Valgfritt** som standard. Derfor fjerner oppgraderingen `"optionalIndicator": true` fra `labelSettings` i layoutfilene. Se [Skjemaene er lettere å lese og fylle ut]({{< relref "/altinn-studio/v9/new-in-v9#skjemaene-er-lettere-å-lese-og-fylle-ut" >}}).
-- Appen viser ikke lenger banneret om påkrevde felt, så oppgraderingen fjerner teksten `form_filler.required_description` fra tekstfilene. Den fjerner også `form_filler.required_label` hvis verdien er `*`.
+- Påkrevde felt har nå den innebygde etiketten **Må fylles ut**, så oppgraderingen fjerner `form_filler.required_label` fra tekstfilene og gir en advarsel med teksten den fjernet. Den beholder `form_filler.required_description`, fordi appen viser den i banneret når du [markerer påkrevde felt med stjerne]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/felt-innstillinger#markere-påkrevde-felt-med-stjerne" >}}).
 
 Dette må du se på selv:
 
 - **Tilbakeknappen.** `NavigationButtons` viser nå tilbakeknappen som standard. Tidligere måtte du slå den på selv. Oppgraderingen legger ikke til `"showBackButton": false` for deg, så vil du skjule knappen, må du sette det selv.
-- **Egen tekst for påkrevde felt.** Har du skrevet en annen tekst enn `*` i `form_filler.required_label`, beholder oppgraderingen den og gir en advarsel, slik at du kan vurdere ordlyden.
+- **Stjerne på påkrevde felt.** Påkrevde felt har nå etiketten **Må fylles ut** i stedet for `*`. Vil du beholde `*` og banneret, må du sette `requiredIndicatorStyle` til `asterisk` selv.
 
 ## Lenker og API-et til appen
 

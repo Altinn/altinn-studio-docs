@@ -114,6 +114,7 @@ Dette er innstillingene du har tilgjengelig:
 | excludeFromPdf        | Array   | Sider som appen ikke tar med i PDF-en.                                                                                         |
 | expandedWidth         | Boolean | Se [Utvidet skjemabredde](#utvidet-skjemabredde)                                                                               |
 | hideOptionalIndicator | Boolean | Se [Innstillinger for sider og oppgaver]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings" >}}#skjule-etiketten-for-valgfrie-felt) |
+| requiredIndicatorStyle | String | Se [Innstillinger for sider og oppgaver]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings" >}}#markere-påkrevde-felt-med-stjerne) |
 | autoSaveBehavior      | String  | Se [Innstillinger for sider og oppgaver]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings" >}}#automatisk-lagring) |
 | navigationTitle       | String eller uttrykk | Se [Innstillinger for sider og oppgaver]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings" >}}#visning-og-navigasjon) |
 | taskNavigation        | Array   | Se [Navigasjon]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider/navigasjon" >}}#vise-prosess-og-oppgaver-i-navigasjonsmenyen) |
