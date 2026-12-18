@@ -242,7 +242,7 @@ og instrumenterer slik at vi får målinger for hvor ofte cachen blir benyttet. 
 - **Singleton:** En tjeneste som bare opprettes én gang og gjenbrukes
 - **Cache:** Et midlertidig lager som husker resultater for å unngå å gjøre samme oppslag flere ganger
 
-{{< highlight csharp "linenos=false,hl_lines=5 12 22-24 35-49 62" >}}
+{{< highlight csharp "linenos=false,hl_lines=5 12 22-24 35-51 64" >}}
 internal static class BringClientDI
 {
     public static IServiceCollection AddBringClient(this IServiceCollection services)
@@ -283,6 +283,8 @@ internal sealed class BringClient(
             if (result is null)
                 throw new Exception("Null value was cached");
             tag = new KeyValuePair<string, object?>("cache.hit", "true");
+            activity?.SetTag(tag.Key, tag.Value);
+            _counter.Add(1, tag);
             return result;
         }
         else
