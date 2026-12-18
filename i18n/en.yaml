@@ -234,3 +234,7 @@
   translation: Close the menu
 - id: docs-back-to
   translation: "Back to {{ .Label }}"
+- id: docs-prev
+  translation: Previous
+- id: docs-next
+  translation: Next
