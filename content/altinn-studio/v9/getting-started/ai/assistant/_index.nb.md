@@ -42,7 +42,11 @@ Når **Tillat endringer** er av, fungerer assistenten som en chatbot og svarer u
 
 Når **Tillat endringer** er på, gjør assistenten endringer i appen ut fra instruksjonene dine. Jo tydeligere instruksjonene er, desto bedre blir resultatet.
 
-Assistenten lagrer alle endringene i en egen gren. Du må flette grenen inn i `master`-grenen før du kan publisere endringene. [Slik jobber du med grener i Altinn Studio]({{< relref "/altinn-studio/v9/getting-started/development/branching" >}}).
+Assistenten jobber med appen slik du har den i Altinn Studio, også med endringer du ikke har delt. Når assistenten er ferdig, ligger endringene i grenen du står i, men de er ikke delt ennå. Du ser over og deler dem [på samme måte som dine egne endringer]({{< relref "/altinn-studio/v9/getting-started/development/basic-form#lagre-og-dele-endringer" >}}). Når du har delt dem, viser historikken til appen at assistenten var med på å lage dem.
+
+### Når assistenten ikke legger inn endringene
+
+Endrer du en fil som assistenten også endrer, eller bytter du gren mens assistenten jobber, legger den ikke inn noen av endringene sine. Den forteller deg det i svaret. Be om endringene på nytt hvis du fortsatt vil ha dem.
 
 ## Legge ved filer
 
