@@ -154,7 +154,7 @@ namespace Altinn.App.clients
             _logger = logger;
 
             _client = client;
-            _client.BaseAddress = new Uri("https://restcountries.com/v3.1");
+            _client.BaseAddress = new Uri("https://restcountries.com/v3.1/");
 
             _serializerOptions = new()
             {
@@ -227,7 +227,7 @@ public CountryClient(HttpClient client, ILogger<ICountryClient> logger)
 {
       _logger = logger;
       _client = client;
-      _client.BaseAddress = new Uri("https://restcountries.com/v3.1");
+      _client.BaseAddress = new Uri("https://restcountries.com/v3.1/");
 
       _serializerOptions = new()
       {
@@ -270,7 +270,7 @@ Hvis det ikke er en suksess-statuskode, logger du en feil og returnerer null.
 
 ## Registrere klienten i appen
 
-Når grensesnitt og klient er implementert, kan du registrere den i _App/Program.cs_ (.NET&nbsp;6) eller i _App/Startup.cs_ (.NET&nbsp;5) for bruk i appen.
+Når du har skrevet grensesnittet og klienten, registrerer du klienten i `App/Program.cs`, slik at appen kan bruke den.
 
 I `Program.cs`-klassen legger du til kodelinjen nedenfor.
 I tillegg må du legge til `using Altinn.App.clients;` og `using Altinn.App.AppLogic.DataProcessing;` øverst i filen.
@@ -312,7 +312,7 @@ namespace Altinn.App.AppLogic.DataProcessing
             _countryClient = countryClient;
         }
 
-        public async Task<bool> ProcessDataWrite(Instance instance, Guid? dataId, object data)
+        public async Task ProcessDataWrite(Instance instance, Guid? dataId, object data, object? previousData, string? language)
         {
             if (data.GetType() == typeof(skjema))
             {
@@ -330,8 +330,6 @@ namespace Altinn.App.AppLogic.DataProcessing
                     {
                         skjema.hovedstad = skjema.region = string.Empty;
                     }
-
-                    return true;
                 }
                 else
                 {
@@ -339,10 +337,9 @@ namespace Altinn.App.AppLogic.DataProcessing
                     skjema.region = string.Empty;
                 }
             }
-            return await Task.FromResult(false);
         }
 
-        public async Task<bool> ProcessDataRead(Instance instance, Guid? dataId, object data)
+        public async Task ProcessDataRead(Instance instance, Guid? dataId, object data, string? language)
         {
             if (data.GetType() == typeof(skjema))
             {
@@ -356,11 +353,17 @@ namespace Altinn.App.AppLogic.DataProcessing
                         skjema.hovedstad = string.Join(",", country.Capital);
                         skjema.region = country.Region;
                     }
-
-                    return true;
+                    else
+                    {
+                        skjema.hovedstad = skjema.region = string.Empty;
+                    }
+                }
+                else
+                {
+                    skjema.hovedstad = string.Empty;
+                    skjema.region = string.Empty;
                 }
             }
-            return await Task.FromResult(false);
         }
     }
 }

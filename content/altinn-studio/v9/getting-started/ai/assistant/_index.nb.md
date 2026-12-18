@@ -31,7 +31,7 @@ Har du ikke tilgang, viser Studio en melding om det når du åpner **Assistent**
 Assistenten er skjult bak et funksjonsflagg mens den er i lukket beta. Slik slår du den på:
 
 1. Gå til [altinn.studio/info/flags](https://altinn.studio/info/flags).
-2. Slå på bryteren for **ai-assistant**.
+2. Slå på bryteren for **aiAssistant**.
 3. Åpne en app i Studio. Da ser du **Assistent** i menylinjen øverst.
 
 ## Stille spørsmål
@@ -42,7 +42,7 @@ Når **Tillat endringer** er av, fungerer assistenten som en chatbot og svarer u
 
 Når **Tillat endringer** er på, gjør assistenten endringer i appen ut fra instruksjonene dine. Jo tydeligere instruksjonene er, desto bedre blir resultatet.
 
-Assistenten lagrer alle endringene i en egen gren. Du må flette grenen inn i `master`-grenen før du kan publisere endringene. Les mer om [hvordan du jobber med grener i Altinn Studio](/nb/altinn-studio/v8/guides/development/branching/).
+Assistenten lagrer alle endringene i en egen gren. Du må flette grenen inn i `master`-grenen før du kan publisere endringene. [Slik jobber du med grener i Altinn Studio]({{< relref "/altinn-studio/v9/getting-started/development/branching" >}}).
 
 ## Legge ved filer
 

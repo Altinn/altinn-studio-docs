@@ -18,7 +18,7 @@ Altinn Autorisasjon støtter ulike typer brukere. Dette er viktig å vite om nå
 
 - **Brukere**
   - Brukere kan være logget inn via Altinn-portalen eller gjennom en ekstern ID-porten-sesjon.
-  - Disse har bruker-ID, part-ID og brukerprofil. Autentiseringsnivå er alltid større enn 0.
+  - Disse har bruker-ID, part-ID og brukerprofil. Selvidentifiserte brukere har autentiseringsnivå 0, mens andre brukere har et høyere nivå.
   - Brukere kan representere andre parter gjennom partsvalg.
   - ID-porten-token må være vekslet inn til Altinn-token via Altinn Autorisasjon.
 - **Organisasjon**
