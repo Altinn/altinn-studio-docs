@@ -350,7 +350,7 @@ Oppgraderingen gjør disse endringene for deg:
 Dette må du se på selv:
 
 - **Tilbakeknappen.** `NavigationButtons` viser nå tilbakeknappen som standard. Tidligere måtte du slå den på selv. Oppgraderingen legger ikke til `"showBackButton": false` for deg, så vil du skjule knappen, må du sette det selv.
-- **Stjerne på påkrevde felt.** Påkrevde felt har nå etiketten **Må fylles ut** i stedet for `*`. Vil du beholde `*` og banneret, må du sette `requiredIndicatorStyle` til `asterisk` selv.
+- **Etiketter på alle felt.** Alle felt har nå en etikett etter ledeteksten, enten **Må fylles ut** eller **Valgfritt**. Etikettene kan gjøre at tekst går over flere linjer enn før, så se gjennom skjemaene etter oppgraderingen. Du kan [skjule **Valgfritt**]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/felt-innstillinger#skjule-etiketten-for-valgfrie-felt" >}}) og [markere påkrevde felt med `*` i stedet]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/felt-innstillinger#markere-påkrevde-felt-med-stjerne" >}}), men vi anbefaler å beholde etikettene, slik at det er tydelig for brukerne hva de må fylle ut.
 
 ## Lenker og API-et til appen
 
