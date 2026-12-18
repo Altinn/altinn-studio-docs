@@ -27,8 +27,9 @@ Du kan legge til gatewayen og skrive uttrykkene i Studio. Studio lagrer dem i `p
 2. Klikk på **Lag gateway** i verktøylinjen til venstre, og plasser gatewayen i diagrammet.
 3. Klikk på gatewayen. Skal uttrykkene lese skjemadata, velger du datamodellen under **Datamodell**.
 4. Klikk på en pil ut fra gatewayen. Da ser du panelet **Flytkontroll**.
-5. Klikk på **Lag en ny logikkregel**, og deretter på **Endre**. Under **Type** velger du for eksempel **Datamodell** eller **Gjeldende handling fra prosessen**.
-6. Klikk på **Lagre og lukk**.
+5. Klikk på **Lag en ny logikkregel**.
+6. Vil du styre flyten med handlingen brukeren utførte, klikker du på **Endre** under **Forenklet**, velger handlingen under **Handling** og klikker på **Lagre og lukk**. Skal uttrykket lese skjemadata, skriver du det under **Manuell** i stedet, for eksempel `["greaterThanEq", ["dataModel", "Amount"], 1000]`.
+7. Gjør det samme for hver pil ut fra gatewayen.
 
 ### Slik styrer du flyten ut av en gateway med data fra brukeren
 
@@ -140,7 +141,7 @@ App/config/process/process.bpmn
 </bpmn:sequenceFlow>
 ```
 
-Uttrykksfunksjonen _gatewayAction_ gir deg handlingen brukeren eller systemet utførte i oppgaven prosessen nettopp forlot. I eksempelet ovenfor er det _Task_2_. Kommer gatewayen rett etter en systemoppgave, er _gatewayAction_ alltid tom, og du får en byggfeil (ALTINNAPP1030).
+Uttrykksfunksjonen _gatewayAction_ gir deg handlingen brukeren eller systemet utførte i oppgaven prosessen nettopp forlot. I eksempelet ovenfor er det _Task_2_. Kommer gatewayen rett etter en systemoppgave av typen `pdf`, `subformPdf` eller `eFormidling`, er _gatewayAction_ alltid tom, og du får en byggfeil (ALTINNAPP1030).
 
 Du kan kombinere _gatewayAction_ med alle de andre funksjonene i [uttrykksspråket]({{< relref "/altinn-studio/v9/develop-a-service/expressions" >}}).
 
