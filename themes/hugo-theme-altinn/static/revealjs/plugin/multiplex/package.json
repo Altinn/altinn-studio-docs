@@ -7,7 +7,7 @@
     "start": "node index.js"
   },
   "engines": {
-    "node": "~26.14.0"
+    "node": "~26.15.0"
   },
   "dependencies": {
     "express": "~5.3.0",
