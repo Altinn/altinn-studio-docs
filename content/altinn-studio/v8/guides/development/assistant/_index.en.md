@@ -15,11 +15,9 @@ The assistant is an AI agent that can help you build apps in Altinn Studio. Amon
 - set up dynamic visibility of elements
 - find and fix errors in the app
 
-The assistant has access to the Studio documentation and can also answer questions about form setup, access control and other features in the tool.
+It has access to the Studio documentation and can also answer questions about form setup, access control and other features in the tool.
 
-{{% notice warning %}}
 The assistant is specially adapted for Altinn and app development, and is not suited to other uses. It can give answers that are not always precise, so always check the changes before you publish the app.
-{{% /notice %}}
 
 ## Access
 
@@ -37,11 +35,11 @@ The assistant is hidden behind a feature flag while it is in closed beta. To tur
 
 ## Asking questions
 
-When **Tillat endringer i appen** is off, the assistant works as a chatbot and answers based on the Altinn documentation.
+When **Tillat endringer** is off, the assistant works as a chatbot and answers based on the Altinn documentation.
 
 ## Changing the app
 
-When **Tillat endringer i appen** is on, the assistant makes changes to the app based on your instructions. The clearer your instructions are, the better the result.
+When **Tillat endringer** is on, the assistant makes changes to the app based on your instructions. The clearer your instructions are, the better the result.
 
 The assistant works on the app as you have it in Altinn Studio, including changes you have not shared. When the assistant is done, the changes are in the branch you are on, but they are not shared yet. You review and share them [the same way as your own changes]({{< relref "../basic-form#push-changes" >}}). When you have shared them, the history of the app shows that the assistant helped make them.
 
@@ -65,7 +63,7 @@ Threads let you start new conversations without context from old messages. We re
 
 ## Privacy
 
-Do not send personal or sensitive information to the assistant. We store messages for 90 days and use the data to debug and improve the assistant. We also use it for billing, but not to train AI models.
+Do not send personal or sensitive information to the assistant. This also applies to attachments and the content of the app. We store messages for 90 days and use the data to debug and improve the assistant. We also use it for billing, but not to train AI models.
 
 ## AI models
 

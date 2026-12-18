@@ -156,24 +156,48 @@ Første gang frontend henter data (GET), skjer dette i to steg:
 1. [Forhåndsutfylling]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill" >}})
 2. [Dataprosessering](/nb/altinn-studio/v9/develop-a-service/data/dataprocessing/)
 
-På påfølgende oppdateringer av samme skjemadata (POST) kjøres ikke forhåndsutfyllingen på nytt, men kalkuleringen trigges. Dette gjør det mulig å endre dataene basert på det brukeren skriver inn, selv i en stateless tilstand.
+På påfølgende oppdateringer av samme skjemadata (POST) kjører appen forhåndsutfyllingen på nytt og deretter dataprosesseringen (`ProcessDataRead`). Tillater appen anonyme brukere, kjører appen bare dataprosesseringen. Dette gjør det mulig å endre dataene basert på det brukeren skriver inn, selv i en stateless tilstand.
 
 Eksempel på en kalkulering som fyller ut datamodellen nevnt i eksempelet over:
 
 ```c#
-public async Task<bool> ProcessDataRead(Instance instance, Guid? dataId, object data)
+using Altinn.App.Models; // Navnerommet til datamodellen din
+using Altinn.Platform.Storage.Interface.Models;
+
+namespace Altinn.App.Logic;
+
+public class StatelessProsessor : IDataProcessor
 {
-    if (data.GetType() == typeof(StatelessV1))
+    public Task ProcessDataRead(Instance instance, Guid? dataId, object data, string? language)
     {
-        StatelessV1 form = (StatelessV1) data;
-        // Her kan du gjøre det du ønsker, for eksempel et API-kall
-        // hvis tjenesten skal oppføre seg som en innsynstjeneste.
-        form.Fornavn = "Test";
-        form.Etternavn = "Testesten";
-        return true
+        if (data.GetType() == typeof(StatelessV1))
+        {
+            StatelessV1 form = (StatelessV1) data;
+            // Her kan du gjøre det du ønsker, for eksempel et API-kall
+            // hvis tjenesten skal oppføre seg som en innsynstjeneste.
+            form.Fornavn = "Test";
+            form.Etternavn = "Testesten";
+        }
+        return Task.CompletedTask;
     }
-    return false;
+
+    public Task ProcessDataWrite(Instance instance, Guid? dataId, object data, object? previousData, string? language) =>
+        Task.CompletedTask;
 }
+```
+
+Registrer prosessoren i `RegisterCustomAppServices` i `App/Program.cs`, og legg til `using` for navnerommet til klassen øverst i filen:
+
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
+
+```c#
+using Altinn.App.Logic;
+
+// ...
+
+services.AddTransient<IDataProcessor, StatelessProsessor>();
 ```
 
 ## Autorisasjon med tredjepartsløsninger
@@ -309,12 +333,12 @@ Videre i eksempelet vil betegnelsen *bruker* være synonymt med en virksomhet re
     ```
 5. **Legg til autorisasjonslogikk**
 
-    All behandling av data for stateless apper ligger i filen `App/logic/DataProcessing/DataProcessingHandler.cs`, og det er her autorisasjonslogikken skal plasseres.
+    Autorisasjonslogikken legger du i en klasse som implementerer `IDataProcessor`, for eksempel i mappen `App/logic`. Malen for nye apper har ingen slik klasse, så du lager den selv og registrerer den i `App/Program.cs`, slik eksempelet i [Fylle ut data](#fylle-ut-data) viser. Klassen må også ha metoden `ProcessDataWrite`, som kan stå tom.
 
     Logikk for å slå opp data og autorisere brukeren ligger i metoden `ProcessDataRead`. Denne kalles hver gang en bruker åpner appen eller sender inn input-data.
 
     ```cs
-     public async Task<bool> ProcessDataRead(Instance instance, Guid? dataId, object data)
+     public async Task ProcessDataRead(Instance instance, Guid? dataId, object data, string? language)
      {
          lookup lookup = (lookup)data;
          
@@ -325,17 +349,14 @@ Videre i eksempelet vil betegnelsen *bruker* være synonymt med en virksomhet re
          {
              lookup.userAuthorized = false;
              lookup.errorMessage = $"{party.Name}";
-             return true;
+             return;
          }         
           
          // logic for looking up data
          if (!string.IsNullOrEmpty(lookup.searchString))
          {
              lookup.result = $"You typed \"{lookup.searchString}\". This is the result.";
-             return true;
          }
-
-         return false;
      }
     ```
 
@@ -355,7 +376,7 @@ Videre i eksempelet vil betegnelsen *bruker* være synonymt med en virksomhet re
     {
         lookup.userAuthorized = false;
         lookup.errorMessage = $"{party.Name}";
-        return true;
+        return;
     }
     ```
 
@@ -373,12 +394,12 @@ Videre i eksempelet vil betegnelsen *bruker* være synonymt med en virksomhet re
     - en indikator på at brukeren ikke er autorisert
     - en feilmelding, her kun navnet til brukeren
 
-    og metoden returnerer `true` for å indikere at dataverdiene er oppdatert.
+    og så stopper metoden.
 
     ```cs
     lookup.userAuthorized = false;
     lookup.errorMessage = $"{party.Name}";
-    return true;
+    return;
     ```
 
     Helt til slutt kommer logikken for å vise et resultat basert på søkestrengen.
@@ -388,13 +409,10 @@ Videre i eksempelet vil betegnelsen *bruker* være synonymt med en virksomhet re
     if (!string.IsNullOrEmpty(lookup.searchString))
     {
         lookup.result = $"You typed \"{lookup.searchString}\". This is the result.";
-        return true;
     }
-
-    return false;
     ```
 
-    `lookup.result` fylles med verdien av oppslaget. I dette tilfellet skriver vi bare søkestrengen tilbake til brukeren. Igjen returnerer metoden `true` for å indikere at en dataverdi er endret, og `false` hvis dette ikke er tilfellet.
+    `lookup.result` fylles med verdien av oppslaget. I dette tilfellet skriver vi bare søkestrengen tilbake til brukeren.
 
 ## Starte instans fra et stateless skjema
 

@@ -22,6 +22,7 @@ Noen endringer må du gjøre selv:
 Andre endringer gjør oppgraderingen for deg, men du bør se over og teste dem:
 
 - Se over [PDF-oppgavene og hvordan PDF-en ser ut](#pdf-en-har-fått-sitt-eget-steg-i-prosessen).
+- Se over [hva PDF-en viser når appen lager den som tjenesteeier](#pdf-en-viser-det-tjenesteeieren-kan-se).
 - Se over [sidene i systemoppgavene](#systemoppgaver-viser-sidene-i-ui-mappen-mens-de-kjører).
 - Test [eFormidling-oppgaven](#eformidling-har-fått-sitt-eget-steg-i-prosessen).
 - Test [dynamikken oppgraderingen har laget av regelfilene](#regelfilene-forsvinner).
@@ -57,6 +58,18 @@ V9 støtter i tillegg egenskapen `pageBreak` på `Summary2`-komponenter. Det gjo
 Du kan også fjerne PDF-oppgaven hvis du ikke vil ha en PDF, eller flytte den helt bakerst i større prosesser når PDF-en skal inneholde data fra flere steg. Flytter du en PDF-oppgave, må den ikke stå rett foran en gateway som velger vei ut fra `gatewayAction`. Bygget stopper med [ALTINNAPP1030]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1030" >}}) hvis en slik gateway står rett etter en `pdf`-, `subformPdf`- eller `eFormidling`-oppgave. Disse oppgavene sender ingen handling videre, så gatewayen kan for eksempel ikke se `reject`.
 
 Som standard lager appen en PDF som oppsummerer det brukeren har fylt ut, slik skjemaet er satt opp. Du kan overstyre dette og bestemme selv hvordan appen lager PDF-en. Se [veiledningen for å sette opp PDF-generering som systemoppgave]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}).
+
+### PDF-en viser det tjenesteeieren kan se
+
+I v8 laget appen PDF-en med rettighetene til den som flyttet prosessen videre, som regel brukeren. I v9 lager PDF-oppgaven PDF-en som tjenesteeier. For de fleste skjemaer blir PDF-en lik, men innholdet kan endre seg:
+
+- **Data som krever en egen handling for å leses.** Viser PDF-en data fra en datatype med `actionRequiredToRead`, kommer data fra datamodellene sidene binder til, med også når brukeren ikke har handlingen. Det gjelder også oppføringene en `subformPdf`-oppgave lager PDF av. Da ser alle som kan lese PDF-ene på instansen, dataene. Hold dataene utenfor PDF-en, eller gi `ref-data-as-pdf` den samme `actionRequiredToRead`. Da gjelder handlingen alle PDF-ene på instansen, også kvitteringen til brukeren som sendte inn. Oppføringer i underskjemaer som en `Subform`-komponent eller et sammendrag viser, og vedlegg, kommer derimot med bare når `App/config/authorization/policy.xml` gir organisasjonen handlingen. Ellers mangler PDF-en dem, eller PDF-oppgaven feiler. I v8 kom de med når brukeren som flyttet prosessen videre, hadde handlingen.
+- **`authContext` i uttrykk.** I PDF-en svarer `["authContext", ...]` for tjenesteeieren, ikke for brukeren.
+- **Kode som krever en innlogget bruker.** Krever `ProcessDataRead` eller en options-provider en bruker, feiler PDF-oppgaven. Advarselen fra bygget ser bare på selve metoden, så sjekk også metodene den kaller.
+
+Forhåndsvisningen av PDF-en i skjemaet, og skjemaet åpnet med `pdf=1`, lages fortsatt med rettighetene til brukeren som åpner dem. Vil du se hva appen lagrer, åpner du PDF-en som PDF-oppgaven laget på instansen.
+
+Bygget gir advarslene [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), [ALTINNAPP0803]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0803" >}}) og [ALTINNAPP0804]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0804" >}}) for disse tilfellene. Se [Appen lager PDF-en som tjenesteeier]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#appen-lager-pdf-en-som-tjenesteeier) for hva du gjør med dem.
 
 ### PDF av underskjema bruker UI-mappen til underskjemaet
 
@@ -193,14 +206,12 @@ Bruk de nye grensesnittene i `Altinn.App.Core.Features.Process` i stedet:
 
 Utover navnet er det fire forskjeller du må ta hensyn til:
 
-- **Hooken bestemmer selv hvilken oppgave den gjelder for.** Før kjørte hver registrerte handler for *alle* oppgaver i prosessen, og koden måtte selv sjekke `taskId`. Nå implementerer hooken `ShouldRunForTask(string taskId)`, og bare handleren som svarer `true` for oppgaven, kjører.
+- **Hooken bestemmer selv hvilken oppgave den gjelder for.** Før kjørte hver registrerte handler for *alle* oppgaver i prosessen, og koden måtte selv sjekke `taskId`. Nå implementerer hooken `ShouldRunForTask(string taskId)`, og bare handlerne som svarer `true` for oppgaven, kjører.
 - **Hooken kjører som et steg i prosessmotoren**, akkurat som systemoppgavene. Prosessmotoren prøver steget på nytt av seg selv når det feiler, så koden må tåle å kjøre mer enn én gang. `context.StepId` er den samme i alle forsøkene, og systemer hooken kaller, kan bruke den til å kjenne igjen et kall de allerede har fått. I stedet for å kaste unntak returnerer hooken et `HandlerResult`: `HandlerResult.Success()`, `HandlerResult.FailedRetryable("melding")` for en feil som kan gå over av seg selv, eller `HandlerResult.FailedPermanent("melding")` for en feil som noen må rette.
 - **Hooken leser og endrer instansdata gjennom `IInstanceDataMutator`** i stedet for et `Instance`-objekt. Kontekstobjektet hooken får, for eksempel `OnTaskStartingContext`, gir deg oppgave-ID-en og mutatoren. Instansen finner du i `context.InstanceDataMutator.Instance`. Endringer du gjør gjennom mutatoren, lagrer appen når hooken er ferdig uten feil.
 - **Start-hooken får ikke lenger `prefill`.** Har du brukt prefill-data i `IProcessTaskStart.Start`, flytter du den koden til `IInstantiationProcessor.DataCreation`, som fortsatt får prefill-dataene.
 
-{{% notice warning %}}
-Bare én handler av hver type kan kjøre for en oppgave. Svarer to registrerte handlere av samme type `true` for den samme oppgaven i `process.bpmn`, starter ikke appen. Det gjelder for eksempel to `IOnTaskStartingHandler`. Hadde du flere handlere for ulike oppgaver, må du passe på at `ShouldRunForTask` i dem ikke overlapper. Virket to av de gamle handlerne på samme oppgave, slår du dem sammen til én.
-{{% /notice %}}
+Du kan beholde flere handlere for samme oppgave. Svarer flere handlere av samme type `true` for oppgaven, kjører de i den rekkefølgen du registrerer dem, i det samme steget. Se [Registrere flere klasser for samme hook]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks#registrere-flere-klasser-for-samme-hook" >}}).
 
 ```csharp
 // Før (v8)
@@ -254,7 +265,7 @@ Når du flytter koden fra `IProcessEnd`, må du ta hensyn til dette:
 
 - `Execute` får et kontekstobjekt i stedet for `Instance` og listen med hendelser. Du leser og endrer data gjennom `context.InstanceDataMutator` i stedet for `IDataClient` eller `IInstanceClient`.
 - Koden kjører i prosessmotoren, ikke i forespørselen fra brukeren, så `HttpContext` gir deg ikke brukerens språk eller pålogging.
-- Du kan bare registrere én `IOnProcessEndedHandler`. Med flere starter ikke appen.
+- Du kan registrere flere `IOnProcessEndedHandler`. De kjører i den rekkefølgen du registrerer dem, i det samme steget.
 
 Se [Prosess-hooks]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}) for detaljene.
 

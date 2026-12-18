@@ -8,7 +8,7 @@ toc: true
 tags: [Reviewed]
 ---
 
-Appen kan hente data fra et annet system og vise dem til brukeren, for eksempel en liste med dokumenter som hører til saken. Utvikleren skriver en klasse som henter dataene. I skjemaet viser du dem med uttrykket `externalApi` eller i en `SimpleTable`.
+Appen kan hente data fra et annet system og vise dem til brukeren, for eksempel en liste med dokumenter som hører til saken. Utvikleren skriver en klasse som henter dataene. I skjemaet viser du enkeltverdier med uttrykket `externalApi` og lister i en tabell med komponenten `List`.
 
 {{% notice warning %}}
 **Bruk `externalApi` bare til å vise tekst.** Backend i appen kjenner ikke funksjonen ennå og gir en feil når den møter den. Bruk den derfor ikke i `hidden`, `required`, validering, beregninger eller i prosessen. Vi har meldt feilen i [Altinn/altinn-studio#21350](https://github.com/Altinn/altinn-studio/issues/21350).
@@ -16,10 +16,12 @@ Appen kan hente data fra et annet system og vise dem til brukeren, for eksempel 
 
 ## Slik virker det
 
+Slik virker uttrykket `externalApi`. En tabell henter dataene på en annen måte, se [I en tabell](#i-en-tabell).
+
 1. Utvikleren lager en klasse som henter dataene, og registrerer den i appen.
 2. Appen gjør dataene tilgjengelige for hver instans gjennom et eget endepunkt.
-3. Første gang et uttrykk med `externalApi` trenger dataene, henter nettleseren dem fra endepunktet. Den henter da dataene fra alle de eksterne API-ene appen har, ikke bare det ene uttrykket bruker. En `SimpleTable` henter bare dataene den selv viser.
-4. Nettleseren husker dataene en stund og bruker dem om igjen. Hvor lenge, kommer an på hvor dataene vises. Når nettleseren har glemt dem, eller brukeren laster inn siden på nytt, henter den dataene igjen.
+3. Første gang et uttrykk med `externalApi` trenger dataene, henter nettleseren dem fra endepunktet. Den henter da dataene fra alle de eksterne API-ene appen har, ikke bare det ene uttrykket bruker.
+4. Nettleseren husker dataene en stund og bruker dem om igjen. Når nettleseren har glemt dem, eller brukeren laster inn siden på nytt, henter den dataene igjen.
 
 Nettleseren henter ikke dataene på nytt når brukeren endrer noe i skjemaet. Dataene kan derfor ikke avhenge av det brukeren fyller ut.
 
@@ -140,42 +142,75 @@ Funksjonen returnerer alltid tekst eller `null`:
 
 ### I en tabell
 
-`SimpleTable` kan vise en liste fra et eksternt API som en tabell. I `externalApi` på komponenten oppgir du navnet på klienten i `id` og stien til listen i `path`. Hver kolonne viser til et felt i hver rad med `accessors`.
+Komponenten `List` viser en liste fra et eksternt API som en tabell. Den bruker ikke `IExternalApiClient`. Radene kommer fra en dataliste, en egen klasse som henter dataene fra API-et.
 
-`SimpleTable` er en betakomponent. Du må slå den på i `appsettings.json` før du kan bruke den:
+Lag en sikret dataliste med grensesnittet `IInstanceDataListProvider`. Da kan bare brukere med lesetilgang til instansen hente dataene. Eksempelet returnerer faste data og bruker klassen `Dokument` fra eksempelet over:
 
 {{< code-title >}}
-App/appsettings.json
+App/logic/DataLists/DokumentDataListProvider.cs
 {{< /code-title >}}
 
-```json
+```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Models;
+
+public class DokumentDataListProvider : IInstanceDataListProvider
 {
-  "FeatureManagement": {
-    "SimpleTableEnabled": true
-  }
+    public string Id => "dokumentliste";
+
+    public Task<DataList> GetInstanceDataList(
+        InstanceIdentifier instanceIdentifier,
+        string? language,
+        Dictionary<string, string> keyValuePairs
+    )
+    {
+        List<object> dokumenter =
+        [
+            new Dokument { Navn = "Panteattest", Dato = "2026-10-01" },
+            new Dokument { Navn = "Registerutskrift", Dato = "2026-10-15" },
+        ];
+
+        return Task.FromResult(
+            new DataList
+            {
+                ListItems = dokumenter,
+                _metaData = new DataListMetadata { TotaltItemsCount = dokumenter.Count },
+            }
+        );
+    }
 }
 ```
+
+Registrer klassen i `RegisterCustomAppServices`:
+
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
+
+```csharp
+services.AddTransient<IInstanceDataListProvider, DokumentDataListProvider>();
+```
+
+Sett `dataListId` til navnet på datalisten og `secure` til `true` på komponenten. Nøklene i `tableHeaders` er feltene i hver rad:
 
 {{< code-title >}}
 App/ui/{taskId}/layouts/{page}.json
 {{< /code-title >}}
 
-```json {hl_lines=["4-7"]}
+```json {hl_lines=["4-5"]}
 {
   "id": "dokumenttabell",
-  "type": "SimpleTable",
-  "externalApi": {
-    "id": "dokumenter",
-    "path": "dokumenter"
-  },
-  "columns": [
-    { "header": "dokumenttabell.navn", "accessors": ["navn"] },
-    { "header": "dokumenttabell.dato", "accessors": ["dato"] }
-  ]
+  "type": "List",
+  "dataListId": "dokumentliste",
+  "secure": true,
+  "tableHeaders": {
+    "navn": "dokumenttabell.navn",
+    "dato": "dokumenttabell.dato"
+  }
 }
 ```
 
-Stien må peke på et objekt eller en liste med objekter. Peker den på noe annet, viser tabellen ingenting. En komponent kan ikke ha både `externalApi` og `dataModelBindings`. Se [SimpleTable]({{< relref "/altinn-studio/v9/develop-a-service/components/SimpleTable" >}}) for alle egenskapene.
+Uten `dataModelBindings` viser komponenten bare radene. Med `dataModelBindings` kan brukeren velge én eller flere rader, og appen lagrer verdiene i datamodellen. Se [komponentsiden for List]({{< relref "/altinn-studio/v9/develop-a-service/components/List" >}}) for søk, sortering, sidevalg og alle egenskapene.
 
 ## Kalle et API med Maskinporten
 
@@ -227,15 +262,48 @@ public class DokumentApiClient(HttpClient httpClient) : IExternalApiClient
 }
 ```
 
+Henter du radene til en `List`, gjør du det samme i datalisten. Registrer den som over, med `DokumentDataListProvider` og `IInstanceDataListProvider` i stedet for `DokumentApiClient` og `IExternalApiClient`:
+
+{{< code-title >}}
+App/logic/DataLists/DokumentDataListProvider.cs
+{{< /code-title >}}
+
+```csharp
+using System.Net.Http.Json;
+using Altinn.App.Core.Features;
+using Altinn.App.Core.Models;
+
+public class DokumentDataListProvider(HttpClient httpClient) : IInstanceDataListProvider
+{
+    public string Id => "dokumentliste";
+
+    public async Task<DataList> GetInstanceDataList(
+        InstanceIdentifier instanceIdentifier,
+        string? language,
+        Dictionary<string, string> keyValuePairs
+    )
+    {
+        var svar = await httpClient.GetFromJsonAsync<DokumentListe>("dokumenter");
+        List<object> dokumenter = [.. svar?.Dokumenter ?? []];
+
+        return new DataList
+        {
+            ListItems = dokumenter,
+            _metaData = new DataListMetadata { TotaltItemsCount = dokumenter.Count },
+        };
+    }
+}
+```
+
 ## Når noe går galt
 
 Brukeren ser ingen feilmelding når et eksternt API feiler:
 
 - Uttrykket `externalApi` gir tom tekst.
-- `SimpleTable` viser ingenting.
-- For `SimpleTable` skriver nettleseren feilen i konsollen. For uttrykket `externalApi` ser du feilen bare som en mislykket forespørsel i nettverksfanen i utviklerverktøyene til nettleseren.
+- En `List` viser ingen rader.
+- Du ser feilen som en mislykket forespørsel i nettverksfanen i utviklerverktøyene til nettleseren.
 
-Gir klienten en `HttpRequestException` med statuskode, svarer endepunktet med den samme statuskoden. Avviser API-et tokenet, får nettleseren derfor statuskode 401 eller 403. Andre feil gir statuskode 500.
+For uttrykket `externalApi` kommer statuskoden an på feilen i klienten. Gir klienten en `HttpRequestException` med statuskode, svarer endepunktet med den samme statuskoden. Avviser API-et tokenet, får nettleseren derfor statuskode 401 eller 403. Andre feil gir statuskode 500.
 
 Endepunktet sender feilmeldingen fra unntaket videre til nettleseren. Ikke ta med personopplysninger eller andre sensitive opplysninger i feilmeldingene fra klienten.
 

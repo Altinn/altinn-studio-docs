@@ -1,7 +1,7 @@
 ---
 title: Flytkontroll
 description: Slik styrer du hvilken vei prosessen følger med gateways, uttrykk og tilpasset kode.
-tags: [altinn-apps, process, bpmn, gateway, needsReview]
+tags: [altinn-apps, process, bpmn, gateway, Reviewed]
 toc: true
 weight: 20
 aliases:
@@ -19,11 +19,23 @@ Med en eksklusiv gateway velger du hvilken vei prosessen følger videre. Valget 
 
 Du trenger en prosess som inneholder en eksklusiv gateway.
 
+### Slik setter du opp gatewayen i Studio
+
+Du kan legge til gatewayen og skrive uttrykkene i Studio. Studio lagrer dem i `process.bpmn`, slik eksemplene under viser.
+
+1. Gå til **Prosess**.
+2. Klikk på **Lag gateway** i verktøylinjen til venstre, og plasser gatewayen i diagrammet.
+3. Klikk på gatewayen. Skal uttrykkene lese skjemadata, velger du datamodellen under **Datamodell**.
+4. Klikk på en pil ut fra gatewayen. Da ser du panelet **Flytkontroll**.
+5. Klikk på **Lag en ny logikkregel**.
+6. Vil du styre flyten med handlingen brukeren utførte, klikker du på **Endre** under **Forenklet**, velger handlingen under **Handling** og klikker på **Lagre og lukk**. Skal uttrykket lese skjemadata, skriver du det under **Manuell** i stedet, for eksempel `["greaterThanEq", ["dataModel", "Amount"], 1000]`.
+7. Gjør det samme for hver pil ut fra gatewayen.
+
 ### Slik styrer du flyten ut av en gateway med data fra brukeren
 
 Du kan la data som brukeren leverte i en tidligere oppgave avgjøre hvilken flyt som går ut av gatewayen. Du bruker samme uttrykksspråk som når du skjuler eller viser elementer i brukergrensesnittet.
 
-Først må du bestemme hvilke skjemadata uttrykkene skal kunne bruke.
+Skal uttrykkene lese skjemadata, kobler du gatewayen til en datatype med `connectedDataTypeId`. Uten den bruker appen standarddatatypen til oppgaven før gatewayen, hvis oppgaven har en.
 
 Eksempel:
 
@@ -73,7 +85,7 @@ App/config/process/process.bpmn
     <bpmn:conditionExpression>["lessThan", ["dataModel", "Amount"], 1000]</bpmn:conditionExpression>
 </bpmn:sequenceFlow>
 ```
-Hvis brukeren har sendt inn en _Amount_ på 1000, blir uttrykket i sekvensflyten _Flow_g1_end_ usant. Systemet fjerner da denne flyten fra dem det kan velge mellom. Den eneste tilgjengelige flyten er _Flow_g1_t2_, og derfor velger systemet den.
+Hvis brukeren har sendt inn en _Amount_ på 1000, blir uttrykket i sekvensflyten _Flow_g1_end_ usant. Appen fjerner da denne flyten fra valgene. Den eneste flyten som er igjen, er _Flow_g1_t2_, så appen velger den.
 
 Du finner flere muligheter på siden om [uttrykk]({{< relref "/altinn-studio/v9/develop-a-service/expressions" >}}).
 
@@ -81,7 +93,7 @@ Du finner flere muligheter på siden om [uttrykk]({{< relref "/altinn-studio/v9/
 
 Du kan også la handlingen som brukeren eller systemet utførte i oppgaven før gatewayen, avgjøre hvilken flyt prosessen følger. Da skriver du et betingelsesuttrykk i prosessen, i tillegg til uttrykkene mot datamodellen.
 
-Hvis appen har et bekreftelsessteg, kan du la sluttbrukeren avvise dataene. Prosessen sender da instansen tilbake til forrige oppgave (_Task_1_).
+Hvis appen har et bekreftelsessteg, kan du la brukeren avvise dataene. Prosessen sender da instansen tilbake til forrige oppgave (_Task_1_). Standardsiden for bekreftelse har bare en knapp for å bekrefte. Skal brukeren kunne avvise, trenger oppgaven en egen side med en `ActionButton` som har handlingen `reject`, og brukeren må ha tilgang til `reject` i `policy.xml`.
 
 {{< code-title >}}
 App/config/process/process.bpmn
@@ -129,7 +141,7 @@ App/config/process/process.bpmn
 </bpmn:sequenceFlow>
 ```
 
-Uttrykksfunksjonen _gatewayAction_ gir deg handlingen som ble utført i oppgaven prosessen nettopp forlot. I eksempelet ovenfor er det _Task_2_.
+Uttrykksfunksjonen _gatewayAction_ gir deg handlingen brukeren eller systemet utførte i oppgaven prosessen nettopp forlot. I eksempelet ovenfor er det _Task_2_. Kommer gatewayen rett etter en systemoppgave av typen `pdf`, `subformPdf` eller `eFormidling`, er _gatewayAction_ alltid tom, og du får en byggfeil (ALTINNAPP1030).
 
 Du kan kombinere _gatewayAction_ med alle de andre funksjonene i [uttrykksspråket]({{< relref "/altinn-studio/v9/develop-a-service/expressions" >}}).
 
@@ -155,11 +167,11 @@ App/config/process/process.bpmn
 
 I eksempelet går prosessen tilbake til _Task_1_ når brukeren avviser dataene, og ellers til _EndEvent_.
 
-Du får en byggfeil hvis standardflyten har et uttrykk, eller hvis noen, men ikke alle, av de andre flytene har et uttrykk.
+Du får en byggfeil hvis standardflyten har et uttrykk, eller hvis noen, men ikke alle, av de andre flytene har et uttrykk (ALTINNAPP1023 og ALTINNAPP1010).
 
 ## Komplekse gateways som krever tilpasset kode
 
-Hvis uttrykk ikke er nok til å styre gatewayen din, kan du skrive tilpasset kode som tar valget om hvilken flyt prosessen skal følge. Appen bruker koden din bare når ingen av flytene ut av gatewayen har et uttrykk.
+Hvis uttrykk ikke er nok til å styre gatewayen din, kan du skrive tilpasset kode som velger hvilken flyt prosessen skal følge. Appen bruker koden din bare når ingen av flytene ut av gatewayen har et uttrykk.
 
 ### Forutsetninger
 
@@ -226,19 +238,19 @@ App/config/process/process.bpmn
 
 Diagrammet viser BPMN-definisjonen:
 
-![Diagram over BPMN-definisjonen med to eksklusive gateways](process-definition.svg "Diagram over BPMN-definisjonen")
+![Diagram over BPMN-definisjonen med to eksklusive gateways](./process-definition.svg "Diagram over BPMN-definisjonen")
 
 ### Skrive og registrere tilpasset kode for gatewayen
 
-For at systemet skal velge riktig sekvensflyt ut av den eksklusive gatewayen basert på instansdata, må du opprette en klasse som implementerer `Altinn.App.Core.Features.IProcessExclusiveGateway`. Du må også registrere klassen som en tjeneste i avhengighetsinjeksjonen.
+Skal appen velge sekvensflyten ut av gatewayen ut fra instansdata, oppretter du en klasse som implementerer `Altinn.App.Core.Features.IProcessExclusiveGateway`. Du må også registrere klassen som en tjeneste i avhengighetsinjeksjonen.
 
 Grensesnittet har en strengegenskap `GatewayId` og en metode `Filter`.
 
-Du bruker `GatewayId` til å identifisere gatewayen i prosessdefinisjonen den er tilknyttet.
+Med `GatewayId` angir du hvilken gateway i prosessdefinisjonen klassen gjelder for.
 
 I eksempelet setter du `GatewayId` til `Gateway_1` for den første gatewayen, fordi det er verdien i attributtet `id` på den eksklusive gatewayen i prosessdefinisjonen.
 
-I metoden `Filter` skriver du den tilpassede logikken som filtrerer sekvensflytene ut av gatewayen, basert på instansdataene.
+I metoden `Filter` skriver du den tilpassede logikken som filtrerer sekvensflytene ut av gatewayen ut fra instansdataene.
 
 {{< code-title >}}
 App/logic/GatewayOne.cs
@@ -276,9 +288,7 @@ I eksempelet går prosessen rett til _Gateway_2_ når instanseieren er en organi
 
 `outgoingFlows` inneholder alle flytene ut av gatewayen, også standardflyten. Hvis `Filter` ikke returnerer noen flyt, følger prosessen standardflyten. Har gatewayen ingen standardflyt, får brukeren en feil. Det samme skjer hvis `Filter` returnerer flere flyter.
 
-Du finner mer om grensesnittet i XML-dokumentasjonen:
-
-https://github.com/Altinn/altinn-studio/blob/main/src/App/backend/src/Altinn.App.Core/Features/IProcessExclusiveGateway.cs
+Du finner mer om grensesnittet i [XML-dokumentasjonen til `IProcessExclusiveGateway`](https://github.com/Altinn/altinn-studio/blob/main/src/App/backend/src/Altinn.App.Core/Features/IProcessExclusiveGateway.cs).
 
 Når du har skrevet den tilpassede koden, registrerer du den i `Program.cs`, i metoden `RegisterCustomAppServices`.
 

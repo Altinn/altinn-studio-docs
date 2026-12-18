@@ -23,8 +23,8 @@ If no organization is available, the app skips the ER fields and logs an error.
   The field that is prefilled with DSF-data will only have a value if you instantiate on behalf of a person.
   If no person is available, the app skips the DSF fields and logs an error.
 
-- **UserProfile** here you enter fields from the data model that are to be prefilled with data from the users profile in Altinn.
-Note that it is the logged in user who instantiates the app the data is collected for.
+- **UserProfile** uses the Altinn profile of the user who is signed in when the app prefills the form.
+  With a service owner token, the app skips the configured `UserProfile` fields and logs an error.
 
 - **QueryParameters** here you can define fields from the datamodel that can be prefilled based on query parameters from the url. Note that this requires custom setup to work, see instructions [here](/en/altinn-studio/v8/guides/development/prefill/config/). 
 
@@ -36,17 +36,17 @@ to validate and offer intellisense for faster editing.
 
 ### The National Population Register (DSF)
 
-The personal data that is exposed is attached to the person the form is instantiated on behalf of. If Ola Nordmann were to instantiate a form on behalf of
-Kari Nordmann, it would be Kari's data that would be exposed.
-Available values for prefill includes:
+`DSF` uses the details of the person who owns the instance.
+If Ola creates a form on behalf of Kari, `DSF` provides Kari's name and address.
+Altinn Register does not supply phone numbers for people through `DSF.TelephoneNumber` or `DSF.MobileNumber`.
+
+Available values for prefill include:
 
 - SSN
 - Name
 - FirstName
 - MiddleName
 - LastName
-- TelephoneNumber
-- MobileNumber
 - MailingAddress
 - MailingPostalCode
 - MailingPostalCity
@@ -80,14 +80,18 @@ Available values for prefill includes:
 
 ### User profile (UserProfile)
 
-The user profile exposed is the profile belonging to the one who instantiated the service. If Ola Nordmann instantiates
-a form on behalf of
-Kari Nordmann, the data retrieved from here would belong to Ola. For the objects Party.Organization and Party.Person,
-you will find the same fields that are included in ER and DSF-prefill. Note that Party.Organization will be null if the
-user is logged in as an individual, and the equivalent if they are logged in with a business user. The prefill will fail
-if the object you prefill from does not exist, so if you wish to dynamically prefill based on these values it has to be
-setup as [custom prefill.](/en/altinn-studio/v8/guides/development/prefill/custom/).
-Available values for prefill includes:
+`UserProfile` retrieves information from the signed-in user's Altinn profile.
+If Ola creates a form on behalf of Kari, the app retrieves Ola's contact details.
+
+When the service owner creates an instance on someone's behalf through Maskinporten, no user is signed in.
+The app therefore cannot prefill fields from `UserProfile`.
+
+`Party.Organization` and `Party.Person` have the same fields as `ER` and `DSF`, respectively.
+For an individual user, `Party.Organization` is `null`. For a business user, `Party.Person` is `null`.
+Prefill can fail if you select a field in an object that is `null`.
+Use [custom code]({{< relref "/altinn-studio/v8/guides/development/prefill/custom" >}}) if the app needs to check which object is available.
+
+Available values for prefill include:
 
 - UserId
 - UserName

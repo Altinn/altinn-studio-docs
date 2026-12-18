@@ -4,7 +4,6 @@ linktitle: Studio
 description: Slik styrer du hvem som har tilgang til organisasjonen og appene i Altinn Studio.
 tags: [Reviewed]
 toc: true
-weight: 200
 aliases:
   - /nb/altinn-studio/guides/administration/access-management/studio/
 ---
@@ -18,6 +17,12 @@ Gå til `https://altinn.studio/repos/org/{org}/teams/` (erstatt `{org}` med orga
 Altinn Studio har standardteam som bestemmer hva en bruker har lov til å gjøre i organisasjonen. Ved behov kan du som eier legge til eller fjerne brukere i team, opprette nye team og endre innstillingene for eksisterende team.
 
 [Se oversikt over standardteamene og tilgangene de gir]({{< relref "/altinn-studio/v9/develop-a-service/reference/administration/access-management/studio" >}}).
+
+Siden [Tilganger for hver oppgave i Altinn Studio]({{< relref "/altinn-studio/v9/develop-a-service/reference/administration/access-management/access-by-task" >}}) viser hvilket team hver oppgave krever.
+
+### Tilgang du får gjennom Ansattporten
+
+For å legge til Maskinporten-scopes i en app trenger du i tillegg en rettighet i Altinn for virksomheten. Den får du ikke gjennom et team, men når du logger inn i Altinn Studio med Ansattporten og velger virksomheten. Daglig leder og styrets leder har rettigheten. Andre får den av noen i virksomheten som kan delegere den i Altinn, ikke av eierne av organisasjonen i Altinn Studio. Se [Legge til Maskinporten-scopes]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten/add-scopes" >}}).
 
 ### Legge til en bruker i et team
 

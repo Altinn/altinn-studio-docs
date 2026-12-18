@@ -121,7 +121,6 @@ Komponenter for å strukturere skjemaet.
 {{< component-card type="ButtonGroup" >}}
 {{< component-card type="List" >}}
 {{< component-card type="RepeatingGroup" >}}
-{{< component-card type="SimpleTable" >}}
 {{< component-card type="Cards" >}}
 {{< component-card type="Tabs" >}}
 {{< /component-cards >}}

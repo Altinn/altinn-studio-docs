@@ -221,7 +221,7 @@ Den unike eksterne referansen for forespørselen gitt av leverandøren
 
 ## Hent systembruker forespørseler for leverandøren
 
-Returnerer en paginert liste over forespørsler
+Returnerer en paginert liste over forespørsler. Dersom det finnes flere enn 50 forespørsler, vil lenken til neste side med forespørsler finnes i `links.next`.
 
 ### Endepunkt
 
@@ -245,7 +245,9 @@ ID-en til systemet som leverandøren ber om en liste for
 
 ```
 {
-    "links": {},
+    "links": {
+        "next": "https://platform.tt02.altinn.no/authentication/api/v1/systemuser/request/vendor/bysystem/991825827_smartcloud?token=Ijc1N2YxZWYwLTU4NGItNGQ5OC05YTZjLTgxZjEyZTM3NGIwOSI"
+    },
     "data": [
         {
             "id": "774a4a2e-0e6a-4fd4-8540-0aebd7239acb",
@@ -556,7 +558,7 @@ For en detaljert beskrivelse av hver felt i responsen, vennligst se beskrivelsen
 
 ## Hent agent systembruker forspørseler for en leverandør
 
-Returnerer en paginert liste over forespørsler
+Returnerer en paginert liste over forespørsler. Dersom det finnes flere enn 50 forespørsler, vil lenken til neste side med forespørsler finnes i `links.next`.
 
 ### Endepunkt
 
@@ -584,7 +586,9 @@ For en detaljert beskrivelse av hver felt i responsen, vennligst se beskrivelsen
 
 ```
 {
-    "links": {},
+    "links": {
+        "next": "https://platform.tt02.altinn.no/authentication/api/v1/systemuser/request/vendor/agent/bysystem/991825827_dhana_ap?token=Ijc1N2YxZWYwLTU4NGItNGQ5OC05YTZjLTgxZjEyZTM3NGIwOSI"
+    },
     "data": [
         {
             "id": "b5abe2d4-e226-4f14-9805-fd04999967d7",

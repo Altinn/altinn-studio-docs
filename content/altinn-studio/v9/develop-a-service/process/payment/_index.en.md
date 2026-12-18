@@ -9,8 +9,12 @@ aliases:
 - /altinn-studio/v8/guides/payment/
 ---
 
+The app has built-in support for payment with Nets Easy. It stores the order details and payment information in a separate data element, and creates a payment receipt as a PDF when the payment is complete. You can download both through the API after the user has submitted. The service owner must keep the payment information as the Norwegian Bookkeeping Act (bokføringsloven) requires.
+
 ## 1. Before you begin
-The organisation you are creating the app for must have a Nets Easy agreement. Read how to set one up on [Nets' website](https://payments.nets.eu/nb-NO/checkout).
+If the app is to use Nets Easy, the organisation you are creating the app for must have an agreement with Nets. Read how to set one up on [Nets' website](https://payments.nets.eu/nb-NO/checkout).
+
+If you want to use another payment provider, or several side by side in the same service, the developers must build their own integration. See the **Manual setup** tab under [Calculate amount to pay](#5-calculate-amount-to-pay).
 
 <!-- Legg til betalingsoppgave i appens prosess -->
 ## 2. Add a payment task to the app process, with basic configuration

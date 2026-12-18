@@ -2,19 +2,18 @@
 title: Handlinger
 linktitle: Handlinger
 description: Slik definerer du hva en bruker kan gjøre i en oppgave.
-tags: [altinn-apper, prosess, bpmn, gateway, handling, handlinger, needsReview]
+tags: [altinn-apper, prosess, bpmn, gateway, handling, handlinger, Reviewed]
 toc: false
 weight: 30
 aliases:
   - /altinn-studio/v9/develop-a-service/reference/process/actions/
 ---
 
-Du bruker handlinger til å definere hva en bruker kan gjøre i en oppgave. Du definerer handlinger i prosessen (BPMN) og setter tilgangsregler i tilgangskontrollfilen (XACML) som styrer hvem som kan utføre dem. Vi har to typer handlinger:
+Handlinger bestemmer hva brukeren kan gjøre i en oppgave. Du legger dem til på oppgaven i `process.bpmn`, og gir brukerne rett til å utføre dem i `policy.xml`.
 
-1. **Serverhandlinger**
-  Vilkårlig kode som du kan kjøre på serveren som en del av prosessen. Du bruker disse handlingene til å hjelpe brukeren med å fylle ut skjemaet ved blant annet å forhåndsutfylle data, utføre beregninger og kalle eksterne API-er. De oppdaterer vanligvis datamodellen, returnerer den oppdaterte modellen til klienten og oppdaterer brukergrensesnittet. Du kan også fortelle klienten hva den skal gjøre etter en vellykket utførelse, for eksempel at den skal gå til neste side.
+Det finnes to typer:
 
-2. **Prosesshandlinger**
-   Prosesshandlinger ligner på serverhandlinger, men de flytter prosessen til neste trinn ved vellykket utførelse. Vi har en rekke forhåndsdefinerte prosesshandlinger, som "skriv", "bekreft", "signer" og "avvis". Du kan også definere dine egne prosesshandlinger.
+- **Prosesshandlinger** flytter prosessen videre når de lykkes. Noen er ferdig definert, for eksempel `confirm`, `sign` og `reject`. Du kan også lage dine egne.
+- **Serverhandlinger** kjører kode på serveren uten å flytte prosessen. Bruk dem for eksempel til å hente data fra et API eller gjøre beregninger mens brukeren fyller ut skjemaet. Koden kan endre skjemadataene og sende brukeren til en annen side i skjemaet.
 
 {{<children />}}

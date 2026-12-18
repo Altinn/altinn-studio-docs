@@ -1,7 +1,7 @@
 ---
 headless: true
 hidden: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 ### Lage filen
 
@@ -42,9 +42,9 @@ App/models/skjema.calculation.json
 }
 ```
 
-`expression` er et [dynamisk uttrykk]({{< relref "/altinn-studio/v9/develop-a-service/expressions" >}}) som gir et tall, en sannhetsverdi (`true` eller `false`) eller en tekst. Appen gjør om resultatet til typen feltet har i datamodellen. Går ikke det, lar appen feltet stå uendret og skriver en advarsel i loggen.
+`expression` er et [dynamisk uttrykk]({{< relref "/altinn-studio/v9/develop-a-service/expressions" >}}) som gir et tall, en sannhetsverdi (`true` eller `false`) eller en tekst. Appen gjør om resultatet til typen feltet har i datamodellen. Går ikke det, lar appen feltet stå uendret og skriver en advarsel i loggen. Gir uttrykket `null`, tømmer appen feltet. Kan ikke feltet stå tomt i datamodellen, får det standardverdien, for eksempel `0`, og appen skriver en advarsel i loggen.
 
-Hvert felt kan ha én regel. Trenger du flere betingelser, samler du dem i det samme uttrykket, for eksempel med `if`.
+Gi hvert felt bare én regel. Har et felt flere regler, kjører appen alle i rekkefølge, og den siste vinner. Trenger du flere betingelser, samler du dem i det samme uttrykket, for eksempel med `if`.
 
 ### Regne ut verdier i repeterende grupper
 
@@ -79,4 +79,4 @@ Test reglene lokalt før du publiserer appen:
 2. Endre og tøm feltene, og sjekk at verdien blir oppdatert.
 3. Har du regler i repeterende grupper, legger du til og sletter rader og sjekker at hver rad har riktig verdi.
 
-Bruker et uttrykk en funksjon som ikke finnes, eller feiler uttrykket når appen regner det ut, lar appen feltet stå uendret og lagrer uten å si fra til brukeren. Er filen ikke gyldig JSON, eller mangler en regel `field` eller `expression`, starter ikke appen. I alle tilfellene ser du feilen i loggen til appen.
+Bruker et uttrykk en funksjon som ikke finnes, eller feiler uttrykket når appen regner det ut, lar appen feltet stå uendret og lagrer uten å si fra til brukeren. Starter ikke appen, kan det være fordi filen ikke er gyldig, for eksempel hvis listen `calculations` mangler, en regel mangler `field` eller `expression`, eller et uttrykk ikke er bygd opp riktig. I alle tilfellene ser du feilen i loggen til appen.

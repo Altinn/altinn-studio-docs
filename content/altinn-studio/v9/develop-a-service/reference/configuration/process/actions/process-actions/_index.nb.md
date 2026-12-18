@@ -1,87 +1,67 @@
 ---
 title: Prosesshandlinger
 linktitle: Prosesshandlinger
-description: Slik autoriserer du handlinger og skriver tilpasset logikk for prosesshandlinger.
-tags: [altinn-apps, process, bpmn, gateway, action, actions, needsReview]
+description: Slik gir du brukere rett til å utføre prosesshandlinger, og slik kjører du egen kode når de gjør det.
+tags: [altinn-apps, process, bpmn, gateway, action, actions, Reviewed]
 toc: true
 weight: 10
 aliases:
   - /altinn-studio/v9/develop-a-service/reference/process/actions/process-actions/
 ---
 
-Versjon 8 av appen introduserte "NuGet-handlinger i oppgaver". Dette gjør det mulig for deg som utvikler å knytte `ActionButtons` i grensesnittet med `UserActions` i backenden.
+En prosesshandling flytter vanligvis prosessen videre til neste oppgave når den lykkes. Unntaket er `pay`, som bare starter betalingen. Du kan kjøre egen kode før prosessen flytter seg, og styre hvem som kan utføre hver handling.
 
-Du kan autorisere hver handling i en oppgave separat i policy-filen.
-
-## Handlinger med spesiell Altinn-logikk knyttet til dem
+## Ferdig definerte handlinger
 
 ### write
-Standardhandling som systemet utfører når en data- eller tilbakemeldingsoppgave sendes inn. Dette er også tillatelsen en bruker trenger for å oppdatere data i appen.
+Gir rett til å endre data i appen og til å sende inn dataoppgaver og tilbakemeldingsoppgaver.
 
 ### confirm
-Standardhandling som systemet utfører når en bekreftelsesoppgave sendes inn.
+Brukeren bekrefter i en bekreftelsesoppgave.
 
 ### sign
-Handling som genererer et signaturobjekt basert på konfigurasjonen av oppgaven. Se [Signering]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}).
+Brukeren signerer. Appen lager et signaturobjekt ut fra oppsettet av oppgaven. Se [Signering]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}}).
+
+### pay
+Starter betalingen i en betalingsoppgave, men flytter ikke prosessen. Når betalingen er fullført, flytter `confirm` prosessen videre. Se [Betaling]({{< relref "/altinn-studio/v9/develop-a-service/process/payment" >}}).
 
 ### reject
-Handling du bruker når du flytter tilbake fra en oppgave til en annen. Handlingen "reject" sørger for at dataelementene i måloppgaven blir låst opp.
+Brukeren avviser og forlater oppgaven, for eksempel for å gå tilbake til utfyllingen. Appen validerer ikke dataene, og den kjører ikke en `IUserAction` for denne handlingen. `reject` må stå på oppgaven i `process.bpmn`, og du må bruke en gateway til å styre hvor prosessen skal gå. Se [hvordan du styrer flyten med brukerhandlingen]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol" >}}).
 
-## Egendefinerte handlinger og egendefinert logikk når handlingen utføres
+## Lage en egendefinert handling
 
-### Slik legger du til egendefinert handling i oppgave
+Eksemplene viser hvordan du lager handlingen `myProcessAction` i oppgaven `Task_1`. Bruk det samme navnet i prosessen, i policyen og i koden.
 
-For å legge til handlinger i en oppgave må du endre filen `App/config/process/process.bpmn` og legge til ønsket handling i oppgaven.
+### 1. Legg til handlingen i prosessen
 
-Eksempel på en prosess der Task_1 har handlingene _demo_ og _custom_ definert:
+Legg handlingen til i `altinn:actions` på oppgaven:
 
 {{< code-title >}}
 App/config/process/process.bpmn
 {{< /code-title >}}
 
-```xml {hl_lines=["15-27"]}
-<?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions id="Definitions_1eqx4ru"
-xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
-xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
-xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
-xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
-targetNamespace="http://bpmn.io/schema/bpmn"
-xmlns:altinn="http://altinn.no/process">
-  <bpmn:process id="Process_1rq9ej8" isExecutable="false">
-    <bpmn:startEvent id="StartEvent">
-      <bpmn:outgoing>Flow1</bpmn:outgoing>
-    </bpmn:startEvent>
-    <bpmn:sequenceFlow id="Flow1" sourceRef="StartEvent" targetRef="Task_1" />
-    <bpmn:task id="Task_1" name="Utfylling">
-      <bpmn:incoming>Flow1</bpmn:incoming>
-      <bpmn:outgoing>Flow2</bpmn:outgoing>
-      <bpmn:extensionElements>
-        <altinn:taskExtension>
-          <altinn:taskType>data</altinn:taskType>
-          <altinn:actions>
-            <altinn:action>demo</altinn:action>
-            <altinn:action type="processAction">custom</altinn:action>
-          </altinn:actions>
-        </altinn:taskExtension>
-      </bpmn:extensionElements>
-    </bpmn:task>
-    <bpmn:sequenceFlow id="Flow2" sourceRef="Task_1" targetRef="EndEvent" />
-    <bpmn:endEvent id="EndEvent">
-      <bpmn:incoming>Flow2</bpmn:incoming>
-    </bpmn:endEvent>
-  </bpmn:process>
-</bpmn:definitions>
+```xml {hl_lines=["7-9"]}
+<bpmn:task id="Task_1" name="Utfylling">
+  <bpmn:incoming>Flow1</bpmn:incoming>
+  <bpmn:outgoing>Flow2</bpmn:outgoing>
+  <bpmn:extensionElements>
+    <altinn:taskExtension>
+      <altinn:taskType>data</altinn:taskType>
+      <altinn:actions>
+        <altinn:action>myProcessAction</altinn:action>
+      </altinn:actions>
+    </altinn:taskExtension>
+  </bpmn:extensionElements>
+</bpmn:task>
 ```
 
-Type-attributtet som er definert for handlingen _custom_ (processAction) er standardverdien, så typen for demo er også processAction.
+`processAction` er standardtypen, så du trenger ikke å oppgi `type`.
 
-### Slik definerer du nødvendige autorisasjonspolicyer
+### 2. Gi brukerne rett til å utføre handlingen
 
-Du må gi brukere rettigheter til å utføre handlingene _custom_ og _demo_ når de forlater _Task_1_.
+Brukeren må ha rett til både handlingen din og handlingen som hører til oppgavetypen. I en dataoppgave må brukeren altså ha både `myProcessAction` og `write`. I en bekreftelsesoppgave er det `myProcessAction` og `confirm`.
 
-Dette defineres i policy.xml:
+Regelen nedenfor gir brukere med rollen `DAGL` rett til å utføre `myProcessAction` i `Task_1`:
 
 {{< code-title >}}
 App/config/authorization/policy.xml
@@ -90,7 +70,7 @@ App/config/authorization/policy.xml
 ```xml
 <!-- Beginning of policy.xml definition omitted for brevity -->
     <xacml:Rule RuleId="urn:altinn:example:ruleid:2" Effect="Permit">
-        <xacml:Description>Rule that defines that user with role DAGL can execute myServerAction for
+        <xacml:Description>Rule that defines that user with role DAGL can execute myProcessAction for
             [ORG]/[APP] when it is in Task_1
         </xacml:Description>
         <xacml:Target>
@@ -133,7 +113,7 @@ App/config/authorization/policy.xml
             <xacml:AnyOf>
                 <xacml:AllOf>
                     <xacml:Match MatchId="urn:oasis:names:tc:xacml:1.0:function:string-equal">
-                        <xacml:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">custom</xacml:AttributeValue>
+                        <xacml:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">myProcessAction</xacml:AttributeValue>
                         <xacml:AttributeDesignator AttributeId="urn:oasis:names:tc:xacml:1.0:action:action-id"
                                                    Category="urn:oasis:names:tc:xacml:3.0:attribute-category:action"
                                                    DataType="http://www.w3.org/2001/XMLSchema#string"
@@ -146,15 +126,13 @@ App/config/authorization/policy.xml
 <!-- End of policy.xml definition omitted for brevity -->
 ```
 
-### Slik skriver du tilpasset kode og registrerer den som tjeneste
+### 3. Skriv koden
 
-Systemet utfører den tilpassede koden du har knyttet til en prosesshandling før prosessen flyttes til neste oppgave.
+Lag en klasse som implementerer `Altinn.App.Core.Features.IUserAction`. `Id` må være det samme som navnet på handlingen i prosessen. Dette eksempelet logger bruker-ID-en og instans-ID-en:
 
-For å skrive tilpasset logikk, opprett en ny klasse som implementerer `Altinn.App.Core.Models.UserAction.IUserAction`.
-
-Dette grensesnittet krever at du definerer en `Id` og en utføring av `public async Task<UserActionResult> HandleAction(UserActionContext context)`. Systemet bruker ID-en for å finne riktig C#-utføring av handlingen som er definert i prosessfilen.
-
-Et svært enkelt eksempel på _custom_-handlingen som bare logger brukerens bruker-ID og instans-ID:
+{{< code-title >}}
+App/logic/MyProcessAction.cs
+{{< /code-title >}}
 
 ```csharp
 using System.Threading.Tasks;
@@ -162,26 +140,60 @@ using Altinn.App.Core.Features;
 using Altinn.App.Core.Models.UserAction;
 using Microsoft.Extensions.Logging;
 
-namespace Altinn.App.Actions;
+namespace Altinn.App.Logic;
 
-public class MyDemoAction: IUserAction
+public class MyProcessAction(ILogger<MyProcessAction> logger) : IUserAction
 {
-    private readonly ILogger<MyDemoAction> _logger;
+    public string Id => "myProcessAction";
 
-    public MyDemoAction(ILogger<MyDemoAction> logger)
+    public Task<UserActionResult> HandleAction(UserActionContext context)
     {
-        _logger = logger;
-    }
-
-    public string Id => "demo";
-    public async Task<UserActionResult> HandleAction(UserActionContext context)
-    {
-        await Task.CompletedTask;
-        _logger.LogInformation("UserId: {userId}, InstanceId: {instanceId}", context.UserId, context.Instance.Id);
-        return UserActionResult.SuccessResult();
+        logger.LogInformation("UserId: {UserId}, InstanceId: {InstanceId}", context.UserId, context.Instance.Id);
+        return Task.FromResult(UserActionResult.SuccessResult());
     }
 }
-
 ```
 
-Hvis handlingen returnerer en `UserActionResult` med feltet "success" satt til true, flytter systemet prosessen til neste oppgave. Ellers flytter ikke systemet prosessen, og API-en returnerer en feil til brukeren.
+`context.UserId` er `null` når det ikke er en person som utfører handlingen, for eksempel når det er en systembruker.
+
+### 4. Registrer klassen
+
+Registrer klassen som `IUserAction` i `Program.cs`:
+
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
+
+```csharp
+using Altinn.App.Core.Features;
+using Altinn.App.Logic;
+
+// ...
+
+void RegisterCustomAppServices(IServiceCollection services, IConfiguration config, IWebHostEnvironment env)
+{
+    services.AddTransient<IUserAction, MyProcessAction>();
+}
+```
+
+Glemmer du dette, kjører ikke koden. Prosessen går likevel videre, og du får ingen feilmelding.
+
+### 5. Utfør handlingen
+
+Send navnet på handlingen når du flytter prosessen videre med API-et:
+
+```http
+PUT {org}/{app}/instances/{instanceOwnerPartyId}/{instanceGuid}/process/next
+Content-Type: application/json
+
+{
+  "action": "myProcessAction"
+}
+```
+
+Komponenten [ActionButton]({{< relref "/altinn-studio/v9/develop-a-service/components/ActionButton" >}}) støtter bare `instantiate`, `confirm`, `sign` og `reject`, ikke egendefinerte handlinger. Skal brukeren kjøre egen kode fra en knapp i skjemaet, kan du lage en [serverhandling]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/actions/serveraction" >}}). Den flytter ikke prosessen.
+
+## Resultatet av handlingen
+
+- Returnerer koden `UserActionResult.SuccessResult()`, lagrer appen endringene du har gjort gjennom `context.DataMutator`. Deretter validerer den oppgaven. Er dataene gyldige, går prosessen videre.
+- Returnerer koden `UserActionResult.FailureResult(...)`, blir prosessen stående i oppgaven, og API-et returnerer en feil.
