@@ -23,6 +23,8 @@ Du kan sette opp forhåndsutfylling i Designer eller skrive konfigurasjonsfilen 
 
 Designer lagrer valgene dine i filen `App/models/{datamodell}.prefill.json`. Designer har ingen innstilling for `allowOverwrite`. Står den ikke i filen, overskriver forhåndsutfyllingen ikke felt som allerede har en verdi. Vil du endre det, legger du til `"allowOverwrite": true` i filen selv.
 
+Har appen flere `prefill.json`-filer, bør du sette `allowOverwrite` i alle. Når appen oppretter flere skjemaer i samme steg, kan en fil uten innstillingen ellers få verdien fra en annen fil. Se [referansen for prefill.json]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/reference/config" >}}).
+
 ## Skrive konfigurasjonsfilen selv
 
 Du kan også lage og redigere filen selv, for eksempel hvis du jobber i app-repoet på egen maskin.
@@ -83,7 +85,7 @@ Alle eksemplene tar utgangspunkt i datamodellen nedenfor:
 
 ### Eksempel: Hent organisasjonsnummer fra Enhetsregisteret (ER)
 
-Dette fyller ut feltet `Organisasjon.Orgnr` med organisasjonsnummeret fra 
+Dette fyller ut feltet `Organisasjon.OrgNr` med organisasjonsnummeret fra 
 Enhetsregisteret:
 
 {{< code-title >}}
@@ -92,7 +94,7 @@ App/models/appModel.prefill.json
 
 ```json
 "ER": {
-  "OrgNumber": "Organisasjon.Orgnr"
+  "OrgNumber": "Organisasjon.OrgNr"
 }
 ```
 

@@ -1,42 +1,80 @@
 ---
-title: Forhåndsutfylle data med http post
-linktitle: Http post
-description: Slik konfigurerer du forhåndsutfylling for en app ved bruk av http post requests.
-tags: [needsReview]
+title: Forhåndsutfylle data med HTTP POST
+linktitle: HTTP POST
+description: Slik sender du med forhåndsutfylte data når du starter en instans med en HTTP POST-forespørsel.
+tags: [Reviewed]
 ---
 
-Du kan sende inn forhåndsutfylte data når du instansierer en app. Send dataene som en multipart i HTTP POST-requesten til appen. 
-Nedenfor ser du et eksempel på hvordan du instansierer en app med forhåndsutfylte data for partyId 12345.
+Du kan sende med data når et annet system, for eksempel et fagsystem, starter en instans av appen. Det finnes to måter å gjøre det på:
 
-```http {hl_lines=[10]}
+- Send hele skjemaet når du har mye data, eller vil legge ved filer.
+- Send enkeltfelt når du bare skal fylle ut noen få felt.
+
+I begge eksemplene starter du en instans for aktøren med `partyId` 12345. Du kan også oppgi `personNumber` eller `organisationNumber` i `instanceOwner` i stedet.
+
+## Sende hele skjemaet
+
+Send dataene som en egen del i en `multipart/form-data`-forespørsel:
+
+- Delen som heter `instance`, sier hvem instansen er for.
+- Delen med dataene har samme navn som datatypen, altså `id` i `applicationmetadata.json`. Her heter datatypen `appModel`.
+- Innholdet må følge datamodellen i appen, og rotelementet i XML-en må ha samme navn som i modellen.
+- Innholdstypen må stå i `allowedContentTypes` for datatypen. I nye apper er det `application/xml`.
+
+```http {hl_lines=[17]}
+POST https://{org}.apps.tt02.altinn.no/{org}/{app}/instances
+Authorization: Bearer {token}
 Content-Type: multipart/form-data; boundary="abcdefg"
-Body:
 
 --abcdefg
 Content-Type: application/json; charset=utf-8
 Content-Disposition: form-data; name="instance"
 
 {
-    "instanceOwner": {
-        "PartyId" : "12345"
-    }
+  "instanceOwner": {
+    "partyId": "12345"
+  }
 }
 
 --abcdefg
 Content-Type: application/xml
-Content-Disposition: form-data; name="Endring-av-navn"
+Content-Disposition: form-data; name="appModel"
 
-<?xml version="1.0"?>
-<Skjema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" skjemanummer="1533" spesifikasjonsnummer="11172" blankettnummer="RF-1453" tittel="Endring av navn" gruppeid="9308">
-<Innledning-grp-9309 gruppeid="9309">
-    <NavneendringenGjelderFor-grp-9310 gruppeid="9310">
-    <SubjektFornavnFolkeregistrert-datadef-34730 orid="34730">Ola Nordmann</SubjektFornavnFolkeregistrert-datadef-34730>
-    </NavneendringenGjelderFor-grp-9310>
-    <Kontaktinformasjon-grp-9311 gruppeid="9311">
-    <MelderFultnavn orid="34735">LANGØY MADS</MelderFultnavn>
-    </Kontaktinformasjon-grp-9311>
-</Innledning-grp-9309>
-</Skjema>
+<?xml version="1.0" encoding="utf-8"?>
+<appModel>
+  <Person>
+    <Navn>Ola Nordmann</Navn>
+  </Person>
+</appModel>
 
 --abcdefg--
 ```
+
+## Sende enkeltfelt
+
+Send en JSON-forespørsel til `/instances/create`, og legg verdiene i `prefill`. Nøkkelen er stien til feltet i datamodellen, og verdien er alltid en tekststreng:
+
+```http
+POST https://{org}.apps.tt02.altinn.no/{org}/{app}/instances/create
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+  "instanceOwner": {
+    "partyId": "12345"
+  },
+  "prefill": {
+    "Person.Navn": "Ola Nordmann"
+  }
+}
+```
+
+Appen hopper over felt som ikke finnes i datamodellen, uten å gi en feilmelding. Kontroller derfor at stiene er riktige.
+
+Du kan ikke fylle ut felt i lister på denne måten, for eksempel `Items[0].Name`. Send i stedet hele skjemaet, eller bruk [egendefinert kode]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/custom" >}}).
+
+## Bruke HTTP POST sammen med annen forhåndsutfylling
+
+Appen legger først inn dataene du sender. Deretter kjører den forhåndsutfyllingen fra `prefill.json` og til slutt den egendefinerte koden din. Dataene du har sendt, blir stående hvis `allowOverwrite` ikke er `true` i `prefill.json`, og koden din ikke endrer dem. Har appen flere `prefill.json`-filer, bør du sette `allowOverwrite` i alle. Se [referansen for prefill.json]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/reference/config" >}}).
+
+Les mer om [å opprette instanser med app-API-et](/nb/api/apps/instances/#create-instance).

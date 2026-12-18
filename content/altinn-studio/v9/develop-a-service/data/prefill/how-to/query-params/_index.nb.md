@@ -1,19 +1,19 @@
 ---
 title: Forhåndsutfylle data basert på spørringsparametere
 linktitle: Spørringsparametere
-description: Slik konfigurerer du forhåndsutfylling for en app basert på spørringsparametere.
-tags: [needsReview]
+description: Slik fyller du ut felt med verdier fra lenken brukeren åpner appen med.
+tags: [Reviewed]
 toc: false
 
 ---
 
-Altinn-apper støtter forhåndsutfylling basert på spørringsparametere.
+Du kan fylle ut felt med verdier fra spørringsparametere i lenken til appen. Dette virker bare i stateless apper. Bruker du lenken i en annen app, får brukeren en feil.
 
-## 1. Konfigurer <stateless_datamodel>.prefill.json
+## 1. Legg parameterne i prefill.json
 
-I din models-mappe oppretter du en fil kalt <stateless_datamodel>.prefill.json (hvis navnet på modellen din er tax_return, skal filen hete tax_return.prefill.json).
+Opprett filen `{stateless_datamodel}.prefill.json` i mappen `App/models`. Heter datamodellen `tax_return`, skal filen hete `tax_return.prefill.json`. Du kan også velge **Spørringsparameter** som kilde i Designer. Se [veiledningen for konfigurasjonsbasert oppsett]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/config" >}}).
 
-Eksempel:
+I `QueryParameters` skriver du navnet på parameteren til venstre og feltet i datamodellen til høyre:
 
 {{< code-title >}}
 App/models/{stateless_datamodel}.prefill.json
@@ -28,21 +28,20 @@ App/models/{stateless_datamodel}.prefill.json
 }
 ```
 
-Dette krever at du har et felt kalt JobTitle i datamodellen din, og lar deg forhåndsutfylle dette feltet med en lenke som:
+Her må datamodellen ha et felt som heter `JobTitle`. Da kan du fylle ut feltet med en lenke som denne:
 
 https://ttd.apps.tt02.altinn.no/ttd/stateless-app/set-query-params?jobTitle=Developer
 
-Viktig merknad: Lenken for forhåndsutfylling fungerer bare på stien :org/:app/set-query-params, som i eksemplet ovenfor.
+- Lenken må gå til stien `/{org}/{app}/set-query-params`, som i eksempelet.
+- Appen bruker bare parametere som står i `prefill.json`, og hopper over resten. Har lenken ingen gyldige parametere, får brukeren en feil. Det skjer for eksempel med `set-query-params?somethingelse=designer`.
 
-Legg også merke til at bare spørringsparametere som er definert i ```<stateless_datamodel>.prefill.json```, fungerer. Hvis du prøver å lenke til https://ttd.apps.tt02.altinn.no/ttd/stateless-app/set-query-params?somethingelse=designer, får du en feil.
+## 2. Ta med verdiene når brukeren starter en instans
 
-## 2. Konfigurer InstantiationProcessor og InstantiationButton
+Verdiene fyller bare ut skjemaet i den stateless delen av appen. Skal de følge med videre når brukeren starter en instans, må du sette opp det selv. Følg stegene i [Start instans fra et stateless skjema]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/stateless#starte-instans-fra-et-stateless-skjema" >}}).
 
-Følg stegene her: [Start instans fra et stateless skjema]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/stateless#starte-instans-fra-et-stateless-skjema" >}})
+## 3. Kontroller verdiene (sterkt anbefalt)
 
-## 3. (Valgfritt, men sterkt anbefalt) Valider verdier for spørringsparametere
-
-For å validere spørringsparametere lager du en klasse som implementerer `IValidateQueryParamPrefill`, for eksempel i mappen `logic`. Returner `null` når verdiene er gyldige. Returnerer du en `ValidationIssue`, svarer appen med feilkoden 400 Bad Request og bruker ikke verdiene. Her er et enkelt eksempel:
+Hvem som helst kan lage en lenke til appen, så du bør kontrollere verdiene før appen bruker dem. Lag en klasse som implementerer `IValidateQueryParamPrefill`, for eksempel i mappen `App/logic`. Nøklene i `prefill` er feltene i datamodellen, ikke navnene på parameterne. Returner `null` når verdiene er gyldige. Returnerer du en `ValidationIssue`, svarer appen med feilkoden 400 Bad Request og bruker ikke verdiene. Her er et enkelt eksempel:
 
 {{< code-title >}}
 App/logic/ValidateQueryParamPrefill.cs
@@ -91,6 +90,8 @@ App/Program.cs
 
 ```c#
 using Altinn.App.AppLogic.DataProcessing;
+
+// ...
 
 void RegisterCustomAppServices(IServiceCollection services, IConfiguration config, IWebHostEnvironment env)
 {
