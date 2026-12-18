@@ -9,7 +9,7 @@ tags: [needsReview]
 ## 1. Lagre signaturobjektet i arkivsystemet ditt
 
 Hent signaturobjektet sammen med resten av dataene fra instansen. Signaturobjektet inneholder en hash-kode av dataene.
-Når brukeren utfører signeringen, lagrer systemet et signeringobjekt i datatypen du har oppgitt i `signatureDataType` i signeringsoppsettet i `process.bpmn`. Signeringobjektet ser omtrent slik ut:
+Når brukeren signerer, lagrer systemet et signeringsobjekt i datatypen du har oppgitt i `signatureDataType` i signeringsoppsettet i `process.bpmn`. Signeringsobjektet ser omtrent slik ut:
 
 ```json
 {
@@ -43,7 +43,7 @@ OBS! For at dette skal fungere, må både du og sluttbruker ha en kopi av hash-k
 Sluttbruker får hash-koden på sin kvittering.
 {{% /notice %}}
 
-Hvis noen endrer de signerte dataene i ettertid, kan du oppdage det ved å sjekke hash-koden. Hvis hash-koden ikke stemmer, betyr det at noen har endret dataene etter at de ble signert.
+Hvis noen endrer de signerte dataene i ettertid, kan du oppdage det ved å sjekke hash-koden. Hvis hash-koden ikke stemmer, betyr det at noen har endret dataene etter at brukeren signerte dem.
 
 Også kalt en `digest`, denne verdien er resultatet fra SHA256 hash metoden. I eksempelet over har metoden blitt kjørt på en fil som tilhører et spesifikt dataelement, det vil si filen som ble signert.
 

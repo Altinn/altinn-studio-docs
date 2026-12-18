@@ -14,5 +14,5 @@ tags: [needsReview]
 Dette må du fortsatt gjøre selv, som beskrevet i fanen **Manuelt oppsett**:
 
 - Sett `minCount` til `1` på datatypen for signaturene. Designer setter den til `0`, og da stopper bygget med feilen ALTINNAPP1031.
-- Sett `actionRequiredToRead` og `actionRequiredToWrite` på datatypene for signaturene og statusen til de som skal signere, for eksempel til `signature-access`. Designer setter dem ikke, og da stopper bygget med feilen ALTINNAPP1032.
+- Sett `actionRequiredToRead` og `actionRequiredToWrite` på datatypene for signaturene og statusen til dem som skal signere, for eksempel til `signature-access`. Designer setter dem ikke, og da stopper bygget med feilen ALTINNAPP1032.
 - Sett opp tilgangsstyringen for brukere, for appen og for tjenesteeieren.
