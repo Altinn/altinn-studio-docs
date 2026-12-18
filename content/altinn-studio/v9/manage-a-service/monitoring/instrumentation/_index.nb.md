@@ -7,8 +7,8 @@ tags: [needsReview]
 ---
 
 {{% notice info %}}
-Denne siden gjelder apper som bruker [OpenTelemetry (OTel)](https://opentelemetry.io/).
-Appen bruker Application Insights SDK som standard. Du slår på OpenTelemetry ved å sette `UseOpenTelemetry` til `true`, som beskrevet i [Sette opp overvåking]({{< relref "/altinn-studio/v9/manage-a-service/monitoring/configuration" >}}).
+Denne siden refererer til konfigurasjon når [OpenTelemetry (OTel)](https://opentelemetry.io/) er i bruk i appen fra v8 og nyere.
+Det eksisterende Application Insights SDK-oppsettet er utgått, og vil bli fjernet i neste hovedversjon av Altinn.App-bibliotekene.
 {{% /notice %}}
 
 ## Hva er instrumentering?
@@ -47,8 +47,6 @@ Denne instrumenteringen følger [OpenTelemetry sine semantiske konvensjoner](htt
 
 Altinn.App.Core-biblioteket har mekanismer for manuell instrumentering med standarder for attributtnavn og verdier
 for Altinn-spesifikke data og identifikatorer. Dette gjøres via *Altinn.App.Core.Features.Telemetry*-klassen og extension-metoder på *System.Diagnostics.Activity*.
-
-Appen registrerer bare `Telemetry`-klassen når OpenTelemetry er slått på. Hvis `UseOpenTelemetry` ikke er `true`, får appen en feil når den skal lage en tjeneste som ber om `Telemetry`, for eksempel `BringClient` i eksemplene under.
 
 ## Distribuert sporing (distributed tracing)
 

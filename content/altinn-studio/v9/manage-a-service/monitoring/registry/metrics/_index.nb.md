@@ -7,8 +7,8 @@ tags: [needsReview]
 ---
 
 {{% notice info %}}
-Denne siden gjelder apper som bruker [OpenTelemetry (OTel)](https://opentelemetry.io/).
-Appen bruker Application Insights SDK som standard. Du slår på OpenTelemetry ved å sette `UseOpenTelemetry` til `true`, som beskrevet i [Sette opp overvåking]({{< relref "/altinn-studio/v9/manage-a-service/monitoring/configuration" >}}).
+Denne siden refererer til konfigurasjon når [OpenTelemetry (OTel)](https://opentelemetry.io/) er i bruk i appen fra v8 og nyere.
+Det eksisterende oppsettet for Application Insights SDK er utgått, og vil bli fjernet i neste hovedversjon av Altinn.App-bibliotekene.
 {{% /notice %}}
 
 ## Hva er målinger (metrics)?
@@ -29,7 +29,7 @@ Følgende målinger er innebygd i Altinn.App-bibliotekene og publiseres automati
 | `altinn_app_lib_instances_completed`   | Counter   | Hvor mange ganger en instans ble fullført                     |                                                        |
 | `altinn_app_lib_instances_deleted`     | Counter   | Hvor mange ganger en instans ble slettet                      |                                                        |
 | `altinn_app_lib_instances_duration`    | Histogram | Varighet i sekunder for en instans                            |                                                        |
-| `altinn_app_lib_notification_orders`   | Counter   | Antall varslingsbestillinger                                  | `type` = `future`; `result` = `success`, `error` |
+| `altinn_app_lib_notification_orders`   | Counter   | Antall varslingsbestillinger                                  | `type` = `sms`, `email`; `result` = `success`, `error` |
 | `altinn_app_lib_processes_started`     | Counter   | Hvor mange ganger en prosess ble startet                      |                                                        |
 | `altinn_app_lib_processes_ended`       | Counter   | Hvor mange ganger en prosess ble avsluttet                    |                                                        |
 | `altinn_app_lib_processes_duration`    | Histogram | Varighet i sekunder for en prosess                            |                                                        |
