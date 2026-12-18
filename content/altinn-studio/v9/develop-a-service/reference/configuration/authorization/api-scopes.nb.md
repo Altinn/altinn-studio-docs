@@ -31,7 +31,7 @@ tilgangstokens som har scopes som er spesifikke for en eller flere apper.
 
 ## Konfigurasjon
 
-App-spesifikke API-scopes konfigureres i [`applicationmetadata.json`-filen](https://github.com/Altinn/altinn-studio/blob/main/src/App/template/src/App/config/applicationmetadata.json) 
+App-spesifikke API-scopes konfigureres i [`applicationmetadata.json`-filen](https://github.com/Altinn/altinn-studio/blob/main/src/App/template/v9/src/App/config/applicationmetadata.json) 
 som ligger i `App/config/` i app-lageret ditt.
 
 ### Eksempel
@@ -47,7 +47,7 @@ App/config/applicationmetadata.json
 
 `errorMessageTextResourceKey` spesifisert ovenfor er standardverdiene.
 De kan overstyres på begge nivåer, og de indre nøklene har prioritet hvis de er satt (de er valgfrie).
-Verdien som løses gjennom tekstressursene blir satt i `details`-egenskapen i `ProblemDetails` 403-responsen
+Verdien som løses gjennom tekstressursene blir satt i `detail`-egenskapen i `ProblemDetails` 403-responsen
 når scope-autorisasjon ikke lykkes.
 
 ### Konfigurasjonsegenskaper
