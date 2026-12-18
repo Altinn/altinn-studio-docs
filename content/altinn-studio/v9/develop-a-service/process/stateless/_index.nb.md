@@ -2,43 +2,53 @@
 title: Stateless app (innsynstjeneste)
 linktitle: Stateless
 description: Når du trenger en visning utenom appens prosess
-tags: [needsReview]
+tags: [Reviewed]
 toc: true
 
 ---
 
 ## Introduksjon til stateless apper
 
-En stateless app, eller tilstandsløs app, skiller seg fra vanlige apper ved at den ikke lagrer noe data - 
-hverken skjemadata eller metadata om instanser av appen. Appen havner heller ikke i innboksen til brukeren. 
-En stateless app tilsvarer en innsynstjeneste i Altinn 2.
+En stateless app, eller tilstandsløs app, lagrer ingen data, verken skjemadata eller metadata om instanser.
+Appen havner heller ikke i innboksen til brukeren. En stateless app tilsvarer en innsynstjeneste i Altinn 2.
 
-Stateless-apper passer godt som innsynstjenester der en bruker eller et system gjør et oppslag mot en ressurs, eller 
-presenterer data fra en tredjepart basert på identiteten til brukeren. Du kan også konfigurere en stateless-app til å 
-tillate anonyme brukere, det vil si brukere som ikke er pålogget.
+Stateless apper passer godt som innsynstjenester, der en bruker eller et system slår opp i en ressurs,
+eller der appen viser data fra en tredjepart ut fra hvem brukeren er. Du kan også la brukere som ikke er logget inn, bruke appen.
 
 ## Hvordan fungerer det?
-Alle apper som skal lagre data må ha en prosess. Med en stateless app forteller vi appen at den ikke skal se etter noen
-prosess når den starter opp, men peker heller på et sideoppsett der visningen vi ønsker er definert. Dette gjør at det 
-ikke startes noen instans for brukeren, og ingen data lagres.
 
-Det er likevel mulig å forhåndsutfylle data for brukeren, gjøre valideringer og/eller beregninger basert på hva brukeren
-ev. fyller ut. Resultatet lagres dog ikke noe sted, men kan f.eks. brukes til dynamikk i visningen.
+En vanlig app har en prosess og oppretter en instans når brukeren starter den.
+En stateless app viser i stedet sidene i en bestemt mappe under `App/ui` når den starter. Appen oppretter ingen instans og lagrer ingen data.
+Innstillingene finner du på referansesiden for [stateless apper]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/stateless" >}}).
 
-### Forhåndsutfylle og manipulere data
-Når du bruker en stateless datatype, kan du populere datamodellen når app-frontend spør om skjemadataen.
+Appen kan likevel fylle ut skjemaet for brukeren, validere og regne ut verdier ut fra det brukeren fyller inn.
+Resultatet blir ikke lagret, men du kan for eksempel bruke det til å styre hva som vises på siden.
 
-Datapopuleringen skjer i to steg på det første kallet fra frontend (GET):
-1. [Forhåndsutfylling](/nb/altinn-studio/v9/develop-a-service/data/prefill/)
-2. [Dataprosessering](/nb/altinn-studio/v9/develop-a-service/data/dataprocessing/)
+### Fylle ut og endre data
 
-På påfølgende oppdateringer av samme skjemadata (POST) kjører appen forhåndsutfyllingen på nytt og deretter dataprosesseringen (`ProcessDataRead`). Tillater appen anonyme brukere, kjører appen bare dataprosesseringen. Dette gjør det mulig å endre dataen basert på brukerens input, selv i en stateless tilstand.
+Første gang skjemaet laster, gjør appen dette:
+
+1. Fyller ut skjemaet med verdier fra [spørringsparametere]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill/how-to/query-params" >}}) i adressen, også når brukeren ikke er logget inn.
+2. Fyller ut skjemaet fra registrene med [forhåndsutfylling]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill" >}}), hvis brukeren er logget inn.
+3. Kjører `ProcessDataRead` i [dataprosesseringen]({{< relref "/altinn-studio/v9/develop-a-service/data/dataprocessing" >}}).
+
+På påfølgende oppdateringer av samme skjemadata (POST) kjører appen forhåndsutfyllingen på nytt og deretter dataprosesseringen (`ProcessDataRead`).
+Forhåndsutfyllingen fyller bare ut tomme felter, med mindre du har satt `allowOverwrite` til `true` i `prefill.json`.
+Tillater appen anonyme brukere, kjører appen bare dataprosesseringen.
+Slik kan du endre dataene ut fra det brukeren skriver inn, selv om appen ikke lagrer noe.
+
+Trenger du mer tilgangskontroll enn Altinn-rollene gir, kan du sjekke brukeren mot et annet system i `ProcessDataRead`.
+Finn ut hvem brukeren er med [`IAuthenticationContext`]({{< relref "/altinn-studio/v9/develop-a-service/reference/api/auth" >}}),
+[slå opp i API-et]({{< relref "/altinn-studio/v9/develop-a-service/reference/api/consume" >}}),
+og vis eller skjul felter med [uttrykk]({{< relref "/altinn-studio/v9/develop-a-service/expressions" >}}) ut fra resultatet.
 
 ### Tilgang uten innlogging
-En stateless app kan settes opp til å tillate bruk helt uten innlogging. 
+
+Du kan sette opp en stateless app slik at brukere som ikke er logget inn, kan bruke den.
+Se [Hvordan konfigurere tilgang uten innlogging]({{< relref "/altinn-studio/v9/develop-a-service/process/stateless/how-to/anonymous" >}}).
 
 ### Starte instans fra et stateless skjema
-Et bruksområde for å starte en instans fra et stateless view kan være at du først ønsker at appen skal oppføre seg som en 
-innsynstjeneste der brukeren blir presentert for aktuelle data. Fra denne informasjonen kan brukeren velge å agere videre 
-på dataene som listes opp, og da går du over til en vanlig innsendingstjeneste.
 
+Appen kan først fungere som en innsynstjeneste, der brukeren ser aktuelle data.
+Vil brukeren gjøre noe med dataene, kan hen starte en instans, og da fungerer appen som en vanlig innsendingstjeneste.
+Se [Hvordan starte en instans fra en stateless-app]({{< relref "/altinn-studio/v9/develop-a-service/process/stateless/how-to/instantiate" >}}).
