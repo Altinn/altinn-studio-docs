@@ -50,10 +50,13 @@ Skjemaene har fått en ny skrifttype som er lettere å lese.
 
 Alle felt har også fått en etikett etter ledeteksten:
 
-- Påkrevde felt har **Må fylles ut** i stedet for `*`.
-- Andre felt har **Valgfritt**.
+- Påkrevde felt har **Må fylles ut** i stedet for `*`, og banneret «Påkrevde felter er markert med *» er borte.
+- Valgfrie felt har **Valgfritt**.
 
-Banneret «Påkrevde felter er markert med *» er borte. Du kan [skjule etiketten **Valgfritt** på enkeltfelt]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/felt-innstillinger" >}}) eller [i hele appen eller i en oppgave]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings#skjule-etiketten-for-valgfrie-felt" >}}).
+Vi anbefaler å beholde etikettene, slik at det er tydelig for brukerne hva de må fylle ut. Du kan likevel endre dem:
+
+- Vil du markere påkrevde felt med `*` som før, kan du [bytte til stjerne]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/felt-innstillinger#markere-påkrevde-felt-med-stjerne" >}}). Da viser appen også banneret som forklarer stjernen.
+- Du kan [skjule etiketten **Valgfritt**]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/felt-innstillinger#skjule-etiketten-for-valgfrie-felt" >}}).
 
 Både den nye skrifttypen og etikettene kan gjøre at tekst går over flere linjer enn før. Se gjennom skjemaene etter oppgraderingen, og sjekk at du er fornøyd med hvordan de ser ut.
 

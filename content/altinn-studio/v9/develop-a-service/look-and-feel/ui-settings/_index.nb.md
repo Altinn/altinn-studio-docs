@@ -54,7 +54,9 @@ Se også [validering](/nb/altinn-studio/v9/develop-a-service/data/validation/) f
 
 `hideOptionalIndicator` skjuler etiketten **Valgfritt** på felt som ikke er påkrevde, og er som standard `false`. Hvis en komponent har `labelSettings.optionalIndicator`, gjelder den foran denne innstillingen. Se [innstillinger for felt]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/felt-innstillinger" >}}).
 
-Vi anbefaler å beholde standardverdien, slik at det er tydelig for brukerne hvilke felt som er valgfrie.
+## Markere påkrevde felt med stjerne
+
+`requiredIndicatorStyle` styrer hvordan appen markerer påkrevde felt. Standardverdien `tag` gir etiketten **Må fylles ut**. Med `asterisk` får påkrevde felt `*` etter ledeteksten, og appen viser et banner som forklarer stjernen øverst på sider med påkrevde felt. Se [innstillinger for felt]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/felt-innstillinger#markere-påkrevde-felt-med-stjerne" >}}).
 
 ## Automatisk lagring
 
