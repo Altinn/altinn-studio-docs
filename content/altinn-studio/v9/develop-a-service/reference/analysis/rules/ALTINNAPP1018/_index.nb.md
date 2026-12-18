@@ -4,18 +4,18 @@ description: "En oppgave med handlingen sign navngir en datatype appen ikke finn
 weight: 118
 ---
 
-Denne diagnostikken melder fra når en oppgave i `config/process/process.bpmn` navngir en
-datatype appen ikke finner, men appen hopper over id-en i stedet for å feile. Det gjelder i
-oppgaver som en instans kan nå, og som har handlingen `sign`:
+Denne meldingen vises når en oppgave i `config/process/process.bpmn` navngir en datatype appen ikke
+finner, men appen hopper over id-en i stedet for å feile. Det gjelder i oppgaver som en instans kan
+nå, og som har handlingen `sign`:
 
-- En oppføring i `<altinn:uniqueFromSignaturesInDataTypes>` har en id som ingen datatype har.
-  Appen hopper over den når den sjekker at den som signerer, ikke har signert fra før.
+- En oppføring i `<altinn:uniqueFromSignaturesInDataTypes>` har en id som ingen datatype har. Appen
+  hopper over den når den sjekker at den som signerer, ikke har signert fra før.
 - En oppføring i `<altinn:dataTypesToSign>` har en id som ingen datatype har, mens andre
   oppføringer i listen finnes. Handlingen `sign` tar ikke med den datatypen i det brukeren
   signerer.
-- En oppføring i `<altinn:dataTypesToSign>` stemmer med en datatype bare hvis du ser bort fra
-  store og små bokstaver. Handlingen `sign` signerer den, men signeringsvisningen krever
-  nøyaktig samme id og viser ikke dokumentene.
+- En oppføring i `<altinn:dataTypesToSign>` stemmer med en datatype bare hvis du ser bort fra store
+  og små bokstaver. Handlingen `sign` signerer den, men visningen av dokumentene som skal signeres,
+  krever nøyaktig samme id og viser dem ikke.
 
 Meldingen navngir oppgaven, oppføringen, hva appen hopper over og hvordan du retter det.
 

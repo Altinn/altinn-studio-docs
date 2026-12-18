@@ -4,9 +4,9 @@ description: "taskIds på en datatype i applicationmetadata.json lister en oppga
 weight: 117
 ---
 
-Denne diagnostikken melder fra når `taskIds` på en datatype i `applicationmetadata.json` har en
-oppføring som ikke er id-en til en oppgave eller systemoppgave i `config/process/process.bpmn`.
-Det gjelder også en tom oppføring, `null`, og en oppgave som ligger inne i en underprosess, som
+Denne meldingen vises når `taskIds` på en datatype i `applicationmetadata.json` har en oppføring
+som ikke er id-en til en oppgave eller systemoppgave i `config/process/process.bpmn`. Det gjelder
+også en tom oppføring, `null`, og en oppgave som ligger inne i et `<bpmn:subProcess>`-element, som
 appen ikke kjører. Meldingen navngir datatypen, oppføringen og hvorfor den ikke peker på en
 oppgave. En datamodell (en datatype med `classRef`) i en tilstandsløs app kan ha navnet på
 UI-mappen appen viser, i `taskIds`, og regelen melder ikke fra om det.

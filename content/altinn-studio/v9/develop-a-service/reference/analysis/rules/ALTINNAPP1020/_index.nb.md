@@ -1,13 +1,12 @@
 ---
-title: "ALTINNAPP1020: oppgaven mangler en påkrevd innstilling eller har en ugyldig verdi"
+title: "ALTINNAPP1020: oppgaven mangler en obligatorisk innstilling eller har en ugyldig verdi"
 description: "En oppgave i process.bpmn mangler en innstilling den innebygde oppgavetypen trenger, eller har en verdi appen ikke kan lese"
 weight: 120
 ---
 
-Denne diagnostikken melder fra når en oppgave i `config/process/process.bpmn` mangler en
-innstilling den innebygde oppgavetypen trenger, eller har en verdi appen ikke kan lese.
-Meldingen navngir oppgaven, hva som mangler eller er ugyldig, hva som skjer og hvordan du retter
-det.
+Denne meldingen vises når en oppgave i `config/process/process.bpmn` mangler en innstilling den
+innebygde oppgavetypen trenger, eller har en verdi appen ikke kan lese. Meldingen navngir oppgaven,
+hva som mangler eller er ugyldig, hva som skjer og hvordan du retter det.
 
 Regelen kontrollerer dette:
 
@@ -30,7 +29,7 @@ brukeren signerer. En innstilling som varierer med miljøet, sjekker appen bare 
 kjører i. Uten regelen viser en manglende verdi for Production seg derfor først når appen kjører
 i produksjon. Regelen sjekker hvert miljø for seg: Development, Staging og Production.
 
-Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
+Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper bygget.
 
 Legg til eller rett innstillingen slik meldingen sier.
 
