@@ -7,29 +7,15 @@ toc: true
 tags: [Reviewed]
 ---
 
-Oppgraderingen gjør de fleste endringene på denne siden for deg. Det den ikke klarer selv, lister den opp i utskriften. Noen av endringene gjelder hvordan appen ser ut eller oppfører seg, så les gjennom dem før du publiserer.
+Bruk [oversikten over endringene i v9]({{< relref "/altinn-studio/v9/new-in-v9" >}}) for å finne det som gjelder appen din. [Kjør oppgraderingen]({{< relref "/altinn-studio/v9/new-in-v9/upgrade" >}}) før du begynner å skrive om koden selv.
 
 ## Dette må du gjøre
 
-Noen endringer må du gjøre selv:
+Les rapporten fra `studioctl`. Verktøyet viser hvilke filer det har endret, og hvor du må ta en beslutning. Må du fullføre et steg selv, kan andre steg vente på det. Gjør det rapporten ber om. Kontroller og commit endringene før du kjører oppgraderingen på nytt.
 
-- Fjern [tilbakemeldingssteget etter eFormidling eller Fiks Arkiv](#eformidling-og-fiks-arkiv-trenger-ikke-lenger-et-tilbakemeldingssteg), med mindre det er et eget steg som systemet deres avslutter.
-- Skriv om [egendefinerte systemoppgaver](#egendefinerte-systemoppgaver-trenger-ny-form-og-nye-svarverdier).
-- Skriv om [oppgave-hookene](#oppgave-hookene-har-fått-nye-grensesnitt).
-- Flytt [koden som kjører når prosessen er ferdig](#iprocessend-er-erstattet-av-ionprocessendedhandler).
-- Oppdater [systemer som bruker API-et til appen](#systemer-som-bruker-api-et-til-appen-får-nye-svar).
+Kjører du oppgraderingen fra et skript, kan kommandoen avslutte med status `0` selv om det gjenstår arbeid. Med `--json` betyr `exitCode` lik `3` at du må fullføre deler av oppgraderingen selv.
 
-Andre endringer gjør oppgraderingen for deg, men du bør se over og teste dem:
-
-- Se over [PDF-oppgavene og hvordan PDF-en ser ut](#pdf-en-har-fått-sitt-eget-steg-i-prosessen).
-- Se over [hva PDF-en viser når appen lager den som tjenesteeier](#pdf-en-viser-det-tjenesteeieren-kan-se).
-- Se over [sidene i systemoppgavene](#systemoppgaver-viser-sidene-i-ui-mappen-mens-de-kjører).
-- Test [eFormidling-oppgaven](#eformidling-har-fått-sitt-eget-steg-i-prosessen).
-- Test [dynamikken oppgraderingen har laget av regelfilene](#regelfilene-forsvinner).
-- Test valideringen på [navigasjonskomponentene](#navigasjonskomponenter-bruker-egne-valideringsinnstillinger) og [returknappene](#returknapper-følger-valideringen-for-neste).
-- Bestem om [tilbakeknappen](#mindre-endringer-i-komponentene-og-tekstene) skal vises. `NavigationButtons` viser den nå som standard.
-
-Resten ordner oppgraderingen for deg, for eksempel [URL-ene](#url-er-bruker-ikke-lenger-hash-ruting), [UI-mappene](#ui-mappen-følger-nå-prosessen), [data i skjulte felt](#v9-sletter-data-i-skjulte-felt-som-standard), [mottaksbekreftelsen](#appen-bekrefter-mottak-når-prosessen-er-ferdig) og [navnene på komponenter og tekster](#mindre-endringer-i-komponentene-og-tekstene).
+Selv om verktøyet har gjort alle endringene, må du teste at appen fortsatt gjør det dere forventer. Sjekk særlig [hva PDF-en viser](#pdf-en-viser-det-tjenesteeieren-kan-se), [hvilke data appen beholder](#v9-sletter-data-i-skjulte-felt-som-standard), [hva appen har tilgang til](#hemmeligheter) og [hvordan andre systemer håndterer svar fra appen](#systemer-som-bruker-api-et-til-appen-får-nye-svar).
 
 ## Prosessen
 
@@ -67,7 +53,7 @@ I v8 laget appen PDF-en med rettighetene til den som flyttet prosessen videre, s
 - **`authContext` i uttrykk.** I PDF-en svarer `["authContext", ...]` for tjenesteeieren, ikke for brukeren.
 - **Kode som krever en innlogget bruker.** Krever `ProcessDataRead` eller en options-provider en bruker, feiler PDF-oppgaven. Advarselen fra bygget ser bare på selve metoden, så sjekk også metodene den kaller.
 
-Forhåndsvisningen av PDF-en i skjemaet, og skjemaet åpnet med `pdf=1`, lages fortsatt med rettighetene til brukeren som åpner dem. Vil du se hva appen lagrer, åpner du PDF-en som PDF-oppgaven laget på instansen.
+Forhåndsvisningen fra en vanlig utfyllingsoppgave bruker fortsatt rettighetene til brukeren. Forhåndsviser du en `pdf`- eller `subformPdf`-oppgave og har tilgang til å lese `ref-data-as-pdf`, bruker appen tjenesteeierens rettigheter. Uttrykk med `authContext` tar fortsatt utgangspunkt i oppgaven instansen står i. Kontroller derfor også PDF-en som appen har lagret på instansen.
 
 Bygget gir advarslene [ALTINNAPP0802]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0802" >}}), [ALTINNAPP0803]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0803" >}}) og [ALTINNAPP0804]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0804" >}}) for disse tilfellene. Se [Appen lager PDF-en som tjenesteeier]({{< relref "/altinn-studio/v9/develop-a-service/process/pdf" >}}#appen-lager-pdf-en-som-tjenesteeier) for hva du gjør med dem.
 
@@ -149,17 +135,30 @@ Oppgraderingen gjør dette for deg:
 
 Går prosessen videre til flere oppgaver etter eFormidling eller Fiks Arkiv, kommer bekreftelsen nå først når prosessen er ferdig. Se [Bekrefte mottak når prosessen er avsluttet]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/confirm-on-process-end" >}}).
 
-## Koden i appen
+### Signering og betaling {#signering-og-betaling}
 
-Disse endringene må du gjøre selv i C#-koden, og appen kompilerer ikke før du har gjort dem.
+V9 stopper bygget hvis andre enn appen kan skrive signaturer, data om hvem som skal signere, eller betalingsdata. Sjekk at disse datatypene har `allowedContributors` satt til `["app:owned"]` i `App/config/applicationmetadata.json`.
+
+For signaturer og data om hvem som skal signere, setter `studioctl` også opp `actionRequiredToRead` og `actionRequiredToWrite` og gir tjenesteeieren de tilhørende rettighetene i `policy.xml`. Kontroller hvem som har disse rettighetene, særlig hvis dere har egne regler.
+
+- **Antall signaturer.** Når oppgaven har handlingen `sign`, men ikke krever en signatur, setter verktøyet `minCount` til én der det går. Har oppgaven en klasse som finner dem som skal signere, slår verktøyet også på `runDefaultValidator` der det går. Følg opp det rapporten ber deg om. Kontroller at `maxCount` gir plass til alle som skal signere. Bruker flere oppgaver samme datatype for signaturer, kan bygget stoppe med `ALTINNAPP1031`. Gi hver signeringsoppgave sin egen datatype.
+- **Signering i samme oppgave som utfyllingen.** Når oppgaven signerer skjemadata som er knyttet til selve oppgaven, må du [sende inn med handlingen `sign`]({{< relref "/altinn-studio/v9/develop-a-service/process/signing/how-to/sign-and-submit" >}}). Bruk `ActionButton` eller `PUT .../process/next`. Med `SigningActions` eller `POST .../actions` svarer appen `409 Conflict` med `SignBySubmitting`.
+- **Hjelpefelt i dataene som skal signeres.** Appen kan ikke fjerne hjelpefelt etter at brukeren har signert. Stopper bygget med `ALTINNAPP1033`, flytter du hjelpefeltene til en egen datamodell som oppgaven ikke signerer. Fjern `appLogic.shadowFields` fra modellen som skal signeres.
+- **Betaling.** Gi hver [betalingsoppgave]({{< relref "/altinn-studio/v9/develop-a-service/process/payment" >}}) sin egen `paymentDataType`. Skal brukeren kunne gå tilbake før betalingen er ferdig, må du ta med `reject` blant handlingene i oppgaven. Ellers kontrollerer appen at brukeren har betalt før den lar brukeren gå tilbake.
+
+## Koden i appen
 
 ### Egendefinerte systemoppgaver trenger ny form og nye svarverdier
 
-Har appen din en egen systemoppgave, altså en C#-klasse som implementerer `IServiceTask`, må du skrive den om. Oppgraderingen bytter bare navnerommet, fra `Altinn.App.Core.Internal.Process.ProcessTasks.ServiceTasks` til `Altinn.App.Core.Features.Process`.
+Har appen din en egen systemoppgave, altså en C#-klasse som implementerer `IServiceTask`, må du tilpasse den. Oppgraderingen bytter navnerommet fra `Altinn.App.Core.Internal.Process.ProcessTasks.ServiceTasks` til `Altinn.App.Core.Features.Process`. Du må selv bestemme hvordan oppgaven håndterer feil.
 
-**Behold verdien i `Type`.** Instansene lagrer oppgavetypen, så en instans som er i gang, kan ikke gjøre ferdig oppgaven hvis typen har fått nytt navn. Oppgraderingen lister opp de egendefinerte oppgavetypene i prosessen.
+**Kontroller verdien i `Type`.** Oppgraderingen lister opp de egendefinerte oppgavetypene. Behold navnene slik at instanser som er i gang, kan fullføre oppgavene. Har en oppgave samme type som en innebygd oppgave, for eksempel `pdf` eller `signing`, starter ikke appen. La instansene fullføre oppgaven før dere bytter navn i både koden og `process.bpmn`.
 
 **Skriv om `Execute`.** I v8 hadde `IServiceTask` metoden `Execute(ServiceTaskContext context)`. I v9 har grensesnittet `DefineExecute(PipelineBuilder.ServiceTask pipeline)`, der du setter sammen arbeidet oppgaven gjør. En oppgave som gjør én ting, beholder `Execute` som en egen metode, bytter typen på parameteren til `StageContext` og setter sammen `pipeline.Stage(Execute)` i `DefineExecute`:
+
+{{< code-title >}}
+App/logic/MinSystemoppgave.cs
+{{< /code-title >}}
 
 ```csharp
 // Før (v8)
@@ -194,9 +193,9 @@ Se [Lage en egendefinert systemoppgave]({{< relref "/altinn-studio/v9/develop-a-
 
 ### Oppgave-hookene har fått nye grensesnitt
 
-Har appen din en klasse som implementerer `IProcessTaskStart`, `IProcessTaskEnd`, `IProcessTaskAbandon` eller `ITaskEvents`, altså kode som kjører når en oppgave starter, slutter eller blir avbrutt, må du skrive den om selv. Grensesnittene finnes ikke i v9, så koden kompilerer ikke før du har gjort det. Oppgraderingen lister opp klassene og registreringene du må skrive om.
+`studioctl` skriver om oppgave-hookene og registreringene det kjenner igjen. Det flytter også støttede kall til Storage over til `IInstanceDataMutator`. Gå gjennom kallene som står igjen i rapporten. Bruker appen `ITaskEvents`, må du flytte koden selv.
 
-Bruk de nye grensesnittene i `Altinn.App.Core.Features.Process` i stedet:
+Oppgraderingen bruker disse grensesnittene i `Altinn.App.Core.Features.Process`.
 
 | Gammelt grensesnitt | Nytt grensesnitt |
 | --- | --- |
@@ -211,7 +210,11 @@ Utover navnet er det fire forskjeller du må ta hensyn til:
 - **Hooken leser og endrer instansdata gjennom `IInstanceDataMutator`** i stedet for et `Instance`-objekt. Kontekstobjektet hooken får, for eksempel `OnTaskStartingContext`, gir deg oppgave-ID-en og mutatoren. Instansen finner du i `context.InstanceDataMutator.Instance`. Endringer du gjør gjennom mutatoren, lagrer appen når hooken er ferdig uten feil.
 - **Start-hooken får ikke lenger `prefill`.** Har du brukt prefill-data i `IProcessTaskStart.Start`, flytter du den koden til `IInstantiationProcessor.DataCreation`, som fortsatt får prefill-dataene.
 
-Du kan beholde flere handlere for samme oppgave. Svarer flere handlere av samme type `true` for oppgaven, kjører de i den rekkefølgen du registrerer dem, i det samme steget. Se [Registrere flere klasser for samme hook]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks#registrere-flere-klasser-for-samme-hook" >}}).
+Kontroller at hver handler er registrert én gang per hook, i riktig rekkefølge. Flere handlere for samme hook kjører i samme steg. Ved et nytt forsøk kan alle kjøre igjen. Skal flere kall gå til samme system, kombiner `context.StepId` med et fast navn for hvert kall. Da kan mottakeren skille kallene fra hverandre og kjenne igjen nye forsøk. Se [Registrere flere klasser for samme hook]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks#registrere-flere-klasser-for-samme-hook" >}}).
+
+{{< code-title >}}
+App/logic/MyTaskStartHandler.cs
+{{< /code-title >}}
 
 ```csharp
 // Før (v8)
@@ -250,14 +253,16 @@ Med egenskapen `StepOptions` kan hooken også overstyre hvor lenge steget kan kj
 
 ### `IProcessEnd` er erstattet av `IOnProcessEndedHandler`
 
-Hvis appen din har en klasse som implementerer `IProcessEnd`, må du flytte koden til en av disse hookene i `Altinn.App.Core.Features.Process`:
+`studioctl` flytter koden fra `IProcessEnd` til `IOnProcessEndedHandler` der det går. Hvis koden bare sletter ett dataelement per datatype og appen eier disse dataelementene, kan verktøyet erstatte hooken med `autoDeleteOnProcessEnd` på datatypen. Se etter hvilke endringer verktøyet gjorde, før du legger til en ny handler.
+
+Har appen `IAppEvents`, viser rapporten hvor du må flytte koden selv. Velg tidspunkt ut fra hva som skal skje hvis koden feiler.
 
 | Når koden skal kjøre | Nytt grensesnitt |
 | --- | --- |
-| etter at prosessen er avsluttet og lagret | `IOnProcessEndedHandler` |
-| før prosessen slutter, slik at en feil kan stoppe avslutningen | `IOnTaskEndingHandler` for den siste oppgaven |
+| Etter at prosessen er avsluttet og lagret | `IOnProcessEndedHandler` |
+| Når den siste oppgaven avsluttes | `IOnTaskEndingHandler` for den siste oppgaven |
 
-Oppgraderingen lister opp klassene og registreringene du må flytte, men skriver ikke om koden for deg.
+Skal brukeren kunne rette en feil i skjemaet, må du validere dataene før prosessmotoren overtar. En feil i en hook stopper arbeidet i prosessmotoren.
 
 `IOnProcessEndedHandler` har samme `Execute` og `HandlerResult` som oppgave-hookene over, men kjører for hele instansen når prosessen er ferdig, ikke for hver oppgave. Den har ingen `ShouldRunForTask`, og konteksten har ingen oppgave-ID.
 
@@ -276,10 +281,10 @@ Se [Prosess-hooks]({{< relref "/altinn-studio/v9/develop-a-service/reference/con
 Tidligere hadde `App/ui` én mappe per layoutsett, med sidene i undermappen `layouts`. Filen `layout-sets.json` koblet layoutsettet til steget i prosessen. Den koblingen så du ellers bare igjen i URL-en:
 
 ```text
-https://ttd.apps.tt02.altinn.no/ttd/min-app/#/instance/51757388/769c64af-0c52-4db6-839c-36f8284ea1d6/Task_1/Side1
+https://eksempel.apps.tt02.altinn.no/eksempel/turkort/#/instance/51757388/769c64af-0c52-4db6-839c-36f8284ea1d6/Task_1/Side1
 ```
 
-Etter oppgraderingen heter hver mappe under `App/ui` det samme som oppgaven i prosessen, og sidene ligger fortsatt under `layouts`:
+Oppgraderingen gir mappen for hver oppgave samme navn som oppgaven i prosessen. Underskjemaer og layoutsett uten oppgave beholder mappenavnet. Sidene ligger fortsatt under `layouts`.
 
 ```text
 App/
@@ -295,7 +300,7 @@ App/
       Settings.json
 ```
 
-Mappestrukturen viser dermed selv hvilket skjema som hører til hvilket steg. Da trenger ikke appen `layout-sets.json` lenger, og oppgraderingen sletter filen.
+Oppgraderingen flytter felles innstillinger til `App/ui/Settings.json` og sletter `layout-sets.json` når den har flyttet layoutsettene. Ligger filen igjen, sjekker du rapporten og retter det som hindrer flyttingen før du kjører oppgraderingen igjen.
 
 Se [innstillinger for sider og oppgaver]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/ui-settings" >}}) for felles innstillinger og overstyringer per oppgave.
 
@@ -319,7 +324,7 @@ I v9 sletter appen som standard data som bare skjulte komponenter viser, når de
 
 Kan appen skjule felt med data, setter oppgraderingen `RemoveHiddenData` til `false` under `AppSettings` i `appsettings.json`, og appen beholder dataene som i v8. Har appen valgt verdien selv, lar oppgraderingen den stå.
 
-Vil du bruke det nye standardvalget, fjerner du innstillingen. Sett da `"removeWhenHidden": false` på komponenter med data appen må beholde selv om de er skjult.
+Vil du bruke det nye standardvalget, fjerner du innstillingen. Sett da `"removeWhenHidden": false` på komponenter med data appen må beholde selv om de er skjult. Sjekk at valideringen av dataene du beholder, ikke hindrer brukeren i å sende inn skjemaet med et felt de ikke kan se.
 
 ### Navigasjonskomponenter bruker egne valideringsinnstillinger
 
@@ -346,12 +351,12 @@ Oppgraderingen gjør disse endringene for deg:
 - Knappetekstene i `RepeatingGroup` har fått nye navn i camelCase under `textResourceBindings`, for eksempel `addButton` i stedet for `add_button`. Det gjelder `addButton`, `addButtonFull`, `saveButton`, `saveAndNextButton`, `editButtonOpen`, `editButtonClose`, `paginationNextButton`, `paginationBackButton`, `multipageNextButton` og `multipageBackButton`.
 - Datamodellkoblingene i `PersonLookup` og `OrganizationLookup` har fått nye navn i camelCase, uten prefiksene `person_lookup_`, `organization_lookup_` og `organisation_lookup_`. I `PersonLookup` heter de nå `ssn`, `fullName`, `firstName`, `middleName` og `lastName`. Legg merke til at `person_lookup_name` har blitt til `fullName`. I `OrganizationLookup` heter de `orgnr` og `name`.
 - Appen merker nå alle felt som enten påkrevde eller valgfrie og viser **Valgfritt** som standard. Derfor fjerner oppgraderingen `"optionalIndicator": true` fra `labelSettings` i layoutfilene. Se [Skjemaene er lettere å lese og fylle ut]({{< relref "/altinn-studio/v9/new-in-v9#skjemaene-er-lettere-å-lese-og-fylle-ut" >}}).
-- Appen viser ikke lenger banneret om påkrevde felt, så oppgraderingen fjerner teksten `form_filler.required_description` fra tekstfilene. Den fjerner også `form_filler.required_label` hvis verdien er `*`.
+- Appen viser ikke lenger banneret om påkrevde felt. Oppgraderingen lar egne tekster for `form_filler.required_description` stå. Den fjerner alle overstyringer av `form_filler.required_label` og viser den gamle teksten i rapporten.
 
 Dette må du se på selv:
 
-- **Tilbakeknappen.** `NavigationButtons` viser nå tilbakeknappen som standard. Tidligere måtte du slå den på selv. Oppgraderingen legger ikke til `"showBackButton": false` for deg, så vil du skjule knappen, må du sette det selv.
-- **Egen tekst for påkrevde felt.** Har du skrevet en annen tekst enn `*` i `form_filler.required_label`, beholder oppgraderingen den og gir en advarsel, slik at du kan vurdere ordlyden.
+- **Tilbakeknappen.** `NavigationButtons` viser nå tilbakeknappen som standard. Vil du skjule den, setter du `"showBackButton": false`.
+- **Tabeller og lister.** Verktøyet viser hvor appen bruker `AddToList` og `SimpleTable`. Bytt til [`RepeatingGroup`]({{< relref "/altinn-studio/v9/develop-a-service/components/RepeatingGroup" >}}) for rader i datamodellen. Hentet `SimpleTable` radene fra en annen kilde, bruker du [`List`]({{< relref "/altinn-studio/v9/develop-a-service/components/List" >}}) med `secure: true` og en `IInstanceDataListProvider`.
 
 ## Lenker og API-et til appen
 
@@ -360,22 +365,31 @@ Dette må du se på selv:
 I v8 begynte stien inne i appen med `#/`:
 
 ```text
-https://ttd.apps.tt02.altinn.no/ttd/min-app/#/instance/51757388/769c64af-0c52-4db6-839c-36f8284ea1d6/Task_1/Side1
+https://eksempel.apps.tt02.altinn.no/eksempel/turkort/#/instance/51757388/769c64af-0c52-4db6-839c-36f8284ea1d6/Task_1/Side1
 ```
 
 I v9 ligger den samme stien direkte i URL-en:
 
 ```text
-https://ttd.apps.tt02.altinn.no/ttd/min-app/instance/51757388/769c64af-0c52-4db6-839c-36f8284ea1d6/Task_1/Side1
+https://eksempel.apps.tt02.altinn.no/eksempel/turkort/instance/51757388/769c64af-0c52-4db6-839c-36f8284ea1d6/Task_1/Side1
 ```
 
 Appen omdirigerer gamle lenker med `#/` til den nye adressen. Bruk det nye formatet når du lager lenker til appen. [Språkvalg]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/oversettelse" >}}#slik-velger-appen-språk) viser hvordan du åpner appen på et bestemt språk med `lang`-parameteren.
 
 ### Systemer som bruker API-et til appen, får nye svar
 
-I v9 er det prosessmotoren som flytter prosessen videre. Et system som kaller `process/next`, kan derfor få nye svar. Appen svarer for eksempel `202 Accepted` når prosessen står i en systemoppgave som venter på svar fra et annet system, og `409 Conflict` når prosessmotoren fortsatt jobber med instansen. Mens prosessmotoren jobber, kan systemet heller ikke endre data i instansen.
+I v9 er det prosessmotoren som flytter prosessen videre. Et system som kaller `PUT .../process/next`, kan derfor få nye svar. Appen svarer for eksempel `202 Accepted` når prosessen står i en systemoppgave som venter på svar fra et annet system, og `409 Conflict` når prosessmotoren fortsatt jobber med instansen. Mens prosessmotoren jobber, kan systemet heller ikke endre data i instansen.
 
 [Flytte prosessen videre fra et system]({{< relref "/altinn-studio/v9/develop-a-service/process/process-api" >}}) beskriver alle svarene og hvordan systemet følger med til prosessen er ferdig.
+
+Etter `202 Accepted` eller `504 Gateway Timeout` kan prosessmotoren fortsatt jobbe. Sjekk status med `GET .../process` før systemet sender en ny handling.
+
+- **Autentisering.** Et Maskinporten-token for en virksomhet uten tjenesteeierscope eller systembruker gir ikke lenger adgang til å opprette instanser eller flytte prosessen videre. [Bruk en systembruker]({{< relref "/altinn-studio/v9/develop-a-service/reference/api/auth" >}}#systembrukere) når systemet handler på vegne av virksomheten.
+- **Feilmeldinger.** Data-API-et svarer med feil i JSON. Bruk `code` for å skille valideringsfeil fra hverandre. `description` inneholder nå oversatt tekst. I [egne validatorer]({{< relref "/altinn-studio/v9/develop-a-service/data/validation/csharp" >}}#lage-valideringsmeldinger) bruker du `CustomTextKey` for tekstnøkler. Angir du `Field`, må du også angi `DataElementId`. Angir du `RowIndexes`, må du angi `ComponentId`. Ellers kan valideringen feile med `500 Internal Server Error`.
+
+### Vi har fjernet `POST .../process/start` og `GET .../process/next`
+
+Opprett instansen gjennom [API-et til appen]({{< relref "/altinn-studio/v9/develop-a-service/reference/api/instance" >}}). Da starter prosessen samtidig. Hent handlingene fra `GET .../process` og send den valgte handlingen med `PUT .../process/next`.
 
 ### Vi har fjernet `process/completeProcess`
 
@@ -388,3 +402,80 @@ Appen har ikke lenger endepunktet `GET .../data/{dataGuid}/validate`. Bruk `GET 
 - `onlyIncrementalValidators`: `true` kjører bare validatorene for inkrementell validering, `false` bare de andre. Uten parameteren kjører alle.
 - `ignoredValidators`: en kommaseparert liste med `ValidationSource` for validatorer som ikke skal kjøre.
 - `language`: språket på valideringsmeldingene.
+
+## Slik kjører appen etter oppgraderingen
+
+### Innstillinger ved oppstart {#innstillinger-ved-oppstart}
+
+Altinn gir appen adressene til plattformen og porten appen skal lytte på. `studioctl` fjerner innstillingene Altinn styrer fra `appsettings`-filene. Behold egne innstillinger, for eksempel adressen til et fagsystem.
+
+Appen leser innstillingene i denne rekkefølgen. Hvis flere kilder har samme nøkkel, bruker appen verdien fra den siste kilden.
+
+| Rekkefølge | Kilde |
+| --- | --- |
+| 1 | Standardverdier fra appbibliotekene |
+| 2 | `appsettings.json` og deretter filen for miljøet |
+| 3 | `user secrets` og deretter `appsettings.Local.json`, bare i `Development` |
+| 4 | Miljøvariabler og deretter kommandolinjeargumenter |
+| 5 | Appens hemmeligheter i `app-secrets` |
+| 6 | Innstillinger for tjenester som Altinn har satt opp for appen i `provisioned-secrets` |
+| 7 | Innstillinger fra kjøremiljøet i `runtime-config` |
+
+`ALTINN_RUNTIME_DIRECTORY` peker på mappen med de tre siste kildene. Appen stopper ved oppstart hvis mappen mangler, en påkrevd innstilling mangler eller egen kode legger til en konfigurasjonskilde etter disse. Sjekk feilmeldingen og gå gjennom `Program.cs`. Hvis du trenger en egen kilde, legg den til før det første kallet til `AddAltinnAppServices` eller `ConfigureAppWebHost`. Oppgraderingen fjerner `LoadAppConfig()` fordi bibliotekene nå setter opp konfigurasjonen.
+
+Kjør appen lokalt med `studioctl app run`. Bruk `studioctl app env` for å hente oppsettet til utviklingsverktøyet ditt. Hvis `studioctl` trenger hjelp til å finne kjøremiljøet for en v9-app, kan du angi `--runtime-version 9`. Test eFormidling i TT02. Oppgraderingen slår av eFormidling-oppgaven den legger til, i `Development`.
+
+### Hemmeligheter {#hemmeligheter}
+
+Du lagrer fortsatt hemmelighetene i Key Vault. Altinn gjør dem tilgjengelige i konfigurasjonen til appen. Du trenger ikke gi appen påloggingsinformasjon til Key Vault.
+
+- **Appens egne hemmeligheter.** Altinn tar med hemmeligheter som begynner med appnavnet og `--`. I en app som heter `turkort`, får hemmeligheten `turkort--Kart--ApiKey` nøkkelen `Kart:ApiKey`.
+- **Delte hemmeligheter.** Oppgi navnene fra Key Vault i `spec.secrets.names` i `deployment/app.yaml`. Oppgraderingen fyller inn navnene den finner i koden. Legg bare inn navn, aldri verdier.
+- **Tilgang til hele hvelvet.** Hvis appen bruker Key Vault som konfigurasjonskilde eller setter sammen et navn i koden, kan oppgraderingen sette `spec.secrets.all` til `true`. Det gir tilgang til alle aktive hemmeligheter i hvelvet. Finn ut hvilke hemmeligheter appen bruker, og erstatt `all` med `names` når du kjenner navnene.
+
+Oppgraderingen fjerner `AddAzureKeyVaultAsConfigProvider()` og bytter ut `ISecretsClient` med `IConfiguration` der det går. For eksempel blir `await secrets.GetSecretAsync("Kart--ApiKey")` til `secrets["Kart:ApiKey"]`. Sjekk kallene som står igjen, og test at appen finner verdiene i hvert miljø.
+
+**Sjekk nøklene før du begrenser tilgangen.** Leser koden `turkort:Kart:ApiKey`, må du beholde `turkort--Kart--ApiKey` i `names` eller endre koden til å lese `Kart:ApiKey`. Bruker appen bare egne hemmeligheter og leser dem uten appnavnet, kan du fjerne `secrets`.
+
+Altinn håndterer klienten i `maskinporten-settings.json` og kodene i `app-codes.json` for appen. Bibliotekene leser disse filene selv. Innstillinger for andre tjenester Altinn har satt opp, for eksempel en database i `postgresql.json`, kan du lese med `IConfiguration`. Du skal ikke legge disse filene i app-repoet.
+
+### Kall til plattformen {#kall-til-plattformen}
+
+Bruk adressene fra `PlatformSettings` også når du har skrevet HTTP-klienten selv. Kallene går via en mellomtjener som legger til abonnementsnøkkelen og appens tilgangstoken. Du må fortsatt velge hvem appen gjør kallet på vegne av.
+
+`studioctl` fjerner abonnementsnøkkelen der det går. Fjern gjenværende kode som setter `Ocp-Apim-Subscription-Key` eller `PlatformAccessToken`, og kall til `IAccessTokenGenerator`. Appbibliotekene håndterer nå autentiseringen selv. Bruk [`IAuthenticationContext`]({{< relref "/altinn-studio/v9/develop-a-service/reference/api/auth" >}}#informasjon-i-appen) i stedet for `JWTCookieAuthentication`.
+
+Når prosessmotoren kaller koden, er `IAuthenticationContext.Current` en `Authenticated.App`. Bruk `OnBehalfOf` for å finne ut hvem som startet arbeidet. Bygget kan stoppe hvis koden [henter brukeren fra HTTP-konteksten]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0805" >}}) eller [forutsetter at kalleren er en bruker]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0806" >}}).
+
+Ta vare på listen over Maskinporten-scopes i rapporten før du sletter gammel konfigurasjon. [Velg scopene appen trenger i Altinn Studio]({{< relref "/altinn-studio/v9/develop-a-service/integration/maskinporten/add-scopes" >}}) før du bygger og publiserer. Bruker du en egen lokal klient mot et eksternt API, må den ha tilgangene i testmiljøet også.
+
+### Bygging og pakker {#bygging}
+
+`studioctl` oppdaterer pakkene til appen. Noen pakker som fulgte med appbibliotekene i v8, blant annet Azure SDK-pakker og MSAL, følger ikke med i v9. Verktøyet fjerner ubrukte `using`-direktiver og viser hvilke pakker egen kode fortsatt trenger. Legg til en direkte pakkereferanse hvis appen fortsatt trenger pakken.
+
+Uten en egen `Dockerfile` bygger Altinn Studio `App/App.csproj` med standardoppsettet for appens versjon av .NET og starter `Altinn.Application.dll`. Oppgraderingen kan fjerne en `Dockerfile` som gjør det samme, med mindre en Compose-fil i roten bruker den.
+
+Behold en egen `Dockerfile` hvis appen trenger ekstra byggesteg. Studio ser først etter filen i roten, deretter i `App/`. Oppgraderingen endrer ikke `App/Dockerfile`. Oppdater i så fall basisimagene selv, eller fjern filen hvis standardoppsettet dekker behovet. Sjekk advarslene om installasjon av egne pakker. Standardimaget som kjører appen, har tidssoner og språkdata, men mangler kommandoskall og kjører med bruker-ID `1654`. Test med `studioctl app run --mode container`.
+
+Altinn Studio legger til opplysningene som trengs for å publisere imaget, også når dere har en egen `Dockerfile`. Bygger dere imaget utenfor Studio, må dere selv ta med disse opplysningene som etiketter på imaget.
+
+- Sett `studio.altinn.app-runtime.version` til `9`. Uten både denne etiketten og appspesifikasjonen får appen oppsettet for v8. Mangler bare én av dem, feiler publiseringen.
+- Oppgi versjonen av appbibliotekene i `studio.altinn.forms-app.library.version` og innstillingene fra `deployment/app.yaml` i `studio.altinn.app.spec` som JSON. Ta med spesifikasjonen også når dere bruker standardinnstillingene. For en skjemaapp bestemmer bibliotekversjonen kjøremiljøet. Utelat derfor `spec.runtimeVersion`.
+- Oppgi Maskinporten-scopene i `studio.altinn.maskinporten.scopes` som en JSON-liste med strenger. Uten scopes oppretter ikke Altinn klienten ved publisering.
+
+### Publisering og helsesjekker {#publisering}
+
+En app som bruker standardinnstillingene, trenger ingen `deployment/app.yaml`. `studioctl` flytter innstillinger fra `deployment/values*.yaml` til denne filen og beholder innstillingene som allerede står der. Hvis en gammel fil inneholder noe verktøyet ikke kan flytte, kan den bli liggende. **V9 leser ikke verdiene i den gamle filen.** Gå gjennom advarslene før dere publiserer.
+
+Sammenlign antall kopier, CPU, minne, identitet, stier, helsesjekker, tid til avslutning og hemmeligheter i hvert miljø. I `spec.environments` erstatter en innstilling hele gruppen den gjelder. Setter du for eksempel `scaling.horizontal` for TT02, beholder miljøet felles `scaling.vertical`, men du må oppgi hele det horisontale oppsettet for TT02.
+
+Altinn sjekker om appen har startet med `/health/startup`, om den kan ta imot trafikk med `/health/ready` og om den fortsatt kjører med `/health/live`. En publisert app kan ha startet uten å være klar for trafikk. Kontroller at den har fått Maskinporten-klienten og gyldige koder for tilbakekall. Merk egne helsesjekker med `ready` eller `live` hvis de skal inngå i den aktuelle sjekken.
+
+### Sporing, målinger og logger {#overvaking}
+
+V9 sender bare telemetri med OpenTelemetry-protokollen OTLP. Verktøyet fjerner gamle innstillinger som `UseOpenTelemetry`. Altinn sender fortsatt dataene videre til Application Insights. Lokalt kan du starte med `studioctl env up --monitoring` og deretter `studioctl app run`. Uten `OTEL_EXPORTER_OTLP_ENDPOINT` sender ikke appen telemetri.
+
+- **Tell med målinger.** Altinn tar vare på et utvalg av sporene. Bruk for eksempel `altinn.app_lib.instances.created` for å telle nye instanser. Antallet forespørsler i sporene gir ikke totalen.
+- **Sjekk filtre og varsler.** Se etter `altinn.instance.guid`, `altinn.process.task.id` og `service.version`. Feil i målingene har `error.type` i stedet for `result`. Behold også de gamle navnene i spørringer som dekker v8.
+- **Sjekk navnene på operasjoner i sporene.** Når dere går videre fra `9.0.0-preview.19`, se etter navn på formen `område.operasjon`, for eksempel `process.get_next_elements` og `data.process_write`. Oppdater filtre som bruker de gamle navnene på appbibliotekenes operasjoner (spans).
+- **Kontroller egne logger.** Bibliotekene utelater blant annet fødselsnumre og e-postadresser. Gå gjennom hva deres egen kode logger. Som standard beholder Application Insights bare logger fra og med nivået `Warning`.
