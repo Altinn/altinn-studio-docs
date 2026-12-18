@@ -270,7 +270,7 @@ Hvis det ikke er en suksess-statuskode, logger du en feil og returnerer null.
 
 ## Registrere klienten i appen
 
-Når grensesnitt og klient er implementert, kan du registrere den i _App/Program.cs_ for bruk i appen.
+Når du har skrevet grensesnittet og klienten, registrerer du klienten i `App/Program.cs`, slik at appen kan bruke den.
 
 I `Program.cs`-klassen legger du til kodelinjen nedenfor.
 I tillegg må du legge til `using Altinn.App.clients;` og `using Altinn.App.AppLogic.DataProcessing;` øverst i filen.

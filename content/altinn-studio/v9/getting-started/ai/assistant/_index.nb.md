@@ -44,7 +44,7 @@ Når **Tillat endringer** er av, fungerer assistenten som en chatbot og svarer u
 
 Når **Tillat endringer** er på, gjør assistenten endringer i appen ut fra instruksjonene dine. Jo tydeligere instruksjonene er, desto bedre blir resultatet.
 
-Assistenten lagrer alle endringene i en egen gren. Du må flette grenen inn i `master`-grenen før du kan publisere endringene. Les mer om [hvordan du jobber med grener i Altinn Studio]({{< relref "/altinn-studio/v9/getting-started/development/branching" >}}).
+Assistenten lagrer alle endringene i en egen gren. Du må flette grenen inn i `master`-grenen før du kan publisere endringene. [Slik jobber du med grener i Altinn Studio]({{< relref "/altinn-studio/v9/getting-started/development/branching" >}}).
 
 ## Legge ved filer
 
