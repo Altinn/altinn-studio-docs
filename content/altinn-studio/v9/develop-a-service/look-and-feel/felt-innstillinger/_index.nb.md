@@ -4,11 +4,11 @@ description: Slik velger du hvordan appen markerer påkrevde og valgfrie felt, s
 tags: [Reviewed]
 ---
 
-Innstillingene på komponentene kan du sette i Altinn Studio Designer, under **Innhold** i innstillingene for komponenten, eller direkte i layoutfilen. Eksemplene under viser layoutfilen. Hvordan appen markerer påkrevde felt, velger du i `Settings.json`.
+Innstillingene på komponentene kan du sette i Altinn Studio Designer, under **Innhold** i innstillingene for komponenten, eller direkte i layoutfilen. Innstillinger for hele appen eller for en oppgave setter du i `Settings.json`.
 
 ## Slik markerer appen påkrevde og valgfrie felt
 
-Appen merker alle felt som enten påkrevde eller valgfrie, slik at det er tydelig for brukerne hva de må fylle ut og hva de kan hoppe over:
+Appen merker feltene slik:
 
 - Påkrevde felt får etiketten **Må fylles ut**.
 - Felt som ikke er påkrevde, får etiketten **Valgfritt**.
@@ -56,7 +56,9 @@ Skal innstillingen bare gjelde én oppgave eller ett underskjema, legger du den 
 
 ## Markere påkrevde felt med stjerne
 
-Du kan ikke skjule at et felt er påkrevd, men du kan bytte ut etiketten med en stjerne. Som standard får påkrevde felt etiketten **Må fylles ut**. Det tilsvarer `requiredIndicatorStyle` med verdien `tag`. Vil du heller markere dem med `*` etter ledeteksten, setter du `requiredIndicatorStyle` til `asterisk` i `Settings.json`. Da viser appen også et banner øverst på hver side som har påkrevde felt: «Felter som må fylles ut, er markert med *».
+Du kan ikke skjule at et felt er påkrevd, men du kan bytte ut etiketten **Må fylles ut** med `*` etter ledeteksten. Da setter du `requiredIndicatorStyle` til `asterisk` i `Settings.json`. Standardverdien er `tag`, som gir etiketten.
+
+Med stjerne viser appen også et banner øverst på hver side som har påkrevde felt: «Felter som må fylles ut, er markert med *».
 
 Du kan velge markeringen for hele appen eller for en oppgave, men ikke for enkeltfelt. Eksempelet under gjelder for hele appen:
 

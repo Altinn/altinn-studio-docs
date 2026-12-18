@@ -51,7 +51,7 @@ Skjemaene har fått en ny skrifttype som er lettere å lese.
 Alle felt har også fått en etikett etter ledeteksten:
 
 - Påkrevde felt har **Må fylles ut** i stedet for `*`, og banneret «Påkrevde felter er markert med *» er borte.
-- Andre felt har **Valgfritt**.
+- Valgfrie felt har **Valgfritt**.
 
 Vi anbefaler å beholde etikettene, slik at det er tydelig for brukerne hva de må fylle ut. Du kan likevel endre dem:
 
