@@ -12,16 +12,18 @@ Denne guiden tar utgangspunkt i at du har satt opp en stateless app, som beskrev
 
 ## 1. Forhåndsutfylle data (valgfritt)
 
-Forhåndsutfylling setter du opp på samme måte som i andre apper.
+Forhåndsutfylling med `prefill.json` setter du opp på samme måte som i andre apper.
 Se [Forhåndsutfylling]({{< relref "/altinn-studio/v9/develop-a-service/data/prefill" >}}).
 Appen kjører forhåndsutfyllingen før dataprosesseringen.
+Egendefinert forhåndsutfylling med `DataCreation` kjører ikke i stateless-visningen, fordi appen ikke oppretter en instans. Fyll ut data i `ProcessDataRead` i steg 2 i stedet.
 
 ## 2. Lage en dataprosessor
 
 Lag en klasse som arver fra `GenericDataProcessor<TModel>`, der `TModel` er datamodellen til stateless-visningen.
 Appen kjører `ProcessDataRead` første gang skjemaet laster, og hver gang brukeren endrer noe.
 
-Eksempelet fyller ut feltene `Fornavn` og `Etternavn` i datamodellen `StatelessV1`:
+Eksempelet fyller ut feltene `Fornavn` og `Etternavn` i datamodellen `StatelessV1`.
+Bytt ut `StatelessV1`, `Fornavn` og `Etternavn` med klassen og feltene i din egen datamodell.
 
 {{< code-title >}}
 App/logic/StatelessProsessor.cs
