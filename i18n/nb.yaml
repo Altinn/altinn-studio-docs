@@ -232,3 +232,7 @@
   translation: Lukk menyen
 - id: docs-back-to
   translation: "Tilbake til {{ .Label }}"
+- id: docs-prev
+  translation: Forrige
+- id: docs-next
+  translation: Neste
