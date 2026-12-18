@@ -226,8 +226,10 @@
   translation: På denne siden
 - id: docs-last-modified
   translation: Sist endret
-- id: docs-preview
-  translation: Preview
+- id: docs-version-banner-preview
+  translation: '<strong>{{ .Version }} er en forhåndsversjon.</strong> Funksjonene kan endre seg før den endelige versjonen. Gjeldende versjon er <a class="ds-link" href="{{ .Link }}">{{ .Current }}</a>.'
+- id: docs-version-banner-rc
+  translation: '<strong>{{ .Version }} er en lanseringskandidat (RC).</strong> Funksjonene er på plass, og vi retter bare feil før den endelige versjonen. Gjeldende versjon er <a class="ds-link" href="{{ .Link }}">{{ .Current }}</a>.'
 - id: docs-close-menu
   translation: Lukk menyen
 - id: docs-back-to
