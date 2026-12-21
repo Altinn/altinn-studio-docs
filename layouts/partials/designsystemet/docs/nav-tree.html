@@ -1,17 +1,35 @@
 {{- /*
-  Ett nivå i sidemenyen. Grenen ned til siden brukeren står på, er åpen. Andre grener er lukket, slik at menyen holder seg kort.
-  Tar imot dict med section (siden vi viser undersidene til) og current (siden brukeren står på).
+  Ett nivå i sidemenyen. Hele treet er med, så brukeren kan se undersidene uten å gå til siden.
+  Knappen ved lenken følger «Disclosure Navigation Menu with Top-Level Links» fra W3C.
+
+  Tar imot dict med
+  - section: siden vi viser undersidene til
+  - current: siden brukeren står på
+  - prefix: menyen står to steder på siden, så id-ene trenger et prefiks for å være unike
+  - id og hidden: id-en til listen, og om den starter lukket
 */ -}}
 {{- $current := .current -}}
-<ul class="docs-nav-list" role="list">
+{{- $prefix := .prefix -}}
+<ul class="docs-nav-list" role="list"{{ with .id }} id="{{ . }}"{{ end }}{{ if .hidden }} hidden{{ end }}>
   {{- range where .section.Pages.ByWeight "Params.hidden" "!=" true }}
   {{- $isCurrent := eq . $current }}
   {{- $isOpen := and .IsSection (or $isCurrent (.IsAncestor $current)) }}
+  {{- $hasChildren := and .IsSection (where .Pages "Params.hidden" "!=" true) }}
   <li>
+    {{- if $hasChildren }}
+    {{- $id := printf "%s-%s" $prefix (substr (md5 .RelPermalink) 0 8) }}
+    <div class="docs-nav-row">
+      <a class="docs-nav-link" href="{{ .RelPermalink }}"
+        {{- if $isCurrent }} aria-current="page"{{ else if $isOpen }} data-trail{{ end }}>{{ .LinkTitle }}</a>
+      <button type="button" class="docs-nav-toggle" aria-expanded="{{ if $isOpen }}true{{ else }}false{{ end }}"
+        aria-controls="{{ $id }}" aria-label="{{ T "docs-nav-subpages" (dict "Title" .LinkTitle) }}">
+        {{- partial "designsystemet/icon.html" "ChevronRight" -}}
+      </button>
+    </div>
+    {{ partial "designsystemet/docs/nav-tree.html" (dict "section" . "current" $current "prefix" $prefix "id" $id "hidden" (not $isOpen)) }}
+    {{- else }}
     <a class="docs-nav-link" href="{{ .RelPermalink }}"
       {{- if $isCurrent }} aria-current="page"{{ else if $isOpen }} data-trail{{ end }}>{{ .LinkTitle }}</a>
-    {{- if and $isOpen .Pages }}
-    {{ partial "designsystemet/docs/nav-tree.html" (dict "section" . "current" $current) }}
     {{- end }}
   </li>
   {{- end }}
