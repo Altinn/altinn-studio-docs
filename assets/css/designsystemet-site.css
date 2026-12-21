@@ -60,9 +60,6 @@
   gap: var(--ds-size-4);
 }
 .studio-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-size-3);
   font-weight: var(--ds-font-weight-medium);
   color: var(--ds-color-text-subtle);
 }

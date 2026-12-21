@@ -1,6 +1,5 @@
 {{- /*
-  Sidehodet: tittel, ingress og en linje med Preview og Sist endret.
-  Preview vises når versjonen er en forhåndsversjon (params.preview i cascade på forsiden til versjonen).
+  Sidehodet: tittel, ingress og en linje med Sist endret.
   Tar imot siden.
 */ -}}
 <header class="docs-page-header">
@@ -12,9 +11,6 @@
   <p class="ds-paragraph docs-lead" data-size="lg">{{ if $.Params.componentName }}{{ $.RenderString . }}{{ else }}{{ . }}{{ end }}</p>
   {{- end }}
   <p class="ds-paragraph docs-page-meta" data-size="sm" data-pagefind-ignore>
-    {{- if .Params.preview }}
-    <span class="ds-tag" data-color="warning">{{ T "docs-preview" }}</span>
-    {{- end }}
     <span>{{ T "docs-last-modified" }}: <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_medium" }}</time></span>
   </p>
 </header>
