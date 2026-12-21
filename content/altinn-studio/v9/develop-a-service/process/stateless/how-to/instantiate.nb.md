@@ -3,7 +3,7 @@ title: Hvordan starte en instans fra en stateless-app
 linktitle: Start instans
 description: Følg stegene i guiden for å gjøre det mulig å starte en instans fra din stateless app
 weight: 4
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 ## Før du starter
@@ -14,11 +14,10 @@ bruk uten innlogging vil stegene under ikke fungere.
 
 ## 1. Legg til knapp for instansiering
 
-Legg til en instansieringsknapp i sideoppsettet som brukes til stateless-visningen.
+Legg til knappen Start eksemplar (`InstantiationButton`) på en side i stateless-visningen.
 
 ## 2. Send med datafelter for forhåndsutfylling (valgfritt)
 
-### Instansiere med prefill
 Knappen sender bare med data til den nye instansen hvis du ber om det. Du velger ut feltene fra datamodellen i stateless-steget ved å legge til `queryParameters` på `InstantiationButton`-komponenten. Hver verdi er et uttrykk. For eksempel:
 
 {{< code-title >}}
@@ -97,7 +96,7 @@ using Altinn.App.Logic;
 services.AddTransient<IInstantiationProcessor, InstantiationProcessor>();
 ```
 
-#### Instansiere fra en repeterende gruppe
+### Starte instans fra en repeterende gruppe
 
 Hvis du i stateless-steget ønsker at brukeren for eksempel velger et element fra en repeterende gruppe og jobber videre på et gitt element, kan du sette opp `InstantiationButton`-komponenten som en del av den repeterende gruppen. Uttrykkene i `queryParameters` henter da verdiene fra raden brukeren starter instansen fra. Du trenger ikke å oppgi indeksen til raden. Eksempel:
 

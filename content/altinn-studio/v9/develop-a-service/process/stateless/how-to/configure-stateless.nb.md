@@ -3,18 +3,18 @@ title: Hvordan sette opp en stateless app
 linktitle: Oppsett
 description: Følg stegene i denne guiden for å sette opp en stateless app.
 weight: 1
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 ## Før du starter
 
-Denne guiden tar utgangspunkt i at du har lagt en ny, tom app, gjennom Altinn Studio sitt brukergrensesnitt. Se 
-[Kom i gang]({{<relref "/altinn-studio/v9/getting-started">}}) om du er usikker på hvordan det gjøres.
+Denne guiden tar utgangspunkt i at du har laget en ny, tom app i Altinn Studio. Se
+[Kom i gang]({{<relref "/altinn-studio/v9/getting-started">}}) hvis du er usikker på hvordan du gjør det.
 
 ## 1. Konfigurasjon
 
-Vi skal fortelle appen at den skal ignorere prosess ved oppstart, og heller gå rett til den visningen vi ønsker. 
-Dette gjør du i filen `applicationmetadata.json`.
+Du forteller appen at den ikke skal starte en prosess, men gå rett til sidene du vil vise.
+Det gjør du i filen `applicationmetadata.json`.
 
 Legg til følgende linje i `App/config/applicationmetadata.json`:
 
@@ -30,13 +30,15 @@ App/config/applicationmetadata.json
 Her forteller du appen hvilken mappe under `App/ui` den skal vise sidene fra, i stedet for å starte en prosessflyt. I denne veiledningen kaller du mappen `stateless`. Du lager mappen i steg 2.
 {{% /notice %}}
 
+Stateless-visningen kan bruke datatypen `model` som malen lager. Du trenger ikke endre den.
+
 Eksempel på konfigurasjon:
 
 {{< code-title >}}
 App/config/applicationmetadata.json
 {{< /code-title >}}
 
-```json{hl_lines=[30]}
+```json{hl_lines=[31]}
 {
   "id": "ttd/stateless-app-demo",
   "org": "ttd",
@@ -59,8 +61,9 @@ App/config/applicationmetadata.json
       ],
       "appLogic": {
         "autoCreate": true,
-        "classRef": "Altinn.App.Models.model"
+        "classRef": "Altinn.App.Models.model.model"
       },
+      "taskIds": ["Task_1"],
       "maxCount": 1,
       "minCount": 1
     }
@@ -88,13 +91,30 @@ App/ui/stateless/Settings.json
 }
 ```
 
-Sidene legger du i `App/ui/stateless/layouts/`, for eksempel `App/ui/stateless/layouts/Side1.json`.
+Sidene legger du i `App/ui/stateless/layouts/`, for eksempel `App/ui/stateless/layouts/Side1.json`:
 
-Du kan utforme siden(e) som skal vises på vanlig måte, f.eks. i utformingsverktøyet i Altinn Studio.
-Se [Kom i gang]({{<relref "/altinn-studio/v9/getting-started" >}}) hvis du er usikker på hvordan dette gjøres.
-Stateless visning støtter alle komponenter, med unntak av
+```text
+App
+├── config
+│   └── applicationmetadata.json
+├── models
+│   └── model.cs
+└── ui
+    └── stateless
+        ├── Settings.json
+        └── layouts
+            └── Side1.json
+```
 
-- Filopplaster
-- Send inn-knapp
-- Egendefinert knapp
-- Handlingsknapp
+Malen har også mappen `App/ui/Task_1` med sidene til prosessen. Den trenger du bare hvis brukeren skal kunne
+[starte en instans]({{< relref "/altinn-studio/v9/develop-a-service/process/stateless/how-to/instantiate" >}}) fra stateless-visningen. Ellers kan du slette den.
+
+Du utformer sidene på vanlig måte, for eksempel i Utforming i Altinn Studio.
+Se [Kom i gang]({{<relref "/altinn-studio/v9/getting-started" >}}) hvis du er usikker på hvordan du gjør det.
+En stateless app støtter alle komponenter, med unntak av
+
+- Vedlegg (`FileUpload`)
+- Knapp for innsending (`Button`)
+- Egendefinert knapp (`CustomButton`)
+- Handlingsknapp (`ActionButton`)
+
