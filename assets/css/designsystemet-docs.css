@@ -230,9 +230,15 @@
 }
 
 /* Lenkene er minst 40 px høye på øverste nivå og 32 px under, godt over minstekravet på 24 px (WCAG 2.5.8). */
+.docs-nav {
+  --docs-nav-padding-block: var(--ds-size-3);
+}
+.docs-nav-list .docs-nav-list {
+  --docs-nav-padding-block: var(--ds-size-2);
+}
 .docs-nav-link {
   display: block;
-  padding: var(--ds-size-3) var(--ds-size-3);
+  padding: var(--docs-nav-padding-block) var(--ds-size-3);
   border-radius: var(--ds-border-radius-md);
   color: var(--ds-color-neutral-text-default);
   font-size: var(--ds-body-sm-font-size);
@@ -241,7 +247,6 @@
   overflow-wrap: anywhere;
 }
 .docs-nav-list .docs-nav-list .docs-nav-link {
-  padding-block: var(--ds-size-2);
   color: var(--ds-color-neutral-text-subtle);
 }
 .docs-nav-link:hover {
@@ -261,6 +266,71 @@
   background: var(--ds-color-accent-surface-tinted);
   color: var(--ds-color-accent-text-default);
   font-weight: var(--ds-font-weight-semibold);
+}
+
+.docs-nav-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-size-1);
+}
+.docs-nav-row .docs-nav-link {
+  flex: 1;
+  min-width: 0;
+}
+/* Like høy som en lenke på én linje, så pilen står midt for første linje. Like bred på alle nivåer, så pilene står på linje. */
+.docs-nav-toggle {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(2 * var(--ds-size-3) + 1lh);
+  height: calc(2 * var(--docs-nav-padding-block) + 1lh);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-border-radius-md);
+  background: none;
+  color: var(--ds-color-neutral-text-subtle);
+  font-size: var(--ds-body-sm-font-size);
+  line-height: var(--ds-body-short-sm-line-height);
+  cursor: pointer;
+}
+.docs-nav--js .docs-nav-toggle {
+  display: inline-flex;
+}
+.docs-nav-toggle:hover {
+  background: var(--ds-color-neutral-surface-hover);
+  color: var(--ds-color-neutral-text-default);
+}
+.docs-nav-toggle:focus-visible {
+  outline: var(--ds-border-width-focus) solid var(--ds-color-focus-outer);
+  outline-offset: 0;
+}
+/* Hele raden er markert, også pilen, så markeringen er like bred som for sider uten undersider. */
+.docs-nav-row:has([aria-current='page']) {
+  border-radius: var(--ds-border-radius-md);
+  background: var(--ds-color-accent-surface-tinted);
+}
+.docs-nav-row .docs-nav-link[aria-current='page'] {
+  background: none;
+}
+.docs-nav-row:has([aria-current='page']) .docs-nav-toggle {
+  color: var(--ds-color-accent-text-default);
+}
+.docs-nav-row:has([aria-current='page']) .docs-nav-toggle:hover {
+  background: var(--ds-color-accent-surface-hover);
+}
+.docs-nav-toggle .ds-site-icon {
+  width: 1.4em;
+  height: 1.4em;
+  transition: transform 0.15s ease;
+}
+.docs-nav-toggle[aria-expanded='true'] .ds-site-icon {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-nav-toggle .ds-site-icon {
+    transition: none;
+  }
 }
 
 /* Innhold */
@@ -460,6 +530,7 @@
     så den aldri går under topplinjen eller bunnteksten.
     Er menyen lengre, ruller den for seg selv. overscroll-behavior hindrer at siden ruller videre når menyen er rullet til bunnen,
     og scrollbar-gutter hindrer at innholdet i menyen hopper når rullefeltet dukker opp.
+    Mellomrommet mot innholdet ligger inni menyen, så rullefeltet står inntil skillelinjen.
   */
   .docs-sidebar {
     display: flex;
@@ -470,7 +541,9 @@
     max-height: 100dvh;
     box-sizing: border-box;
     padding-block: var(--ds-size-6);
+    padding-inline-end: var(--ds-size-8);
     margin-block-start: var(--ds-size-6);
+    margin-inline-end: calc(-1 * var(--ds-size-8));
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
@@ -526,8 +599,13 @@
   padding: var(--ds-size-4);
 }
 @media (min-width: 64em) {
+  /* Gir menyen samme bredde som på sidene med mellomrom i rammen. */
   .docs-layout.docs-layout--landing {
+    grid-template-columns: calc(var(--docs-sidebar-width) + var(--ds-size-8)) minmax(0, 1fr);
     padding-inline: var(--ds-size-8) 0;
+  }
+  .docs-layout--landing .docs-sidebar {
+    margin-inline-end: 0;
   }
   .docs-main.docs-landing {
     padding: 0;
