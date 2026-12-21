@@ -122,31 +122,14 @@ a[href^=http]:not([href*='localhost']):not([href*='docs.altinn.studio']):not([hr
     }
 }
 
-/* Smale skjermer: logoen, søk, språkvelgeren og meny-knappen på én linje.
-   Meny-knappen er absolutt plassert og 75 px bred, så kolonnen holder av plass til den.
-   Logobildet har tom plass nederst, så knappene står i toppen av raden med samme
-   forskyvning som meny-knappen har fra temaet. Da står de midt i toppfeltet. */
+/* Smale skjermer: logoen krymper, så søk og språkvelgeren får plass ved siden av den.
+   6em er avstanden til meny-knappen, 92px er bredden på søk og språkvelgeren. */
 @media (max-width: 767.98px) {
-    .a-header .col-12 {
-        display: flex;
-        align-items: flex-start;
-        padding-right: calc(12px + 75px + 21px);
-    }
-    .a-globalNav {
-        flex: 1 1 auto;
-        min-width: 0;
+    .a-globalNav .a-globalNav-logo {
+        max-width: calc(100% - 6em - 92px);
     }
     .a-globalNav .adocs-logo {
         max-width: 100%;
-    }
-    .a-header-options {
-        flex: none;
-        float: none;
-        margin: -7px 0 0;
-    }
-    .a-header-options .a-languageSwitcher {
-        position: relative;
-        right: 0;
     }
 }
 
