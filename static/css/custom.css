@@ -122,6 +122,17 @@ a[href^=http]:not([href*='localhost']):not([href*='docs.altinn.studio']):not([hr
     }
 }
 
+/* Smale skjermer: logoen krymper, så søk og språkvelgeren får plass ved siden av den.
+   6em er avstanden til meny-knappen, 92px er bredden på søk og språkvelgeren. */
+@media (max-width: 767.98px) {
+    .a-globalNav .a-globalNav-logo {
+        max-width: calc(100% - 6em - 92px);
+    }
+    .a-globalNav .adocs-logo {
+        max-width: 100%;
+    }
+}
+
 @media (min-width: 992px) {
     .a-header  {
         padding-top: 33px;
