@@ -5,7 +5,7 @@ tags: [needsReview]
 ---
 
 ## Signaturobjektet
-Når brukeren utfører signeringen, lagrer systemet et signeringobjekt som datatypen "signatur". Signeringobjektet ser omtrent slik ut:
+Når brukeren signerer, lagrer systemet et signeringsobjekt i datatypen du har oppgitt i `signatureDataType` i signeringsoppsettet i `process.bpmn`. Signeringsobjektet ser omtrent slik ut:
 
 ```json
 {
