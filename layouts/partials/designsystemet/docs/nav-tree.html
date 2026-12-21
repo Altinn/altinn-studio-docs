@@ -2,8 +2,11 @@
   Ett nivå i sidemenyen. Hele treet er med, så brukeren kan se undersidene uten å gå til siden.
   Knappen ved lenken følger «Disclosure Navigation Menu with Top-Level Links» fra W3C.
 
-  Tar imot dict med section, current (siden brukeren står på), prefix (menyen står to steder, så id-ene må skille dem),
-  id og hidden.
+  Tar imot dict med
+  - section: siden vi viser undersidene til
+  - current: siden brukeren står på
+  - prefix: menyen står to steder på siden, så id-ene trenger et prefiks for å være unike
+  - id og hidden: id-en til listen, og om den starter lukket
 */ -}}
 {{- $current := .current -}}
 {{- $prefix := .prefix -}}
