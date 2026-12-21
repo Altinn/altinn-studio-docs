@@ -1,0 +1,9 @@
+{{- /*
+  Alle sidene i sidemenyen som én liste, i rekkefølgen menyen viser dem (samme sortering og filter som nav-tree.html).
+  Tar imot forsiden til versjonen.
+*/ -}}
+{{- $pages := slice . -}}
+{{- range where .Pages.ByWeight "Params.hidden" "!=" true -}}
+  {{- $pages = $pages | append (partial "designsystemet/docs/reading-order.html" .) -}}
+{{- end -}}
+{{- return $pages -}}
