@@ -4,7 +4,7 @@ description: "Sekvensflyten som default på en eksklusiv gateway peker på, har 
 weight: 123
 ---
 
-Denne diagnostikken melder fra når sekvensflyten som `default` på en eksklusiv gateway i
+Denne meldingen vises når sekvensflyten som `default` på en eksklusiv gateway i
 `config/process/process.bpmn` peker på, har en `<bpmn:conditionExpression>`, også en tom. Det
 gjelder en standardflyt gatewayen lister i `<bpmn:outgoing>`. Meldingen navngir gatewayen og
 sekvensflyten.
@@ -14,7 +14,7 @@ betingelsen på selve standardflyten. En slik betingelse kan se ut til å virke 
 avgjør ingenting. Appen sjekker det samme når den starter, og starter ikke med en slik gateway.
 Regelen sjekker derfor alle gatewayer, også dem ingen instans kan nå.
 
-Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
+Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper bygget.
 
 Fjern `<bpmn:conditionExpression>` fra standardflyten, eller fjern `default` fra gatewayen, slik
 at appen vurderer betingelsen. Da kan ikke betingelsen være tom (se

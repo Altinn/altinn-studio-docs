@@ -4,9 +4,8 @@ description: "En datatype som en oppgave lagrer PDF-er, signaturer eller andre d
 weight: 115
 ---
 
-Denne diagnostikken melder fra når en oppgave i `config/process/process.bpmn` lagrer noe i en
-datatype som ikke tar imot det. Meldingen navngir oppgaven, datatypen, hva som er galt og
-hvordan du retter det.
+Denne meldingen vises når en oppgave i `config/process/process.bpmn` lagrer noe i en datatype som
+ikke tar imot det. Meldingen navngir oppgaven, datatypen, hva som er galt og hvordan du retter det.
 
 Regelen sjekker disse datatypene, som oppgavene lagrer data i:
 
@@ -28,7 +27,7 @@ signeringsoppgaven. Ellers feiler alle signaturene i oppgaven.
 
 Regelen sjekker bare oppgaver en instans kan nå.
 
-Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
+Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper bygget.
 
 Rett datatypen slik meldingen sier: fjern `appLogic.classRef` eller bruk en datatype uten, legg
 til innholdstypen i `allowedContentTypes`, eller legg til signeringsoppgaven i `taskIds`.
