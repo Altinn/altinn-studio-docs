@@ -1,38 +1,38 @@
 ---
-title: Data-elementer
-description: API å jobbe med dataelementene knyttet til en app instans.
+title: Dataelementer
+description: API-et for å jobbe med dataelementene som hører til en instans av appen.
 toc: true
-tags: [api, translate-to-norwegian]
+tags: [api]
 weight: 100
 ---
 
-## Overview
+## Oversikt
 
-A data element consist of two parts: its metadata document and the actual data blob. This API work primarily with the blob while keeping the metadata document updated.
+Et dataelement består av to deler: metadatadokumentet og selve datablobben. Dette API-et jobber først og fremst med blobben, og holder samtidig metadatadokumentet oppdatert.
 
 **basePath**
 ```http
 {org}/{appname}/instances/{instanceOwnerPartyId}/{instanceGuid}/data
 ```
 
-## Get data 
+## Hente data
 
-Endpoint for downloading the data blob.
+Endepunktet laster ned datablobben.
 
 ```http
 GET basePath/{dataGuid}
 Accept: application/{xml/json}
 ```
 
-The response will depend on the type of blob. There are currently 2 primary types: form data based on a model and attachments. An Accept header in a request will be considered only when the requested data element is connected to a data model. The header is then used to pick a serializer for the data.
+Svaret avhenger av typen blob. Foreløpig finnes det to hovedtyper: skjemadata som bygger på en modell, og vedlegg. Altinn tar bare hensyn til Accept-headeren når dataelementet du ber om, er knyttet til en datamodell. Da bestemmer headeren hvilket format Altinn serialiserer dataene til.
 
-### Response with form data
+### Svar med skjemadata
 
-A response with form data will either be a json or xml serialized version of the data model depending on the **Accept** header in the request. The value **application/xml** will result in an XML document and the value **application/json** will result inn a JSON document.
+Svaret er datamodellen serialisert som JSON eller XML, avhengig av **Accept**-headeren i forespørselen. Verdien **application/xml** gir et XML-dokument, og verdien **application/json** gir et JSON-dokument.
 
-### Response with attachment
+### Svar med vedlegg
 
-A response with a file attachment will be a file stream. Content-Type will be the same as the original value given when the file was uploaded. The same is true for the file name.
+Svaret er en filstrøm. Content-Type er den samme som da filen ble lastet opp. Det samme gjelder filnavnet.
 
 ```http
 Content-Disposition: attachment; filename=cute_cat.png; filename*=UTF-8''cute_cat.png
@@ -40,27 +40,27 @@ Content-Length: 16994
 Content-Type: image/png
 ```
 
-## Upload data
+## Laste opp data
 
-Endpoint for uploading a new data element on a specific instance.
+Endepunktet laster opp et nytt dataelement til en bestemt instans.
 
 ```http
 POST basePath?dataType={data type name}
 ```
 
-The **dataType** parameter is required and should reference one of the [data types defined on the application](/nb/api/models/app-metadata/#datatype). Data types with an **appLogic** property are linked to a form and will have data validation and calculation rules associated with them. Data types without an **appLogic** property will be handeled as an attachment and streamed directly to storage.
+Parameteren **dataType** er obligatorisk og skal vise til en av [datatypene som er definert for appen](/nb/api/models/app-metadata/#datatype). Datatyper med egenskapen **appLogic** er knyttet til et skjema og har regler for validering og beregning. Datatyper uten **appLogic** blir behandlet som vedlegg og strømmet rett til lagring.
 
-Request Content-Type is handled a little differently between the two cases:
+Altinn behandler Content-Type i forespørselen litt ulikt i de to tilfellene:
 
-1. If a request is uploading form data, the Content-Type is used by Altinn to deserialize the request into a strongly typed object. A request must either be **application/json** or **application/xml**. No other Content-Types are supported. Content-Type is **not** validated against allowed Content-Types on the data type.
-2. If a request is uploading an attachment, the validation of Content-Type will depend on the rules of the data type.
-    1. If the data type has no Content-Type requirements, there will be no validation and the request can contain any Content-Type. 
-    2. If the data type has Content-Type requirements, there is a new set of checks. 
-        1. The request Content-Type must either be **application/octet-stream** or match the MIME type of the file being uploaded. Altinn will perform a [mapping from file extension to MIME type](https://github.com/Altinn/altinn-studio/blob/master/src/Altinn.Apps/AppTemplates/AspNet/Altinn.App.PlatformServices/Helpers/MimeTypeMap.cs) before comparing with Content-Type. As an example we can see that .xml will map to *text/xml* and not *application/xml*.
-        2. If the data type allow Content-Type **application/octet-stream** no further validation is performed.
-        3. If not, the identified MIME type must match one of the allowed Content-Types on the data type.
+1. Laster du opp skjemadata, bruker Altinn Content-Type til å deserialisere forespørselen til et sterkt typet objekt. Forespørselen må være enten **application/json** eller **application/xml**. Ingen andre Content-Type-verdier er støttet. Altinn kontrollerer **ikke** Content-Type mot de tillatte verdiene på datatypen.
+2. Laster du opp et vedlegg, avhenger kontrollen av Content-Type av reglene på datatypen.
+    1. Har datatypen ingen krav til Content-Type, kontrollerer ikke Altinn verdien, og forespørselen kan ha en hvilken som helst Content-Type.
+    2. Har datatypen krav til Content-Type, gjør Altinn flere kontroller.
+        1. Content-Type i forespørselen må enten være **application/octet-stream** eller stemme med MIME-typen til filen du laster opp. Altinn [oversetter filendelsen til en MIME-type](https://github.com/Altinn/altinn-studio/blob/master/src/Altinn.Apps/AppTemplates/AspNet/Altinn.App.PlatformServices/Helpers/MimeTypeMap.cs) før sammenligningen med Content-Type. For eksempel gir .xml *text/xml* og ikke *application/xml*.
+        2. Tillater datatypen Content-Type **application/octet-stream**, gjør ikke Altinn flere kontroller.
+        3. Hvis ikke må MIME-typen Altinn fant, stemme med en av de tillatte Content-Type-verdiene på datatypen.
 
-### Uploading form data as application/json
+### Laste opp skjemadata som application/json
 
 ```json
 Content-Type: application/json
@@ -80,7 +80,7 @@ Content-Type: application/json
 
 ```
 
-### Uploading form data as application/xml
+### Laste opp skjemadata som application/xml
 
 ```xml
 Content-Type: application/xml
@@ -94,9 +94,9 @@ Content-Type: application/xml
 </BliTjenesteeier_M>
 ```
 
-### Uploading an attachment
+### Laste opp et vedlegg
 
-An example of a request uploading a PDF file.
+Et eksempel på en forespørsel som laster opp en PDF-fil.
 
 ```http
 Content-Type: application/pdf
@@ -109,9 +109,9 @@ Content-Length: 16994
 ...
 ```
 
-### Response example
+### Eksempel på svar
 
-The endpoint returns the data element metadata document that was created.
+Endepunktet returnerer metadatadokumentet for dataelementet som ble opprettet.
 
 ```json
 {
@@ -134,19 +134,19 @@ The endpoint returns the data element metadata document that was created.
 }
 ```
 
-## Replace data
+## Erstatte data
 
-Endpoint for replacing the content of an existing data element with new data. The new data must match the data type of the data element it is replacing.
+Endepunktet erstatter innholdet i et dataelement som finnes fra før, med nye data. De nye dataene må ha samme datatype som dataelementet de erstatter.
 
 ```http
 PUT basePath/{dataGuid}
 ```
 
-The endpoint works exactly like the endpoint for uploading a new data element.
+Endepunktet virker akkurat som endepunktet for å laste opp et nytt dataelement.
 
-## Delete data
+## Slette data
 
-Endpoint for deleting an existing data element. It is currently not possible to delete the data for a form this way. 
+Endepunktet sletter et dataelement som finnes fra før. Foreløpig kan du ikke slette dataene til et skjema på denne måten.
 
 ```http
 DELETE basePath/{dataGuid}

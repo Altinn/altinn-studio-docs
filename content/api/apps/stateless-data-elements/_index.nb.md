@@ -1,54 +1,54 @@
 ---
 title: Tilstandsløse data
-description: API til å arbeide med dateelementer uten tilstand som ikke er knyttet til en instans.
+description: API-et for å jobbe med tilstandsløse dataelementer, som ikke er knyttet til en instans.
 toc: true
-tags: [api, translate-to-norwegian]
+tags: [api]
 weight: 100
 ---
 
-## Overview
+## Oversikt
 
-A stateless data element is a data object based on a data model without relations to an instance, instance owner or a state.
-The data is never persisted anywhere, and the avilable endpoints simply creates, prefills and/or runs calculations on a data object before 
-returning it to the caller.
+Et tilstandsløst dataelement er et dataobjekt som bygger på en datamodell, uten kobling til en instans, en instanseier eller en tilstand.
+Dataene blir aldri lagret. Endepunktene oppretter et dataobjekt, forhåndsutfyller det og/eller kjører beregninger på det,
+og returnerer det til den som kaller.
 
 **basePath**
 ```http
 {org}/{app}/v1/data
 ```
 
-## Create new data 
+## Opprette nye data
 
-Endpoint for creating a new stateless dataelement based on a data type.
+Endepunktet oppretter et nytt tilstandsløst dataelement ut fra en datatype.
 
 ```http
 POST basePath?dataType=[dataTypeId]
 Accept: application/{xml/json}
 ```
 
-The **dataType** parameter is required and should reference one of the [data types defined on the application](/nb/api/models/app-metadata/#datatype) that requires app logic.
+Parameteren **dataType** er obligatorisk og skal vise til en av [datatypene som er definert for appen](/nb/api/models/app-metadata/#datatype) og som krever app-logikk.
 
-If prefill or calculations are defined for the data type, these will be run on the data element before it is returned.
+Har datatypen forhåndsutfylling eller beregninger, kjører appen dem på dataelementet før den returnerer det.
 
-### Response 
+### Svar
 
-A response with the data element in the body will be returned if a valid data type is provided.
+Oppgir du en gyldig datatype, får du et svar med dataelementet i innholdet.
 
-## Calculate data
+## Beregne data
 
-Endpoint for running calculations on a data element.
+Endepunktet kjører beregninger på et dataelement.
 
 ```http
 PUT basePath?dataType=[dataTypeId]
 Accept: application/{xml/json}
 ```
 
-The **dataType** parameter is required and should reference one of the [data types defined on the application](/nb/api/models/app-metadata/#datatype) that requires app logic.
+Parameteren **dataType** er obligatorisk og skal vise til en av [datatypene som er definert for appen](/nb/api/models/app-metadata/#datatype) og som krever app-logikk.
 
-The Content-Type is used by Altinn to deserialize the request into a strongly typed object. A request must either be **application/json** or **application/xml**.
-No other Content-Types are supported. Content-Type is **not** validated against allowed Content-Types on the data type.
+Altinn bruker Content-Type til å deserialisere forespørselen til et sterkt typet objekt. Forespørselen må være enten **application/json** eller **application/xml**.
+Ingen andre Content-Type-verdier er støttet. Altinn kontrollerer **ikke** Content-Type mot de tillatte verdiene på datatypen.
 
-### Providing data as application/json
+### Sende data som application/json
 
 ```json
 Content-Type: application/json
@@ -67,7 +67,7 @@ Content-Type: application/json
 }
 ```
 
-### Providing data as application/xml
+### Sende data som application/xml
 
 ```xml
 Content-Type: application/xml
