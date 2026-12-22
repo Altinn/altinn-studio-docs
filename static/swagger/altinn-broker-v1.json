@@ -347,11 +347,25 @@
                   },
                   "Metadata.Checksum": {
                     "type": "string",
-                    "description": "MD5 checksum for file data."
+                    "description": "Checksum for file data.\nLeave empty to have Broker calculate it after upload."
+                  },
+                  "Metadata.ChecksumAlgorithm": {
+                    "$ref": "#/components/schemas/ChecksumAlgorithmExt"
                   },
                   "Metadata.DisableVirusScan": {
                     "type": "boolean",
                     "description": "Disable virus scan. Requires special permission in production."
+                  },
+                  "Metadata.Notification.SendReminder": {
+                    "type": "boolean",
+                    "description": "Whether a reminder should be sent if the main notification does not lead to the file transfer being\nconfirmed/downloaded."
+                  },
+                  "Metadata.Notification.CustomRecipients": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/NotificationRecipientExt"
+                    },
+                    "description": "Additional recipients to notify, beyond the file transfer's own recipients. Combined with the file\ntransfer's own recipients."
                   },
                   "FileTransfer": {
                     "type": "string",
@@ -382,7 +396,16 @@
                 "Metadata.Checksum": {
                   "style": "form"
                 },
+                "Metadata.ChecksumAlgorithm": {
+                  "style": "form"
+                },
                 "Metadata.DisableVirusScan": {
+                  "style": "form"
+                },
+                "Metadata.Notification.SendReminder": {
+                  "style": "form"
+                },
+                "Metadata.Notification.CustomRecipients": {
                   "style": "form"
                 },
                 "FileTransfer": {
@@ -1337,6 +1360,13 @@
   },
   "components": {
     "schemas": {
+      "ChecksumAlgorithmExt": {
+        "enum": [
+          "MD5",
+          "SHA256"
+        ],
+        "type": "string"
+      },
       "DeploymentStatusExt": {
         "enum": [
           "NotStarted",
@@ -1403,13 +1433,19 @@
           },
           "checksum": {
             "type": "string",
-            "description": "MD5 checksum for file data.",
+            "description": "Checksum for file data.\nLeave empty to have Broker calculate it after upload.",
             "nullable": true
+          },
+          "checksumAlgorithm": {
+            "$ref": "#/components/schemas/ChecksumAlgorithmExt"
           },
           "disableVirusScan": {
             "type": "boolean",
             "description": "Disable virus scan. Requires special permission in production.",
             "nullable": true
+          },
+          "notification": {
+            "$ref": "#/components/schemas/NotificationRequestExt"
           }
         },
         "additionalProperties": false,
@@ -1671,6 +1707,47 @@
         },
         "additionalProperties": false,
         "description": "Represents the response from uploading a file transfer."
+      },
+      "NotificationRecipientExt": {
+        "required": [
+          "relatedOrganizationNumber"
+        ],
+        "type": "object",
+        "properties": {
+          "emailAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "mobileNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "relatedOrganizationNumber": {
+            "type": "string",
+            "description": "The organization number of the file transfer recipient this custom recipient should be notified on behalf of.\nRequired, and must be one of the file transfer's recipients."
+          }
+        },
+        "additionalProperties": false,
+        "description": "An additional notification recipient, beyond the file transfer's own recipients - identified by exactly one of an\nemail address or a mobile number."
+      },
+      "NotificationRequestExt": {
+        "type": "object",
+        "properties": {
+          "sendReminder": {
+            "type": "boolean",
+            "description": "Whether a reminder should be sent if the main notification does not lead to the file transfer being\nconfirmed/downloaded."
+          },
+          "customRecipients": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NotificationRecipientExt"
+            },
+            "description": "Additional recipients to notify, beyond the file transfer's own recipients. Combined with the file\ntransfer's own recipients.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Requests a notification be sent to the file transfer's recipient(s) once it is published. The notification text\nis always Altinn's standard file transfer message - the caller only decides how and to whom it is sent."
       },
       "ProblemDetails": {
         "type": "object",
