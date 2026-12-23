@@ -23,6 +23,9 @@ Meldingen oppgir modellen og egenskapen. Diagnostikken melder fra om disse tilfe
 
 Kategori `Metadata`, alvorlighetsgrad **advarsel**.
 
+Advarselen vises på egenskapen. Hvis egenskapen ikke er i koden til appen, vises den på datamodellen i
+`applicationmetadata.json`.
+
 Endre egenskapen slik at generatoren kan lese den: Bruk `List<T>` i stedet for en tabell, og gi
 egenskapen en offentlig `get`- og `set`-aksessor. Generatoren støtter `byte[]`, fordi appen lagrer
 verdien som én base64-streng.
@@ -33,4 +36,12 @@ public string[]? Tags { get; set; }
 
 // Generatoren støtter denne
 public List<string>? Tags { get; set; }
+```
+
+Hvis du vil at appen skal lese modellen med refleksjon, kan du skru av advarselen for egenskapen:
+
+```csharp
+#pragma warning disable ALTINNAPP0003
+public string[]? Tags { get; set; }
+#pragma warning restore ALTINNAPP0003
 ```

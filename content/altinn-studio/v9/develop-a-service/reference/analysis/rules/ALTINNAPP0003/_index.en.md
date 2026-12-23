@@ -21,6 +21,9 @@ The message names the model and the property. The cases reported are:
 
 Category `Metadata`, severity **warning**.
 
+The warning is shown on the property. When the property is not in the app's own code, it is shown on
+the data model in `applicationmetadata.json`.
+
 Change the property so that the generator can read it: use `List<T>` instead of an array, and give
 the property a public `get` and `set` accessor. A `byte[]` property is supported, since it is stored
 as one base64 string.
@@ -31,4 +34,12 @@ public string[]? Tags { get; set; }
 
 // Supported
 public List<string>? Tags { get; set; }
+```
+
+To keep reading a model through reflection on purpose, suppress the warning on the property:
+
+```csharp
+#pragma warning disable ALTINNAPP0003
+public string[]? Tags { get; set; }
+#pragma warning restore ALTINNAPP0003
 ```
