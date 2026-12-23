@@ -13,7 +13,10 @@ instead. That works, but it is slower. The wrappers of the other data models are
 
 The message names the model and the property. The cases reported are:
 
-- an array property, or a list of arrays, other than `byte[]` (`Array types are not supported, use List<T> instead`)
+- an array of arrays, such as `string[][]`, a multi-dimensional array, such as `int[,]`, or a list of
+  arrays other than `byte[]`, such as `List<int[]>`
+  (`Multi-dimensional arrays, and arrays in an array or a list, are not supported`). Other arrays,
+  such as `string[]`, and `byte[]` are supported.
 - a property with an `init` accessor, or a property with `[JsonInclude]` and a `get` or `set`
   accessor the generated code cannot reach, such as `private set`
   (`Properties with an init or non-public accessor are not supported`). Without `[JsonInclude]`,
@@ -26,22 +29,27 @@ Category `Metadata`, severity **warning**.
 The warning is shown on the property. When the property is not in the app's own code, it is shown on
 the data model in `applicationmetadata.json`.
 
-Change the property so that the generator can read it: use `List<T>` instead of an array, and give
-the property a public `get` and `set` accessor. A `byte[]` property is supported, since it is stored
-as one base64 string.
+Change the property so that the generator can read it: instead of an array of arrays, use an array
+or a list of objects that each hold an array, and give the property a public `get` and `set`
+accessor.
 
 ```csharp
 // Reported: no form data wrapper is generated for the model
-public string[]? Tags { get; set; }
+public string[][]? Groups { get; set; }
 
 // Supported
-public List<string>? Tags { get; set; }
+public TagGroup[]? Groups { get; set; }
+
+public class TagGroup
+{
+    public string[]? Tags { get; set; }
+}
 ```
 
 To keep reading a model through reflection on purpose, suppress the warning on the property:
 
 ```csharp
 #pragma warning disable ALTINNAPP0003
-public string[]? Tags { get; set; }
+public string[][]? Groups { get; set; }
 #pragma warning restore ALTINNAPP0003
 ```
