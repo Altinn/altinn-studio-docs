@@ -1,0 +1,34 @@
+---
+draft: true
+title: "ALTINNAPP0003: data model is not supported by the generated form data wrapper"
+description: "A data model has a property the form data wrapper generator cannot read, so the app reads and writes it through reflection"
+weight: 3
+---
+
+This diagnostic is reported when a data model named in `applicationmetadata.json` has a property
+that the form data wrapper generator cannot read. At build time, the app libraries generate a form
+data wrapper for each data model, which reads and writes the model's fields without reflection.
+No wrapper is generated for this model, so the app reads and writes its data through reflection
+instead. That works, but it is slower. The wrappers of the other data models are still generated.
+
+The message names the model and the property. The cases reported are:
+
+- an array property, other than `byte[]` (`Array types are not supported, use List<T> instead`)
+- a property with an `init` accessor, or with a `get` or `set` accessor the generated code cannot
+  reach, such as `private set` (`Properties with an init or non-public accessor are not supported`)
+- types nested more than 64 levels deep, as when a type contains itself
+  (`Types nested more than 64 levels deep are not supported`)
+
+Category `Metadata`, severity **warning**.
+
+Change the property so that the generator can read it: use `List<T>` instead of an array, and give
+the property a public `get` and `set` accessor. A `byte[]` property is supported, since it is stored
+as one base64 string.
+
+```csharp
+// Reported: no form data wrapper is generated for the model
+public string[]? Tags { get; set; }
+
+// Supported
+public List<string>? Tags { get; set; }
+```
