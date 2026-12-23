@@ -13,10 +13,10 @@ fortsatt klassene for de andre datamodellene.
 
 Meldingen oppgir modellen og egenskapen. Diagnostikken melder fra om disse tilfellene:
 
-- en tabell (array) med tabeller, for eksempel `string[][]`, en flerdimensjonal tabell, for eksempel
-  `int[,]`, eller en liste med tabeller, bortsett fra `byte[]`, for eksempel `List<int[]>`
-  (`Multi-dimensional arrays, and arrays in an array or a list, are not supported`). Andre tabeller,
-  for eksempel `string[]`, og `byte[]` støtter generatoren.
+- en samling i en samling, for eksempel `string[][]`, `List<int[]>` eller `List<List<string>>`,
+  eller en flerdimensjonal tabell (array), for eksempel `int[,]` (`Multi-dimensional arrays, and
+  arrays or lists in an array or a list, are not supported`). Generatoren støtter en liste med
+  `byte[]` og andre tabeller, for eksempel `string[]`.
 - en egenskap med en `init`-aksessor, eller en egenskap med `[JsonInclude]` og en `get`- eller
   `set`-aksessor som den genererte koden ikke kommer til, for eksempel `private set`
   (`Properties with an init or non-public accessor are not supported`). Uten `[JsonInclude]` er
@@ -29,8 +29,8 @@ Kategori `Metadata`, alvorlighetsgrad **advarsel**.
 Advarselen vises på egenskapen. Hvis egenskapen ikke er i koden til appen, vises den på datamodellen i
 `applicationmetadata.json`.
 
-Endre egenskapen slik at generatoren kan lese den: I stedet for en tabell med tabeller kan du bruke
-en tabell eller en liste med objekter som hver har en tabell. Gi egenskapen en offentlig `get`- og
+Endre egenskapen slik at generatoren kan lese den: I stedet for en samling i en samling kan du bruke
+en tabell eller en liste med objekter som hver har en tabell eller en liste. Gi egenskapen en offentlig `get`- og
 `set`-aksessor.
 
 ```csharp
@@ -45,6 +45,10 @@ public class TagGroup
     public string[]? Tags { get; set; }
 }
 ```
+
+Da endrer du formatet på dataene: Hver indre tabell blir et objekt som inneholder den, både i JSON
+og i XML. Oppdater XSD-en og JSON-skjemaet, layoutene og alt annet som leser dataene, og konverter data
+som allerede er lagret. Hvis det ikke er verdt det, kan du beholde modellen som den er.
 
 Hvis du vil at appen skal lese modellen med refleksjon, kan du skru av advarselen for egenskapen:
 

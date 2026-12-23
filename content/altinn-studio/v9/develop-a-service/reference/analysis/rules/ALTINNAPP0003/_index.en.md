@@ -13,10 +13,10 @@ instead. That works, but it is slower. The wrappers of the other data models are
 
 The message names the model and the property. The cases reported are:
 
-- an array of arrays, such as `string[][]`, a multi-dimensional array, such as `int[,]`, or a list of
-  arrays other than `byte[]`, such as `List<int[]>`
-  (`Multi-dimensional arrays, and arrays in an array or a list, are not supported`). Other arrays,
-  such as `string[]`, and `byte[]` are supported.
+- a collection in a collection, such as `string[][]`, `List<int[]>` or `List<List<string>>`, or a
+  multi-dimensional array, such as `int[,]` (`Multi-dimensional arrays, and arrays or lists in an
+  array or a list, are not supported`). A list of `byte[]` is supported, and so are other arrays,
+  such as `string[]`.
 - a property with an `init` accessor, or a property with `[JsonInclude]` and a `get` or `set`
   accessor the generated code cannot reach, such as `private set`
   (`Properties with an init or non-public accessor are not supported`). Without `[JsonInclude]`,
@@ -29,9 +29,9 @@ Category `Metadata`, severity **warning**.
 The warning is shown on the property. When the property is not in the app's own code, it is shown on
 the data model in `applicationmetadata.json`.
 
-Change the property so that the generator can read it: instead of an array of arrays, use an array
-or a list of objects that each hold an array, and give the property a public `get` and `set`
-accessor.
+Change the property so that the generator can read it: instead of a collection in a collection, use
+an array or a list of objects that each hold an array or a list, and give the property a public `get`
+and `set` accessor.
 
 ```csharp
 // Reported: no form data wrapper is generated for the model
@@ -45,6 +45,10 @@ public class TagGroup
     public string[]? Tags { get; set; }
 }
 ```
+
+This changes the format of the data: each inner array becomes an object that holds it, in JSON and
+in XML. Update the XSD and JSON schema, the layouts and anything else that reads the data, and
+convert data that is already stored. When that is not worth it, keep the model as it is.
 
 To keep reading a model through reflection on purpose, suppress the warning on the property:
 
