@@ -15,9 +15,10 @@ Meldingen oppgir modellen og egenskapen. Diagnostikken melder fra om disse tilfe
 
 - en egenskap som er en tabell (array) eller en liste med tabeller, bortsett fra `byte[]`
   (`Array types are not supported, use List<T> instead`)
-- en egenskap med en `init`-aksessor, eller med en `get`- eller `set`-aksessor som den genererte
-  koden ikke kommer til, for eksempel `private set`
-  (`Properties with an init or non-public accessor are not supported`)
+- en egenskap med en `init`-aksessor, eller en egenskap med `[JsonInclude]` og en `get`- eller
+  `set`-aksessor som den genererte koden ikke kommer til, for eksempel `private set`
+  (`Properties with an init or non-public accessor are not supported`). Uten `[JsonInclude]` er
+  ikke egenskapen skjemadata, og generatoren hopper over den.
 - typer som er nøstet mer enn 64 nivåer, for eksempel når en type inneholder seg selv
   (`Types nested more than 64 levels deep are not supported`)
 
