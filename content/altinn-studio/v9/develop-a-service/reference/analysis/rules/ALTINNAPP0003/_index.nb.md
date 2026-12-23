@@ -13,7 +13,7 @@ fortsatt klassene for de andre datamodellene.
 
 Meldingen oppgir modellen og egenskapen. Diagnostikken melder fra om disse tilfellene:
 
-- en egenskap som er en tabell (array), bortsett fra `byte[]`
+- en egenskap som er en tabell (array) eller en liste med tabeller, bortsett fra `byte[]`
   (`Array types are not supported, use List<T> instead`)
 - en egenskap med en `init`-aksessor, eller med en `get`- eller `set`-aksessor som den genererte
   koden ikke kommer til, for eksempel `private set`

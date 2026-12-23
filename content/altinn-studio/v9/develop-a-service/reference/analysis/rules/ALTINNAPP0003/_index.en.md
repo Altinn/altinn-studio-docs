@@ -13,7 +13,7 @@ instead. That works, but it is slower. The wrappers of the other data models are
 
 The message names the model and the property. The cases reported are:
 
-- an array property, other than `byte[]` (`Array types are not supported, use List<T> instead`)
+- an array property, or a list of arrays, other than `byte[]` (`Array types are not supported, use List<T> instead`)
 - a property with an `init` accessor, or with a `get` or `set` accessor the generated code cannot
   reach, such as `private set` (`Properties with an init or non-public accessor are not supported`)
 - types nested more than 64 levels deep, as when a type contains itself
