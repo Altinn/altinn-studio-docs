@@ -11,7 +11,10 @@ modellen uten refleksjon. Modellen får fortsatt klassen sin, men ikke for denne
 
 - Hvis appen leser, setter eller fjerner data på en sti inn i egenskapen, får du
   `NotSupportedException`, for eksempel når en layout, et uttrykk eller en validering bruker den.
-- Kopier av dataene beholder verdien i egenskapen.
+- Kopier av dataene beholder verdien i egenskapen. Unntaket er en flerdimensjonal tabell, for
+  eksempel `int[,]`: Kopien lages via JSON, som ikke kan lagre den, så kopieringen gir
+  `NotSupportedException` når egenskapen har en verdi. Appen kopierer dataene ved de fleste
+  forespørsler.
 
 Kategori `Metadata`, alvorlighetsgrad **advarsel**.
 
@@ -51,7 +54,9 @@ public class TagGroup
 Da endrer du formatet på dataene: Hver indre tabell blir et objekt som inneholder den, både i JSON
 og i XML. Oppdater XSD-en og JSON-skjemaet, layoutene og alt annet som leser dataene, og konverter data
 som allerede er lagret. Hvis det ikke er verdt det, og ingenting i appen leser eller skriver egenskapen
-via en sti, kan du beholde modellen som den er og skru av advarselen for egenskapen:
+via en sti, kan du beholde modellen som den er og skru av advarselen for egenskapen. Den genererte koden blir den
+samme selv om du skrur av advarselen, så en flerdimensjonal tabell med en verdi gjør fortsatt at
+kopieringen feiler, og må endres:
 
 ```csharp
 #pragma warning disable ALTINNAPP0003

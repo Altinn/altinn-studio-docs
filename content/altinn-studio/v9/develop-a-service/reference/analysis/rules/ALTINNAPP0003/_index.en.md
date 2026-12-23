@@ -12,7 +12,9 @@ The model still gets its wrapper, but not for this property:
 
 - Reading, setting or removing data at a path into the property throws `NotSupportedException`, for
   example when a layout, an expression or a validation uses it.
-- Copies of the data keep the property's value.
+- Copies of the data keep the property's value. A multi-dimensional array, such as `int[,]`, is the
+  exception: the copy goes through JSON, which cannot hold it, so copying the data throws
+  `NotSupportedException` when the property has a value. The app copies the data on most requests.
 
 Category `Metadata`, severity **warning**.
 
@@ -53,7 +55,8 @@ This changes the format of the data: each inner array becomes an object that hol
 in XML. Update the XSD and JSON schema, the layouts and anything else that reads the data, and
 convert data that is already stored. When that is not worth it, and nothing in the app reads or
 writes the property through a path, keep the model as it is and suppress the warning on the
-property:
+property. Suppressing it doesn't change the generated code, so a multi-dimensional array with a
+value still makes copies fail, and needs to be changed:
 
 ```csharp
 #pragma warning disable ALTINNAPP0003
