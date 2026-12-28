@@ -30,7 +30,7 @@ App/ui/{taskId}/layouts/{page}.json
 
 Feltstien bruker punktnotasjon. I eksempelet peker `person.fornavn` på feltet `fornavn` i objektet `person`.
 
-Standarddatamodellen er verdien i `defaultDataType` i `App/ui/{taskId}/Settings.json`.
+Standarddatamodellen er verdien i `defaultDataType` i `App/ui/{taskId}/Settings.json`. Et underskjema har sin egen `Settings.json` i mappen sin under `App/ui`, for eksempel `App/ui/kjoretoy/Settings.json`.
 
 ## Utvidet format
 
@@ -57,7 +57,7 @@ App/ui/{taskId}/layouts/{page}.json
 
 Med det utvidede formatet kan komponenter i samme skjema være bundet til forskjellige datamodeller.
 
-Datamodellen du binder til, må ha nøyaktig ett dataelement i instansen. Er datatypen knyttet til andre oppgaver enn den brukeren er på (`taskIds` i `applicationmetadata.json`), kan komponenten bare vise verdien. Brukeren kan ikke endre den.
+I en app med instans må datamodellen du binder til, ha nøyaktig ett dataelement i instansen. Har datatypen `taskIds` i `applicationmetadata.json`, og listen ikke inneholder oppgaven brukeren er på, kan komponenten bare vise verdien. Brukeren kan ikke endre den.
 
 ## Bindingnøkler
 
