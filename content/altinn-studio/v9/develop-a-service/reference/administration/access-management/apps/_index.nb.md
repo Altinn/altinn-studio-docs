@@ -2,7 +2,7 @@
 title: App-infrastrukturtilganger
 linktitle: Apps
 description: Oversikt over rollene som gir tilgang til app-logger og hemmeligheter.
-tags: [needsReview]
+tags: [Reviewed]
 toc: true
 ---
 
@@ -12,7 +12,7 @@ Som tjenesteeier kan du bestille fire roller for ressursene dine. To roller gjel
 
 ### Test Developer
 
-Gir tilgang til telemetrien til appene dine i TT02 (logger, sporing og målinger). Telemetrien ligger i Application Insights.
+Gir tilgang til telemetrien til appene dine i TT02, det vil si logger, sporing og målinger. Telemetrien ligger i Application Insights.
 
 ### Test Operations
 
@@ -20,7 +20,7 @@ Gir tilgang til å laste opp hemmeligheter i TT02, for eksempel sertifikater, pa
 
 ### Prod Developer
 
-Gir tilgang til telemetrien til appene dine i produksjon (logger, sporing og målinger). Telemetrien ligger i Application Insights.
+Gir tilgang til telemetrien til appene dine i produksjon, det vil si logger, sporing og målinger. Telemetrien ligger i Application Insights.
 
 ### Prod Operations
 

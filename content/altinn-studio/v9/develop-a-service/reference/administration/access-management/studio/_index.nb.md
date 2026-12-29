@@ -2,7 +2,7 @@
 title: Standardteam i Altinn Studio
 linktitle: Studio
 description: Oversikt over standardteamene og tilgangene de gir i Altinn Studio.
-tags: [needsReview, translate]
+tags: [Reviewed, translate]
 toc: true
 ---
 
@@ -12,7 +12,7 @@ Som eier av en organisasjon i Altinn Studio kan du konfigurere tilgangene til de
 
 Gå til `https://altinn.studio/repos/org/{org}/teams/` (erstatt `{org}` med organisasjonskoden din).
 
-Altinn Studio har standardteam som legger føringer for hva en bruker har lov til å gjøre i organisasjonen. Ved behov kan du som eier legge til eller fjerne brukere i team, opprette nye team og endre konfigurasjonen til eksisterende team.
+Altinn Studio har standardteam som bestemmer hva en bruker har lov til å gjøre i organisasjonen. Ved behov kan du som eier legge til eller fjerne brukere i team, opprette nye team og endre konfigurasjonen til eksisterende team.
 
 ## Oversikt over standardteamene
 
@@ -34,7 +34,7 @@ Når Digdir oppretter en ny organisasjon i Altinn Studio, får den disse teamene
 
 Siden [Tilganger for hver oppgave i Altinn Studio]({{< relref "/altinn-studio/v9/develop-a-service/reference/administration/access-management/access-by-task" >}}) viser hvilket team hver oppgave krever.
 
-Listen over standardteam kan endres over tid. Eldre organisasjoner har kanskje bare Owners, Devs, Deploy-TT02 og Deploy-Production. Mangler organisasjonen din et team, kan du som eier opprette det selv med navnet fra tabellen.
+Listen over standardteam kan endre seg over tid. Eldre organisasjoner har kanskje bare Owners, Devs, Deploy-TT02 og Deploy-Production. Mangler organisasjonen din et team, kan du som eier opprette det selv med navnet fra tabellen.
 
 ## Team for å administrere organisasjonen
 
@@ -47,6 +47,9 @@ Som medlem i teamet kan du blant annet
 - opprette og slette team
 - legge til og fjerne brukere i ulike team
 - endre konfigurasjonen til team
+- bygge nye versjoner av appene, men ikke publisere dem uten Deploy-teamet for miljøet
+- lage bot-kontoer og API-nøkler
+- slette instanser i administrasjonen
 
 #### Konfigurasjon
 
@@ -54,19 +57,19 @@ Dette teamet finnes som standard i alle organisasjoner, og du kan ikke endre kon
 
 #### Anbefaling: Ha rutiner når eiere er borte
 
-Organisasjonen må selv ha rutiner for hvordan den håndterer tilgangsstyring dersom en eller flere eiere er borte – for eksempel ved ferie, permisjon eller endring i rolle.
+Organisasjonen må selv ha rutiner for hvordan den håndterer tilgangsstyring hvis en eller flere eiere er borte – for eksempel ved ferie, permisjon eller endring i rolle.
 
-Digitaliseringsdirektoratet og Altinn kan ikke legge til brukere, endre team eller gjøre andre endringer i tilgangene til organisasjonen. Dette er av sikkerhetshensyn.
+Av sikkerhetshensyn kan ikke Digdir og Altinn legge til brukere, endre team eller gjøre andre endringer i tilgangene til organisasjonen.
 
 ## Team for apper
 
 ### Devs (utviklere)
 
-Medlemmer i dette teamet utvikler applikasjoner.
+Medlemmer i dette teamet utvikler apper.
 
 #### Konfigurasjon
 
-Eierne kan justere konfigurasjonen til teamet ved behov, avhengig av hvor mye frihet apputvikleren skal ha. Du kan blant annet spesifisere hvilke repositorier teamet skal ha tilgang til.
+Eierne kan justere konfigurasjonen til teamet ved behov, avhengig av hvor mye frihet app-utvikleren skal ha. Du kan blant annet angi hvilke repositorier teamet skal ha tilgang til.
 
 Standardkonfigurasjonen til teamet gir rettighet til å
 
@@ -76,7 +79,7 @@ Standardkonfigurasjonen til teamet gir rettighet til å
 
 ### Deploy-TT02 og Deploy-Production
 
-Medlemmer i disse teamene kan publisere applikasjoner til testmiljøet TT02 (Deploy-TT02) eller produksjonsmiljøet (Deploy-Production).
+Medlemmer i disse teamene kan bygge nye versjoner av appene og publisere dem til testmiljøet TT02 (Deploy-TT02) eller produksjonsmiljøet (Deploy-Production).
 
 #### Konfigurasjon
 
@@ -103,7 +106,7 @@ Tilgangen til administrasjonen avhenger bare av at brukeren er medlem av teamet.
 
 ## Team for ressurser og tilgangslister
 
-Disse teamene gir tilgang til ressursadministrasjonen i Altinn Studio. [Les mer om ressursadministrasjon]({{< relref "/authorization/getting-started/resourceadministration" >}}).
+Disse teamene gir tilgang til ressursadministrasjonen i Altinn Studio. Siden [Kom i gang med ressursadministrasjon]({{< relref "/authorization/getting-started/resourceadministration" >}}) forklarer hvordan du jobber med ressurser.
 
 ### Resources
 
@@ -121,6 +124,6 @@ Medlemmer i disse teamene kan opprette og endre tilgangslister i testmiljøet TT
 
 En administrator for organisasjonen kan også styre hvem som har tilgang til det enkelte repositoriet.
 
-Gå til repositoriet i Gitea, og velg fanen **Collaboration** under **Innstillinger**. Du kan gi tilgang til både team og enkeltbrukere. Vi anbefaler at du primært setter opp team for tilgangsstyring, slik at du holder oversikten. For å gi et team tilgang, søk det opp og klikk på **Add Team**.
+Gå til repositoriet i Gitea, klikk på **Innstillinger** og velg **Collaborators** i menyen til venstre. Du kan gi tilgang til både team og enkeltbrukere. Vi anbefaler at du helst setter opp team for tilgangsstyring, slik at du holder oversikten. Vil du gi et team tilgang, søker du det opp og klikker på **Legg til team**.
 
-![Styre tilgang til et repositorium](./access-management-repository.png "Styre tilgang til et enkelt repositorium")
+![Innstillinger for et repositorium i Gitea, med Collaborators valgt og en liste over team som har tilgang](./access-management-repository.png "Styre tilgang til et enkelt repositorium")
