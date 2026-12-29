@@ -49,7 +49,7 @@ Som medlem i teamet kan du blant annet
 - endre konfigurasjonen til team
 - bygge nye versjoner av appene, men ikke publisere dem uten Deploy-teamet for miljøet
 - lage bot-kontoer og API-nøkler
-- slette instanser i administrasjonen
+- slette instanser i administrasjonen, hvis du også er med i Admin-teamet for miljøet
 
 #### Konfigurasjon
 
