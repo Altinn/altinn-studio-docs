@@ -3,7 +3,7 @@ title: Hjelpefelter i skjemadata
 linktitle: Hjelpefelter
 description: Slik bruker du hjelpefelter for data som skjemaet trenger underveis, men som ikke skal være med i de ferdige dataene.
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 Hjelpefelter er felt i datamodellen som skjemaet bare trenger underveis, for eksempel til dynamikk eller beregninger. Appen fjerner dem når oppgaven er ferdig, eller lagrer en kopi uten dem, slik at de ikke er med når du henter ut dataene.
@@ -44,13 +44,15 @@ App/config/applicationmetadata.json
 
 Når oppgaven `Task_1` er ferdig, fjerner appen alle felt som starter med `HF_`.
 
+Unntaket er en signeringsoppgave som signerer sine egne skjemadata. Der beholder appen hjelpefeltene i dataene som er uendret siden signeringen, slik at signaturen fortsatt stemmer.
+
 {{% notice warning %}}
 Appen fjerner hjelpefeltene før den lager PDF-en. Trenger PDF-en dataene i hjelpefeltene, kan du heller lagre en kopi uten hjelpefelter.
 {{% /notice %}}
 
 ## Lagre en kopi uten hjelpefelter
 
-Med `saveToDataType` beholder appen dataene som de er, og lagrer en kopi uten hjelpefelter i en annen datatype. Kopi-datatypen må finnes i `applicationmetadata.json` og ha `appLogic` med `classRef`, ellers feiler prosessen. Bruk samme modell som originalen, med en annen modell mister kopien feltene som ikke finnes i den modellen.
+Med `saveToDataType` beholder appen dataene som de er, og lagrer en kopi uten hjelpefelter i en annen datatype. Kopi-datatypen må finnes i `applicationmetadata.json` og ha `appLogic` med `classRef`, ellers feiler prosessen. Bruk samme modell som originalen. Med en annen modell mister kopien feltene som ikke finnes i den modellen.
 
 {{< code-title >}}
 App/config/applicationmetadata.json

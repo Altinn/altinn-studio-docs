@@ -3,10 +3,12 @@ title: Sende brukeren tilbake til en bestemt side
 linktitle: Tilbakelenke (returnUrl)
 description: Slik bruker du returnUrl til å bestemme hvor knappen Tilbake sender brukeren.
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
-Med parameteret `returnUrl` i adressen til appen bestemmer du hvor knappen **Tilbake** øverst i appen sender brukeren. Det er nyttig når brukeren kommer til appen fra en annen side og skal tilbake dit. Uten `returnUrl` sender knappen vanligvis brukeren til innboksen i Altinn.
+Med parameteren `returnUrl` i adressen til appen bestemmer du hvor knappen **Tilbake** øverst i appen sender brukeren. Det er nyttig når brukeren kommer til appen fra en annen side og skal tilbake dit. Uten `returnUrl` heter knappen **Tilbake til innboks** og sender brukeren til innboksen i Altinn. Er appen skjult i innboksen, viser den ingen knapp.
+
+I et underskjema sender knappen brukeren tilbake til hovedskjemaet, også når `returnUrl` er satt.
 
 ## Regler for returnUrl
 
