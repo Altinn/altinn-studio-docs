@@ -2,7 +2,7 @@
 title: Assistent
 description: Slik bruker du KI-assistenten i Studio
 hidden: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 {{% notice info %}}
@@ -24,7 +24,7 @@ Assistenten er spesielt tilpasset Altinn og apputvikling, og egner seg ikke for 
 
 Du kan bruke assistenten hvis du er medlem av en tjenesteeier som er med i den lukkede betaen. Da kan du bruke den i appene til tjenesteeieren og i apper du eier selv.
 
-Har du ikke tilgang, viser Studio en melding om det når du åpner **Assistent**.
+Har du ikke tilgang, viser ikke Studio **Assistent** i menylinjen, selv om du har slått på funksjonsflagget.
 
 ## Slå på assistenten
 
@@ -32,17 +32,23 @@ Assistenten er skjult bak et funksjonsflagg mens den er i lukket beta. Slik slå
 
 1. Gå til [altinn.studio/info/flags](https://altinn.studio/info/flags).
 2. Slå på bryteren for **aiAssistant**.
-3. Åpne en app i Studio. Da ser du **Assistent** i menylinjen øverst.
+3. Åpne en app i Studio. Har du tilgang, ser du **Assistent** i menylinjen øverst.
 
 ## Stille spørsmål
 
 Når **Tillat endringer** er av, fungerer assistenten som en chatbot og svarer ut fra Altinn-dokumentasjonen.
 
+Trenger assistenten å endre appen for å svare deg, spør den om lov først. Klikk på **Tillat endringer** for å la den gjøre endringene, eller **Ikke nå** for å la være.
+
 ## Endre appen
 
 Når **Tillat endringer** er på, gjør assistenten endringer i appen ut fra instruksjonene dine. Jo tydeligere instruksjonene er, desto bedre blir resultatet.
 
-Assistenten jobber med appen slik du har den i Altinn Studio, også med endringer du ikke har delt. Når assistenten er ferdig, ligger endringene i grenen du står i, men de er ikke delt ennå. Du ser over og deler dem [på samme måte som dine egne endringer]({{< relref "/altinn-studio/v9/getting-started/development/basic-form#lagre-og-dele-endringer" >}}). Når du har delt dem, viser historikken til appen at assistenten var med på å lage dem.
+Assistenten jobber med appen slik du har den i Altinn Studio, også med endringer du ikke har delt. Når assistenten er ferdig, ligger endringene i grenen du står i, men de er ikke delt ennå. Du ser over og deler dem [på samme måte som endringene dine]({{< relref "/altinn-studio/v9/getting-started/development/basic-form#lagre-og-dele-endringer" >}}). Når du har delt dem, viser historikken til appen at assistenten var med på å lage dem.
+
+Har du endringer som ikke er delt, spør Studio om du vil fortsette før assistenten begynner. Assistenten bygger videre på endringene dine. Sletter du endringene til assistenten etterpå, sletter du også dine egne. Vil du kunne gå tilbake til endringene dine, klikker du på **Avbryt** og deler dem først.
+
+Endrer assistenten filer som styrer tilgangen til appen, hvordan appen lagrer data, eller hvilke tredjepartsbiblioteker appen bruker, viser Studio varselet **Viktige filer er endret**. Kontroller disse endringene ekstra nøye før du publiserer.
 
 ### Når assistenten ikke legger inn endringene
 
@@ -60,13 +66,15 @@ Andre filtyper kan du ikke legge ved. Hver fil kan være på opptil 20 MB, og al
 
 ## Tråder
 
-Tråder lar deg opprette nye samtaler uten kontekst fra gamle meldinger. Vi anbefaler at du bruker én tråd per tema og lager nye tråder ofte. Inaktive tråder slettes automatisk etter 90 dager.
+Med tråder kan du starte nye samtaler uten kontekst fra gamle meldinger. Klikk på **Ny tråd** for å starte en ny tråd. Vi anbefaler at du bruker én tråd per tema og lager nye tråder ofte.
+
+Du kan slette en tråd selv med **Slett tråden**, men da kan du ikke gjenopprette den. Studio sletter inaktive tråder automatisk etter 90 dager.
 
 ## Personvern
 
 Ikke send personopplysninger eller sensitiv informasjon til assistenten. Det gjelder også vedlegg og innholdet i appen.
 
-Vi lagrer meldinger i 90 dager, og bruker dataene til å feilsøke og forbedre assistenten. Vi bruker dem også til fakturering, men ikke til å trene KI-modeller.
+Vi lagrer meldinger i 90 dager og bruker dataene til å feilsøke og forbedre assistenten. Vi bruker dem også til fakturering, men ikke til å trene KI-modeller.
 
 ## KI-modeller
 
@@ -74,8 +82,8 @@ Assistenten bruker OpenAI-modeller som kjører på Microsofts infrastruktur i E�
 
 ## Kostnad
 
-Assistenten er gratis å bruke i den lukkede betaen. Etter betaperioden kan bruk påløpe kostnader for tjenesteeiere.
+Assistenten er gratis å bruke i den lukkede betaen. Etter betaperioden kan det påløpe kostnader for tjenesteeiere som bruker assistenten.
 
 ## Gi tilbakemelding
 
-Vi vil gjerne høre hva du synes. Bruk tilbakemeldingsfunksjonen under hver assistent-melding for å fortelle oss hvordan den fungerer for deg. Har du et forslag til forbedring? Opprett en sak i [Altinn Studio-repoet på GitHub](https://github.com/Altinn/altinn-studio/issues).
+Vi vil gjerne høre hva du synes. Klikk på tommel opp eller tommel ned under et svar fra assistenten for å fortelle oss om svaret var nyttig. Du kan også skrive en kommentar. Har du et forslag til forbedring? Opprett en sak i [Altinn Studio-repositoriet på GitHub](https://github.com/Altinn/altinn-studio/issues).
