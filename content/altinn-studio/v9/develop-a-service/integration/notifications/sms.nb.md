@@ -22,8 +22,9 @@ Prosessen kan kjøre hooken på nytt hvis den feiler. Bruk derfor `context.StepI
 
 Bestiller hooken mer enn ett varsel, gir du hver bestilling sin egen id, for eksempel `$"{context.StepId}-sms"`. Det gjelder også når to klasser for samme hook og oppgave bestiller hvert sitt varsel, for de får samme `StepId`. Altinn Varslinger svarer med den første bestillingen når den får en id den har sett før. [Gjøre hooken trygg å kjøre om igjen]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks#gjøre-hooken-trygg-å-kjøre-om-igjen" >}}) forklarer nøkkelen.
 
+Eksempelet setter ikke `RequestedSendTime`, så Altinn Varslinger sender SMS-en så snart den kan. Vil du at SMS-en skal gå senere, setter du `RequestedSendTime` til et tidspunkt frem i tid, i UTC. Før versjon [[FIX BEFORE MERGE: første v9-versjon av Altinn.App.Core med Altinn/altinn-studio#22532]] avviser Altinn Varslinger en bestilling uten `RequestedSendTime`.
+
 ```csharp file=SmsOnStart.cs
-using System;
 using System.Threading.Tasks;
 using Altinn.App.Core.Features;
 using Altinn.App.Core.Features.Process;
@@ -45,8 +46,6 @@ public class SmsOnStart(ILogger<SmsOnStart> logger, INotificationOrderClient not
             // Samme id ved hvert forsøk, slik at et nytt forsøk ikke sender SMS-en på nytt
             IdempotencyId = context.StepId.ToString(),
             SendersReference = "<min-skjema-ref>",
-            // Et tidspunkt som har passert, blir avvist
-            RequestedSendTime = DateTime.UtcNow.AddMinutes(1),
             Recipient = new NotificationRecipient
             {
                 RecipientSms = new RecipientSms
@@ -114,7 +113,6 @@ var order = new NotificationOrderRequest
 {
     IdempotencyId = context.StepId.ToString(),
     SendersReference = "<min-skjema-ref>",
-    RequestedSendTime = DateTime.UtcNow.AddMinutes(1),
     Recipient = new NotificationRecipient
     {
         RecipientPerson = new RecipientPerson
