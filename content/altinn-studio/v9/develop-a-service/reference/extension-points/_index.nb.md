@@ -13,8 +13,8 @@ Appen kjører egen kode gjennom grensesnitt i applikasjonsbibliotekene. Du lager
 | Grensesnitt | Bruk det til |
 | --- | --- |
 | [`IOnTaskStartingHandler`]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}#kjøre-kode-når-en-oppgave-starter) | kjøre kode når en oppgave starter |
-| [`IOnTaskEndingHandler`]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}#kjøre-kode-når-en-oppgave-avsluttes) | kjøre kode når en oppgave avsluttes, før prosessen går videre |
-| [`IOnTaskAbandoningHandler`]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}#kjøre-kode-når-en-oppgave-avbrytes) | kjøre kode når en oppgave avbrytes |
+| [`IOnTaskEndingHandler`]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}#kjøre-kode-når-en-oppgave-blir-avsluttet) | kjøre kode når en oppgave avsluttes, før prosessen går videre |
+| [`IOnTaskAbandoningHandler`]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}#kjøre-kode-når-en-oppgave-blir-avbrutt) | kjøre kode når en oppgave avbrytes |
 | [`IOnProcessEndedHandler`]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/pre-post-hooks" >}}#kjøre-kode-etter-at-prosessen-er-avsluttet) | kjøre kode etter at prosessen er avsluttet og lagret |
 | [`IProcessExclusiveGateway`]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol" >}}#komplekse-gateways-som-krever-tilpasset-kode) | avgjøre hvilken vei prosessen tar ut av en gateway |
 | [`IServiceTask`]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/custom" >}}) | lage en systemoppgave som gjør én ting, eller [en med flere steg]({{< relref "/altinn-studio/v9/develop-a-service/process/service-tasks/flere-steg" >}}), for eksempel en som sender noe og venter på svar |
