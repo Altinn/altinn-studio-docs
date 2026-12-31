@@ -1,0 +1,16 @@
+{{- /*
+  Stripe under topplinjen om at versjonen ikke er gjeldende versjon. Tar imot dict med page og ctx (context.html).
+  Styres av to parametere i cascade på forsiden til versjonen:
+    prerelease: preview eller rc. Velger teksten docs-version-banner-<prerelease> i i18n.
+    currentVersion: mappen til gjeldende versjon under samme produkt, for eksempel v8.
+  Vises bare når begge er satt og gjeldende versjon finnes.
+*/ -}}
+{{- $stage := .page.Params.prerelease }}
+{{- $current := .page.Params.currentVersion }}
+{{- with and $stage $current }}
+{{- with $.ctx.productRoot.GetPage . }}
+<div class="docs-version-banner" role="note">
+  <p class="ds-paragraph" data-size="sm">{{ T (printf "docs-version-banner-%s" $stage) (dict "Version" $.ctx.label "Current" $current "Link" .RelPermalink) | safeHTML }}</p>
+</div>
+{{- end }}
+{{- end }}

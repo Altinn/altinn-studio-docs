@@ -15,6 +15,7 @@
   </head>
   <body class="a-page ds-site" data-url="{{ .RelPermalink }}">
     {{- partial "topbar.html" . }}
+    {{- partial "designsystemet/docs/version-banner.html" (dict "page" . "ctx" $ctx) }}
     <div class="docs-layout docs-layout--landing">
       {{ partial "designsystemet/docs/sidebar.html" (dict "page" . "ctx" $ctx) }}
       <main class="docs-main docs-landing" id="content"{{ if not .Params.disablepagefind }} data-pagefind-body{{ end }}>

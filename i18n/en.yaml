@@ -228,8 +228,10 @@
   translation: On this page
 - id: docs-last-modified
   translation: Last modified
-- id: docs-preview
-  translation: Preview
+- id: docs-version-banner-preview
+  translation: '<strong>{{ .Version }} is a preview.</strong> The features may change before the final release. The current version is <a class="ds-link" href="{{ .Link }}">{{ .Current }}</a>.'
+- id: docs-version-banner-rc
+  translation: '<strong>{{ .Version }} is a release candidate.</strong> The features are in place, and we are only fixing bugs before the final release. The current version is <a class="ds-link" href="{{ .Link }}">{{ .Current }}</a>.'
 - id: docs-close-menu
   translation: Close the menu
 - id: docs-back-to
