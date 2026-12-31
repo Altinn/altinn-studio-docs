@@ -3,23 +3,20 @@ title: Hvordan konfigurere tilgang uten innlogging
 linktitle: Anonym tilgang
 description: Følg denne guiden for å konfigurere tilgang til appen uten innlogging.
 weight: 2
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 ## Før du starter
 Tilgang til en tjeneste uten innlogging (anonym tilgang) er kun mulig å sette opp for apper som er stateless.
-Følg ev. [guide for oppsett av en stateless app](/nb/altinn-studio/v9/develop-a-service/process/stateless/how-to/configure-stateless/) før du starter på denne guiden.
+Følg eventuelt [guiden for oppsett av en stateless app]({{< relref "/altinn-studio/v9/develop-a-service/process/stateless/how-to/configure-stateless" >}}) før du starter på denne guiden.
 
 {{%notice warning%}}
-Merk at skjemakomponenter som kan starte appens prosess (i praksis `Handlingsknapp` for instansiering) ikke vil fungere
-uten at bruker er pålogget.
+Knappen Start eksemplar (`InstantiationButton`), som starter en instans, virker ikke når brukeren ikke er logget inn.
 {{%/notice%}}
 
 ## 1. Angi at datamodellen tillater anonym bruk
 
-Dette gjør du ved å endre det aktuelle `dataType`-elementet i `applicationMetadata.json`. Datatypens `appLogic`-objekt må få en ny innstilling: `"allowAnonymousOnStateless": true`. Se eksempel under:
-
-Lim inn følgende i datatypen `model` sin `appLogic`:
+Det gjør du på datatypen i `applicationmetadata.json`. Malen har allerede innstillingen `allowAnonymousOnStateless` i `appLogic` på datatypen `model`. Endre den til `true`:
 
 {{< code-title >}}
 App/config/applicationmetadata.json
@@ -58,14 +55,15 @@ App/config/applicationmetadata.json
       ],
       "appLogic": {
         "autoCreate": true,
-        "classRef": "Altinn.App.Models.model",
+        "classRef": "Altinn.App.Models.model.model",
         "allowAnonymousOnStateless": true
       },
+      "taskIds": ["Task_1"],
       "maxCount": 1,
       "minCount": 1
     }
   ],
   ...
-  "onEntry": { "show": "stateless" } 
+  "onEntry": { "show": "stateless" }
 }
 ```
