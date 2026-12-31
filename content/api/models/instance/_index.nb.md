@@ -1,131 +1,130 @@
 ---
 title: Instance
-description: An instance is a metadata container that is used to track the status and progress of one interaction between an app user and owner.
+description: En instans er en metadatabeholder som holder oversikt over statusen og fremdriften i én samhandling mellom en bruker og tjenesteeieren.
 toc: true
-tags: [api, translate-to-norwegian]
+tags: [api]
 weight: 40
 ---
 
 ## Instance
 
-The Instance model is the main model of an instance. An instance can be regarded as an envelope or folder where data is collected and exchanged between the application user and owner. The instance document is a way for Altinn and external parties to track the state of one specific data exchange. 
+Instance er hovedmodellen for en instans. En instans er som en konvolutt eller mappe der brukeren og tjenesteeieren samler og utveksler data. Med instansdokumentet kan Altinn og eksterne parter følge tilstanden til én bestemt datautveksling.
 
-### Properties
+### Egenskaper
 
-| Name                  | Description                                                                                                                                                                                                                                            |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| id                    | A gobally unique id for the instance. The value has two parts separated by a '/' character. The first part is the internal unique id of the instance owner and the second part is a generated UUID value.                                              |
-| instanceOwner         | A complex type identifying the owner of the instance. See [InstanceOwner](#instanceowner)                                                                                                                                                              |
-| appId                 | The id for the app the instance is associated with. The value has two parts separated by a '/' character. The first part is the short name/identifier of the owner of the app and the second part is the app name.                                     |
-| org                   | The short name of the app owner.                                                                                                                                                                                                                       |
-| selfLinks             | A complex type containing a set of named URLs. See [ResourceLinks](#resourcelinks)                                                                                                                                                                     |
-| dueBefore             | This can be use by app owner to indicate a deadline for when the instance must be completed and submitted by a user that can represent the instance owner.                                                                                             |
-| visibleAfter          | This can be used by app owner to have an instance become visible for app users at a given date and time. This way an instance can be created in advance and populated with data before being available to an application user.                         |
-| process               | A complex type tracking the process state of the instance. See [ProcessState](#processstate)                                                                                                                                                           |
-| status                | A complex type with more state data. See [InstanceStatus](#instancestatus)                                                                                                                                                                             |
-| completeConfirmations | A list of complete confirmations. See [CompleteConfirmation](#completeconfirmation)                                                                                                                                                                    |
-| data                  | A list of data elements. This include all forms, attachments and other data types being collected. See [DataElement](/nb/api/models/data-element/)                                                                                                                  |
-| presentationTexts     | A dictionary with text values extracted from forms that are saved on the instance. Values are extracted based on PresentationField values stored in the application metadata document. Also see [PresentationField](/nb/api/models/app-metadata#presentationfield) |
-| dataValues            | A dictionary with data values extracted from forms that are saved on the instance. Values are extracted based on configured data fields in the applicationmetadata document. Also see [DataField](/nb/api/models/app-metadata#datafield)                           |
-| created               | The date and time when the instance was first initialized.                                                                                                                                                                                             |
-| createdBy             | An idenfificator indicating who it was that created the instance.                                                                                                                                                                                      |
-| lastChanged           | The date and time when the instance was last changed.                                                                                                                                                                                                  |
-| lastChangedBy         | An idenfificator indicating who it was that made the last change to the instance.                                                                                                                                                                      |
+| Navn | Beskrivelse |
+| ---- | ----------- |
+| id | En globalt unik ID for instansen. Verdien har to deler, skilt med `/`. Den første delen er den interne unike ID-en til instanseieren, og den andre delen er en generert UUID. |
+| instanceOwner | Et sammensatt objekt som identifiserer eieren av instansen. Se [InstanceOwner](#instanceowner). |
+| appId | ID-en til appen instansen hører til. Verdien har to deler, skilt med `/`. Den første delen er kortnavnet til tjenesteeieren, og den andre delen er navnet på appen. |
+| org | Kortnavnet til tjenesteeieren. |
+| selfLinks | Et sammensatt objekt med et sett navngitte URL-er. Se [ResourceLinks](#resourcelinks). |
+| dueBefore | Tjenesteeieren kan bruke feltet til å sette en frist for når en bruker som kan representere instanseieren, må ha fullført og sendt inn instansen. |
+| visibleAfter | Tjenesteeieren kan bruke feltet til å gjøre en instans synlig for brukerne fra et gitt tidspunkt. Da kan tjenesteeieren opprette instansen på forhånd og fylle den med data før brukerne får tilgang. |
+| process | Et sammensatt objekt som holder oversikt over prosesstilstanden til instansen. Se [ProcessState](#processstate). |
+| status | Et sammensatt objekt med flere opplysninger om tilstanden. Se [InstanceStatus](#instancestatus). |
+| completeConfirmations | En liste over bekreftelser på at instansen er fullført. Se [CompleteConfirmation](#completeconfirmation). |
+| data | En liste over dataelementer. Den omfatter alle skjemaer, vedlegg og andre datatyper instansen samler inn. Se [DataElement](/nb/api/models/data-element/). |
+| presentationTexts | En ordbok med tekstverdier hentet fra skjemaer som er lagret på instansen. Hvilke verdier som blir hentet ut, følger av PresentationField-verdiene i metadataene til appen. Se også [PresentationField](/nb/api/models/app-metadata#presentationfield). |
+| dataValues | En ordbok med dataverdier hentet fra skjemaer som er lagret på instansen. Hvilke verdier som blir hentet ut, følger av datafeltene som er satt opp i metadataene til appen. Se også [DataField](/nb/api/models/app-metadata#datafield). |
+| created | Datoen og klokkeslettet instansen ble opprettet. |
+| createdBy | En ID som viser hvem som opprettet instansen. |
+| lastChanged | Datoen og klokkeslettet instansen sist ble endret. |
+| lastChangedBy | En ID som viser hvem som sist endret instansen. |
 
 ## InstanceOwner
 
-The InstanceOwner model is a simple definition whose only porpose is to hold a universally known identification value of the instance owner.
+InstanceOwner er en enkel modell. Det eneste formålet er å holde en allment kjent identifikator for instanseieren.
 
-### Properties
+### Egenskaper
 
-| Name               | Description                                                                                                                             |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| partyId            | A value used internally by Altinn to uniquely identify an entity across Organisations, Persons and Self identified users.               |
-| personNumber       | If the instance owner is a person this field is populated with a person number from the National Population Register in Norway.         |
-| organisationNumber | If the instance owner is an organisation this field is populated with an organisation number from the National Unit Register in Norway. |
-| username           | If the instance owner is a self identified user this field is populated with a user name.                                               |
+| Navn | Beskrivelse |
+| ---- | ----------- |
+| partyId | En verdi Altinn bruker internt til å identifisere en aktør entydig, enten det er en organisasjon, en person eller en selvidentifisert bruker. |
+| personNumber | Er instanseieren en person, inneholder feltet fødselsnummeret fra Folkeregisteret. |
+| organisationNumber | Er instanseieren en organisasjon, inneholder feltet organisasjonsnummeret fra Enhetsregisteret. |
+| username | Er instanseieren en selvidentifisert bruker, inneholder feltet brukernavnet. |
 
 ## InstanceStatus
 
-The InstanceStatus model is used to hold key status related metadata about an instance. All information is also tracked through instance events, but this is an easily accessible summary of the last events.
+InstanceStatus inneholder sentrale statusopplysninger om en instans. Alle opplysningene finnes også i instanshendelsene, men dette er et lett tilgjengelig sammendrag av de siste hendelsene.
 
-### Properties
+### Egenskaper
 
-| Name        | Description                                                                                                                                                                                  |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| archived    | The date and time for when an archived instance was archived.                                                                                                                                |
-| softDeleted | The date and time for when a deleted instance were moved to the recycle bin.                                                                                                                 |
-| hardDeleted | The date and time for when an instance became unrecoverable through any API. A few days later the instance and all its data will be physically deleted from storage and truly unrecoverable. |
-| readStatus  | A field indicating whether an application user has opened the instance at any time. Used internally by the message box to indicate read status of elements.                                  |
-| substatus   | A property with human readable status information that will be displayed by the message box.                                                                                                 |
+| Navn | Beskrivelse |
+| ---- | ----------- |
+| archived | Datoen og klokkeslettet instansen ble arkivert. |
+| softDeleted | Datoen og klokkeslettet en slettet instans ble flyttet til papirkurven. |
+| hardDeleted | Datoen og klokkeslettet instansen ble umulig å gjenopprette gjennom API-ene. Noen dager senere sletter Altinn instansen og alle dataene fysisk fra lageret, og da er de borte for godt. |
+| readStatus | Viser om en bruker noen gang har åpnet instansen. Innboksen bruker feltet internt til å vise om et element er lest. |
+| substatus | Statusinformasjon i klartekst som innboksen viser. |
 
 ## CompleteConfirmation
 
-The CompleteConfirmation model is a simple type for holding information about who and when a given stakeholder has told Altinn that the instance is no longer needed. They have obtained all the information they needed from the instance. The instance can be deleted permanently should an application user decide to to so. At the time of writing an instance can have only one stakeholder and that is the Application Owner.
+CompleteConfirmation er en enkel type som viser hvem som har gitt Altinn beskjed om at de ikke trenger instansen lenger, og når de gjorde det. De har da hentet alle opplysningene de trengte fra instansen. Instansen kan bli slettet permanent hvis en bruker velger å slette den. Foreløpig kan bare én part gi en slik bekreftelse på en instans, og det er tjenesteeieren.
 
-See [Bekrefte at dataene er mottatt](/nb/altinn-studio/v9/receive-data/#bekrefte-mottak) for what the confirmation is used for and how to confirm receipt.
+Les om hva du bruker bekreftelsen til, og hvordan du bekrefter mottak, under [Bekrefte at dataene er mottatt](/nb/altinn-studio/v9/receive-data/#bekrefte-mottak).
+
+### Egenskaper
+
+| Navn | Beskrivelse |
+| ---- | ----------- |
+| stakeholderId | Kortnavnet til en tjenesteeier. |
+| confirmedOn | Datoen og klokkeslettet tjenesteeieren bekreftet at de ikke trenger instansen i Altinn lenger. |
 
 ## DataValues
 
-Data values are values either extracted from the instance data or other sources. The values are stored with the instance for easy access and can be used for example in routing logic on the receiving end.
+Dataverdier er verdier som er hentet fra dataene i instansen eller fra andre kilder. De blir lagret sammen med instansen, slik at de er lette å få tak i. Du kan for eksempel bruke dem til å rute instansen hos mottakeren.
 
-While data fields configured in the [app metadata file](/nb/api/models/app-metadata/#datafield) will be extracted and automatically picked up by the application, there is also the option of adding values manually by using the UpdataDataValues method from the IInstance interface. You can mix and match data fields from configuration and by manually adding. It's the UpdateDataValues method that is called under the hood in both cases. UpdateDataValues merges the incoming collection with what's allready stored. However if yo specify the same id it will be overwritten by one or the other and you have no guaranties on which is stored.
+Appen henter automatisk ut datafeltene du har satt opp i [metadataene til appen](/nb/api/models/app-metadata/#datafield). Du kan også legge til verdier selv med metoden UpdateDataValues i grensesnittet IInstance. Du kan kombinere datafelter fra oppsettet med verdier du legger til selv. I begge tilfeller er det UpdateDataValues som blir kalt. UpdateDataValues slår sammen den nye samlingen med det som er lagret fra før. Oppgir du den samme ID-en begge steder, overskriver den ene verdien den andre, og du har ingen garanti for hvilken som blir lagret.
 
-Values passed in to the UpdataDataValues can have any source and is not restricted to data stored in the application. It can be called from any place but it's recomended to not call it more than strictly required. A good place is to override the RunProcessTaskEnd method from AppBase causing the method to be called when a task is completed.
-
-
-### Properties
-
-| Name          | Description                                                                                                               |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| stakeholderId | The short name of an application owner.                                                                                   |
-| confirmedOn   | The date and time for when the application owner confirmed that they consider the instance as no longer needed in Altinn. |
+Verdiene du sender til UpdateDataValues, kan komme fra en hvilken som helst kilde og trenger ikke være data som er lagret i appen. Du kan kalle metoden fra hvor som helst, men vi anbefaler at du ikke kaller den oftere enn nødvendig. Et godt sted er å overstyre metoden RunProcessTaskEnd fra AppBase. Da blir metoden kalt når en oppgave er fullført.
 
 ## ProcessState
 
-The process state model keeps track of the process of a specific instance.
+ProcessState holder oversikt over prosessen til en bestemt instans.
 
-### Properties
+### Egenskaper
 
-| Name        | Description                                                                                          |
-| ----------- | ---------------------------------------------------------------------------------------------------- |
-| started     | Date and time for when the process was initially started.                                            |
-| startEvent  | The name of the start event triggering the beginning of the process.                                 |
-| currentTask | A complex model keeping track of current process step. See [ProcessElementInfo](#processelementinfo) |
-| ended       | Date and time for when the process was finished.                                                     |
-| endEvent    | The name of the end event that the process ended with.                                               |
+| Navn | Beskrivelse |
+| ---- | ----------- |
+| started | Datoen og klokkeslettet prosessen startet. |
+| startEvent | Navnet på starthendelsen som satte i gang prosessen. |
+| currentTask | Et sammensatt objekt som holder oversikt over det gjeldende steget i prosessen. Se [ProcessElementInfo](#processelementinfo). |
+| ended | Datoen og klokkeslettet prosessen ble avsluttet. |
+| endEvent | Navnet på slutthendelsen prosessen endte med. |
 
 ## ProcessElementInfo
 
-The process element info holds information about the current task in the process.
+ProcessElementInfo inneholder opplysninger om den gjeldende oppgaven i prosessen.
 
-### Properties
+### Egenskaper
 
-| Name           | Description                                                                                                                                                     |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| flow           | A step counter that increase every time the process moves forward.                                                                                              |
-| started        | Date and time for when the instance entered the current step.                                                                                                   |
-| elementId      | The unique id of current process task.                                                                                                                          |
-| name           | The name of the task. (Human readable.)                                                                                                                         |
-| altinnTaskType | The type of task.                                                                                                                                               |
-| validated      | A date and time for when the instance was validated as well as a value indicating if the task can be completed without additional changes and a new validation. |
+| Navn | Beskrivelse |
+| ---- | ----------- |
+| flow | En stegteller som øker hver gang prosessen går videre. |
+| started | Datoen og klokkeslettet instansen kom til det gjeldende steget. |
+| elementId | Den unike ID-en til den gjeldende oppgaven i prosessen. |
+| name | Navnet på oppgaven, i klartekst. |
+| altinnTaskType | Typen oppgave. |
+| validated | Datoen og klokkeslettet instansen ble validert, og en verdi som viser om det går an å fullføre oppgaven uten flere endringer og en ny validering. |
 
 
 ## ResourceLinks
 
-The resource link model is should have a collection of URLs that can be used to obtain a copy of the instance document through different API. The propose is to make it easy to switch between API. Primarily when the original was obtain from the storage instance query API and you need to use the app API to perform changes on the instance.
+ResourceLinks inneholder en samling URL-er du kan bruke til å hente en kopi av instansdokumentet gjennom ulike API-er. Formålet er å gjøre det lett å bytte mellom API-ene, særlig når du har hentet dokumentet fra spørre-API-et for instanser i Storage og trenger API-et i appen for å endre instansen.
 
-### Properties
+### Egenskaper
 
-| Name     | Description                                                                                                                |
-| -------- | -------------------------------------------------------------------------------------------------------------------------- |
-| apps     | Contains a URL for the endpoint to use to obtain a copy of the current instance document through the app API.              |
-| platform | Contains a URL for the endpoint to use to obtain a copy of the current instance document through the Platform Storage API. |
+| Navn | Beskrivelse |
+| ---- | ----------- |
+| apps | URL-en til endepunktet som gir en kopi av det gjeldende instansdokumentet gjennom API-et i appen. |
+| platform | URL-en til endepunktet som gir en kopi av det gjeldende instansdokumentet gjennom Storage-API-et i plattformen. |
 
 
-## Complete example
+## Fullstendig eksempel {#complete-example}
 
-This example was created by instantiating an app running locally on a development machine using LocalTest. The process is at first step, Task_1, and it has a single data element which is the main form of the app.
+Eksempelet er laget ved å opprette en instans i en app som kjører lokalt på en utviklermaskin med LocalTest. Prosessen står i det første steget, Task_1, og instansen har ett dataelement, som er hovedskjemaet i appen.
 
 ```json
 {

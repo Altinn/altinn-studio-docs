@@ -1,40 +1,40 @@
 ---
 title: DataElement
-description: Et DataElement er en metadatabeholder som brukes til å spore statusen til faktiske data blobs.
+description: Et DataElement er en metadatabeholder som holder oversikt over statusen til selve datablobben.
 toc: true
-tags: [api, translate-to-norwegian]
+tags: [api]
 weight: 60
 ---
 
 
 ## DataElement
 
-The data element model is the main model for metadata related to a specific data element. A data element can be any data associated with an instance.
-The two most common type of data is the actual form data and attachments.
+DataElement er hovedmodellen for metadata om et bestemt dataelement. Et dataelement kan være alle slags data som hører til en instans.
+De to vanligste typene er selve skjemadataene og vedlegg.
 
-### Properties
+### Egenskaper
 
-| Name            | Description                                                                                 |
-| --------------- | ------------------------------------------------------------------------------------------- |
-| id              | A globally unique id for the data element.                                                  |
-| instanceGuid    | The globally unique id for the instance the data element is associated with.                |
-| dataType        | The name of the data type describing the requirements of the data element.                  |
-| filename        | The data blob name if represented as a file.                                                |
-| contentType     | The mime-type of the content of the blob.                                                   |
-| blobStoragePath | The physical location of the data as it is stored in the Application owner storage account. |
-| selfLinks       | A complex type containing a set of named links of how to obtain a copy of the data element. |
-| size            | The number of bytes in the blob.                                                            |
-| locked          | A value indicating whether the blob is read only.                                           |
-| refs            | A list of UUID values. Can be used to link related data elements.                           |
-| isRead          | A boolean indicating if the dataElement has been read by a user.                            |
-| created         | The date and time when the data element was first created.                                  |
-| createdBy       | An idenfificator indicating who it was that created the data element.                       |
-| lastChanged     | The date and time when the data element was last changed.                                   |
-| lastChangedBy   | An idenfificator indicating who it was that made the last change to the data element.       |
+| Navn | Beskrivelse |
+| ---- | ----------- |
+| id | En globalt unik ID for dataelementet. |
+| instanceGuid | Den globalt unike ID-en til instansen dataelementet hører til. |
+| dataType | Navnet på datatypen som beskriver kravene til dataelementet. |
+| filename | Navnet på datablobben når den er en fil. |
+| contentType | MIME-typen til innholdet i blobben. |
+| blobStoragePath | Det fysiske stedet dataene er lagret i lagringskontoen til tjenesteeieren. |
+| selfLinks | Et sammensatt objekt med et sett navngitte lenker du kan bruke til å hente en kopi av dataelementet. |
+| size | Antallet byte i blobben. |
+| locked | Viser om blobben er skrivebeskyttet. |
+| refs | En liste med UUID-verdier. Du kan bruke den til å koble sammen dataelementer som hører sammen. |
+| isRead | En boolsk verdi som viser om en bruker har lest dataelementet. |
+| created | Datoen og klokkeslettet dataelementet ble opprettet. |
+| createdBy | En ID som viser hvem som opprettet dataelementet. |
+| lastChanged | Datoen og klokkeslettet dataelementet sist ble endret. |
+| lastChangedBy | En ID som viser hvem som sist endret dataelementet. |
 
-## Complete example
+## Fullstendig eksempel {#complete-example}
 
-This data element example is from the instance example.
+Dette dataelementet er hentet fra [eksempelet på en instans](/nb/api/models/instance/#complete-example).
 
 ```json
 {

@@ -1,36 +1,36 @@
 ---
 title: Instanser
-description: App API å jobbe med forekomster av en app.
+description: API-et i appen for å jobbe med instanser av appen.
 toc: true
-tags: [api, translate-to-norwegian]
+tags: [api]
 weight: 50
 ---
 
-## Overview
+## Oversikt
 
-An [instance](/nb/api/models/instance/) can be regarded as an envelope or folder where data is collected and exchanged between the application user and owner. The instance document is a way for Altinn and external parties to track the state of one specific data exchange. How long an instance lives and how many interactions there are between the application owner and user will vary from one app to another. Advanced apps will have their own documentation.
+En [instans](/nb/api/models/instance/) er som en konvolutt eller mappe der brukeren og tjenesteeieren samler og utveksler data. Med instansdokumentet kan Altinn og eksterne parter følge tilstanden til én bestemt datautveksling. Hvor lenge en instans lever, og hvor mange ganger tjenesteeieren og brukeren utveksler data, varierer fra app til app. Avanserte apper har sin egen dokumentasjon.
 
 **basePath**
 ```http
 {org}/{appname}/instances
 ```
 
-## Get instance
+## Hente en instans
 
-Endpoint for downloading the instance metadata document for a specific instance. The app API does not have an endpoint for listing instances. The Storage API in the Platform has a query endpoint that can be used for this purpose.
+Endepunktet laster ned metadatadokumentet for en bestemt instans. API-et i appen har ikke noe endepunkt som lister instanser. Til det kan du bruke spørreendepunktet i Storage-API-et i plattformen.
 
-Use this endpoint for instances that are active, and the owner party id and instance guid for the instance are known. External systems that work with an instance over multiple sessions might want to keep these values (or full URL) stored on their end to limit the need to query this information multiple times.
+Bruk dette endepunktet for aktive instanser når du kjenner party-ID-en til instanseieren og GUID-en til instansen. Eksterne systemer som jobber med en instans over flere økter, bør lagre disse verdiene (eller hele URL-en) hos seg selv. Da slipper de å spørre etter dem flere ganger.
 
 ```http
 GET {basePath}/{instanceOwnerPartyId}/{instanceGuid}
 ```
 
-## Get active instances
+## Hente aktive instanser
 
-Endepunkt for å liste aktive instanser for en avgiver.
+Endepunktet lister de aktive instansene til en instanseier.
 
-Dette endepunktet kan benyttes for å avgjøre om en ny instans av en app skal opprettes eller om det er mer hensiktsmessig å fortsette utfylling av en eksisterende instans.
-Merk at objektet som returneres er en liste med forenklede instansobjekt og at `LastChangedBy` inneholder navnet på den sist aktive entiteten i stedet for id.
+Du kan bruke endepunktet til å avgjøre om du skal opprette en ny instans av en app, eller om det er bedre å fortsette på en instans som finnes fra før.
+Svaret er en liste med forenklede instansobjekter. `lastChangedBy` inneholder navnet på den som sist endret instansen, ikke ID-en.
 
 ```json
 [
@@ -51,16 +51,16 @@ Merk at objektet som returneres er en liste med forenklede instansobjekt og at `
 GET {basePath}/{instanceOwnerPartyId}/active
 ```
 
-## Create instance
+## Opprette en instans {#create-instance}
 
-Altinn assigns a unique identifier to all users that wish to report data. We call this id *instanceOwner.partyId*. 
-If you do not know this, you should provide the official identity number, e.g national identification number for persons or organisation number for organisations,
-and in some case user name. This should be provided as part of the payload to the creation request.
-Altinn will look up this identifier and replace it with the instanceOwner.partyId. The official identity number will be stored in the instance metadata.
+Altinn gir alle som skal rapportere data, en unik ID. Vi kaller den *instanceOwner.partyId*.
+Kjenner du ikke denne ID-en, oppgir du det offisielle identitetsnummeret, altså fødselsnummeret for personer eller organisasjonsnummeret for organisasjoner,
+og i noen tilfeller brukernavnet. Legg det i innholdet i forespørselen som oppretter instansen.
+Altinn slår opp identitetsnummeret og erstatter det med instanceOwner.partyId. Det offisielle identitetsnummeret blir lagret i metadataene til instansen.
 
-Data elements can be provided as part of the creation request, but can also be uploaded at a later time.
+Du kan sende med dataelementer når du oppretter instansen, eller laste dem opp senere.
 
-The client specifies the instance owner and may set a number of the metadata fields of the instance by attaching the following form:
+Klienten angir instanseieren, og kan sette flere av metadatafeltene på instansen, ved å legge ved dette skjemaet:
 
 ```json
 {
@@ -73,39 +73,41 @@ The client specifies the instance owner and may set a number of the metadata fie
     "visibleAfter": "2019-05-20T00:00:00Z"
 }
 ```
-### A note on dates
 
-All dates must be expressed in **UTC (Zulu)** time zone and represented according to ISO 8601.
+### Om datoer
 
-Provided dates are stored as UTC times. Provide a time zone offset if you want to express the date with a local time.
-If a time zone offset is provided, it will be used when the provided date is converted to UTC time.
-For example, with due date using `dueBefore`:
+Alle datoer må være i tidssonen **UTC (Zulu)** og følge ISO 8601.
 
-| Provided due date | Stored due date | Due date in Norway local time | 
-|-------------------|-----------------|-------------------------------| 
-| `2026-06-01T23:59:59Z`| `2026-06-01T23:59:59Z` | `2026-06-02T01:59:59` | 
-| `2026-06-01T21:59:59Z`| `2026-06-01T21:59:59Z` | `2026-06-01T23:59:59` | 
-| `2026-06-01T23:59:59+02:00`| `2026-06-01T21:59:59Z` | `2026-06-01T23:59:59` | 
+Altinn lagrer datoene du oppgir, som UTC-tid. Oppgi en tidssoneforskyvning hvis du vil uttrykke datoen i lokal tid.
+Da bruker Altinn forskyvningen til å regne datoen om til UTC-tid.
+Et eksempel med frist satt i `dueBefore`:
+
+| Frist du oppgir | Frist som blir lagret | Frist i norsk lokal tid |
+|-----------------|-----------------------|-------------------------|
+| `2026-06-01T23:59:59Z`| `2026-06-01T23:59:59Z` | `2026-06-02T01:59:59` |
+| `2026-06-01T21:59:59Z`| `2026-06-01T21:59:59Z` | `2026-06-01T23:59:59` |
+| `2026-06-01T23:59:59+02:00`| `2026-06-01T21:59:59Z` | `2026-06-01T23:59:59` |
 
 
-Pay attention to daylight savings, as that may affect the time zone offset.
+Vær oppmerksom på sommertid, som kan endre tidssoneforskyvningen.
 
-### Attachments
-Data elements (files) can be attached to the initial request as a *multipart/form-data* or as *attachments*.
-The name of the parts must correspond to element types defined in the application metadata. 
+### Vedlegg
+
+Du kan legge ved dataelementer (filer) i den første forespørselen som *multipart/form-data* eller som *vedlegg*.
+Navnene på delene må svare til datatypene som er definert i metadataene til appen.
 
 ```http
 POST {basePath}
 ```
 
-![Flow chart for instantiation](instantiate-for-an-instance-owner.png "Instantiate for instance owner")
+![Flytdiagram som viser hvordan en instans blir opprettet for en instanseier](./instantiate-for-an-instance-owner.png "Opprette en instans for en instanseier")
 
-A multipart/formdata should contain the instance json document and the data element files of the instance.
-The first part should be *instance* which contains the json template to create an instance from.
+En multipart/form-data-forespørsel skal inneholde JSON-dokumentet for instansen og filene til dataelementene.
+Den første delen skal hete *instance* og inneholde JSON-malen du oppretter instansen fra.
 
-The subsequent parts must have a name that correspond to the element types defined in application metadata.
-They may have a filename. Hence the *model1* and *certificate* names correspond to data types defined in the application metadata.
-If additional data elements are required they must be defined in the application metadata.
+De neste delene må ha navn som svarer til datatypene som er definert i metadataene til appen.
+De kan ha et filnavn. I eksempelet under svarer navnene *model1* og *certificate* til datatyper som er definert i metadataene til appen.
+Trenger du flere dataelementer, må de være definert i metadataene til appen.
 
 ```http {linenos=false,hl_lines=[5,10,15]}
 Content-Type: multipart/form-data; boundary="abcdefg"
@@ -131,24 +133,25 @@ Content-Disposition: form-data; name="certificate"; filename=certificate.pdf
 --abcdefg--
 ```
 
-This call will return the instance metadata document that was created. 
+Kallet returnerer metadatadokumentet for instansen som ble opprettet.
 
-## Simplified instansiation
+## Forenklet instansiering
 
-For scenarios where the multipart is not required there is a new API that is simpler. 
-It supports both key-value prefilling and copying data from an archived instance. 
+Trenger du ikke multipart, kan du bruke et nyere og enklere API.
+Med det kan du både forhåndsutfylle med nøkkel og verdi, og kopiere data fra en arkivert instans.
 
-The endpoint is available at
+Endepunktet er
 
 ```http
 POST {basePath}/create
 ```
 
-Required body differs for the two features, and examples of the request body are available below. 
+De to funksjonene krever ulikt innhold i forespørselen. Eksemplene under viser begge.
 
-### Instantiation with key-value prefill
+### Opprette en instans med forhåndsutfylling
 
-Note that prefill is a `Dictionary<string,string>`, so if you have recursive models you need to use the same key as in `dataModelBindings`
+`prefill` er en `Dictionary<string,string>`. Har du nestede modeller, må du derfor bruke den samme nøkkelen som i `dataModelBindings`.
+
 ```json
 {
     
@@ -166,7 +169,7 @@ Note that prefill is a `Dictionary<string,string>`, so if you have recursive mod
 }
 ```
 
-### Instantiation from archived instance
+### Opprette en instans fra en arkivert instans
 
 ```json
 {
@@ -180,51 +183,51 @@ Note that prefill is a `Dictionary<string,string>`, so if you have recursive mod
 }
 ```
 
-## Update sub status
+## Oppdatere substatus
 
-The instance [sub status](/nb/altinn-studio/v8/reference/api/instance/#substatus) is used to give an end user further details
-about the state of their instance. Currently, only application owner is allowed to update sub status for an instance.
-Include the new sub status in the body of the requests as a json.
+[Substatusen](/nb/altinn-studio/v8/reference/api/instance/#substatus) til instansen gir sluttbrukeren flere detaljer
+om tilstanden til instansen. Foreløpig er det bare tjenesteeieren som kan oppdatere substatusen til en instans.
+Send den nye substatusen som JSON i innholdet i forespørselen.
 
 ```http
 PUT {basePath}/{instanceOwnerPartyId}/{instanceGuid}/substatus
 ```
 
-**Request body**
+**Innhold i forespørselen**
 ```json
 {
     "label": "some.label",
     "description": "Beskrivelse i klarteskst"
 }
 ```
-The values can be referencing text resource names from the language files or be regular text.
+Verdiene kan være navn på tekstressurser i språkfilene eller vanlig tekst.
 
-## Complete instance
+## Bekrefte at instansen er fullført {#complete-instance}
 
-Endpoint used by application owner to mark an instance as completed. Technically this only means that the instance is no longer needed by the application owner. 
+Tjenesteeieren bruker endepunktet til å merke en instans som fullført. Teknisk betyr det bare at tjenesteeieren ikke trenger instansen lenger.
 
-Altinn will permanently delete an instance and all the data, if both application owner and a user with the necessary rights indicate on the instance that they no longer have a need for it.
+Altinn sletter en instans og alle dataene permanent når både tjenesteeieren og en bruker med de nødvendige rettighetene har markert på instansen at de ikke trenger den lenger.
 
 ```http
 POST {basePath}/{instanceOwnerPartyId}/{instanceGuid}/complete
 ```
 
-The request does not use the request body for anything even though it is a POST request.
+Selv om dette er en POST-forespørsel, bruker ikke endepunktet innholdet i forespørselen til noe.
 
-See [Bekrefte at dataene er mottatt](/nb/altinn-studio/v9/receive-data/#bekrefte-mottak) for what the confirmation is used for and how to confirm receipt.
+Les om hva du bruker bekreftelsen til, og hvordan du bekrefter mottak, under [Bekrefte at dataene er mottatt](/nb/altinn-studio/v9/receive-data/#bekrefte-mottak).
 
 
-## Delete instance
+## Slette en instans
 
-Endpoint for marking an instance as deleted. This can be used by both application owner and user to delete an instance. The endpoint has an optional parameter called **hard** that can be used to indicate the type of delete that is wanted. Setting the parameter to false or simply omitting it, will move the instance to a recycle bin. Hard delete means that the instance will be unrecoverable. 
+Endepunktet merker en instans som slettet. Både tjenesteeieren og brukeren kan slette en instans på denne måten. Med den valgfrie parameteren **hard** angir du hvilken type sletting du ønsker. Setter du parameteren til false, eller utelater den, flytter Altinn instansen til papirkurven. Setter du den til true, kan ingen gjenopprette instansen.
 
-Instances that where active might be permanently deleted by Altinn within a few days. Archived instances will be permanently deleted if both application owner and a user with the necessary rights indicate on the instance that they no longer have a need for it.
+Instanser som var aktive, kan bli permanent slettet av Altinn i løpet av noen dager. Arkiverte instanser blir permanent slettet når både tjenesteeieren og en bruker med de nødvendige rettighetene har markert på instansen at de ikke trenger den lenger.
 
 ```http
 DELETE {basePath}/{instanceOwnerPartyId}/{instanceGuid}?hard=true
 ```
 
-The endpoint does not use the request body for anything. 
+Endepunktet bruker ikke innholdet i forespørselen til noe.
 
-There are no Application API endpoint for recovering instances in the recycle bin.
+API-et i appen har ikke noe endepunkt som gjenoppretter instanser fra papirkurven.
 

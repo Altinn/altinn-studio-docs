@@ -1,30 +1,30 @@
 ---
 title: Prosess
-description: API endepunkter for å lede en instans gjennom prosessen som er definert.
+description: API-endepunktene som fører en instans gjennom prosessen appen definerer.
 toc: true
-tags: [api, translate-to-norwegian]
+tags: [api]
 weight: 180
 ---
 
-## Overview
+## Oversikt
 
-All apps have a process definition that specifies start events, end events, tasks and the allowed flows (transitions) between these.
-A process is started by the application, which selects a start event to start and follows the sequence flow to the first task and
-creates a current task object to hold the process state.
+Alle apper har en prosessdefinisjon som angir starthendelser, slutthendelser, oppgaver og de tillatte flytene (overgangene) mellom dem.
+Appen starter prosessen. Den velger en starthendelse, følger sekvensflyten til den første oppgaven og
+oppretter et objekt for den gjeldende oppgaven, som holder på tilstanden til prosessen.
 
-![Flowchart for process](mvp-process.png "Process")
+![Flytdiagram for prosessen](./mvp-process.png "Prosess")
 
-A process is represented by an process model in BPMN/XML notation. Each task has an unique id, which is used to refer to the task in the api.
+En prosess er beskrevet av en prosessmodell i BPMN/XML-notasjon. Hver oppgave har en unik ID, som du bruker til å vise til oppgaven i API-et.
 
-### Process model
+### Prosessmodellen
 
-Get the application's process model.
+Hent prosessmodellen til appen.
 
 ```http
 GET {basePath}/api/v1/meta/process
 ```
 
-Returns the bpmn file defining the process.
+Svaret er BPMN-filen som definerer prosessen.
 
 ```xml {linenos=false,hl_lines=[5]}
 <bpmn2:process id="Process_1" isExecutable="false">
@@ -48,24 +48,24 @@ Returns the bpmn file defining the process.
 </bpmn2:process>
 ```
 
-## Altinn specific task types
+## Altinn-spesifikke oppgavetyper
 
-Application developers can in their BPMN Definition specify some altinn specific task types, see `altinn:taskType`,
-which signify the behavior of the task. So far we have defined the following:
+I BPMN-definisjonen kan app-utviklere angi Altinn-spesifikke oppgavetyper med `altinn:taskType`.
+Typen bestemmer hvordan oppgaven oppfører seg. Foreløpig har vi definert disse:
 
-- *data* - user is asked to fill inn one or more data elements, e.g. upload data or fill in forms
-- *confirmation* - user is asked to confirm the correctness of the information which has been filled in on previous tasks
-- *feedback* - user is asked to wait while external feedback is uploaded to the instance
+- *data* - brukeren fyller ut ett eller flere dataelementer, for eksempel ved å laste opp data eller fylle ut skjemaer
+- *confirmation* - brukeren bekrefter at opplysningene fra de tidligere oppgavene er riktige
+- *feedback* - brukeren venter mens en ekstern tilbakemelding blir lastet opp til instansen
 
-## Get process state of a specific instance
+## Hente prosesstilstanden til en instans
 
 ```http
 GET {basePath}/api/v1/instances/347829/41e57962-dfb7-4502-a4dd-8da28b0885fc/process
 ```
 
-For an ongoing process this process state can look like the json below. It indicates that the process was started at a given date time and that it's current task is *Task_1*.
-The flow number indicates the sequence of process events/tasks that occurs during the execution of the process.
-Notice that same task can be visited multiple times in a process if there is a sequence flow that allows that.
+For en prosess som pågår, kan prosesstilstanden se ut som JSON-en under. Den viser at prosessen startet på et gitt tidspunkt, og at den gjeldende oppgaven er *Task_1*.
+Flytnummeret (`flow`) viser rekkefølgen på hendelsene og oppgavene i prosessen.
+Den samme oppgaven kan forekomme flere ganger i en prosess hvis en sekvensflyt tillater det.
 
 ```json
 {
@@ -84,7 +84,7 @@ Notice that same task can be visited multiple times in a process if there is a s
 }
 ```
 
-For an ended process the following will be returned:
+For en avsluttet prosess ser svaret slik ut:
 
 ```json
 {
@@ -95,16 +95,16 @@ For an ended process the following will be returned:
 }
 ```
 
-## Process events
+## Prosesshendelser
 
-The system will generate a number of process related events, which can be found in the instances event history.
+Systemet lager flere prosesshendelser, som du finner i hendelseshistorikken til instansen:
 
-- Start Event
-- StartTask Event
-- EndTask Event
-- End Event
+- Start
+- StartTask
+- EndTask
+- End
 
-### Start Event
+### Start-hendelsen
 
 ```json 
 {
@@ -118,7 +118,7 @@ The system will generate a number of process related events, which can be found 
 }
 ```
 
-### StartTask Event
+### StartTask-hendelsen
 
 ```json {linenos=false,hl_lines=[3]}
 {
@@ -139,7 +139,7 @@ The system will generate a number of process related events, which can be found 
 }
 ```
 
-### EndTask Event
+### EndTask-hendelsen
 
 ```json {linenos=false,hl_lines=[3]}
 {
@@ -160,7 +160,7 @@ The system will generate a number of process related events, which can be found 
 }
 ```
 
-### End Event
+### End-hendelsen
 
 ```json {linenos=false,hl_lines=[3]}
 {
@@ -176,9 +176,9 @@ The system will generate a number of process related events, which can be found 
 }
 ```
 
-### Get process history of a specific instance
+### Hente prosesshistorikken til en instans
 
-Based on the process events the history of the instance's process is generated. The following illustrates an ended process:
+Prosesshistorikken til instansen bygger på prosesshendelsene. Eksempelet viser en avsluttet prosess:
 
 ```http
 GET {basePath}/api/v1/instances/347829/41e57962-dfb7-4502-a4dd-8da28b0885fc/process/history
@@ -207,54 +207,54 @@ GET {basePath}/api/v1/instances/347829/41e57962-dfb7-4502-a4dd-8da28b0885fc/proc
 }
 ```
 
-## Start Process
+## Starte prosessen
 
-To start a process one can post start to the process endpoint.
+Du starter en prosess ved å sende en POST-forespørsel til start-endepunktet for prosessen.
 
 ```http
 POST {basePath}/api/v1/instances/347829/41e57962-dfb7-4502-a4dd-8da28b0885fc/process/start[?startEvent=StartEvent_1]
 ```
 
-This will start the process and move the process state to the first task from the given start. If process has more than one start event, then the client has to chose which one to start with the startEvent query parameter.
+Kallet starter prosessen og flytter prosesstilstanden til den første oppgaven etter starthendelsen. Har prosessen mer enn én starthendelse, må klienten velge hvilken den skal starte med, i spørreparameteren `startEvent`.
 
-## Complete and move to next task
+## Fullføre oppgaven og gå til den neste {#complete-and-move-to-next-task}
 
-The process logic attempts to finish the current task and then moves the process forward to the next task in the flow. The cannot always select the next task, especially when more than one tasks can be chosen. In this case the client must chose which process element id to select.
+Prosesslogikken prøver å fullføre den gjeldende oppgaven og flytter deretter prosessen videre til den neste oppgaven i flyten. Den kan ikke alltid velge den neste oppgaven selv, særlig ikke når det finnes flere å velge mellom. Da må klienten angi ID-en til prosesselementet den vil gå til.
 
-![Flowchart for completing a task](process-completeTask.png "Process next task")
+![Flytdiagram for å fullføre en oppgave](./process-completeTask.png "Gå til den neste oppgaven")
 
 ```http
 PUT {basePath}/api/v1/instances/347829/41e57962-dfb7-4502-a4dd-8da28b0885fc/process/next[?id=Task_2]
 ```
 
-## Complete the process
+## Fullføre prosessen
 
 {{% notice info %}}
-Apps on version 9 do not have this endpoint. Call `process/next` instead, for example to end a feedback task once your system has processed the submission.
+Apper på versjon 9 har ikke dette endepunktet. Kall `process/next` i stedet, for eksempel for å avslutte en tilbakemeldingsoppgave når systemet ditt har behandlet innsendingen.
 {{% /notice %}}
 
-The complete process method will attempt to complete the process for an instance. Hence, the app will move the process from one task to the next until it reaches an valid end state.
+Metoden prøver å fullføre prosessen for en instans. Appen flytter prosessen fra oppgave til oppgave til den når en gyldig sluttilstand.
 
-If a task's exit condition is not met, the process will be stopped in the last valid task. And the user must manually fix the problem and complete the process.
+Er ikke vilkåret for å forlate en oppgave oppfylt, stopper prosessen i den siste gyldige oppgaven. Brukeren må da rette feilen selv og fullføre prosessen.
 
-![Flowchart for completing a process](process-completeProcess.png "Complete the process")
+![Flytdiagram for å fullføre en prosess](./process-completeProcess.png "Fullføre prosessen")
 
 ```http
 PUT {basePath}/api/v1/instances/347829/41e57962-dfb7-4502-a4dd-8da28b0885fc/process/completeProcess
 ```
 
 
-## Get the next tasks in a process
+## Hente de neste oppgavene i prosessen
 
-Returns an list of the next tasks/events that can be reached from the current task.
+Svaret er en liste over de neste oppgavene og hendelsene prosessen kan gå til fra den gjeldende oppgaven.
 
 ```http
 GET {basePath}/api/v1/instances/347829/41e57962-dfb7-4502-a4dd-8da28b0885fc/process/next
 ```
 
-## Start a task
+## Starte en oppgave
 
-If you are at a specific task and want to start the next task you can try to put next to the process endpoint. The process controller then tries to close the current task and start the wanted task. Updates process state accordingly. If exit condition of current task is not met, an error will be returned. If the task is not directly reachable by the flow, an error will be returned.
+Står prosessen i en bestemt oppgave, og du vil starte den neste, kan du sende en PUT-forespørsel til next-endepunktet for prosessen. Prosesskontrolleren prøver da å avslutte den gjeldende oppgaven og starte den du ber om, og oppdaterer prosesstilstanden. Du får en feil hvis vilkåret for å forlate den gjeldende oppgaven ikke er oppfylt, eller hvis flyten ikke fører direkte til oppgaven du ber om.
 
 ```http
 PUT {basePath}/api/v1/instances/347829/41e57962-dfb7-4502-a4dd-8da28b0885fc/process/next?id=Task_2
