@@ -1,46 +1,46 @@
 ---
 title: Veiledning for autorisasjonsregler
 linktitle: Veiledning
-description: Autorisasjonsregler må du definere med omhu. Denne veiledningen forteller hva du som applikasjonseier må vurdere før du setter autorisasjonsregler for en applikasjon.
+description: Slik velger du tilgangspakker og roller når du lager autorisasjonsreglene for appen.
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
-Du definerer autorisasjonsregler i henhold til XACML 3.0-standarden. Reglene angir hvilke betingelser som må være til stede for å gi
-en bestemt bruker tilgang til å utføre ett eller flere trinn i applikasjonens [definerte arbeidsprosess](/nb/altinn-studio/v9/develop-a-service/process/).
+Du lager autorisasjonsreglene under **Innstillinger** → **Tilganger** i Studio, og Studio lagrer dem som en XACML 3.0-policy i `App/config/authorization/policy.xml`. Reglene bestemmer hvem som får gjøre hva i hvert trinn i [prosessen]({{< relref "/altinn-studio/v9/develop-a-service/process" >}}) i appen. Veiledningen [Tilgangskontroll]({{< relref "/altinn-studio/v9/getting-started/development/access-control" >}}) viser hvordan du lager reglene i Studio.
 
-## Du må vite hva du gjør!
-Du som eier av tjenesten er selv ansvarlig for å lage autorisasjonsregler og velge riktige roller som gir tilgang til beskyttet informasjon. 
-Selv om XACML-standarden gir deg stor frihet til å definere regler og velge rollene du ønsker, må du følge denne veiledningen for å sikre at
-tilgangen til applikasjonen er korrekt og fungerer etter hensikten.
+## Du har ansvaret for reglene
 
-For å ta de riktige valgene når du lager autorisasjonsregler for appen din, trenger du en generell forståelse av hvordan Altinn Autorisasjon fungerer og hvordan du bruker den til å kontrollere tilgang.
-På denne [siden](https://altinn.github.io/docs/utviklingsguider/styring-av-tilgang/for-tjenesteeier/) kan du lese mer om Altinn Autorisasjon.
+Du som tjenesteeier har ansvaret for autorisasjonsreglene og for å velge tilgangspakker og roller som gir tilgang til beskyttet informasjon. Studio lar deg velge fritt, men du må følge denne veiledningen for at tilgangen til appen skal bli riktig.
 
-## Du må velge roller med omhu!
-I konfigurasjonsfilen for autorisasjon bruker du roller for å definere hvem som har lov til å utføre hvilke handlinger.
-Altinn tilbyr et sett med roller du kan bruke som betingelse for å gi tilgang til et bestemt trinn i arbeidsprosessen og informasjonen som vises der.
+For å ta de riktige valgene trenger du en generell forståelse av hvordan [Altinn Autorisasjon](/nb/authorization/) fungerer.
 
-Før du velger hvilken rolle du skal bruke, må du være sikker på at du har en god forståelse av hva disse rollene betyr, og hvilke tjenester og hvilken informasjon du kan forvente at rollen har tilgang til.
-Det er viktig at autorisasjonsreglene og rollevalget samsvarer med intensjonene og forventningene administratoren for aktøren har. 
-For eksempel forventer administratoren antagelig at rollen «Skatt» gir tilgang til tjenester knyttet til for eksempel skatterapportering, men ikke at denne rollen gir tilgang til tjenester innen lønn og personalområdet. 
-På samme måte bør du være forsiktig med å bruke for eksempel rollen «Kontaktperson» fra Enhetsregisteret til å gi tilgang til tjenester, med mindre du har vurdert grunnlaget for tilgangen grundig. 
+## Velg tilgangspakker og roller med omhu
 
-Hvis du ikke finner en rolle som passer, må du ta kontakt med Altinn slik at vi kan vurdere om vi bør opprette nye roller.
+I reglene velger du hvilke tilgangspakker og roller som gir tilgang til et trinn i prosessen og informasjonen som vises der.
 
-[Her](/nb/authorization/what-do-you-get/accesspackages/) kan du lese mer om hvilke roller og tilgangspakker som finnes i Altinn.
+Før du velger en tilgangspakke eller en rolle, må du være sikker på at du har en god forståelse av hva den betyr, og hvilke tjenester og hvilken informasjon du kan forvente at den gir tilgang til.
+Reglene må stemme med det administratoren hos aktøren forventer.
+For eksempel forventer administratoren antagelig at tilgangspakken «Lønn» gir tilgang til tjenester om lønn, men ikke til tjenester om for eksempel merverdiavgift.
+På samme måte bør du være forsiktig med å bruke for eksempel rollen «Kontaktperson» fra Enhetsregisteret til å gi tilgang til tjenester, med mindre du har vurdert grunnlaget for tilgangen grundig.
+
+Altinn 2-rollene fases ut 31. desember 2026. Bruker en regel en slik rolle, varsler Studio om det. Velg en tilgangspakke i stedet.
+
+Finner du ingen tilgangspakke som passer, kan du be om en ny. Siden om [tilgangspakker og roller](/nb/authorization/what-do-you-get/accesspackages/#hvis-ingen-tilgangspakke-passer) forklarer hvordan.
 
 ## Unngå å endre autorisasjonsregler etter produksjonssetting
-Hvis du endrer autorisasjonsregler etter en produksjonssetting, kan brukere som har fått tilgang til tjenesten gjennom delegering av en rolle som tidligere var satt på tjenesten, miste muligheten til å utføre tjenesten.
 
-Dette pålegger virksomhetene som skal bruke tjenesten en administrasjonsbyrde, fordi de da må rydde opp i delegeringer gjort med utgangspunkt i den gamle policyen. En slik praksis gir som regel misfornøyde brukere av applikasjonen. 
+Endrer du reglene etter at tjenesten er satt i produksjon, kan brukere som har fått en tilgangspakke eller rolle delegert, miste tilgangen til tjenesten.
 
-## Be om hjelp!
-Som applikasjonseier må du alltid vurdere om intensjonene i rollebeskrivelsen stemmer overens med tjenesten eller tilgangen til data som applikasjonen din gir.
-{{%notice warning%}}
-Å gi feil personer tilgang til data de ikke burde ha, er ingen god markedsføring for tjenesten din. Vi anbefaler deg derfor sterkt å kontakte Altinn for veiledning i valg av roller og oppsett av autorisasjonsregler hvis du er usikker.
-{{% /notice%}}
+Da må virksomhetene som bruker tjenesten, rydde opp i fullmakter de har gitt etter de gamle reglene. Det gir ekstra arbeid og misfornøyde brukere.
+
+## Be om hjelp
+
+Vurder alltid om beskrivelsen av tilgangspakken eller rollen passer med tjenesten og dataene appen gir tilgang til.
+
+{{% notice warning %}}
+Gir du feil personer tilgang til data, kan det skade tilliten til tjenesten. Er du usikker, kan du kontakte Altinn og få hjelp til å velge tilgangspakker og roller og sette opp reglene.
+{{% /notice %}}
 
 ## Altinn kan pålegge deg å endre autorisasjonsregler
-Selv om det er ditt ansvar som applikasjonseier å konstruere riktig autorisasjonsregel og velge riktige roller, gjennomfører Altinn stikkprøver av autorisasjonsreglene for tjenester i produksjon.
-Hvis vi oppdager det vi anser som feil bruk av Altinn Autorisasjon, vil vi om nødvendig ta tjenesten ut av produksjon eller pålegge deg å endre autorisasjonsreglene.
+
+Du har ansvaret for reglene, men Altinn tar stikkprøver av autorisasjonsreglene for tjenester i produksjon. Finner vi det vi mener er feil bruk av Altinn Autorisasjon, kan vi ta tjenesten ut av produksjon eller pålegge deg å endre reglene.
