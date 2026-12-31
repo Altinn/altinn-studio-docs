@@ -1,68 +1,76 @@
 ---
 title: API Scopes-konfigurasjon
 linktitle: API Scopes
-description: Slik konfigurerer du tilpassede API-scopes for tjenesten.
+description: Slik lager du egne API-scopes for appen.
 weight: 200
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
-Tilpassede API-scopes lar deg definere API-nivå klienttilgang til tjenestens instansrelaterte API-er.
-
-{{% notice info %}}
-Tilgjengelig fra [v8.9.0-preview.0](https://github.com/Altinn/app-lib-dotnet/releases/tag/v8.9.0-preview.0)
-{{% /notice %}}
+Med egne API-scopes bestemmer du hvilke klienter som får bruke API-ene til appen for instanser.
 
 {{% notice warning %}}
-Scope-konfigurasjon håndheves ikke ennå i Storage-API-er. Dette kommer i en fremtidig utgivelse, og dokumentasjonen oppdateres da. Vi varsler på Slack når dette er tilgjengelig.
+Storage kontrollerer ikke scopene ennå. Det kommer i en senere versjon.
 {{% /notice %}}
 
 ## Oversikt
 
-Mens XACML muliggjør granulær tilgangskontroll til de faktiske underliggende ressursene (instanser), implementerer API-scope-autorisasjonen enkel autorisasjon av klienter for instansrelaterte API-er i appen din. Den inntreffer _før_ XACML-autorisasjonen.
+XACML-policyen styrer i detalj hvem som får tilgang til instansene. API-scopes er en enklere kontroll av hvilke klienter som kan bruke API-ene til appen. Appen kontrollerer scopene _før_ den sjekker XACML-policyen.
 
 Det finnes innebygde scopes for brukere og tjenesteeiere:
-* `altinn:instances.read` og `altinn:instances.write` for brukere (og systembrukere)
-* `altinn:serviceowner/instances.read` og `altinn:serviceowner/instances.write` for tjenesteeiere
 
-Disse er "globale", i den forstand at de gir en klient tilgang til app-API-ene for _alle Altinn-apper_.
-Vi støtter konfigurasjon for å gjøre det mulig for apper å ha app-spesifikke scopes, slik at en gitt klient kan hente
-tilgangstokens som har scopes som er spesifikke for en eller flere apper.
+- `altinn:instances.read` og `altinn:instances.write` for brukere og systembrukere.
+- `altinn:serviceowner/instances.read` og `altinn:serviceowner/instances.write` for tjenesteeiere.
+
+Disse scopene er globale: De gir en klient tilgang til API-ene i _alle Altinn-apper_. Med egne scopes kan en klient i stedet hente tokens som bare gjelder én eller flere bestemte apper.
+
+Når du setter egne scopes, godtar appen ikke lenger de globale scopene for API-ene. For brukere godtar appen da scopet ditt, og i tillegg brukere som er logget inn i Altinn-portalen. For tjenesteeiere godtar appen bare scopet ditt.
 
 ## Konfigurasjon
 
-App-spesifikke API-scopes konfigureres i [`applicationmetadata.json`-filen](https://github.com/Altinn/altinn-studio/blob/main/src/App/template/v9/src/App/config/applicationmetadata.json) 
-som ligger i `App/config/` i app-lageret ditt.
+Du setter egne scopes i [`App/config/applicationmetadata.json`](https://github.com/Altinn/altinn-studio/blob/main/src/App/template/v9/src/App/config/applicationmetadata.json) i app-repoet.
 
 ### Eksempel
 
-Her er et eksempel på konfigurasjon med en lignende scope-struktur, men med et tilpasset ID-porten scope-prefiks
-og med `[app]`-plassholderstøtte (den vil bli erstattet med app-navnet under kjøring).
+Eksempelet bruker samme oppbygning som de globale scopene, men med et eget prefiks fra ID-porten. Appen bytter ut `[app]` med navnet på appen når den kjører.
 
 {{< code-title >}}
 App/config/applicationmetadata.json
 {{< /code-title >}}
 
-{{% insert "content/altinn-studio/v8/reference/configuration/authorization/shared/api-scopes-example.md" %}}
+```json
+{
+  "apiScopes": {
+    "users": {
+      "read": "<ID-porten prefix>:[app].instances.read",
+      "write": "<ID-porten prefix>:[app].instances.write",
+      "errorMessageTextResourceKey": "authorization.scopes.insufficient"
+    },
+    "serviceOwners": {
+      "read": "<ID-porten prefix>:[app]/serviceowner/instances.read",
+      "write": "<ID-porten prefix>:[app]/serviceowner/instances.write",
+      "errorMessageTextResourceKey": "authorization.scopes.insufficient"
+    },
+    "errorMessageTextResourceKey": "authorization.scopes.insufficient"
+  }
+}
+```
 
-`errorMessageTextResourceKey` spesifisert ovenfor er standardverdiene.
-De kan overstyres på begge nivåer, og de indre nøklene har prioritet hvis de er satt (de er valgfrie).
-Verdien som løses gjennom tekstressursene blir satt i `detail`-egenskapen i `ProblemDetails` 403-responsen
-når scope-autorisasjon ikke lykkes.
+Verdiene for `errorMessageTextResourceKey` i eksempelet er standardverdiene, så du trenger ikke sette dem. En nøkkel under `users` eller `serviceOwners` går foran nøkkelen på øverste nivå. Appen henter teksten fra tekstressursene og setter den i `detail` i 403-svaret.
 
 ### Konfigurasjonsegenskaper
 
 | Egenskap | Beskrivelse |
 |----------|-------------|
 | `users` | Definerer API-scopes for vanlige brukere |
-| `serviceOwners` | Definerer API-scopes for tjenesteeier-klienter |
-| `read` | Scope påkrevd for leseoperasjoner |
-| `write` | Scope påkrevd for skriveoperasjoner |
+| `serviceOwners` | Definerer API-scopes for klienter for tjenesteeiere |
+| `read` | Scopet klienten må ha for å lese |
+| `write` | Scopet klienten må ha for å skrive |
 | `errorMessageTextResourceKey` | Tilpasset feilmeldingsnøkkel (valgfritt) |
 
 ## API-respons
 
-Når scope-autorisasjon feiler, returnerer appen en 403-respons med `ProblemDetails`-format:
+Når klienten mangler riktig scope, svarer appen med 403 i `ProblemDetails`-format:
 
 ```json
 {
@@ -73,17 +81,12 @@ Når scope-autorisasjon feiler, returnerer appen en 403-respons med `ProblemDeta
 }
 ```
 
-`detail`-egenskapen til responsen overstyres gjennom `errorMessageTextResourceKey`-konfigurasjonen.
-
 ### Feilsøking
 
-Appen beregner og bufrer nødvendige scopes per API-endepunkt under oppstart av appen.
-Hvis du vil se resultatene av dette, kan du aktivere `Debug`-logger i `appsettings` JSON-filen
-og kjøre appen på nytt. Da vil den logge en liste over endepunkter og nødvendige scopes per bruker/tjenesteeier.
-Disse loggene kommer fra `ScopeAuthorizationService` i bibliotekskoden.
+Appen finner ut hvilke scopes hvert API-endepunkt krever, når den starter. Vil du se resultatet, slår du på `Debug`-logging i `appsettings.json` og starter appen på nytt. Da logger appen en liste over endepunktene og hvilke scopes brukere og tjenesteeiere trenger. Loggene kommer fra `ScopeAuthorizationService`.
 
 ## Relatert dokumentasjon
 
-- [Autorisasjonsretningslinjer](../) - Lær om XACML-basert autorisasjon
-- [Autentisering](../../authentication/) - Forstå autentiseringsmekanismer
+- [Definere autorisasjonspolicy]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/authorization" >}}) - Lær om XACML-basert autorisasjon
+- [Konfigurere autentisering]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/authentication" >}}) - Forstå autentiseringsmekanismer
 - [Tekstressurser]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}) - Konfigurer tilpassede tekstmeldinger
