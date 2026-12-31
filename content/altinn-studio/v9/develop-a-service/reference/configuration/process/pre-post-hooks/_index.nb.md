@@ -1,9 +1,9 @@
 ---
 title: Definere egne prosess-hooks
 linktitle: Prosess-hooks
-description: Slik kjører du egen kode når en oppgave starter, avsluttes eller avbrytes, og etter at prosessen er avsluttet.
+description: Slik kjører du egen kode når en oppgave starter, blir avsluttet eller blir avbrutt, og etter at prosessen er avsluttet.
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 weight: 40
 ---
 
@@ -12,15 +12,15 @@ Med prosess-hooks kan appen kjøre egen kode på faste punkter i prosessen. Det 
 | Hook | Kjører | Gjelder |
 | --- | --- | --- |
 | `IOnTaskStartingHandler` | når en oppgave starter | oppgavene du velger |
-| `IOnTaskEndingHandler` | når en oppgave avsluttes, før prosessen går videre | oppgavene du velger |
-| `IOnTaskAbandoningHandler` | når en oppgave avbrytes, for eksempel når brukeren avviser | oppgavene du velger |
+| `IOnTaskEndingHandler` | når en oppgave blir avsluttet, før prosessen går videre | oppgavene du velger |
+| `IOnTaskAbandoningHandler` | når en oppgave blir avbrutt, for eksempel når brukeren avviser | oppgavene du velger |
 | `IOnProcessEndedHandler` | etter at prosessen er avsluttet og lagret | hele instansen |
 
 Alle grensesnittene ligger i `Altinn.App.Core.Features.Process`. Andre steder appen kan kjøre egen kode, for eksempel i gateways, systemoppgaver og handlinger, finner du i [Grensesnitt for egen kode]({{< relref "/altinn-studio/v9/develop-a-service/reference/extension-points" >}}).
 
 ## Slik fungerer hookene
 
-Du lager en klasse som implementerer grensesnittet, og registrerer den som en transient tjeneste i `Program.cs`. Hver hook kjører som et eget steg i arbeidsflytmotoren, og metoden `Execute` får et kontekstobjekt med:
+Du lager en klasse som implementerer grensesnittet, og registrerer den som en transient tjeneste i `RegisterCustomAppServices` i `App/Program.cs`. Hver hook kjører som et eget steg i arbeidsflytmotoren, og metoden `Execute` får et kontekstobjekt med:
 
 - en `IInstanceDataMutator` som du leser og endrer instansdata med
 - en `CancellationToken`
@@ -37,13 +37,17 @@ Hooken kjører i arbeidsflytmotoren, ikke i forespørselen fra brukeren. `IAuthe
 - `HandlerResult.FailedRetryable("melding")` når feilen er forbigående, for eksempel at en ekstern tjeneste ikke svarer. Plattformen prøver steget på nytt.
 - `HandlerResult.FailedPermanent("melding")` når feilen ikke går over av seg selv. Plattformen prøver ikke på nytt.
 
-Kaster `Execute` et unntak som koden din ikke håndterer, regnes det som `FailedRetryable`. Hvor ofte og hvor lenge plattformen prøver på nytt, står i [Overstyre tidsavbrudd og gjenforsøksstrategi](#overstyre-tidsavbrudd-og-gjenforsøksstrategi).
+Kaster `Execute` et unntak som koden din ikke håndterer, behandler plattformen det som `FailedRetryable`. Hvor ofte og hvor lenge plattformen prøver på nytt, står i [Overstyre tidsavbrudd og gjenforsøksstrategi](#overstyre-tidsavbrudd-og-gjenforsøksstrategi).
 
 Fordi en hook kan bli kjørt flere ganger, må koden tåle det. Den skal gi samme resultat hver gang, og for eksempel ikke sende den samme e-posten eller opprette de samme dataene to ganger. Se [Gjøre hooken trygg å kjøre om igjen](#gjøre-hooken-trygg-å-kjøre-om-igjen).
 
 ## Kjøre kode når en oppgave starter
 
 Implementer `IOnTaskStartingHandler`. `ShouldRunForTask` bestemmer hvilke oppgaver hooken gjelder for, og `Execute` inneholder koden.
+
+{{< code-title >}}
+App/logic/MyTaskStartHandler.cs
+{{< /code-title >}}
 
 ```csharp
 public class MyTaskStartHandler : IOnTaskStartingHandler
@@ -59,6 +63,10 @@ public class MyTaskStartHandler : IOnTaskStartingHandler
 }
 ```
 
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
+
 ```csharp
 services.AddTransient<IOnTaskStartingHandler, MyTaskStartHandler>();
 ```
@@ -67,21 +75,29 @@ Du kan registrere flere klasser for samme hook, også for samme oppgave. Se [Reg
 
 [Se grensesnittet IOnTaskStartingHandler på GitHub](https://github.com/Altinn/altinn-studio/blob/main/src/App/backend/src/Altinn.App.Core/Features/Process/IOnTaskStartingHandler.cs)
 
-## Kjøre kode når en oppgave avsluttes
+## Kjøre kode når en oppgave blir avsluttet
 
 Implementer `IOnTaskEndingHandler`. Den følger samme mønster som `IOnTaskStartingHandler`, med `Execute(OnTaskEndingContext context)`.
+
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
 
 ```csharp
 services.AddTransient<IOnTaskEndingHandler, MyTaskEndHandler>();
 ```
 
-Hooken kjører før dataene i oppgaven blir låst, så det er siste mulighet til å endre dem. Er oppgaven den siste i prosessen, kjører hooken også før prosessen avsluttes. Feiler den, blir ikke prosessen avsluttet. Kode som skal kunne stoppe avslutningen, hører derfor hjemme her.
+Hooken kjører før dataene i oppgaven blir låst, så det er siste mulighet til å endre dem. Er oppgaven den siste i prosessen, kjører hooken også før prosessen blir avsluttet. Feiler den, blir ikke prosessen avsluttet. Kode som skal kunne stoppe avslutningen, hører derfor hjemme her.
 
 [Se grensesnittet IOnTaskEndingHandler på GitHub](https://github.com/Altinn/altinn-studio/blob/main/src/App/backend/src/Altinn.App.Core/Features/Process/IOnTaskEndingHandler.cs)
 
-## Kjøre kode når en oppgave avbrytes
+## Kjøre kode når en oppgave blir avbrutt
 
 Implementer `IOnTaskAbandoningHandler`. Den følger samme mønster, med `Execute(OnTaskAbandoningContext context)`.
+
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
 
 ```csharp
 services.AddTransient<IOnTaskAbandoningHandler, MyTaskAbandoningHandler>();
@@ -95,6 +111,10 @@ Når brukeren avviser en oppgave, kjører denne hooken i stedet for `IOnTaskEndi
 
 Implementer `IOnProcessEndedHandler`. Hooken kjører én gang for hele instansen, når prosessen har nådd en sluttilstand (`endEvent`) og dette er lagret. Den kjører uansett hvilken vei prosessen tok til slutten. Bruk den til kode som først skal kjøre når avslutningen er lagret, for eksempel for å varsle et eksternt system.
 
+{{< code-title >}}
+App/logic/MyProcessEndedHandler.cs
+{{< /code-title >}}
+
 ```csharp
 public class MyProcessEndedHandler : IOnProcessEndedHandler
 {
@@ -106,6 +126,10 @@ public class MyProcessEndedHandler : IOnProcessEndedHandler
     }
 }
 ```
+
+{{< code-title >}}
+App/Program.cs
+{{< /code-title >}}
 
 ```csharp
 services.AddTransient<IOnProcessEndedHandler, MyProcessEndedHandler>();
@@ -138,6 +162,10 @@ Registrer hver klasse bare én gang for samme hook. Står den samme klassen på 
 ## Gjøre hooken trygg å kjøre om igjen
 
 Plattformen kan kjøre en hook flere ganger. Kaller hooken et annet system som ikke skal få det samme kallet to ganger, bruker du `context.StepId` som nøkkel mot systemet (idempotency key). Verdien er den samme gjennom alle forsøk på steget, så mottakeren kan kjenne igjen et kall den allerede har fått.
+
+{{< code-title >}}
+App/logic/CreateCaseOnTaskEnd.cs
+{{< /code-title >}}
 
 ```csharp
 public class CreateCaseOnTaskEnd : IOnTaskEndingHandler
@@ -177,6 +205,10 @@ Alle fire hookene kan overstyre standard tidsavbrudd og gjenforsøk for steget s
 | Nye forsøk etter `FailedRetryable` eller et uhåndtert unntak | økende pause fra ett sekund, maks fem minutter mellom forsøkene, i opptil ett døgn | — |
 
 Eksempelet under gir hooken to minutter per forsøk, og prøver på nytt opptil fem ganger med økende pause:
+
+{{< code-title >}}
+App/logic/MyTaskStartHandler.cs
+{{< /code-title >}}
 
 ```csharp
 public class MyTaskStartHandler : IOnTaskStartingHandler
