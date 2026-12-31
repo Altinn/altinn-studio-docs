@@ -3,20 +3,16 @@ title: Sette opp en melding
 linktitle: Melding
 description: Slik setter du opp en melding i Altinn Studio.
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 weight: 60
 ---
 
-En melding i Altinn 3 er egentlig bare et data-steg, på samme måte som skjemautfylling. Du setter den opp med en datamodell for meldingen og en layout for hva som skal vises på siden. Melding er ikke en egen steg-type. Dette gjør at en melding i Altinn 3 er ekstremt fleksibel, og du kan sette den opp enten som eneste steg i en prosess eller som en del av en større prosess.
-
-Vi har lagd noen verktøy som skal gjøre det enkelt for deg å komme i gang med å sette opp en melding i en app.
+En melding i Altinn 3 er et vanlig datasteg, på samme måte som skjemautfylling. Melding er ikke en egen stegtype. Du setter den opp med en datamodell for meldingen og en layout for det brukeren skal se. Meldingen kan være det eneste steget i prosessen eller en del av en større prosess.
 
 ## Datamodell
 
-Vi har lagd en standard datamodell for meldinger. [Du finner denne datamodellen her](https://altinncdn.no/schemas/xsd/message/message.schema.v1.xsd). Du kan bruke den som den er, bruke den som et utgangspunkt, eller bruke en helt annen datamodell.
+Vi har laget en [standard datamodell for meldinger](https://altinncdn.no/schemas/xsd/message/message.schema.v1.xsd). Du kan bruke den som den er, bruke den som et utgangspunkt, eller bruke en helt annen datamodell. Last ned filen, og last den opp under **Datamodell** i Studio.
 
 ## Layout
 
-Du kan definere layouten helt selv, på samme måte som for skjemaet.
-
-![Standard meldingsvisning](message-app.png "Standard meldingsvisning")
+Du lager siden i **Utforming**, på samme måte som et skjema. Til en melding passer for eksempel komponentene **Tittel**, **Avsnitt**, **Liste over vedlegg** og **Knapp**.
