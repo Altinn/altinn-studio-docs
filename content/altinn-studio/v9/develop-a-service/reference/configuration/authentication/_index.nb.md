@@ -1,24 +1,27 @@
 ---
 title: Konfigurere autentisering
 linktitle: Autentisering
-description: Slik konfigurerer du autentisering.
-tags: [needsReview]
+description: Slik velger du sikkerhetsnivå og innloggingsløsning for appen.
+tags: [Reviewed]
 ---
 
-## Autentiseringsnivå
+## Sikkerhetsnivå
 
-Du setter påkrevd autentiseringsnivå i [XACML Policy]({{< relref "../authorization" >}}) som obligation.
+Du velger hvilket sikkerhetsnivå brukerne må logge inn med, under **Innstillinger** → **Tilganger** → **Sikkerhetsnivå**. Du kan velge mellom
 
-## ID-provider
+- **Lavt: Selvidentifisert bruker i Altinn** (nivå 0)
+- **Betydelig: MinID, Altinn Systembruker** (nivå 3), som er standard
+- **Høyt: BankID, Buypass, Commfides** (nivå 4)
 
-Det er mulig å angi at appen skal bruke en spesiell ID-provider som ikke er standardvalget. Standardvalget er ID-porten eller Altinn-pålogging.
+Studio lagrer valget i `App/config/authorization/policy.xml`. Siden om [autorisasjon]({{< relref "../authorization#obligation" >}}) viser hvordan det ser ut i filen.
 
-De eneste godkjente ID-providerene for øyeblikket er:
+## Annen innloggingsløsning
 
-- [FEIDE](https://www.feide.no/)
-- [UIDP](https://www.udir.no/verktoy/uidp/)
+Som standard logger brukerne inn med ID-porten eller Altinn-pålogging. Du kan i stedet la appen bruke en annen innloggingsløsning.
 
-Bruk av OIDC-provider angis i `appSettings`:
+Altinn har godkjent [FEIDE](https://www.feide.no/) og [UIDP](https://www.udir.no/verktoy/uidp/), som begge brukes i skolesektoren.
+
+Du velger innloggingsløsning med innstillingen `AppOidcProvider` i `App/appsettings.json`:
 
 {{< code-title >}}
 App/appsettings.json
@@ -28,4 +31,4 @@ App/appsettings.json
 "AppOidcProvider": "uidp"
 ```
 
-Les mer om OIDC-støtten under [arkitektur](/nb/technology/architecture/capabilities/runtime/security/authentication/oidcproviders/).
+Arkitekturdokumentasjonen har mer om [OIDC-leverandører i Altinn](/nb/technology/architecture/capabilities/runtime/security/authentication/oidcproviders/).
