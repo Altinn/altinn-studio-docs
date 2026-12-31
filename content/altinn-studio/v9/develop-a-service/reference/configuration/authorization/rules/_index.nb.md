@@ -1,14 +1,16 @@
 ---
 title: Regelbibliotek
 linktitle: Regelbibliotek
-description: Her finner du eksempler på autorisasjonsregler du kan bruke i en app. Husk å bytte ut tags ([RULE_ID]) med en egen ID. [ORG] og [APP] kan stå som de er, siden de erstattes med informasjon fra applicationmetadata.json hvis du har oppdatert LocalTest etter januar 2023.
+description: Eksempler på autorisasjonsregler du kan bruke i `policy.xml` i appen.
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
+
+Vanligvis lager du reglene under **Innstillinger** → **Tilganger** i Studio. Eksemplene viser hvordan reglene ser ut i `App/config/authorization/policy.xml`, og du kan bruke dem når du redigerer filen selv. Bytt ut `[RULE_ID]` med en egen ID for hver regel. `[ORG]` og `[APP]` kan stå som de er: Studio bytter dem ut når du publiserer appen, og det samme gjør det lokale testmiljøet.
 
 ## [ORG] kan starte en instans av [ORG]/[APP]
 
-[ORG_1] og [ORG_2] kan her være like eller ulike. I tilfellet at de er ulike, tilsvarer [ORG_1] applikasjonseieren og [ORG_2] en annen organisasjon som får lov til å starte en instans. 
+Bytt ut `[ORG_1]` med `[ORG]` eller org-koden til tjenesteeieren som eier appen, og `[ORG_2]` med org-koden til virksomheten som skal kunne starte instanser. De to kan være like.
 
 {{< code-title >}}
 App/config/authorization/policy.xml
@@ -50,9 +52,9 @@ App/config/authorization/policy.xml
 </xacml:Rule>
 ```
 
-## Bruker med rollen REGNA kan lese instanser av [ORG]/[APP] som er i Task_1
+## Bruker med en tilgangspakke kan lese instanser av [ORG]/[APP] som er i Task_1
 
-Ved å endre rolle og task i denne regelen kan du gi rettigheter til å lese instansdata på en gitt task i prosessflyten.
+Endrer du tilgangspakken og oppgaven i regelen, kan du gi lesetilgang til instansdata i en bestemt oppgave i prosessen.
 
 {{< code-title >}}
 App/config/authorization/policy.xml
@@ -60,13 +62,13 @@ App/config/authorization/policy.xml
 
 ```xml {linenos=false,hl_lines=[2,7,15,19,23,31]}
 <xacml:Rule RuleId="urn:altinn:example:ruleid:[RULE_ID]" Effect="Permit">
-  <xacml:Description>User with role REGNA can read instances of [ORG]/[APP] when it is in Task_1</xacml:Description>
+  <xacml:Description>User with an access package can read instances of [ORG]/[APP] when it is in Task_1</xacml:Description>
   <xacml:Target>
     <xacml:AnyOf>
       <xacml:AllOf>
         <xacml:Match MatchId="urn:oasis:names:tc:xacml:3.0:function:string-equal-ignore-case">
-          <xacml:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">REGNA</xacml:AttributeValue>
-          <xacml:AttributeDesignator AttributeId="urn:altinn:rolecode" Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="false"/>
+          <xacml:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">regnskapsforer-med-signeringsrettighet</xacml:AttributeValue>
+          <xacml:AttributeDesignator AttributeId="urn:altinn:accesspackage" Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="false"/>
         </xacml:Match>
       </xacml:AllOf>  
     </xacml:AnyOf>
@@ -98,9 +100,9 @@ App/config/authorization/policy.xml
 </xacml:Rule>
 ```
 
-## [ORG] kan skrive til en instans av [ORG]/[APP] uavhengig av prosessflyt
+## [ORG] kan skrive til en instans av [ORG]/[APP] uansett hvor den er i prosessen
 
-Denne regelen kan brukes hvis applikasjonseier skal kunne oppdatere instanser uavhengig av hvor de er i prosessflyten.
+Bruk regelen hvis tjenesteeieren skal kunne oppdatere instanser uansett hvor de er i prosessen.
 
 {{< code-title >}}
 App/config/authorization/policy.xml
@@ -142,9 +144,9 @@ App/config/authorization/policy.xml
 </xacml:Rule>
 ```
 
-## Bruker med rollen REGNA eller DAGL kan bekrefte instanser av [ORG]/[APP] som er i Task_2
+## Bruker med en tilgangspakke eller rollen DAGL kan bekrefte instanser av [ORG]/[APP] som er i Task_2
 
-Denne regelen begrenser rettigheten til å bekrefte en instans i en bestemt task til kun to roller. Ved å enten modifisere task eller roller kan du sette regler for hvem som får bekrefte instansen i ulike faser av prosessen.
+Regelen gir bare én tilgangspakke og én rolle rett til å bekrefte en instans i en bestemt oppgave. Endrer du oppgaven, tilgangspakken eller rollen, bestemmer du hvem som får bekrefte instansen i ulike deler av prosessen.
 
 {{< code-title >}}
 App/config/authorization/policy.xml
@@ -152,13 +154,13 @@ App/config/authorization/policy.xml
 
 ```xml {linenos=false,hl_lines=[2,7,13,21,25,29,37]}
 <xacml:Rule RuleId="urn:altinn:example:ruleid:[RULE_ID]" Effect="Permit">
-  <xacml:Description>User with role REGNA or DAGL can confirm instances of [ORG]/[APP] when it is in Task_2</xacml:Description>
+  <xacml:Description>User with an access package or role DAGL can confirm instances of [ORG]/[APP] when it is in Task_2</xacml:Description>
   <xacml:Target>
     <xacml:AnyOf>
       <xacml:AllOf>
         <xacml:Match MatchId="urn:oasis:names:tc:xacml:3.0:function:string-equal-ignore-case">
-          <xacml:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">REGNA</xacml:AttributeValue>
-          <xacml:AttributeDesignator AttributeId="urn:altinn:rolecode" Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="false"/>
+          <xacml:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">regnskapsforer-med-signeringsrettighet</xacml:AttributeValue>
+          <xacml:AttributeDesignator AttributeId="urn:altinn:accesspackage" Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="false"/>
         </xacml:Match>
       </xacml:AllOf>
       <xacml:AllOf>
@@ -196,9 +198,9 @@ App/config/authorization/policy.xml
 </xacml:Rule>
 ```
 
-## Bruker med rolle REGNA kan lese instanser av [ORG]/[APP] som er i EndEvent_1
+## Bruker med en tilgangspakke kan lese instanser av [ORG]/[APP] som er i EndEvent_1
 
-Denne regelen tillater en bruker med den gitte rollen å lese instansdata etter at prosessen er avsluttet. Dette inkluderer blant annet å laste ned vedlegg og kvitteringer knyttet til instansen.
+Regelen lar brukere med tilgangspakken lese instansdata etter at prosessen er avsluttet, blant annet laste ned vedlegg og kvitteringer.
 
 {{< code-title >}}
 App/config/authorization/policy.xml
@@ -206,13 +208,13 @@ App/config/authorization/policy.xml
 
 ```xml {linenos=false,hl_lines=[2,7,14,18,22,30]}
 <xacml:Rule RuleId="urn:altinn:example:ruleid:[RULE_ID]" Effect="Permit">
-  <xacml:Description>User with role REGNA can read instances of [ORG]/[APP] when it is in EndEvent_1</xacml:Description>
+  <xacml:Description>User with an access package can read instances of [ORG]/[APP] when it is in EndEvent_1</xacml:Description>
   <xacml:Target>
     <xacml:AnyOf>
       <xacml:AllOf>
         <xacml:Match MatchId="urn:oasis:names:tc:xacml:3.0:function:string-equal-ignore-case">
-          <xacml:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">REGNA</xacml:AttributeValue>
-          <xacml:AttributeDesignator AttributeId="urn:altinn:rolecode" Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="false"/>
+          <xacml:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">regnskapsforer-med-signeringsrettighet</xacml:AttributeValue>
+          <xacml:AttributeDesignator AttributeId="urn:altinn:accesspackage" Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="false"/>
         </xacml:Match>
       </xacml:AllOf>
     </xacml:AnyOf>
@@ -244,9 +246,9 @@ App/config/authorization/policy.xml
 </xacml:Rule>
 ```
 
-## Regel som definerer at [ORG] kan fullføre en instans av [ORG]/[APP] som har en fullført prosess.
+## [ORG] kan fullføre en instans av [ORG]/[APP] når prosessen er ferdig
 
-Denne regelen tillatter applikasjonseier å utføre en kvittering på at de er ferdig med en instans. Instansen må ha en fullført process.
+Regelen lar tjenesteeieren bekrefte at de er ferdige med en instans. Prosessen i instansen må være ferdig.
 
 {{< code-title >}}
 App/config/authorization/policy.xml
@@ -294,7 +296,7 @@ App/config/authorization/policy.xml
 
 ## [ORG] kan slette en instans av [ORG]/[APP] uavhengig av hvor den er i prosessen
 
-Denne regelen tillatter applikasjonseier å slette en instans. Dette kan gjøres uavhengig av hvor i prosessen instansen er.
+Regelen lar tjenesteeieren slette en instans, uansett hvor i prosessen den er.
 
 {{< code-title >}}
 App/config/authorization/policy.xml
@@ -335,7 +337,7 @@ App/config/authorization/policy.xml
   </xacml:Target>
 </xacml:Rule>
 ```
-## Bruker med rollen [REGNA] kan lese/abonnere på events generert av app [ORG]/[APP]
+## Bruker med en tilgangspakke kan lese og abonnere på hendelser fra [ORG]/[APP]
 
 {{< code-title >}}
 App/config/authorization/policy.xml
@@ -343,13 +345,13 @@ App/config/authorization/policy.xml
 
 ```xml
   <xacml:Rule RuleId="urn:altinn:example:ruleid:[RULE_ID]" Effect="Permit">
-    <xacml:Description>A rule giving user with role REGNA  the right to read the events generated by the app [ORG]/[APP]</xacml:Description>
+    <xacml:Description>A rule giving user with an access package the right to read the events generated by the app [ORG]/[APP]</xacml:Description>
     <xacml:Target>
       <xacml:AnyOf>
         <xacml:AllOf>
           <xacml:Match MatchId="urn:oasis:names:tc:xacml:3.0:function:string-equal-ignore-case">
-            <xacml:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">REGNA</xacml:AttributeValue>
-            <xacml:AttributeDesignator AttributeId="urn:altinn:rolecode" Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="false"/>
+            <xacml:AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">regnskapsforer-med-signeringsrettighet</xacml:AttributeValue>
+            <xacml:AttributeDesignator AttributeId="urn:altinn:accesspackage" Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="false"/>
           </xacml:Match>
         </xacml:AllOf>
       </xacml:AnyOf>
@@ -382,6 +384,8 @@ App/config/authorization/policy.xml
   ```
 
 ## [ORG] kan få tilgang med autentiseringsnivå 3
+
+Krever appen nivå 4 for brukere, må tjenesteeieren likevel få tilgang med nivå 3, fordi Maskinporten gir nivå 3. Eksempelet krever nivå 4 for brukere og nivå 3 for tjenesteeieren.
 
 {{< code-title >}}
 App/config/authorization/policy.xml
