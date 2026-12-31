@@ -186,20 +186,20 @@ namespace Altinn.App.logic.EFormidling;
 
 public class EFormidlingMetadata : IEFormidlingMetadata
 {
-    private readonly ApplicationMetadata _applicationMetadata;
+    private readonly IAppFiles _appFiles;
     private readonly ILogger<EFormidlingMetadata> _logger;
     private readonly string _documentCreator = "Digitaliseringsdirektoratet";
 
-    public EFormidlingMetadata(IAppMetadata appMetadata, ILogger<EFormidlingMetadata> logger)
+    public EFormidlingMetadata(IAppFiles appFiles, ILogger<EFormidlingMetadata> logger)
     {
-        _applicationMetadata = appMetadata.GetApplicationMetadata().Result;
+        _appFiles = appFiles;
         _logger = logger;
     }
 
     public async Task<(string MetadataFilename, Stream Metadata)> GenerateEFormidlingMetadata(IInstanceDataAccessor dataAccessor)
     {
         Instance instance = dataAccessor.Instance;
-        string title = $"{_applicationMetadata.Title["nb"]}";
+        string title = $"{_appFiles.ApplicationMetadata.Title["nb"]}";
         Guid mappeSystemID = Guid.NewGuid();
 
         List<Dokumentbeskrivelse> dokumentbeskrivelse = new List<Dokumentbeskrivelse>();

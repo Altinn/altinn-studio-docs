@@ -41,6 +41,8 @@ App/ui/{taskId}/Settings.json
 
 `order` contains the layout filenames without `.json`. Use either `order` or `groups` to arrange pages, not both.
 
+If the folder has pages or a `pdfLayoutName`, `defaultDataType` must exactly match the ID of a data type in `App/config/applicationmetadata.json`, including upper and lower case. Otherwise the app does not start. See [Sider](/nb/altinn-studio/v9/develop-a-service/look-and-feel/sider/#slik-kontrollerer-appen-layoutene-når-den-starter) (documentation available in Norwegian only) for what the app checks when it starts.
+
 A value set for the task overrides the shared setting. This includes `false`. Lists replace the shared list rather than extending it.
 
 ## Display and navigation

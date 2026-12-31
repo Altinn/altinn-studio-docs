@@ -40,6 +40,8 @@ App/ui/{taskId}/Settings.json
 
 `order` angir sidenavnene fra `layouts` uten `.json`. Bruk enten `order` eller `groups` for å ordne sidene, ikke begge.
 
+Har mappen sider eller `pdfLayoutName`, må `defaultDataType` være nøyaktig lik ID-en til en datatype i `App/config/applicationmetadata.json`, med de samme store og små bokstavene. Ellers starter ikke appen. Se [Sider]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/sider" >}}#slik-kontrollerer-appen-layoutene-når-den-starter) for hva appen kontrollerer når den starter.
+
 En verdi du setter for oppgaven, overstyrer den felles innstillingen. Dette gjelder også `false`. Lister erstatter den felles listen, de legges ikke til den.
 
 ## Visning og navigasjon

@@ -159,7 +159,7 @@ App/config/applicationmetadata.json
 
 The signing step requires a layout that defines what should be displayed to the user. You create it in the folder for the signing process step (`Task_2` in our example).
 
-Create a folder in `App/ui/` with a name that exactly matches the ID of the process step, for example `Task_2`. In this folder, create the file `Settings.json` and a folder named `layouts`. In `Settings.json`, set `defaultDataType` to the data type the pages should use. Without `defaultDataType`, the app shows an error when it displays the signing step.
+Create a folder in `App/ui/` with a name that exactly matches the ID of the process step, for example `Task_2`. In this folder, create the file `Settings.json` and a folder named `layouts`. In `Settings.json`, set `defaultDataType` to the data type the pages should use. Without `defaultDataType`, or with a data type that is not in `applicationmetadata.json`, the app does not start.
 
 In the `layouts` folder, create the files that define how the pages should look. A signing layout must have a component that lets the user sign: either [`SigningActions`](/en/altinn-studio/v9/develop-a-service/components/signingactions/), which shows the **Signer** button itself, or an [`ActionButton`](/en/altinn-studio/v9/develop-a-service/components/actionbutton/) with `"action": "sign"`. With `ActionButton`, the process moves on as soon as the user signs. With `SigningActions`, the user signs first, and the process moves on when someone with `write` clicks **Send inn skjemaet** after everyone has signed.
 

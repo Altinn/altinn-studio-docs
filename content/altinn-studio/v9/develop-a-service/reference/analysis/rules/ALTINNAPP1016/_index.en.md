@@ -20,8 +20,8 @@ data through the app's API: anyone if the list is empty, otherwise the service o
 
 Category `Process`, severity **warning**.
 
-Set `allowedContributors` to `["app:owned"]`. If the data type also has the legacy field
-`allowedContributers` with values, remove it or set it to `["app:owned"]` too.
+Set `allowedContributors` to `["app:owned"]`. The misspelt property `allowedContributers` is
+reported separately, as [ALTINNAPP0605]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0605" >}}).
 
 See the [signing task reference]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}})
 and the [guide to payment in the app]({{< relref "/altinn-studio/v9/develop-a-service/process/payment" >}}).

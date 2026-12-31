@@ -221,36 +221,33 @@ public class CopyInstanceValidator : ICopyInstanceValidator
 }
 ```
 
-Brukeren kan ikke lage en kopi hvis appen har fått en ny versjon siden den gamle instansen ble opprettet. Eksempelet forutsetter at appen selv lagrer versjonen i dataverdien `appVersion` når instansen opprettes. Det gjør ikke appen automatisk. Mangler verdien, lar sjekken kopien gå gjennom. Skal sjekken også gjelde kopier av kopier, legger du `appVersion` til i `includedDataValues`.
+Brukeren kan ikke lage en kopi hvis appen har fått en ny versjon siden den gamle instansen ble opprettet. Versjonen står i `AppSettings.AppVersion`, som plattformen setter til versjonen appen ble publisert med. Eksempelet forutsetter at appen selv lagrer versjonen i dataverdien `appVersion` når instansen opprettes. Det gjør ikke appen automatisk. Mangler verdien, lar sjekken kopien gå gjennom. Skal sjekken også gjelde kopier av kopier, legger du `appVersion` til i `includedDataValues`.
 
-```C# {hl_lines=[12]}
-using System.Linq;
+```C# {hl_lines=[14]}
 using System.Threading.Tasks;
+using Altinn.App.Core.Configuration;
 using Altinn.App.Core.Features;
-using Altinn.App.Core.Internal.App;
 using Altinn.App.Core.Models.Validation;
+using Microsoft.Extensions.Options;
 
 namespace Altinn.App.models;
 
-public class CopyInstanceValidator(IAppMetadata appMetadata) : ICopyInstanceValidator
+public class CopyInstanceValidator(IOptions<AppSettings> appSettings) : ICopyInstanceValidator
 {
     public async Task<InstantiationValidationResult> Validate(IInstanceDataAccessor sourceInstanceDataAccessor)
     {
-            var appVersionDataValue = sourceInstanceDataAccessor
-                .Instance
-                .DataValues
-                .SingleOrDefault(x => x.Key == "appVersion");
-            var application = await appMetadata.GetApplicationMetadata();
-            if (appVersionDataValue != null && appVersionDataValue.Value.Equals(application.VersionId) == false)
+        var dataValues = sourceInstanceDataAccessor.Instance.DataValues;
+        if (dataValues != null && dataValues.TryGetValue("appVersion", out var sourceAppVersion)
+            && sourceAppVersion != appSettings.Value.AppVersion)
+        {
+            return new InstantiationValidationResult
             {
-                return new InstantiationValidationResult
-                {
-                    Valid = false,
-                    Message = "ERROR: Application version differs from the version that the source instance was created with"
-                };
-            }
+                Valid = false,
+                Message = "ERROR: Application version differs from the version that the source instance was created with"
+            };
+        }
 
-            return null;
+        return null;
     }
 }
 ```

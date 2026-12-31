@@ -53,7 +53,7 @@ App/ui/{taskId}/layouts/{page}.json
 }
 ```
 
-`dataType` er ID-en til datatypen i `App/config/applicationmetadata.json`. `field` er feltstien i datamodellen.
+`dataType` er ID-en til datatypen i `App/config/applicationmetadata.json`. `field` er feltstien i datamodellen. Finnes ikke datatypen der, starter ikke appen. Det samme gjelder `defaultDataType`.
 
 Med det utvidede formatet kan komponenter i samme skjema være bundet til forskjellige datamodeller.
 
