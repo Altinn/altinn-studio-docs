@@ -1,0 +1,33 @@
+{{- /*
+  Lenker til forrige og neste side i sidemenyen.
+  Tar imot dict med page og ctx (fra context.html).
+*/ -}}
+{{- $page := .page -}}
+{{- with .ctx.versionRoot }}
+{{- $order := partialCached "designsystemet/docs/reading-order.html" . . -}}
+{{- $prev := false -}}
+{{- $next := false -}}
+{{- range $i, $p := $order -}}
+  {{- if eq $p $page -}}
+    {{- if gt $i 0 }}{{ $prev = index $order (sub $i 1) }}{{ end -}}
+    {{- if lt (add $i 1) (len $order) }}{{ $next = index $order (add $i 1) }}{{ end -}}
+    {{- break -}}
+  {{- end -}}
+{{- end -}}
+{{- if or $prev $next }}
+<div class="docs-prev-next" data-pagefind-ignore>
+  {{- with $prev }}
+  <a class="ds-card" data-color="neutral" href="{{ .RelPermalink }}" rel="prev">
+    <span class="docs-prev-next-label">{{ partial "designsystemet/icon.html" "ArrowLeft" }}{{ T "docs-prev" }}</span>
+    <span class="docs-prev-next-title">{{ .LinkTitle }}</span>
+  </a>
+  {{- end }}
+  {{- with $next }}
+  <a class="ds-card" data-color="neutral" href="{{ .RelPermalink }}" rel="next">
+    <span class="docs-prev-next-label">{{ T "docs-next" }}{{ partial "designsystemet/icon.html" "ArrowRight" }}</span>
+    <span class="docs-prev-next-title">{{ .LinkTitle }}</span>
+  </a>
+  {{- end }}
+</div>
+{{- end }}
+{{- end }}

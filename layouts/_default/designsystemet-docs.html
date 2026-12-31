@@ -25,6 +25,7 @@
           </div>
         </article>
         {{ partial "designsystemet/docs/page-footer.html" . }}
+        {{ partial "designsystemet/docs/prev-next.html" (dict "page" . "ctx" $ctx) }}
       </main>
       {{ partial "designsystemet/docs/toc.html" . }}
     </div>

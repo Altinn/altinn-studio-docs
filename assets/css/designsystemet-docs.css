@@ -584,3 +584,37 @@
   margin-block-start: var(--ds-size-2);
   color: var(--ds-color-neutral-text-subtle);
 }
+
+/* Forrige og neste side */
+.docs-prev-next {
+  display: flex;
+  gap: var(--ds-size-4);
+  margin-block-start: var(--ds-size-6);
+}
+.docs-prev-next .ds-card {
+  --dsc-card-content-margin-block: var(--ds-size-1);
+  flex: 0 1 320px;
+  display: flex;
+  flex-direction: column;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.docs-prev-next [rel='next'] {
+  margin-inline-start: auto;
+  align-items: flex-end;
+  text-align: end;
+}
+.docs-prev-next-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-size-1);
+  font-size: var(--ds-body-sm-font-size);
+  color: var(--ds-color-text-subtle);
+}
+.docs-prev-next-title {
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-color-accent-text-subtle);
+}
+.docs-prev-next .ds-card:hover .docs-prev-next-title {
+  text-decoration: underline;
+}
