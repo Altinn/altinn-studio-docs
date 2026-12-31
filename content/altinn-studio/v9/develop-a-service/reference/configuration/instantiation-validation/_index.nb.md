@@ -3,7 +3,7 @@ title: Lage egne regler for å starte appen
 linktitle: Egne regler for oppstart
 description: Slik lager du egne regler som avgjør om brukeren kan starte appen.
 toc: true
-tags: [needsReview]
+tags: [Reviewed]
 ---
 
 I tillegg til å velge aktørtyper under **Innstillinger** → **Oppstartskontroll** kan du lage egne regler i koden, for eksempel at brukerne bare kan starte appen i en bestemt periode.
@@ -87,7 +87,7 @@ void RegisterCustomAppServices(IServiceCollection services, IConfiguration confi
 
 ### Eksempel: bare tjenesteeieren
 
-Regelen lar bare tjenesteeieren starte appen, for eksempel når tjenesteeieren oppretter instanser via API-et. Bytt ut ttd i eksempelet under med koden til virksomheten din.
+Regelen lar bare tjenesteeieren starte appen, for eksempel når tjenesteeieren oppretter instanser via API-et. Bytt ut `ttd` i eksempelet under med koden til virksomheten din.
 
 {{< code-title >}}
 App/logic/ServiceOwnerOnlyValidator.cs
@@ -121,7 +121,7 @@ Siden om [autentisering]({{< relref "/altinn-studio/v9/develop-a-service/referen
 
 ## Meldingen på flere språk
 
-Vil du at meldingen skal følge språket til brukeren, bruker du `CustomTextKey` i stedet for `Message`. Appen henter da teksten fra tekstressursene. Med `CustomTextParameters` kan du sette inn verdier i teksten. Les mer om [variabler i tekster]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster" >}}).
+Vil du at meldingen skal følge språket til brukeren, bruker du `CustomTextKey` i stedet for `Message`. Appen henter da teksten fra tekstressursene. Med `CustomTextParameters` kan du sette inn verdier i teksten. Les mer om [variabler i tekster]({{< relref "/altinn-studio/v9/develop-a-service/look-and-feel/tekster/variabler" >}}).
 
 {{< code-title >}}
 App/logic/OpeningPeriodValidator.cs
