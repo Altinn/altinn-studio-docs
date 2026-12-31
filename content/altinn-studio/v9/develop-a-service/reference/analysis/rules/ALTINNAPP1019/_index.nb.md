@@ -4,8 +4,8 @@ description: "connectedDataTypeId på en eksklusiv gateway i process.bpmn er ikk
 weight: 119
 ---
 
-Denne diagnostikken melder fra når `<altinn:connectedDataTypeId>` i `<altinn:gatewayExtension>`
-på en eksklusiv gateway i `config/process/process.bpmn` ikke er id-en til en datatype i
+Denne meldingen vises når `<altinn:connectedDataTypeId>` i `<altinn:gatewayExtension>` på en
+eksklusiv gateway i `config/process/process.bpmn` ikke er id-en til en datatype i
 `applicationmetadata.json`. Det gjelder også en tom id. Meldingen navngir gatewayen og datatypen.
 
 Betingelsene på gatewayen finner da ikke noe dataelement. En betingelse som leser

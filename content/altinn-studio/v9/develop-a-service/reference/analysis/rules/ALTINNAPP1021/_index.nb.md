@@ -4,8 +4,8 @@ description: "Appen leser ikke et element i altinn:taskExtension, så innstillin
 weight: 121
 ---
 
-Denne diagnostikken melder fra når `<altinn:taskExtension>` på en oppgave i
-`config/process/process.bpmn` har et element appen ikke leser. Det gjelder
+Denne meldingen vises når `<altinn:taskExtension>` på en oppgave i `config/process/process.bpmn`
+har et element appen ikke leser. Det gjelder
 
 - et element i Altinn-navnerommet som appen ikke leser på det stedet, for eksempel på grunn av
   en skrivefeil eller feil store og små bokstaver

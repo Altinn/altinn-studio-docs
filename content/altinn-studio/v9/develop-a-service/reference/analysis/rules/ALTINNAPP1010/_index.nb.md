@@ -4,9 +4,9 @@ description: "En eksklusiv gateway har betingelse på noen sekvensflyter, men ik
 weight: 110
 ---
 
-Denne diagnostikken melder fra når en eksklusiv gateway i `config/process/process.bpmn` har
-`<bpmn:conditionExpression>` på noen av sekvensflytene den lister utenom standardflyten, men
-ikke på alle. Meldingen navngir gatewayen og sekvensflytene uten betingelse.
+Denne meldingen vises når en eksklusiv gateway i `config/process/process.bpmn` har
+`<bpmn:conditionExpression>` på noen av sekvensflytene den lister utenom standardflyten, men ikke
+på alle. Meldingen navngir gatewayen og sekvensflytene uten betingelse.
 
 Så snart én sekvensflyt har en betingelse, vurderer appen betingelsene på alle sekvensflytene
 gatewayen lister, unntatt standardflyten. En sekvensflyt uten betingelse regner appen som sann,
@@ -18,7 +18,7 @@ stå uten betingelse.
 Appen sjekker det samme når den starter, og starter ikke med en slik gateway. Regelen sjekker
 derfor alle gatewayer, også dem ingen instans kan nå.
 
-Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
+Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper bygget.
 
 Gi hver sekvensflyt utenom standardflyten en betingelse. Har gatewayen ingen standardflyt, og
 mangler bare én sekvensflyt betingelse, kan du i stedet gjøre den til standardflyten med

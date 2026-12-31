@@ -4,9 +4,9 @@ description: "En oppgave i process.bpmn navngir en datatype som ikke finnes i ap
 weight: 113
 ---
 
-Denne diagnostikken melder fra når en oppgave i `config/process/process.bpmn` navngir en
-datatype som ingen oppføring i `dataTypes` i `applicationmetadata.json` har som id, og appen
-feiler der den bruker id-en. Det gjelder disse innstillingene i `<altinn:taskExtension>`:
+Denne meldingen vises når en oppgave i `config/process/process.bpmn` navngir en datatype som ingen
+oppføring i `dataTypes` i `applicationmetadata.json` har som id, og appen feiler der den bruker
+id-en. Det gjelder disse innstillingene i `<altinn:taskExtension>`:
 
 - `signatureDataType`, `signeeStatesDataTypeId` og `signingPdfDataType` i
   `<altinn:signatureConfig>`
@@ -23,7 +23,7 @@ en instans kommer til oppgaven, kanskje etter at brukeren har signert eller beta
 sjekker bare oppgaver en instans kan nå, men id-ene for eFormidling sjekker den i alle
 `eFormidling`-oppgaver, slik appen gjør når den starter.
 
-Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper altså bygget.
+Kategori `Process`, alvorlighetsgrad **feil**. Regelen stopper bygget.
 
 Rett id-en slik at den stemmer nøyaktig med en datatype, eller legg til datatypen i
 `applicationmetadata.json`.

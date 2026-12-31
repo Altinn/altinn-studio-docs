@@ -20,5 +20,13 @@ default flow starts at the gateway but is missing from the list, the build also 
 [ALTINNAPP1005]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1005" >}}).
 Then add it to `<bpmn:outgoing>`.
 
+The sequence flow you make the default must not have a condition, or the build reports
+[ALTINNAPP1023]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP1023" >}}).
+Every sequence flow the gateway lists, except the default, needs a condition, or the app does not
+start. The exceptions are a gateway without conditions whose sequence flow your own
+`IProcessExclusiveGateway` chooses, and a gateway with a single sequence flow and no `default`. If
+the app cannot load its `IProcessExclusiveGateway` code at startup, it skips this check for
+gateways without conditions.
+
 See the [guide to flow control](/nb/altinn-studio/v9/develop-a-service/reference/configuration/process/flowcontrol/)
 (documentation available in Norwegian only).

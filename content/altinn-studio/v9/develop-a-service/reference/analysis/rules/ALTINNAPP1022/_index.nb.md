@@ -4,14 +4,13 @@ description: "Et env-attributt i oppgavekonfigurasjonen har et miljønavn appen 
 weight: 122
 ---
 
-Denne diagnostikken melder fra når et `env`-attributt i `<altinn:taskExtension>` på en oppgave i
+Denne meldingen vises når et `env`-attributt i `<altinn:taskExtension>` på en oppgave i
 `config/process/process.bpmn` ikke gjør det det ser ut til. Det gjelder når
 
 - `env` har et navn appen ikke kjenner igjen som miljø, og oppføringen derfor ikke gjelder i noe
   miljø
-- attributtet ikke heter nøyaktig `env` med små bokstaver og uten navneromsprefiks, for eksempel
-  `Env` eller `altinn:env`, og appen derfor ikke leser det og lar oppføringen gjelde i alle
-  miljøer
+- attributtet ikke heter nøyaktig `env` med små bokstaver og uten prefiks, for eksempel `Env` eller
+  `altinn:env`, og appen derfor ikke leser det og lar oppføringen gjelde i alle miljøer
 - elementet ikke tar imot et `env`-attributt, og innstillingen derfor gjelder i alle miljøer
 
 Meldingen navngir oppgaven, attributtet, elementet og hvordan du retter det. De to første
