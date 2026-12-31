@@ -32,7 +32,7 @@
   {{ partial "designsystemet/docs/version-switcher.html" (merge $.ctx (dict "prefix" "docs-dialog-version")) }}
   <nav class="docs-nav" aria-label="{{ $.ctx.label }}">
     <a class="docs-nav-link docs-nav-root" href="{{ $root.RelPermalink }}"{{ if eq $root $page }} aria-current="page"{{ end }}>{{ $root.LinkTitle }}</a>
-    {{ partial "designsystemet/docs/nav-tree.html" (dict "section" $root "current" $page) }}
+    {{ partial "designsystemet/docs/nav-tree.html" (dict "section" $root "current" $page "prefix" "docs-dialog-nav") }}
   </nav>
 </dialog>
 
@@ -40,12 +40,25 @@
   {{ partial "designsystemet/docs/version-switcher.html" (merge $.ctx (dict "prefix" "docs-version")) }}
   <nav class="docs-nav" id="docsmenu" aria-label="{{ $.ctx.label }}">
     <a class="docs-nav-link docs-nav-root" href="{{ $root.RelPermalink }}"{{ if eq $root $page }} aria-current="page"{{ end }}>{{ $root.LinkTitle }}</a>
-    {{ partial "designsystemet/docs/nav-tree.html" (dict "section" $root "current" $page) }}
+    {{ partial "designsystemet/docs/nav-tree.html" (dict "section" $root "current" $page "prefix" "docs-nav") }}
   </nav>
   <script>
     (function (sidebar) {
       var wide = window.matchMedia('(min-width: 64em)');
       var dialog = document.getElementById('docs-menu-dialog');
+
+      var toggleSubpages = function (toggle) {
+        var open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!open));
+        document.getElementById(toggle.getAttribute('aria-controls')).hidden = open;
+      };
+      document.querySelectorAll('.docs-nav').forEach(function (nav) {
+        nav.classList.add('docs-nav--js');
+        nav.addEventListener('click', function (event) {
+          var toggle = event.target.closest('.docs-nav-toggle');
+          if (toggle) toggleSubpages(toggle);
+        });
+      });
 
       // Blir vinduet bredt mens menyen på mobil er åpen, lukker vi den. Da står menyen til venstre i stedet.
       wide.addEventListener('change', function () { if (wide.matches && dialog.open) dialog.close(); });

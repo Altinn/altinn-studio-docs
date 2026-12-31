@@ -232,5 +232,7 @@
   translation: Preview
 - id: docs-close-menu
   translation: Close the menu
+- id: docs-nav-subpages
+  translation: "More pages under {{ .Title }}"
 - id: docs-back-to
   translation: "Back to {{ .Label }}"
