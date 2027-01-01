@@ -54,7 +54,7 @@ App/ui/{taskId}/layouts/{page}.json
 }
 ```
 
-`dataType` is the data type ID in `App/config/applicationmetadata.json`. `field` is the field path in that data model.
+`dataType` is the data type ID in `App/config/applicationmetadata.json`. `field` is the field path in that data model. If the data type is not there, the app does not start. The same applies to `defaultDataType`.
 
 The extended form lets components in the same form bind to different data models. Use the short form for components bound to the default data model, and the extended form for components bound to another data model.
 

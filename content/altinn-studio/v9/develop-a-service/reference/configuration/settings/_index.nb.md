@@ -88,6 +88,8 @@ App/appsettings.json
 }
 ```
 
+Appen legger flaggene inn i applikasjonsmetadataen som frontend henter. Der leser appen flaggene når den starter. Bare i Development oppdaterer appen dem når konfigurasjonen endrer seg. I andre miljøer må du starte appen på nytt før frontend ser et endret flagg.
+
 ## Hemmeligheter og verdier for hvert miljø
 
 - Passord, nøkler og andre hemmeligheter skal ikke stå i `appsettings`-filene. Siden om [hemmeligheter]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/secrets" >}}) forklarer hvordan appen får tilgang til dem.

@@ -96,6 +96,12 @@ Disse funksjonene er tilgjengelige for bruk i uttrykk:
 
 Funksjoner som backend ikke har, gir en feil når serveren møter dem. Bruk dem derfor ikke i uttrykk som serveren også regner ut, som `hidden`, `required` og validering med uttrykk.
 
+Appen kontrollerer uttrykkene når den starter. Den starter ikke hvis et uttrykk i en layout eller i validering med uttrykk bruker en funksjon som verken frontend eller backend har. Den starter heller ikke hvis en funksjon som bare frontend har, står i
+
+- `hidden` og `removeWhenHidden` på komponenter, `hiddenRow` i repeterende grupper eller `hidden` på sider
+- validering med uttrykk (`App/models/{model}.validation.json`)
+- `required`, når `RequiredValidation` er slått på i `appsettings.json`, som den er som standard
+
 Detaljerte beskrivelser og eksempler
 
 {{% expandlarge id="func-compare" header="compare" %}}

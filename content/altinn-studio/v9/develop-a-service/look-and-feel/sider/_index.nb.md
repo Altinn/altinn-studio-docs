@@ -36,6 +36,27 @@ Mappenavnet skiller mellom store og små bokstaver og må være helt likt ID-en 
 
 Datamodellen til prosessteget setter du i `Settings.json`-filen til mappen, med egenskapen `defaultDataType`. Se [Innstillinger](#innstillinger) for de andre innstillingene du kan sette i denne filen.
 
+`defaultDataType` må være nøyaktig lik ID-en til en datatype i `App/config/applicationmetadata.json`, med de samme store og små bokstavene. Mangler `defaultDataType` i en mappe med sider eller `pdfLayoutName`, eller finnes ikke datatypen, starter ikke appen. Appen velger ikke lenger en annen datatype i stedet. Unntaket er `CustomReceipt`: Mangler `defaultDataType` der, viser appen standardkvitteringen i stedet for den egendefinerte.
+
+### Slik kontrollerer appen layoutene når den starter
+
+Appen leser layoutene når den starter. Den starter ikke hvis en layout
+
+- bruker en uttrykksfunksjon som verken frontend eller backend har
+- bruker en funksjon som bare frontend har, i `hidden`, `removeWhenHidden`, `hiddenRow` eller `hidden` på en side
+- bruker en funksjon som bare frontend har, i `required`, når `RequiredValidation` er slått på, som den er som standard
+- har et underskjema der mappen i `layoutSet` ikke finnes eller mangler `Settings.json`
+- har samme komponent-ID to ganger i samme mappe
+- viser til en datatype som ikke finnes i `App/config/applicationmetadata.json`, i en binding eller i `["dataModel", felt, datatype]`
+
+Appen starter, men skriver en advarsel i loggen, hvis
+
+- en side i `layouts` ikke står i `pages.order` eller `pages.groups` og heller ikke er `pdfLayoutName`, slik at appen aldri viser den
+- en mappe med layouter mangler `Settings.json`, slik at appen ser bort fra mappen
+- `CustomReceipt` mangler `defaultDataType`
+
+Appen kontrollerer også funksjonene i validering med uttrykk. Se [funksjonene i uttrykk]({{< relref "/altinn-studio/v9/develop-a-service/expressions/reference/functions" >}}).
+
 ## Innstillinger
 
 Du kan sette opp flere innstillinger for sidene. Du gjør det under `pages` i `Settings.json`-filen til prosesstegmappen. Se mappestrukturen over. Hvert prosessteg har sin egen fil.

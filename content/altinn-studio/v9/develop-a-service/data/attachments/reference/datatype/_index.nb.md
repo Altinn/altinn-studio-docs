@@ -37,4 +37,4 @@ Hvert valg skriver du på formen `{nøkkelord}:{verdi}`:
 
 Du kan bare oppgi organisasjoner som er registrert som tjenesteeiere.
 
-Før versjon 8.6 het egenskapen `allowedContributers` (med feil stavemåte). Den gamle stavemåten er foreldet. Bruk `allowedContributors`. Har datatypen verdier i begge egenskapene, bruker appen `allowedContributers`. Fjern derfor den gamle egenskapen når du bytter.
+Før versjon 8.6 het egenskapen `allowedContributers` (med feil stavemåte). I v9 støtter ikke appen den gamle stavemåten. Har en datatype `allowedContributers`, stopper bygget med feilen [ALTINNAPP0605]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0605" >}}), og appen starter ikke hvis listen har verdier. Gi egenskapen navnet `allowedContributors`, og slå sammen verdiene hvis datatypen har begge. `studioctl app upgrade v9` gir egenskapen nytt navn for deg. Har datatypen ulike lister i de to egenskapene, melder verktøyet fra, og du slår dem sammen selv.

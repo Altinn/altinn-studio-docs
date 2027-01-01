@@ -317,7 +317,7 @@ Du kan også opprette kvitteringen i Altinn Studio. Gå til **Prosess**, klikk p
 
 Opprett mappen `App/ui/CustomReceipt`. Mappenavnet er fast og forteller appen at den skal bruke layoutene som kvittering. Opprett en `layouts`-mappe og legg til sidene som skal inngå i kvitteringen. Du kan bruke flere sider. Legg i så fall til komponenten `NavigationButtons` på sidene, slik at brukeren kan bla mellom dem.
 
-Legg til `Settings.json` i `CustomReceipt`. Sett `defaultDataType` til datamodellen som skal være tilgjengelig i kvitteringen, og oppgi sidene i `pages.order`.
+Legg til `Settings.json` i `CustomReceipt`. Sett `defaultDataType` til datamodellen som skal være tilgjengelig i kvitteringen, og oppgi sidene i `pages.order`. Mangler `defaultDataType`, viser appen standardkvitteringen i stedet og skriver en advarsel i loggen.
 
 {{<content-version-selector classes="border-box">}}
 {{<content-version-container version-label="Mappestruktur">}}

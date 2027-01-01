@@ -19,8 +19,8 @@ hvis listen er tom, ellers tjenesteeierne den navngir.
 
 Kategori `Process`, alvorlighetsgrad **advarsel**.
 
-Sett `allowedContributors` til `["app:owned"]`. Har datatypen også det gamle feltet
-`allowedContributers` med verdier, fjerner du det eller setter det til `["app:owned"]` også.
+Sett `allowedContributors` til `["app:owned"]`. Den feilstavede egenskapen `allowedContributers`
+gir en egen feil, [ALTINNAPP0605]({{< relref "/altinn-studio/v9/develop-a-service/reference/analysis/rules/ALTINNAPP0605" >}}).
 
 Se [referansen for signeringsoppgaven]({{< relref "/altinn-studio/v9/develop-a-service/reference/configuration/process/task-types/signing" >}})
 og [veiledningen for betaling i appen]({{< relref "/altinn-studio/v9/develop-a-service/process/payment" >}}).

@@ -47,6 +47,53 @@ studioctl app upgrade v9
 
 Verktøyet går gjennom appen steg for steg og skriver ut hva det endrer. Klarer det ikke en endring selv, sier det fra om hva du må ordne. Les gjennom utskriften. [Dette endrer oppgraderingen i appen din]({{< relref "/altinn-studio/v9/new-in-v9/changes" >}}) forklarer endringene og hva du må gjøre selv.
 
+### Bytt ut `IAppMetadata` med `IAppFiles` i koden
+
+`IAppMetadata` er foreldet i v9. Bruker koden din den, gir bygget en advarsel. Bytt den ut med `IAppFiles` i navnerommet `Altinn.App.Core.Internal.App`. Den gir deg filene til appen slik appen har lest dem:
+
+- `ApplicationMetadata` er innholdet i `config/applicationmetadata.json`. Du kan ikke endre objektet. Trenger du den gamle typen som kan endres, kaller du `ToLegacy()`. Da får du en ny kopi hver gang. `DataTypes`, `DataFields` og `PresentationFields` er lister i samme rekkefølge som i filen, og du kan slå opp i dem med ID-en, for eksempel `DataTypes["model"]` eller `DataTypes.TryGetValue("model", out var dataType)`.
+- `PolicyAsString` er `policy.xml` som tekst.
+- `ProcessDefinitionAsString` er `process.bpmn` som tekst.
+- `UiFolders` er layoutene i `App/ui`, ferdig lest.
+
+Før, i v8:
+
+{{< code-title >}}
+App/logic/{Service}.cs
+{{< /code-title >}}
+
+```csharp
+public class MyService(IAppMetadata appMetadata)
+{
+    public async Task<string> GetTitle()
+    {
+        var metadata = await appMetadata.GetApplicationMetadata();
+        return metadata.Title["nb"];
+    }
+}
+```
+
+Etter, i v9:
+
+{{< code-title >}}
+App/logic/{Service}.cs
+{{< /code-title >}}
+
+```csharp
+public class MyService(IAppFiles appFiles)
+{
+    public string GetTitle() => appFiles.ApplicationMetadata.Title["nb"];
+}
+```
+
+Dette har også endret seg:
+
+- `IAppMetadata.ApplicationMetadata` gir en ny kopi hver gang du leser den. Endrer du kopien, ser ikke resten av appen endringen.
+- Appen leser ikke lenger en `IAppMetadata` du har registrert selv. Har appen en egen implementasjon som endrer applikasjonsmetadataen, flytter du endringene til `config/applicationmetadata.json`.
+- Applikasjonsmetadataen har ikke lenger `created`, `createdBy`, `lastChanged`, `lastChangedBy`, `versionId` og `storageAccountNumber`. Storage setter disse verdiene når du publiserer appen. Fjern kode som leser dem.
+- En liste eller et objekt som mangler i filen, er tomt i stedet for `null`. Unntakene er `allowedContentTypes` og `rowsPerPageOptions`, som fortsatt er `null` når de mangler.
+- Appen starter ikke hvis to oppføringer i `dataTypes`, `dataFields` eller `presentationFields` har samme `id`, eller hvis en oppføring mangler `id`. Appen starter heller ikke hvis en verdi som må være satt, er `null`.
+
 ## 4. Kontroller at appen fungerer
 
 Start den lokale testplattformen og kjør appen:
